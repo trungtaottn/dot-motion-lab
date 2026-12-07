@@ -2,8 +2,9 @@
 """Công cụ tra cứu và kiểm tra kho Dot cho agent. Chỉ trả mục Dot, bỏ mục `taste: cut`.
 
   python tools/dml.py motifs
-  python tools/dml.py search [--motif M] [--role R] [--energy E] [--platform P] [--cost C] [--limit N]
-  python tools/dml.py get <id> [--taste ink] [--out file]
+  python tools/dml.py search [--motif M] [--role R] [--energy E] [--platform P] [--cost C]
+                             [--input chữ|số|hình] [--limit N]
+  python tools/dml.py get <id> [--taste ink] [--link] [--out file]
   python tools/dml.py lint <trang.html> --taste ink [--brief brief.md]
   python tools/dml.py lint --items --taste ink [id ...]
 
@@ -20,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "data" / "catalog.json"
-PLAIN = {"thap": "thấp", "vua": "vừa"}  # gõ không dấu cũng nhận
+PLAIN = {"thap": "thấp", "vua": "vừa", "chu": "chữ", "so": "số", "hinh": "hình"}  # gõ không dấu cũng nhận
 
 
 def dot_items():
@@ -50,11 +51,14 @@ def cmd_search(args):
         want = getattr(args, key)
         if want:
             found = [i for i in found if i.get(key) == PLAIN.get(want, want)]
+    if args.input:
+        found = [i for i in found if i.get("input") == PLAIN.get(args.input, args.input)]
     if args.platform:
         found = [i for i in found if args.platform in i.get("platforms", [])]
     for i in found[: args.limit]:
         extra = f" tốn:{i['cost']} {'/'.join(i['platforms'])}" if i.get("cost") else ""
-        print(f"{i['id']} | {i['motif']} {i['role']} {i['energy']}{extra} | {clip(i.get('use', ''))}")
+        takes = f" nhận:{i['input']}" if i.get("input") else ""
+        print(f"{i['id']} | {i['motif']} {i['role']} {i['energy']}{extra}{takes} | {clip(i.get('use', ''))}")
     if len(found) > args.limit:
         print(f"… còn {len(found) - args.limit} mục, lọc thêm hoặc dùng --limit")
     if not found:
@@ -100,6 +104,36 @@ def usable(item_id, code, taste):
     return head + code
 
 
+# hàm phụ nằm ngoài core.js: mục nào gọi thì phải nạp thêm file chứa nó
+HELPERS = ("textCells", "flowAngle", "hex3", "sampleGrid", "rot3", "draw3", "scrollP")
+
+
+def linked(item_id, code):
+    """Cách dùng ngắn cho trang nằm trong repo: nạp lib/ thay vì dán cả engine."""
+    call = re.search(r'const st = run\(document\.querySelector\("canvas"\), (fx\w+)\((.*)\), \{pal:', code)
+    if not call:
+        sys.exit(f"{item_id} không phải mục canvas, bỏ --link")
+    name, given = call.groups()
+    sources = {f.name: f.read_text(encoding="utf-8") for f in sorted((ROOT / "lib").glob("*.js"))}
+
+    def home(fn):
+        return next((n for n, s in sources.items() if re.search(rf"^function {fn}\(", s, re.M)), None)
+
+    text = sources[home(name)]
+    start = text.index(f"function {name}(")
+    body = text[start:text.index("\n}\n", start)]
+    files = ["core.js", home(name)] + [home(h) for h in HELPERS if h != name and f"{h}(" in body]
+    scripts = "".join(f'<script src="../lib/{f}"></script>\n' for f in dict.fromkeys(files))
+    before = re.search(r"/\*(?:(?!\*/).)*\*/\s*\Z", text[:start], re.S)
+    found = ([before.group()] if before else []) + re.findall(r"/\*.*?\*/", "\n".join(body.split("\n")[:3]), re.S)
+    notes = [body.split("{")[0]] + [" ".join(c.split()) for c in found]
+    return (f"<!-- {item_id}: đổi ../ theo vị trí trang, nạp tokens.css của gu trước -->\n"
+            f'<canvas data-item="{item_id}" style="display:block;width:100%;height:320px"></canvas>\n{scripts}'
+            f"<script>run(document.querySelector('[data-item=\"{item_id}\"]'), {name}({given}), "
+            "{ pal: tastePal(['#000000', '#ffffff', '#ff6600']) });</script>\n"
+            "<!-- " + " ".join(notes) + " -->")
+
+
 def cmd_get(args):
     if args.id not in {i["id"] for i in dot_items()}:
         sys.exit(f"Không có mục Dot dùng được tên {args.id}. Tìm bằng `search`.")
@@ -117,7 +151,7 @@ def cmd_get(args):
     code = asyncio.run(run())
     if not code:
         sys.exit(f"Thư viện không có nút Copy cho {args.id}. Tạo lại data: python scripts/export-data.py")
-    code = usable(args.id, code, args.taste)
+    code = linked(args.id, code) if args.link else usable(args.id, code, args.taste)
     if args.out:
         Path(args.out).write_text(code, encoding="utf-8")
         print(f"Đã ghi {args.out} ({len(code)} ký tự). " + code.split("\n", 1)[0])
@@ -138,7 +172,7 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("motifs").set_defaults(run=cmd_motifs)
     search = sub.add_parser("search")
-    for flag in ("motif", "role", "energy", "platform", "cost"):
+    for flag in ("motif", "role", "energy", "platform", "cost", "input"):
         search.add_argument(f"--{flag}")
     search.add_argument("--limit", type=int, default=10)
     search.set_defaults(run=cmd_search)
@@ -146,6 +180,7 @@ def main():
     get.add_argument("id")
     get.add_argument("--taste")
     get.add_argument("--out")
+    get.add_argument("--link", action="store_true", help="chỉ cách gọi, nạp lib/ của kho")
     get.set_defaults(run=cmd_get)
     lint = sub.add_parser("lint")
     lint.add_argument("target", nargs="*", help="trang .html, hoặc id mục khi dùng --items")

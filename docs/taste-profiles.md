@@ -26,7 +26,7 @@ Tên biến đầy đủ xem trong [ink/tokens.css](../taste/ink/tokens.css); da
 
 `motif` là họ hoạ tiết của chữ ký (một giá trị trong nhãn `motif` của kho), để lint đếm đúng họ.
 
-Hiệu ứng canvas nhận `pal = [--ground, --ink, --accent]`, nên ba màu này phải viết dạng `#rrggbb`.
+Hiệu ứng canvas nhận `pal = [--ground, --ink, --accent]`, nên ba màu này phải viết dạng `#rrggbb`. Gu không muốn màu nhấn chạy trong canvas thì đặt thêm `--fx-accent` (`paper` dùng xám, vì xanh chỉ dành cho liên kết).
 
 ## Thêm một gu mới
 

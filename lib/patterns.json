@@ -9776,7 +9776,7 @@
   {
    "name": "Halftone reveal",
    "group": "Chữ & tiêu đề",
-   "desc": "",
+   "desc": "Chữ chấm hiện một lần rồi giữ. Click để chạy lại.",
    "fit": "Tiêu đề hero, màn chào, số liệu nổi bật, 404",
    "avoid": "Chữ thân, nhãn form, nội dung cần đọc nhanh",
    "factory": "fxHalftoneText",
@@ -9809,7 +9809,7 @@
    "avoid": "Nội dung dài cần đọc trọn",
    "factory": "fxLed",
    "args": [
-    "Chuc mung nam moi · Dot Motion Lab"
+    "Chúc mừng năm mới · Dot Motion Lab"
    ],
    "style": "dot",
    "meta": {
@@ -11239,11 +11239,30 @@
   {
    "name": "Dot bar chart",
    "group": "Dữ liệu & interface",
-   "desc": "Rê chuột lên cột để xem số.",
+   "desc": "Thanh chấm ngang với nhãn và số của bạn, vẽ một lần.",
    "fit": "KPI marketing, thẻ tóm tắt",
    "avoid": "Báo cáo kế toán cần số chính xác",
    "factory": "fxDotChart",
-   "args": [],
+   "args": [
+    [
+     [
+      "Mẫu A",
+      80
+     ],
+     [
+      "Mẫu B",
+      29
+     ],
+     [
+      "Mẫu C",
+      8
+     ],
+     [
+      "Mẫu D",
+      4
+     ]
+    ]
+   ],
    "style": "dot",
    "meta": {
     "engine": "canvas",
@@ -13283,11 +13302,26 @@
   {
    "name": "Stat counter",
    "group": "Cuộn & kể chuyện",
-   "desc": "",
+   "desc": "Số của bạn đếm lên một lần khi vào màn.",
    "fit": "Landing kể chuyện, bài viết dài, trang giới thiệu",
    "avoid": "Trang tìm kiếm/danh sách cần lướt nhanh",
    "factory": "fxScrollCounter",
-   "args": [],
+   "args": [
+    [
+     [
+      120,
+      "mẫu A"
+     ],
+     [
+      48,
+      "mẫu B"
+     ],
+     [
+      7,
+      "mẫu C"
+     ]
+    ]
+   ],
    "style": "dot",
    "meta": {
     "engine": "canvas",
@@ -13299,6 +13333,93 @@
     "purposes": [
      "story",
      "number"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
+   "name": "Dot story",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Một đàn chấm xếp lại theo từng đoạn khi cuộn.",
+   "fit": "Kể một chuyện 2–4 bước: trước và sau, nhiều thành ít, một con số chốt",
+   "avoid": "Trang chỉ có một ý, hoặc nội dung cần tra cứu nhanh",
+   "factory": "fxStory",
+   "args": [
+    [
+     "scatter:25",
+     "grid:15",
+     "text:3"
+    ]
+   ],
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
+   "name": "Halftone story",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Bản halftone của Dot story.",
+   "fit": "Kể một chuyện 2–4 bước trên trang họ halftone",
+   "avoid": "Trang chỉ có một ý, hoặc nội dung cần tra cứu nhanh",
+   "factory": "fxStory",
+   "args": [
+    [
+     "scatter:25",
+     "bars:80,29,8,7,6,4",
+     "text:3"
+    ],
+    "halftone"
+   ],
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
+   "name": "Halftone plate",
+   "group": "Ảnh & gallery",
+   "desc": "Bản in chấm đứng yên: khối cầu, vòng, dải, sóng.",
+   "fit": "Hình cho cột nội dung, thẻ bài viết, thay icon",
+   "avoid": "Cần ảnh sản phẩm thật",
+   "factory": "fxPlate",
+   "args": [
+    0
+   ],
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
     ],
     "mood": "kỹ thuật, in ấn, retro",
     "touch": "có",

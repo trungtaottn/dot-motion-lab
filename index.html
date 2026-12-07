@@ -298,6 +298,17 @@ div.dk{background:var(--ground);color:var(--ink);font-family:var(--sans);font-we
     <section class="bk-ts"><div class="av"><canvas data-fx="fxDotImage"></canvas></div><div><blockquote>Lời nhận xét của khách hàng đặt ở đây, một hai câu về kết quả cụ thể họ đạt được.</blockquote><div class="who"><b>Tên khách hàng</b> · Chức danh, Công ty</div></div></section>
   </div></div>
 
+  <div class="blk" data-name="Halftone columns"><div class="bh"><h3>Halftone columns</h3><p>Ba ý, mỗi ý một bản in halftone đứng yên.</p><button data-copyblk>Copy</button></div><div class="pv dk">
+    <style>.bk-hc{padding:var(--space-6) clamp(20px,4vw,56px)}.bk-hc h2{margin-bottom:var(--space-5)}.bk-hc ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4)}
+    .bk-hc .p{aspect-ratio:4/3;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:var(--space-3)}.bk-hc canvas{display:block;width:100%;height:100%}.bk-hc p{margin:var(--space-2) 0 0;color:var(--ink-soft)}
+    @media(max-width:700px){.bk-hc ul{grid-template-columns:1fr}}</style>
+    <section class="bk-hc"><h2>Ba việc mỗi ca</h2><ul>
+      <li><div class="p"><canvas data-fx="fxPlate" data-a='[0]'></canvas></div><h3>Nhận ca</h3><p>Xem máy nào đang dừng và vì sao trước khi bắt đầu.</p></li>
+      <li><div class="p"><canvas data-fx="fxPlate" data-a='[1]'></canvas></div><h3>Theo dõi</h3><p>Cảnh báo tới đúng người khi chỉ số lệch ngưỡng.</p></li>
+      <li><div class="p"><canvas data-fx="fxPlate" data-a='[3]'></canvas></div><h3>Giao ca</h3><p>Ghi chú và sản lượng chuyển sang ca sau.</p></li>
+    </ul></section>
+  </div></div>
+
   <div class="blk" data-name="CTA band"><div class="bh"><h3>CTA band</h3><p>Dải kêu gọi hành động trên nền sweep đảo màu.</p><button data-copyblk>Copy</button></div><div class="pv dk">
     <style>.bk-cta{position:relative;min-height:300px;display:grid;place-items:center;padding:var(--space-5) 20px}.bk-cta canvas{position:absolute;inset:0;width:100%;height:100%}.bk-cta .in{position:relative;background:var(--ground);border:1px solid var(--line);border-radius:var(--radius);padding:var(--space-5);text-align:center;max-width:560px}
     .bk-cta p{margin:var(--space-3) 0 var(--space-4);color:var(--ink-soft)}</style>

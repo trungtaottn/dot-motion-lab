@@ -16,7 +16,7 @@ function fxTen(){
   return {
     init(st) { cell = Math.max(8, Math.round(Math.min(st.w, st.h) / 30)); },
     frame(st) {
-      const { ctx, w, h, pal } = st;      // pal = [--ground, --ink, --accent]
+      const { ctx, w, h, pal } = st;      // pal = [--ground, --ink, --fx-accent hoặc --accent]
       ctx.fillStyle = pal[0]; ctx.fillRect(0, 0, w, h);
       circ(ctx, w / 2, h / 2, cell, pal[1]);
     }
@@ -33,6 +33,12 @@ function fxTen(){
 | Chữ ghép bằng chấm | `textMask(w, h, text)` (đã đọc phông của hồ sơ) |
 | Ảnh vẽ bằng chấm mực | cỡ chấm theo `inkAmount(độSáng, pal)`, để nền sáng không ra ảnh âm bản |
 | Ảnh mẫu | `makeScene(w, h, v, st.pal)` |
+
+Ba quy ước cho mục mang nội dung của trang:
+
+- **Số liệu và chữ đến từ tham số**, không viết cứng trong hàm. Giá trị mặc định ghi rõ là mẫu. Khai `in: 'số' | 'chữ' | 'hình'` trong `E` để `dml.py search --input` tìm được.
+- **Vẽ xong thì đặt `st.idle = true`.** `run()` ngừng vẽ cho tới khi đổi cỡ, đổi màu hay có con trỏ; mục đứng yên không bị tính là đang chạy.
+- **Cảnh theo cuộn** đọc nội dung từ DOM (xem `fxStory`: khối `[data-story]`, đoạn `[data-form]`), để chữ vẫn đọc được khi tắt JS.
 
 Không viết mã màu hay tên phông cứng. Hàm dùng chung mới trong `lib/core.js` phải thêm vào danh sách `HELP` trong `lib/app.js`, nếu không mã chép ra sẽ thiếu hàm.
 
