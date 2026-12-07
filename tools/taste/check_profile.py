@@ -52,7 +52,7 @@ def check(folder):
     md = md_file.read_text(encoding="utf-8")
     front = re.match(r"---\n(.*?)\n---\n", md, flags=re.S)
     meta = dict(re.findall(r"^([\w-]+):\s*(.+)$", front.group(1), flags=re.M)) if front else {}
-    problems += [f"taste.md: front matter needs '{k}'" for k in ("name", "mode", "source", "gradient") if k not in meta]
+    problems += [f"taste.md: front matter needs '{k}'" for k in ("name", "mode", "source", "motif", "gradient") if k not in meta]
     if meta.get("name", folder.name) != folder.name:
         problems.append("taste.md: name must match the folder name")
 

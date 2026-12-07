@@ -16,13 +16,15 @@ Xem ba hồ sơ với cùng nội dung: mở `taste/preview.html`. Xem mọi m�
 taste/base.css             khung lưới và thành phần chung đủ trạng thái
 taste/mount.js             gắn cảnh chữ ký và hoạ tiết vào canvas
 taste/<tên>/tokens.css     biến CSS theo vai trò, kèm @import phông
-taste/<tên>/taste.md       phần đầu (name, mode, source, gradient), Cảm giác, Chữ ký, 3–4 Bố cục, 3–6 Luật có số, Nên, Tránh
+taste/<tên>/taste.md       phần đầu (name, mode, source, motif, gradient), Cảm giác, Chữ ký, 3–4 Bố cục, 3–6 Luật có số, Nên, Tránh
 taste/<tên>/signature.js   cảnh chữ ký signature(v) và hoạ tiết phụ ornament(ctx, w, h, i, v)
 taste/<tên>/kit.css        phần riêng của gu: bố cục và thành phần đặc trưng
 taste/<tên>/landing.html   một trang đầy đủ dùng tất cả những thứ trên
 ```
 
 Tên biến đầy đủ xem trong [ink/tokens.css](../taste/ink/tokens.css); danh sách bắt buộc nằm trong [check_profile.py](../tools/taste/check_profile.py). Tên hồ sơ mô tả cảm giác, không lấy tên trang gốc.
+
+`motif` là họ hoạ tiết của chữ ký (một giá trị trong nhãn `motif` của kho), để lint đếm đúng họ.
 
 Hiệu ứng canvas nhận `pal = [--ground, --ink, --accent]`, nên ba màu này phải viết dạng `#rrggbb`.
 

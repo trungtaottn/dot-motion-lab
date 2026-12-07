@@ -73,6 +73,14 @@ Ghi rõ "Hợp / Tránh" cho mục (`fit` hoặc `lib/fit.js`): đây là phần
 python scripts/export-data.py
 ```
 
+4. Kiểm rào cứng cho mục mới, lần lượt cả ba gu:
+
+```bash
+python tools/dml.py lint --items --taste ink fx:ten-muc
+```
+
+Với `prefers-reduced-motion`, `run()` tự tua tới một khung ổn định rồi dừng. Hiệu ứng phủ lên trang (chuyển cảnh, hover của nút) khai `overlay: true` để canvas để trống; đồng hồ khai `tick: 1000`; hiệu ứng gắn với cuộn đọc `st.still` để vẽ trạng thái cuối.
+
 ## Phong cách khác
 
 Soft, liquid, flow, graphic vẫn dùng bảng màu của gallery:

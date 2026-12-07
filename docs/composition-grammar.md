@@ -73,6 +73,29 @@ Bất ngờ: phá type-scale vì con số 2027 là nhân vật chính của tran
 - Phá không khai báo, vượt trần, hoặc khai báo hơn 2 luật: lỗi.
 - Rào cứng không khai báo phá được.
 
+## Kiểm bằng lint
+
+```bash
+python tools/dml.py lint <trang.html> --taste <tên> --brief <brief.md>
+```
+
+Lint đo trên trang đã render và trả ba mức: **lỗi**, **ghi nhận**, **qua**. Nó nhận ra mục và ngoại lệ qua thuộc tính trong trang:
+
+| Thuộc tính | Dùng khi |
+|---|---|
+| `data-item="fx:…"` | Đặt trên canvas hoặc khối của mục lấy từ kho (`dml.py get` ghi sẵn). Lint biết họ hoạ tiết và vai trò từ đây. |
+| `data-signature`, `data-ornament` | Cảnh chữ ký và hoạ tiết phụ của hồ sơ; họ lấy từ dòng `motif:` trong `taste.md`. |
+| `data-motif="…"` | Hiệu ứng tự viết, không có trong kho. |
+| `data-art` | Ảnh, tác phẩm trưng bày vẽ bằng DOM hoặc SVG: miễn luật màu, bo góc, cỡ chữ theo thang. |
+| `role="timer"` hoặc `<time>` | Đồng hồ, đếm ngược: không tính là chuyển động. |
+
+Lint đo được phần lớn, không phải tất cả. Vẫn phải xem ảnh chụp ở 375 và 1440:
+
+- `grid` chỉ xét mép các khối lớn trong section; khối căn giữa hoặc chạm mép phải của khung được tính là đúng.
+- `rhythm` so vị trí cột của các khối, không so nội dung.
+- Hiệu ứng được đếm theo màn cuộn ở 1440. Canvas nhỏ và đứng yên không tính là hiệu ứng.
+- Gradient một màu lặp theo ô từ 48px trở xuống được coi là hoạ tiết chấm.
+
 ## Điểm dừng
 
 Tối đa **3 vòng** dựng → chụp ảnh ở 375 và 1440 → chấm → sửa. Hết 3 vòng mà còn lỗi rào cứng thì dừng và báo cáo, không thêm hiệu ứng.

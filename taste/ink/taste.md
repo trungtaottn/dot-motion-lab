@@ -2,6 +2,7 @@
 name: ink
 mode: dark
 source: https://www.agentmail.to (đo ngày 2026-12-07)
+motif: dot-grid
 gradient: false
 ---
 

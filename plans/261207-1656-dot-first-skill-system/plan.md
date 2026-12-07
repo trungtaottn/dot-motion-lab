@@ -1,6 +1,6 @@
 # Kế hoạch: bộ skill riêng, bắt đầu từ phong cách Dot
 
-Ngày: 2026-12-07 · Trạng thái: **Phase 1–3 xong, làm tiếp Phase 4**
+Ngày: 2026-12-07 · Trạng thái: **Phase 1–4 xong, làm tiếp Phase 5**
 
 ## Mục tiêu
 
@@ -86,6 +86,13 @@ Thứ tự ưu tiên khi các nguồn khác nhau: gu của bạn và kho Dot Mot
 - `lint <trang.html> --taste <tên> [--brief <file>]`: đo trên trang đã render (Playwright): token ngoài hồ sơ gu, số giá trị bo góc, số cỡ chữ, số màu nhấn, vạch màu, gradient, số họ motif chữ ký, số hiệu ứng mỗi màn, cỡ chữ tối thiểu, căn lưới, tràn ngang, lỗi console.
 - Kết quả chia 3 mức: **lỗi** (rào cứng, phá luật mềm không khai báo, vượt trần), **ghi nhận** (phá luật mềm có khai báo), **qua**. Đọc dòng `Bất ngờ:` trong brief để biết luật nào được phá.
 - Xong khi: lint báo lỗi đúng trên trang Tết; báo qua trên trang demo ở Phase 5; và một trang thử phá 1 luật có khai báo thì được ghi nhận, không bị báo lỗi.
+- Trạng thái 2026-12-07: đã có `tools/dml.py` (kèm `dml_lint.py`, `lint-probe.js`), thêm `lint --items` để kiểm rào cứng từng mục. Kết quả:
+  - 134/134 mục Dot qua rào cứng với cả 3 gu. Điều kiện "qua lint" của Phase 3 đã đạt.
+  - Ba `landing.html` của hồ sơ gu: đạt, không lỗi. Trang thử phá `type-scale` có khai báo: được ghi nhận; bỏ khai báo thì lỗi. Một trang cố tình sai: các phép đo đều bắt được.
+  - Trang Tết (gu `ink`): 15 lỗi, chạy khoảng 5 phút. Ở `reduced-motion` lint báo quá tay hai chỗ: đếm ngược (trang không khai `role="timer"`) và chữ trong phong bì chưa mở. Lỗi `accent`, `radius`, `type-scale` phần lớn do trang dùng bảng màu và thang chữ riêng, không theo hồ sơ nào.
+  - Reduced-motion: `run()` trong `lib/core.js` tua tới khung ổn định rồi dừng.
+  - Chưa kiểm được: "báo qua trên trang demo ở Phase 5" (chờ trang demo).
+- Giới hạn đã biết của lint ghi ở mục "Kiểm bằng lint" trong [composition-grammar.md](../../docs/composition-grammar.md). `lib/uic3-flow.js` (phong cách Flow) còn lỗi console cũ, chưa sửa.
 
 ### Phase 5: Chứng minh tự kết hợp chạy được
 - Cho agent (chưa có skill, chỉ có ngữ pháp + công cụ) tự dựng 2 trang demo: cùng một brief, 2 hồ sơ gu khác nhau.
@@ -128,6 +135,11 @@ Thứ tự ưu tiên khi các nguồn khác nhau: gu của bạn và kho Dot Mot
 - `lint` thuộc Phase 4, nên điều kiện "qua lint" của Phase 3 chỉ kiểm được sau khi có `tools/dml.py`.
 - Bài học Phase 1: chỉ token và luật thì gu chỉ là đổi màu; phải có cảnh chữ ký và bố cục riêng.
 - Điểm yếu đã biết: sóng dither của `graphite` thô hơn trang gốc.
+
+## Bắt đầu session sau (Phase 5)
+- Công cụ: `python tools/dml.py motifs | search | get <id> --taste <tên> | lint <trang.html> --taste <tên> --brief <brief.md>`.
+- Trang demo phải gắn `data-item` cho mục lấy từ kho, nếu không lint không nhận ra họ hoạ tiết.
+- Lint đếm hiệu ứng và xét lưới bằng phép đo gần đúng: nếu trang demo bị báo sai thì sửa lint, đừng uốn trang theo.
 
 ## Câu hỏi đã trả lời (2026-12-07)
 1. Tối đa 2 luật mềm được phá mỗi trang.

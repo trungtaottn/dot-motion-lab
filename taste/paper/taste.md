@@ -2,6 +2,7 @@
 name: paper
 mode: light
 source: https://www.cosmos.so (đo ngày 2026-12-07)
+motif: halftone
 gradient: false
 ---
 

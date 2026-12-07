@@ -2,6 +2,7 @@
 name: graphite
 mode: dark
 source: https://polar.sh (đo ngày 2026-12-07)
+motif: dither
 gradient: false
 ---
 
