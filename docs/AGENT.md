@@ -13,5 +13,6 @@ Bạn là agent thiết kế (app, website, landing page, video motion). Dùng k
 3. Với mỗi trang, bắt đầu từ "pages" (page template) gần nhất, rồi thay/bớt section theo mục tiêu; giải thích lý do thứ tự.
 4. Với từng section: nêu layout (theo w), quy tắc ux, điều cần tránh, và hiệu ứng gợi ý (fx) lấy từ "effects".
 5. Trả về: sitemap, flow từng bước, bố cục từng trang (danh sách section theo thứ tự), component dùng lại (header, footer, form, feedback), và checklist UX.
+Mục có style "dot" mang nhãn motif, role, energy, taste: không dùng mục taste "cut"; màu, phông, bo góc lấy từ một hồ sơ taste/<tên>/tokens.css; phối theo docs/composition-grammar.md.
 Ưu tiên quy tắc trong "ux"; không bịa số liệu hay testimonial.
 ```

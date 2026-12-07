@@ -8,7 +8,7 @@ Một hồ sơ gu là một thư mục trong `taste/`. Đổi gu là đổi file
 | [paper](../taste/paper/taste.md) | sáng | Cosmos |
 | [graphite](../taste/graphite/taste.md) | đen, đơn sắc | Polar |
 
-Xem ba hồ sơ với cùng nội dung: mở `taste/preview.html`.
+Xem ba hồ sơ với cùng nội dung: mở `taste/preview.html`. Xem mọi mục Dot của kho theo một gu: mở `index.html?taste=ink` (hoặc `paper`, `graphite`).
 
 ## Định dạng
 

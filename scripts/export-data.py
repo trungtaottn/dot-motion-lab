@@ -24,5 +24,8 @@ async def main():
     ids = [i['id'] for i in c['items']]
     dup = sorted({x for x in ids if ids.count(x) > 1})
     print('counts', c['counts'], 'total', len(ids), 'duplicate ids', dup)
+    dot = [i for i in c['items'] if i.get('style') == 'dot']
+    untagged = [i['id'] for i in dot if not i.get('taste')]
+    print('dot', len(dot), 'cut', sum(i.get('taste') == 'cut' for i in dot), 'untagged', untagged)
 
 asyncio.run(main())

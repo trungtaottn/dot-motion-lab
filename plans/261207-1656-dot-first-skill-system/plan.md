@@ -1,6 +1,6 @@
 # Kế hoạch: bộ skill riêng, bắt đầu từ phong cách Dot
 
-Ngày: 2026-12-07 · Trạng thái: **Phase 1–2 đã duyệt, làm tiếp Phase 3**
+Ngày: 2026-12-07 · Trạng thái: **Phase 1–3 xong, làm tiếp Phase 4**
 
 ## Mục tiêu
 
@@ -78,6 +78,8 @@ Thứ tự ưu tiên khi các nguồn khác nhau: gu của bạn và kho Dot Mot
 - Chữ trong canvas đang gắn cứng Archivo (`textMask` trong `lib/core.js`): cho đọc phông của hồ sơ.
 - Viết `docs/CONTRIBUTING.md` mới: thêm mục = viết code dùng token + gắn nhãn, để mở rộng kho dễ.
 - Xong khi: mọi mục `ok` render đúng với cả 3 hồ sơ gu, và qua lint.
+- Trạng thái 2026-12-07: đã gắn nhãn 134 mục (`lib/dot-tags.js`), chuyển canvas và CSS sang token, thêm `index.html?taste=<tên>`, viết lại CONTRIBUTING, tạo lại `data/`. **Đã quyết: chưa ẩn mục nào**, cả 134 mục để `ok`. Sau Phase 5, chỉ ẩn mục mà trang demo cho thấy agent chọn làm hỏng trang; [18 mục cần để mắt](phase-3/proposed-cut.png). Nếu ẩn `sweep-dao-mau` hay `glitch-text` thì đổi hiệu ứng trong block `cta-band` và `404-page`. "Qua lint" chờ Phase 4.
+- Để lại cho Phase 4: với reduced-motion, một số hiệu ứng canvas vẫn chạy (vd. `pixel-rain` cộng vị trí theo từng khung) và một số đứng ở khung đầu còn trống; `lib/uic3-flow.js` (phong cách Flow) có lỗi console sẵn từ trước.
 
 ### Phase 4: Công cụ `tools/dml.py`
 - `search` (lọc theo motif, role, energy, platform, cost), `get <id>`, `motifs` (liệt kê họ motif và các vai trò mỗi họ đang có) → trả về vài dòng, không phải cả JSON.
