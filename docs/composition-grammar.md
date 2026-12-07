@@ -10,6 +10,8 @@ Có hai loại luật: **rào cứng** không bao giờ được phá, và **ng�
 2. **Dùng ít nhất 2 thủ pháp** trong mục "Bố cục" của hồ sơ. Đừng quay về hero chữ trái hình phải và ba thẻ bằng nhau.
 3. **Chép thành phần** từ `base.css` và `kit.css`, đừng tự nghĩ nút và thẻ mới.
 4. **Nhắc lại hoạ tiết** ở một vai trò thứ hai, nhỏ và tĩnh hơn chữ ký.
+5. **Lấp khung.** Chụp từng màn ở 1440 như người xem cuộn, rồi soát: màn nào cũng có nội dung ở cả hai nửa; không cột nào chỉ chứa một nhãn nhỏ (nhãn đi cùng tiêu đề, nội dung đứng cột bên); đoạn dẫn dùng `--fs-lead`, con số chính dùng `--fs-display`; mỗi đoạn của cảnh cuộn cao tối đa 60vh. Lint không đo được việc này.
+6. **Lệch phải đọc ra được lý do.** Khối ngang hàng thì bằng nhau và thẳng hàng. Chỉ so le, xoay hay cắt mép khi người xem hiểu ngay vì sao (chiều cao theo giá trị, đống hình bừa bộn để nói "quá tay"); không thì nhìn như lỗi.
 
 ## Rào cứng
 
@@ -87,13 +89,14 @@ Lint đo trên trang đã render và trả ba mức: **lỗi**, **ghi nhận**, 
 | `data-signature`, `data-ornament` | Cảnh chữ ký và hoạ tiết phụ của hồ sơ; họ lấy từ dòng `motif:` trong `taste.md`. |
 | `data-motif="…"` | Hiệu ứng tự viết, không có trong kho. |
 | `data-art` | Ảnh, tác phẩm trưng bày vẽ bằng DOM hoặc SVG: miễn luật màu, bo góc, cỡ chữ theo thang. |
+| `data-story`, `data-form="grid:15"` | Khối kể chuyện của `fx:dot-story`: mỗi đoạn một hình, đoạn giữa màn quyết định hình. Cả khối tính là 1 hiệu ứng. |
 | `role="timer"` hoặc `<time>` | Đồng hồ, đếm ngược: không tính là chuyển động. |
 
 Lint đo được phần lớn, không phải tất cả. Vẫn phải xem ảnh chụp ở 375 và 1440:
 
 - `grid` chỉ xét mép các khối lớn trong section; khối căn giữa hoặc chạm mép phải của khung được tính là đúng.
 - `rhythm` so vị trí cột của các khối, không so nội dung.
-- Hiệu ứng được đếm theo màn cuộn ở 1440. Canvas nhỏ và đứng yên không tính là hiệu ứng.
+- Hiệu ứng được đếm theo màn cuộn ở 1440. Canvas nhỏ đã ngừng vẽ không tính là hiệu ứng; canvas vẽ lại khung giống hệt vẫn bị tính.
 - Gradient một màu lặp theo ô từ 48px trở xuống được coi là hoạ tiết chấm.
 
 ## Điểm dừng

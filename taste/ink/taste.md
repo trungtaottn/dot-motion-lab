@@ -17,17 +17,17 @@ Sân khấu rộng hết khung: lưới điểm mờ, vành quỹ đạo nét m�
 ## Bố cục
 
 - Hero chia lệch: tiêu đề cột trái, đoạn dẫn và nút từ cột 7, sân khấu chữ ký nằm ngay dưới cả hai.
-- Nhãn mono đứng một mình ở cột trái, tiêu đề và danh sách đánh số có đường kẻ chiếm từ cột 6.
-- Ba ô số liệu so le độ cao 280, 340, 400px, đáy thẳng hàng.
+- Nhãn mono và tiêu đề ở 5 cột trái, danh sách đánh số có đường kẻ hoặc biểu đồ chiếm từ cột 6.
+- Ba ô số liệu bằng nhau, đỉnh và đáy thẳng hàng; số, chữ và hình trong ba ô nằm cùng độ cao.
 - Kết bằng đoạn mã thật cạnh tiêu đề ngắn.
 
 ## Luật
 
 - Tiêu đề dùng nét 400, giãn dòng 1.1, tracking -0.01em. Không có chữ nào đậm hơn 500.
-- Chữ có 3 mức: `--ink`, `--ink-soft` (khoảng 64% trắng trên nền) và nhãn mono 14px viết HOA.
+- Chữ có 3 mức: `--ink`, `--ink-soft` (khoảng 64% trắng trên nền) và nhãn mono `--fs-sm` viết HOA.
 - Nút chính là nền kem `--action` bo 6px, không phải màu cam. Cam chỉ ở điểm đang chạy và đúng 1 khối lớn mỗi trang.
 - Phân lớp bằng nền `--surface` và đường kẻ 1px trắng 12%, không dùng bóng đổ. Panel bo 16px.
-- Khoảng giữa các section 120px, trong section tối đa 32px: nhịp thoáng, nội dung gọn.
+- Khoảng giữa các section 80px, trong section tối đa 32px. Chữ thân 18px: nội dung phải đủ lớn để lấp khung 1440.
 - Hover đổi màu trong 150ms; khối hiện ra trong 700ms, chỉ dùng opacity và dịch chuyển.
 
 ## Nên

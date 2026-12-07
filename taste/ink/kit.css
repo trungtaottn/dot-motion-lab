@@ -1,4 +1,4 @@
-/* Riêng của "ink": hero chia lệch, sân khấu chữ ký, khối cam, ô số so le. Nạp sau ../base.css. */
+/* Riêng của "ink": hero chia lệch, sân khấu chữ ký, khối cam, ô số bằng nhau. Nạp sau ../base.css. */
 .t-nav a:not(.t-btn) { font: var(--fs-sm)/1 var(--mono); text-transform: uppercase; }
 
 .ink-hero { padding-top: var(--space-6); align-items: end; }
@@ -19,8 +19,3 @@
 
 .ink-tile { grid-template-rows: auto 1fr; min-height: 280px; }
 .ink-tile .art { min-height: 140px; }
-@media (min-width: 900px) {
-  .ink-tiles { align-items: end; }
-  .ink-tile:nth-of-type(2) { min-height: 340px; }
-  .ink-tile:nth-of-type(3) { min-height: 400px; }
-}

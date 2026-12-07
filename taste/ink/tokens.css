@@ -21,12 +21,12 @@
   --radius: 16px;
 
   /* thang chữ: chỉ dùng 6 cỡ này */
-  --fs-sm: 14px;
-  --fs-body: 16px;
-  --fs-lead: 20px;
-  --fs-h3: 24px;
-  --fs-h2: clamp(30px, 3.4vw, 40px);
-  --fs-display: clamp(40px, 4.6vw, 64px);
+  --fs-sm: 15px;
+  --fs-body: 18px;
+  --fs-lead: 22px;
+  --fs-h3: 28px;
+  --fs-h2: clamp(32px, 4vw, 56px);
+  --fs-display: clamp(44px, 7vw, 104px);
   --weight-body: 400;
   --weight-strong: 500;
   --weight-display: 400;
@@ -41,8 +41,8 @@
   --space-3: 16px;
   --space-4: 24px;
   --space-5: 32px;
-  --space-6: 64px;
-  --space-7: 120px;
+  --space-6: 48px;
+  --space-7: 80px;
 
   --maxw: 1440px;
   --gutter: clamp(20px, 5.5vw, 80px);

@@ -17,7 +17,7 @@ Hơn hai chục bản in chấm nhỏ, mỗi bản một mực, trôi nghiêng t
 ## Bố cục
 
 - Hero căn giữa cao gần 1 màn: tiêu đề, đoạn dẫn, ô tìm kiếm viên thuốc; hình bao quanh chứ không nằm cạnh.
-- Hàng thẻ cuộn ngang tràn ra mép phải, hình vuông ở trên, chữ ở dưới, không viền thẻ.
+- Hàng thẻ hình vuông ở trên, chữ ở dưới, không viền thẻ. Từ 5 thẻ thì cuộn ngang tràn mép phải; 4 thẻ trở xuống thì chia đều vừa khung.
 - Danh sách tên cỡ h2: 1 dòng đen, các dòng khác xám, rê vào thì đen.
 - Khối kết nền trắng tràn viền, tiêu đề lớn bên trái, đoạn ngắn bên phải.
 
@@ -27,7 +27,7 @@ Hơn hai chục bản in chấm nhỏ, mỗi bản một mực, trôi nghiêng t
 - Nút và ô tìm kiếm bo tròn hẳn (999px), thẻ bo 16px. Nút chính nền đen chữ trắng.
 - Hai lớp nền: giấy `#f7f5f3` và trắng. Viền 1px đen 12% hoặc bóng rất nhạt 0 1px 8px 5%.
 - Xanh `#0700ff` chỉ dành cho liên kết và trạng thái chọn, dưới 2% diện tích màn.
-- Lề ngang 32px, khoảng giữa các section 80–120px, hàng thẻ cách nhau 16px.
+- Lề ngang 32px, khoảng giữa các section 88px, hàng thẻ cách nhau 16px. Chữ thân 18px, tiêu đề lớn tới 108px.
 - Hover 150ms, hiện ra 400ms ease-out; phóng to tối đa từ 0.95 lên 1.
 
 ## Nên
