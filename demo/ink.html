@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đẹp là biết lúc dừng · ink</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../taste/ink/tokens.css">
+<link rel="stylesheet" href="../taste/base.css">
+<link rel="stylesheet" href="../taste/ink/kit.css">
+<style>
+  h2 { text-wrap: balance; }
+  .head { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+  .ink-hero h1 { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .ink-hero h1 { grid-column: 1 / 8; } .ink-hero .stack { grid-column: 8 / -1; } }
+  .ink-stage { height: clamp(420px, 60vh, 600px); }
+  .ink-object { width: min(640px, 92%); }
+  .ink-report { list-style: none; padding: 0; font: var(--fs-body)/1.7 var(--mono); }
+  .ink-verdict { font-size: var(--fs-h2); line-height: 1.2; }
+  .ink-object .face { gap: var(--space-5); padding: var(--space-5); }
+
+  .ink-chart { height: 100%; min-height: 360px; }
+  .ink-total { font-size: var(--fs-display); line-height: 1; font-variant-numeric: tabular-nums; }
+
+  .ink-story { align-items: start; }
+  .ink-steps { grid-row: 1; }
+  .ink-step { display: grid; gap: var(--space-4); align-content: center; justify-items: start; min-height: 58vh; }
+  .ink-scene { grid-row: 1; position: sticky; top: 12vh; height: 76vh; }
+  .ink-scene canvas, .ink-chart canvas { display: block; width: 100%; height: 100%; }
+  .ink-scene canvas { background: var(--ground); }
+  .ink-lint { width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-soft); font-size: var(--fs-body); }
+  .ink-lint b { font-weight: var(--weight-body); color: var(--ink); }
+  /* cảnh cuộn đảo bên để không ba section liền nhau cùng chia trái phải */
+  @media (min-width: 900px) { .ink-story .ink-scene { grid-column: 1 / 7; } .ink-story .ink-steps { grid-column: 8 / -1; } }
+
+  .ink-list { list-style: none; padding: 0; border-bottom: 1px solid var(--line); }
+  .ink-list li { display: grid; grid-template-columns: 3ch 1fr; gap: var(--space-2) var(--space-4); padding-block: var(--space-4); border-top: 1px solid var(--line); }
+  .ink-list i { font: var(--fs-sm)/2.4 var(--mono); font-style: normal; color: var(--ink-soft); }
+  .ink-list p { grid-column: 2; color: var(--ink-soft); max-width: 62ch; }
+  .ink-list code { font: var(--fs-sm)/1.7 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+
+  .ink-codes { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(7, auto); column-gap: var(--space-4); font: var(--fs-body)/1 var(--mono); }
+  .ink-codes li { padding-block: var(--space-3); border-top: 1px solid var(--line); }
+
+  .ink-tiles .ink-tile { grid-template-rows: auto 1fr; }
+  @media (min-width: 900px) { .ink-tiles .ink-tile { min-height: 320px; } }
+  .ink-tiles .t-stat b { font-size: var(--fs-display); }
+  .ink-tiles .art { min-height: 110px; }
+
+  .ink-end pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--fs-body); align-self: stretch; }
+  .ink-end h2 { font-size: var(--fs-display); }
+  @media (max-width: 899px) {
+    .ink-story { display: block; }
+    .ink-scene { top: 0; height: 34vh; z-index: 1; }
+    .ink-step { min-height: 60vh; }
+    .ink-chart { height: 320px; min-height: 0; }
+    .ink-lint { font-size: var(--fs-sm); }
+    .ink-tiles { grid-auto-rows: 1fr; }
+    .ink-tiles .ink-tile { min-height: 0; }
+    .ink-tiles .art { height: 90px; min-height: 0; align-self: end; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap t-nav">
+  <strong>Dot Motion Lab</strong>
+  <a href="#kho">Kho</a>
+  <a href="#ca-loi">Ca lỗi</a>
+  <a href="#phoi">Cách phối</a>
+  <a href="#dung">Điểm dừng</a>
+  <a class="t-btn" href="../index.html">Mở thư viện</a>
+</header>
+
+<main>
+  <section class="wrap">
+    <div class="grid ink-hero">
+      <h1 class="c6">Đẹp là biết<br>lúc dừng</h1>
+      <div class="from7 stack">
+        <p class="lead">Agent tự chọn và phối mục trong kho Dot. Ngữ pháp phối giữ cho trang không quá tay.</p>
+        <a class="t-btn" href="#phoi">Xem bốn bước →</a>
+      </div>
+    </div>
+    <div class="ink-stage">
+      <canvas data-signature aria-hidden="true"></canvas>
+      <div class="ink-object">
+        <div class="face">
+          <code class="tab">python tools/dml.py lint demo/ink.html --taste ink</code>
+          <div>
+            <ul class="ink-report">
+              <li>0 cỡ chữ ngoài thang</li>
+              <li>0 màu nhấn ngoài token</li>
+              <li>tối đa 1 hiệu ứng mỗi màn</li>
+            </ul>
+            <p class="ink-verdict">KẾT QUẢ: đạt</p>
+          </div>
+        </div>
+        <div class="under"></div>
+        <div class="under"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section grid" id="kho">
+    <div class="head c5">
+      <span class="t-label">Kho</span>
+      <h2>138 mục, sáu họ hoạ tiết</h2>
+      <p class="lead">Mỗi trang chỉ chọn một họ.</p>
+    </div>
+    <div class="from6"><div class="ink-chart"><canvas data-item="fx:dot-bar-chart">lưới điểm 81, halftone 32, stipple 8, pixel 7, point-cloud 6, dither 4</canvas></div></div>
+  </section>
+
+  <section class="wrap section" id="ca-loi" data-story>
+    <div class="grid ink-story">
+      <div class="ink-scene from6"><canvas data-item="fx:dot-story" aria-hidden="true"></canvas></div>
+      <div class="ink-steps c5">
+        <div class="ink-step" data-form="scatter:25">
+          <span class="t-label">Ca lỗi</span>
+          <h2>Trang Tết dùng khoảng 25 hiệu ứng</h2>
+          <p class="lead">Mỗi section một ý tưởng, nền đỏ khắp nơi.</p>
+        </div>
+        <div class="ink-step" data-form="grid:15">
+          <p class="lead">Đo theo gu ink, lint báo 15 lỗi: 5 hiệu ứng trong một màn, 12 giá trị bo góc, 44 cỡ chữ ngoài thang.</p>
+<pre class="t-code ink-lint"><code><b>LỖI (15)</b>
+no-stripe · radius · accent
+gradient · min-text · contrast
+reduced-motion · no-js · perf
+feedback · motif · motion
+effects-per-screen
+effects-per-page · type-scale
+<b>KẾT QUẢ: không đạt</b></code></pre>
+        </div>
+        <div class="ink-step" data-form="text:3">
+          <h2>Cái thiếu là điểm dừng</h2>
+          <p class="lead">Không hiệu ứng nào xấu. Tối đa 3 vòng sửa; hết ba vòng còn lỗi cứng thì dừng và báo cáo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section grid" id="phoi">
+    <div class="head c5">
+      <span class="t-label">Cách phối</span>
+      <h2>Bốn bước, không có công thức viết sẵn</h2>
+    </div>
+    <ol class="ink-list from6">
+      <li><i>01</i><h3>Chọn gu</h3><p>Gu quyết định màu, phông, bo góc, khoảng cách và cảnh chữ ký của trang.</p></li>
+      <li><i>02</i><h3>Chọn một họ</h3><p>Một họ hoạ tiết đi suốt trang, lặp lại ở ít nhất hai vai trò.</p></li>
+      <li><i>03</i><h3>Tra kho</h3><p>Lọc theo họ và vai trò, chỉ mở mã của mục đã chọn: <code>python tools/dml.py search --role data</code></p></li>
+      <li><i>04</i><h3>Dựng và đo</h3><p>Chụp ảnh ở 375 và 1440, chạy lint, sửa. Tối đa ba vòng.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="dung">
+    <div class="grid">
+      <div class="head c5">
+        <span class="t-label">Điểm dừng</span>
+        <h2>Có luật không bao giờ phá, có luật được phá nếu nói rõ</h2>
+      </div>
+      <ul class="ink-codes from6"><li>no-stripe</li><li>radius</li><li>accent</li><li>gradient</li><li>glow</li><li>min-text</li><li>contrast</li><li>overflow</li><li>console</li><li>reduced-motion</li><li>no-js</li><li>perf</li><li>feedback</li><li>a11y</li></ul>
+    </div>
+    <div class="grid ink-tiles" style="margin-top: var(--space-6)">
+      <article class="t-card ink-tile c4"><div class="t-stat"><b>14</b><span>rào cứng: chữ đọc được, không tràn ngang, tôn trọng giảm chuyển động</span></div><div class="art"><canvas data-ornament="0" aria-hidden="true"></canvas></div></article>
+      <article class="t-card ink-tile c4"><div class="t-stat"><b>2</b><span>luật mềm được phá mỗi trang, trong 7 luật, kèm lý do lấy từ nội dung</span></div><div class="art"><canvas data-ornament="1" aria-hidden="true"></canvas></div></article>
+      <article class="t-card ink-tile c4"><div class="t-stat"><b>3</b><span>vòng sửa. Hết ba vòng còn lỗi cứng thì dừng và báo cáo</span></div><div class="art"><canvas data-ornament="2" aria-hidden="true"></canvas></div></article>
+    </div>
+  </section>
+
+  <section class="wrap section grid ink-end">
+    <div class="c5 stack">
+      <h2>Đo trước khi giao</h2>
+      <p class="soft">Muốn phá luật thì ghi một dòng vào brief. Không ghi thì tính là lỗi.</p>
+      <div class="row">
+        <a class="t-btn" href="../index.html">Mở thư viện</a>
+        <a class="t-btn t-btn--ghost" href="../docs/composition-grammar.md">Đọc ngữ pháp phối</a>
+      </div>
+    </div>
+<pre class="t-code from6"><code>Bất ngờ: phá &lt;mã luật&gt; vì &lt;lý do lấy từ nội dung&gt;
+
+python tools/dml.py lint \
+  trang.html --taste ink \
+  --brief brief.md</code></pre>
+  </section>
+</main>
+
+<script src="../lib/core.js"></script>
+<script src="../lib/fx-ui.js"></script>
+<script src="../taste/ink/signature.js"></script>
+<script>
+/* Hoạ tiết ô số của trang này đếm đúng con số trong ô: 14 chấm; 7 chấm có 2 chấm được phá; 3 chấm */
+function ornament(g, w, h, i, v) {
+  const [n, lit, cols] = [[14, 0, 7], [7, 2, 7], [3, 0, 3]][i];
+  const step = w / 7, rows = Math.ceil(n / cols);
+  for (let k = 0; k < n; k++) {
+    g.fillStyle = v(k < lit ? '--accent' : '--ink');
+    g.beginPath();
+    g.arc((k % cols + .5) * step, h - (rows - Math.floor(k / cols) - .5) * step, step * .3, 0, 6.2832);
+    g.fill();
+  }
+}
+</script>
+<script src="../taste/mount.js"></script>
+<script>
+{
+  const pal = tastePal(['#111010', '#ffffff', '#ff6600']);
+
+  const find = (id) => document.querySelector(`[data-item="${id}"]`);
+  run(find('fx:dot-story'), fxStory(), { pal });
+  run(find('fx:dot-bar-chart'), fxDotChart([['lưới điểm', 81], ['halftone', 32], ['stipple', 8], ['pixel', 7], ['point-cloud', 6], ['dither', 4]]), { pal });
+}
+</script>
+</body>
+</html>

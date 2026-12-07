@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đẹp là biết lúc dừng · paper</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../taste/paper/tokens.css">
+<link rel="stylesheet" href="../taste/base.css">
+<link rel="stylesheet" href="../taste/paper/kit.css">
+<style>
+  .paper-hero { min-height: clamp(620px, 92svh, 940px); }
+  .paper-hero .core { width: min(860px, 100% - 2 * var(--gutter)); }
+  .paper-hero .core .lead { max-width: 38ch; }
+  .paper-hero .search { max-width: 700px; }
+  .paper-hero .search .t-input { font-family: var(--mono); font-size: var(--fs-sm); text-overflow: ellipsis; }
+  .paper-hero .search .t-btn { white-space: nowrap; }
+  @media (max-width: 560px) { .paper-hero .search { flex-direction: column; } .paper-hero .search .t-input { text-align: center; } }
+
+  .head { display: grid; gap: var(--space-4); align-content: start; justify-items: start; }
+  .paper-names a { justify-content: space-between; border-top: 1px solid var(--line); padding-block: var(--space-2); }
+  .paper-names small { font-size: var(--fs-lead); }
+
+  .paper-fail { align-items: center; }
+  .paper-wall { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-2); }
+  .paper-wall canvas { width: 100%; aspect-ratio: 1; border-radius: var(--radius); }
+
+  .paper-divider { display: block; width: 100%; height: 64px; }
+  @media (min-width: 900px) { .paper-rail { grid-auto-columns: minmax(0, 1fr); overflow: visible; } }
+  .paper-rail .art canvas { display: block; width: 100%; height: 100%; }
+  .paper-rail code { font: var(--fs-sm)/1.6 var(--mono); overflow-wrap: anywhere; }
+
+  .paper-center { display: grid; justify-items: center; text-align: center; gap: var(--space-3); }
+  .paper-rounds { display: block; width: 100%; height: clamp(180px, 26vw, 380px); }
+
+  .paper-rules { align-items: start; row-gap: var(--space-6); }
+  .paper-count { display: grid; gap: var(--space-3); align-content: start; border-top: 1px solid var(--ink); padding-top: var(--space-4); }
+  .paper-count b { font-size: var(--fs-display); font-weight: var(--weight-display); line-height: 1; letter-spacing: var(--track-display); }
+  .paper-codes { font: var(--fs-sm)/1.8 var(--mono); color: var(--ink-soft); }
+  .paper-end h2 { font-size: var(--fs-display); }
+</style>
+</head>
+<body>
+<header class="wrap t-nav">
+  <strong>Dot Motion Lab</strong>
+  <span class="mid"></span>
+  <a href="#kho">Kho</a>
+  <a href="#ca-loi">Ca lỗi</a>
+  <a href="#phoi">Cách phối</a>
+  <a href="#dung">Điểm dừng</a>
+  <a class="t-btn" href="../index.html">Mở thư viện</a>
+</header>
+
+<main>
+  <section class="paper-hero">
+    <canvas data-signature aria-hidden="true"></canvas>
+    <div class="core">
+      <h1>Đẹp là biết<br>lúc dừng</h1>
+      <p class="lead">Agent tự chọn và phối mục trong kho Dot. Ngữ pháp phối giữ cho trang không quá tay.</p>
+      <div class="search">
+        <input class="t-input" readonly aria-label="Lệnh đo trang" value="python tools/dml.py lint trang.html --taste paper">
+        <button class="t-btn" type="button" id="chep">Chép lệnh</button>
+      </div>
+      <a href="#phoi">Xem bốn bước</a>
+    </div>
+  </section>
+
+  <section class="wrap section grid" id="kho">
+    <div class="head c5">
+      <h2>138 mục, sáu họ hoạ tiết</h2>
+      <p class="lead">Mỗi trang chỉ chọn một họ.</p>
+    </div>
+    <ul class="paper-names from6">
+      <li><a href="../index.html?taste=paper">Lưới điểm <small>81 mục</small></a></li>
+      <li><a href="../index.html?taste=paper">Halftone <small>32 mục</small></a></li>
+      <li><a href="../index.html?taste=paper">Stipple <small>8 mục</small></a></li>
+      <li><a href="../index.html?taste=paper">Pixel <small>7 mục</small></a></li>
+      <li><a href="../index.html?taste=paper">Point-cloud <small>6 mục</small></a></li>
+      <li><a href="../index.html?taste=paper">Dither <small>4 mục</small></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap section grid paper-fail" id="ca-loi">
+    <div class="head c5">
+      <h2>Trang Tết dùng khoảng 25 hiệu ứng</h2>
+      <p class="lead">Mỗi section một ý tưởng, nền đỏ khắp nơi. Đo theo gu ink, lint báo 15 lỗi: 5 hiệu ứng trong một màn, 12 giá trị bo góc, 44 cỡ chữ ngoài thang. Không hiệu ứng nào xấu; cái thiếu là điểm dừng.</p>
+    </div>
+    <div class="paper-wall from6" data-art role="img" aria-label="25 bản in chen nhau, mỗi bản một hiệu ứng"></div>
+  </section>
+
+  <canvas class="paper-divider" data-item="fx:halftone-divider" aria-hidden="true"></canvas>
+
+  <section class="section" id="phoi">
+    <div class="wrap stack">
+      <h2>Bốn bước, không có công thức viết sẵn</h2>
+    </div>
+    <div class="paper-rail" tabindex="0" aria-label="Bốn bước">
+      <article><div class="art"><canvas data-ornament="1" aria-hidden="true"></canvas></div><h3>Chọn gu</h3><p class="soft">Gu quyết định màu, phông, bo góc, khoảng cách và cảnh chữ ký của trang.</p></article>
+      <article><div class="art"><canvas data-ornament="2" aria-hidden="true"></canvas></div><h3>Chọn một họ</h3><p class="soft">Một họ hoạ tiết đi suốt trang, lặp lại ở ít nhất hai vai trò.</p></article>
+      <article><div class="art"><canvas data-ornament="4" aria-hidden="true"></canvas></div><h3>Tra kho</h3><p class="soft">Lọc theo họ và vai trò, chỉ mở mã của mục đã chọn: <code>python tools/dml.py search --role data</code></p></article>
+      <article><div class="art"><canvas data-ornament="5" aria-hidden="true"></canvas></div><h3>Dựng và đo</h3><p class="soft">Chụp ảnh ở 375 và 1440, chạy lint, sửa. Tối đa ba vòng.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap section paper-center" id="dung">
+    <canvas class="paper-rounds" data-item="fx:halftone-reveal" aria-hidden="true"></canvas>
+    <h2>Tối đa 3 vòng sửa</h2>
+    <p class="lead">Hết ba vòng còn lỗi cứng thì dừng và báo cáo, không thêm hiệu ứng.</p>
+  </section>
+
+  <section class="wrap section grid paper-rules">
+    <h2 class="c8">Có luật không bao giờ phá, có luật được phá nếu nói rõ</h2>
+    <div class="paper-count c6">
+      <b>14</b>
+      <p class="lead">rào cứng: chữ đọc được, không tràn ngang, tôn trọng giảm chuyển động.</p>
+      <p class="paper-codes"><span style="white-space:nowrap">no-stripe ·</span> <span style="white-space:nowrap">radius ·</span> <span style="white-space:nowrap">accent ·</span> <span style="white-space:nowrap">gradient ·</span> <span style="white-space:nowrap">glow ·</span> <span style="white-space:nowrap">min-text ·</span> <span style="white-space:nowrap">contrast ·</span> <span style="white-space:nowrap">overflow ·</span> <span style="white-space:nowrap">console ·</span> <span style="white-space:nowrap">reduced-motion ·</span> <span style="white-space:nowrap">no-js ·</span> <span style="white-space:nowrap">perf ·</span> <span style="white-space:nowrap">feedback ·</span> <span style="white-space:nowrap">a11y</span></p>
+    </div>
+    <div class="paper-count from7">
+      <b>7</b>
+      <p class="lead">luật mềm: được phá tối đa 2 luật mỗi trang, kèm lý do lấy từ nội dung.</p>
+      <p class="paper-codes"><span style="white-space:nowrap">motif ·</span> <span style="white-space:nowrap">effects-per-screen ·</span> <span style="white-space:nowrap">effects-per-page ·</span> <span style="white-space:nowrap">motion ·</span> <span style="white-space:nowrap">rhythm ·</span> <span style="white-space:nowrap">grid ·</span> <span style="white-space:nowrap">type-scale</span></p>
+    </div>
+  </section>
+
+  <section class="paper-end">
+    <div class="wrap section grid">
+      <h2 class="c6">Đo trước khi giao</h2>
+      <div class="from7 stack">
+        <p class="soft">Muốn phá luật thì ghi một dòng vào brief. Không ghi thì tính là lỗi.</p>
+        <p class="paper-codes">Bất ngờ: phá &lt;mã luật&gt; vì &lt;lý do lấy từ nội dung&gt;</p>
+        <div class="row">
+          <a class="t-btn" href="../index.html">Mở thư viện</a>
+          <a class="t-btn t-btn--ghost" href="../docs/composition-grammar.md">Đọc ngữ pháp phối</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../lib/core.js"></script>
+<script src="../lib/fx-text.js"></script>
+<script src="../lib/fx-ui.js"></script>
+<script src="../taste/paper/signature.js"></script>
+<script src="../taste/mount.js"></script>
+<script>
+{
+  const pal = tastePal(['#f7f5f3', '#0d0d0d', '#6e6a69']);
+  run(document.querySelector('[data-item="fx:halftone-divider"]'), fxScrollDivider(), { pal });
+  run(document.querySelector('[data-item="fx:halftone-reveal"]'), fxHalftoneText('3 VÒNG'), { pal });
+
+  /* 25 bản in của chữ ký, chen thành một bức tường: hình ảnh của "quá tay" */
+  const css = getComputedStyle(document.documentElement);
+  const v = (name) => css.getPropertyValue(name).trim();
+  const wall = document.querySelector('.paper-wall');
+  for (let i = 0; i < 25; i++) {
+    const c = document.createElement('canvas');
+    c.width = c.height = ART_SIZE;
+    drawPrint(c.getContext('2d'), ART_SIZE, i * 7 + 3, v);
+    c.style.rotate = `${((i % 2 ? 1 : -1) * (5 + hash(i) * 9)).toFixed(1)}deg`;
+    wall.append(c);
+  }
+
+  const button = document.getElementById('chep');
+  button.addEventListener('click', async () => {
+    const input = button.previousElementSibling;
+    try { await navigator.clipboard.writeText(input.value); button.textContent = 'Đã chép'; }
+    catch { input.select(); button.textContent = 'Nhấn Ctrl+C'; }
+  });
+}
+</script>
+</body>
+</html>

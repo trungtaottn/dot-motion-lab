@@ -1,6 +1,6 @@
 # Kế hoạch: bộ skill riêng, bắt đầu từ phong cách Dot
 
-Ngày: 2026-12-07 · Trạng thái: **Phase 1–4 xong, làm tiếp Phase 5**
+Ngày: 2026-12-07 · Trạng thái: **Phase 1–5 xong, tiếp theo là Phase 6 (skill `i-design`)**
 
 ## Mục tiêu
 
@@ -91,13 +91,14 @@ Thứ tự ưu tiên khi các nguồn khác nhau: gu của bạn và kho Dot Mot
   - Ba `landing.html` của hồ sơ gu: đạt, không lỗi. Trang thử phá `type-scale` có khai báo: được ghi nhận; bỏ khai báo thì lỗi. Một trang cố tình sai: các phép đo đều bắt được.
   - Trang Tết (gu `ink`): 15 lỗi, chạy khoảng 5 phút. Ở `reduced-motion` lint báo quá tay hai chỗ: đếm ngược (trang không khai `role="timer"`) và chữ trong phong bì chưa mở. Lỗi `accent`, `radius`, `type-scale` phần lớn do trang dùng bảng màu và thang chữ riêng, không theo hồ sơ nào.
   - Reduced-motion: `run()` trong `lib/core.js` tua tới khung ổn định rồi dừng.
-  - Chưa kiểm được: "báo qua trên trang demo ở Phase 5" (chờ trang demo).
+  - "Báo qua trên trang demo ở Phase 5": đạt cả hai trang (2026-12-07).
 - Giới hạn đã biết của lint ghi ở mục "Kiểm bằng lint" trong [composition-grammar.md](../../docs/composition-grammar.md). `lib/uic3-flow.js` (phong cách Flow) còn lỗi console cũ, chưa sửa.
 
 ### Phase 5: Chứng minh tự kết hợp chạy được
 - Cho agent (chưa có skill, chỉ có ngữ pháp + công cụ) tự dựng 2 trang demo: cùng một brief, 2 hồ sơ gu khác nhau.
 - Ghi lại chỗ thiếu trong kho (dự kiến: cảnh cuộn/kể chuyện kiểu video) để bổ sung.
 - Xong khi: bạn duyệt 2 trang và thấy rõ cùng nội dung mà khác gu.
+- Trạng thái 2026-12-07: đã dựng `demo/ink.html` và `demo/paper.html` từ `demo/brief.md`, cả hai qua lint (đóng luôn tiêu chí "báo qua trên trang demo" của Phase 4). **Đã duyệt** sau một vòng sửa bố cục, cỡ chữ và các chỗ lệch. Chỗ thiếu và điểm phát hiện đã được bổ sung, sửa trong một vòng tiếp theo (kho Dot còn 138 mục, không ẩn mục nào): [phase-5/findings.md](phase-5/findings.md).
 
 ### Phase 6: Skill `i-design`
 - Tiền tố bộ skill: `i-`. Skill này tên `i-design` (không gắn chữ "dot" vì sẽ mở rộng sang phong cách khác). Các skill sau: `i-taste` (rút hồ sơ gu), `i-motion`, `i-video`, `i-ux`.
@@ -140,6 +141,11 @@ Thứ tự ưu tiên khi các nguồn khác nhau: gu của bạn và kho Dot Mot
 - Công cụ: `python tools/dml.py motifs | search | get <id> --taste <tên> | lint <trang.html> --taste <tên> --brief <brief.md>`.
 - Trang demo phải gắn `data-item` cho mục lấy từ kho, nếu không lint không nhận ra họ hoạ tiết.
 - Lint đếm hiệu ứng và xét lưới bằng phép đo gần đúng: nếu trang demo bị báo sai thì sửa lint, đừng uốn trang theo.
+
+## Bắt đầu session sau (Phase 6)
+- Đọc trước: mục Phase 6 và "Quyết định đã chốt" ở trên, `docs/composition-grammar.md`, `docs/taste-profiles.md`, [phase-5/findings.md](phase-5/findings.md), `demo/` (brief và hai trang đã duyệt).
+- Skill phải dạy được những điều người duyệt đã sửa ở Phase 5, vì lint không đo được: nội dung lấp khung, chữ không quá nhỏ, khối ngang hàng thì bằng nhau, chỉ lệch khi người xem hiểu ngay vì sao. Tự chấm bằng ảnh từng màn ở 1440 và 375, không chỉ ảnh toàn trang.
+- Còn nợ từ Phase 2: đóng gói skill `i-taste` (chưa làm, không thuộc Phase 6).
 
 ## Câu hỏi đã trả lời (2026-12-07)
 1. Tối đa 2 luật mềm được phá mỗi trang.

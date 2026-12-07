@@ -8,8 +8,8 @@ Mở `index.html` bằng trình duyệt là chạy.
 
 | Phần | Số lượng | Nội dung |
 |---|---:|---|
-| Hiệu ứng / component | 302 | 12 nhóm mục đích × 5 phong cách: Soft, Dot, Liquid, Flow, Graphic |
-| Blocks | 47 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
+| Hiệu ứng / component | 305 | 12 nhóm mục đích × 5 phong cách: Soft, Dot, Liquid, Flow, Graphic |
+| Blocks | 48 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
 | Application UI | 41 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…) và AI kit |
 | UX patterns | 191 | Section, component, layout, mobile — chung và theo 12 ngành |
 | Flows / Templates | 27 / 27 | Luồng nhiều màn, bố cục cả trang (kể cả landing chiến dịch Tết/dịp lễ) |
@@ -42,6 +42,8 @@ lib/                  mã nguồn từng phần
   ux.js               tab UX + export patterns.json
 data/                 catalog.json, patterns.json (bản cho agent)
 scripts/export-data.py  tạo lại data từ thư viện
+demo/                 hai trang cùng một brief, hai gu (ink, paper), để so sánh
+tools/dml.py          tra cứu và lint mục Dot cho agent: motifs, search, get, lint
 taste/                hồ sơ gu (token, luật, chữ ký, landing mẫu), preview.html để so sánh
 tools/taste/          đo trang tham chiếu và kiểm tra hồ sơ gu
 docs/                 AGENT.md, CONTRIBUTING.md, composition-grammar.md, taste-profiles.md
