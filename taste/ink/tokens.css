@@ -1,0 +1,53 @@
+/* Hồ sơ gu "ink": nền tối, kỹ thuật, một màu cam. Luật đi kèm: taste.md */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=JetBrains+Mono:wght@400&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  /* màu theo vai trò; hiệu ứng canvas nhận pal = [--ground, --ink, --accent] (viết dạng #rrggbb) */
+  --ground: #111010;
+  --surface: #1f1e1e;
+  --ink: #ffffff;
+  --ink-soft: #a7a6a6;
+  --line: rgba(255, 255, 255, .12);
+  --accent: #ff6600;
+  --action: #eaeae6;
+  --action-ink: #11100f;
+
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-control: 6px;
+  --radius: 16px;
+
+  /* thang chữ: chỉ dùng 6 cỡ này */
+  --fs-sm: 14px;
+  --fs-body: 16px;
+  --fs-lead: 20px;
+  --fs-h3: 24px;
+  --fs-h2: clamp(30px, 3.4vw, 40px);
+  --fs-display: clamp(40px, 4.6vw, 64px);
+  --weight-body: 400;
+  --weight-strong: 500;
+  --weight-display: 400;
+  --leading-body: 1.5;
+  --leading-display: 1.1;
+  --track-body: -.01em;
+  --track-display: -.01em;
+
+  /* thang khoảng cách */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 64px;
+  --space-7: 120px;
+
+  --maxw: 1440px;
+  --gutter: clamp(20px, 5.5vw, 80px);
+
+  --ease: cubic-bezier(.23, 1, .32, 1);
+  --dur-fast: 150ms;
+  --dur: 700ms;
+}

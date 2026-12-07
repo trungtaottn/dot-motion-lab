@@ -1,0 +1,20 @@
+/* Riêng của "paper": hero giữa với bản in trôi, hàng thẻ tràn mép phải, danh sách chữ lớn. Nạp sau ../base.css. */
+.t-nav strong { margin: 0; }
+.t-nav .mid { margin-inline: auto; }
+
+.paper-hero { position: relative; display: grid; place-items: center; min-height: clamp(620px, 90svh, 900px); text-align: center; }
+.paper-hero canvas { position: absolute; inset: 0; }
+.paper-hero .core { position: relative; display: grid; gap: var(--space-4); justify-items: center; width: min(600px, 100% - 2 * var(--gutter)); }
+.paper-hero .search { display: flex; gap: var(--space-2); width: 100%; }
+.paper-hero .search .t-input { min-width: 0; }
+
+.paper-rail { display: grid; grid-auto-flow: column; grid-auto-columns: min(340px, 78%); gap: var(--space-3); overflow-x: auto; margin-top: var(--space-5); padding: var(--space-1) var(--gutter) var(--space-3); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); }
+.paper-rail article { display: grid; gap: var(--space-2); align-content: start; scroll-snap-align: start; }
+.paper-rail .art { aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; margin-bottom: var(--space-2); }
+
+.paper-names { list-style: none; padding: 0; }
+.paper-names a { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); align-items: baseline; font-size: var(--fs-h2); font-weight: var(--weight-display); letter-spacing: var(--track-display); line-height: 1.2; color: var(--ink-soft); text-decoration: none; transition: color var(--dur-fast) var(--ease); }
+.paper-names a:hover, .paper-names a:focus-visible, .paper-names li:first-child a { color: var(--ink); }
+.paper-names small { font-size: var(--fs-sm); font-weight: var(--weight-body); letter-spacing: 0; color: var(--ink-soft); }
+
+.paper-end { background: var(--surface); }

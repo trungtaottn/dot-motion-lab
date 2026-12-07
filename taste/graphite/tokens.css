@@ -1,0 +1,53 @@
+/* Hồ sơ gu "graphite": đen tuyền, đơn sắc, chữ nhỏ tiết chế, dải dither. Luật đi kèm: taste.md */
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=Geist+Mono:wght@400&display=swap');
+
+:root {
+  color-scheme: dark;
+
+  /* màu theo vai trò; đơn sắc nên --accent là trắng */
+  --ground: #090909;
+  --surface: #111111;
+  --ink: #ffffff;
+  --ink-soft: #858585;
+  --line: rgba(255, 255, 255, .1);
+  --accent: #ffffff;
+  --action: #ffffff;
+  --action-ink: #000000;
+
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+
+  --radius-control: 999px;
+  --radius: 12px;
+
+  /* thang chữ: chỉ dùng 6 cỡ này */
+  --fs-sm: 14px;
+  --fs-body: 16px;
+  --fs-lead: 20px;
+  --fs-h3: 24px;
+  --fs-h2: clamp(26px, 2.4vw, 30px);
+  --fs-display: clamp(30px, 3vw, 36px);
+  --weight-body: 400;
+  --weight-strong: 500;
+  --weight-display: 400;
+  --leading-body: 1.5;
+  --leading-display: 1.25;
+  --track-body: .012em;
+  --track-display: 0em;
+
+  /* thang khoảng cách */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 96px;
+  --space-7: 120px;
+
+  --maxw: 1360px;
+  --gutter: clamp(20px, 5.5vw, 80px);
+
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur-fast: 120ms;
+  --dur: 700ms;
+}

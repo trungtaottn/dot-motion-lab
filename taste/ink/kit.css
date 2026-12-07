@@ -1,0 +1,26 @@
+/* Riêng của "ink": hero chia lệch, sân khấu chữ ký, khối cam, ô số so le. Nạp sau ../base.css. */
+.t-nav a:not(.t-btn) { font: var(--fs-sm)/1 var(--mono); text-transform: uppercase; }
+
+.ink-hero { padding-top: var(--space-6); align-items: end; }
+
+.ink-stage { position: relative; height: clamp(380px, 62vh, 560px); margin-top: var(--space-5); }
+.ink-stage canvas { position: absolute; inset: 0; }
+.ink-object { position: absolute; left: 50%; top: 56%; width: min(440px, 82%); translate: -50% -50%; }
+.ink-object > * { border-radius: var(--radius); }
+.ink-object .face { position: relative; display: grid; gap: var(--space-6); background: var(--accent); color: var(--ground); padding: var(--space-4); }
+.ink-object .tab { font: var(--fs-sm)/1.4 var(--mono); background: var(--action); color: var(--action-ink); border-radius: var(--radius-control); padding: var(--space-2) var(--space-3); overflow-wrap: anywhere; }
+.ink-object .name { font-size: var(--fs-h3); }
+.ink-object .under { height: var(--space-3); margin: var(--space-1) var(--space-3) 0; background: var(--action); }
+.ink-object .under + .under { margin-inline: var(--space-5); background: var(--ink-soft); }
+
+.ink-rows { border-bottom: 1px solid var(--line); }
+.ink-rows summary { display: flex; gap: var(--space-4); }
+.ink-rows summary i { font: var(--fs-sm)/2 var(--mono); font-style: normal; }
+
+.ink-tile { grid-template-rows: auto 1fr; min-height: 280px; }
+.ink-tile .art { min-height: 140px; }
+@media (min-width: 900px) {
+  .ink-tiles { align-items: end; }
+  .ink-tile:nth-of-type(2) { min-height: 340px; }
+  .ink-tile:nth-of-type(3) { min-height: 400px; }
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>paper · Mỗi điểm một nhịp</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap t-nav">
+  <a href="#phoi">Cách phối</a>
+  <a href="#gu">Hồ sơ gu</a>
+  <strong class="mid">Dot Motion Lab</strong>
+  <a class="t-btn" href="../../index.html" target="_top">Mở thư viện</a>
+</header>
+
+<main>
+  <section class="paper-hero">
+    <canvas data-signature aria-hidden="true"></canvas>
+    <div class="core">
+      <h1>Mỗi điểm một nhịp</h1>
+      <p class="lead">Hiệu ứng và khối giao diện kiểu chấm, viết bằng HTML, CSS, JS thuần. Chép ra là chạy.</p>
+      <form class="search" action="../../index.html" target="_top">
+        <input class="t-input" type="search" aria-label="Tìm trong thư viện" placeholder="Tìm halftone, loader, nền…">
+        <button class="t-btn">Mở</button>
+      </form>
+      <p class="soft">134 mục kiểu chấm · không phụ thuộc</p>
+    </div>
+  </section>
+
+  <section class="section" id="phoi">
+    <div class="wrap"><h2>Ba bước, một hoạ tiết</h2></div>
+    <div class="wrap paper-rail" tabindex="0" role="region" aria-label="Ba bước phối">
+      <article><div class="art"><canvas data-ornament="0" aria-hidden="true"></canvas></div><h3>Tra cứu</h3><p class="soft">Chọn theo nhóm mục đích và chi phí trước khi mở mã.</p></article>
+      <article><div class="art"><canvas data-ornament="1" aria-hidden="true"></canvas></div><h3>Phối</h3><p class="soft">Giữ một họ hoạ tiết và lặp lại ở nhiều vai trò.</p></article>
+      <article><div class="art"><canvas data-ornament="2" aria-hidden="true"></canvas></div><h3>Kiểm tra</h3><p class="soft">Xem ở 375 và 1440: chữ từ 14px, không tràn ngang.</p></article>
+      <article><div class="art"><canvas data-ornament="5" aria-hidden="true"></canvas></div><h3>Đổi gu</h3><p class="soft">Thay một file token, mã của mục giữ nguyên.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap section grid" id="gu">
+    <h2 class="c4">Chọn một gu</h2>
+    <ul class="paper-names from6">
+      <li><a href="landing.html">paper <small>nền giấy, chữ đậm, bản in</small></a></li>
+      <li><a href="../ink/landing.html">ink <small>nền tối, một màu cam</small></a></li>
+      <li><a href="../graphite/landing.html">graphite <small>đơn sắc, dither</small></a></li>
+    </ul>
+  </section>
+
+  <section class="paper-end">
+    <div class="wrap section grid">
+      <div class="c7 stack">
+        <h2>Đổi gu,<br>giữ nguyên mã</h2>
+        <div class="row">
+          <a class="t-btn" href="../../index.html" target="_top">Mở thư viện</a>
+          <a class="t-btn t-btn--ghost" href="taste.md">Luật của gu này</a>
+        </div>
+      </div>
+      <p class="c5 soft">Hiệu ứng nhận ba màu nền, mực và nhấn từ hồ sơ đang dùng, qua một mảng <code>pal</code>.</p>
+    </div>
+  </section>
+</main>
+
+<script src="../../lib/core.js"></script>
+<script src="signature.js"></script>
+<script src="../mount.js"></script>
+</body>
+</html>

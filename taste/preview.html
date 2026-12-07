@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xem thử hồ sơ gu</title>
+<link rel="icon" href="data:,">
+<style>
+  /* khung xem: cố ý trung tính để không lẫn vào gu nào */
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { display: grid; grid-template-rows: auto 1fr; background: #222; color: #fff; font: 16px/1.4 system-ui, sans-serif; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 16px; }
+  nav span { margin-right: auto; }
+  nav a { color: #fff; text-decoration: none; padding: 8px 16px; border: 1px solid #555; border-radius: 6px; }
+  nav a[aria-current] { background: #fff; color: #000; }
+  iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<nav>
+  <span>Cùng nội dung, ba gu</span>
+  <a href="?taste=ink" data-taste="ink">ink · AgentMail</a>
+  <a href="?taste=paper" data-taste="paper">paper · Cosmos</a>
+  <a href="?taste=graphite" data-taste="graphite">graphite · Polar</a>
+</nav>
+<iframe title="Trang mẫu của gu đang chọn"></iframe>
+<script>
+  const taste = (new URLSearchParams(location.search).get('taste') || 'ink').replace(/[^\w-]/g, '');
+  document.querySelector('iframe').src = taste + '/landing.html';
+  document.querySelector('[data-taste="' + taste + '"]')?.setAttribute('aria-current', 'page');
+</script>
+</body>
+</html>

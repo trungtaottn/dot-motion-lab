@@ -42,7 +42,9 @@ lib/                  mã nguồn từng phần
   ux.js               tab UX + export patterns.json
 data/                 catalog.json, patterns.json (bản cho agent)
 scripts/export-data.py  tạo lại data từ thư viện
-docs/                 AGENT.md, CONTRIBUTING.md
+taste/                hồ sơ gu (token, luật, chữ ký, landing mẫu), preview.html để so sánh
+tools/taste/          đo trang tham chiếu và kiểm tra hồ sơ gu
+docs/                 AGENT.md, CONTRIBUTING.md, composition-grammar.md, taste-profiles.md
 ```
 
 ## Cập nhật dữ liệu

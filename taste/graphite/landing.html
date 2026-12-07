@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>graphite · Mỗi điểm một nhịp</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="../base.css">
+<link rel="stylesheet" href="kit.css">
+</head>
+<body>
+<header class="wrap t-nav">
+  <strong>Dot Motion Lab</strong>
+  <a href="#phoi">Cách phối</a>
+  <a href="#ma">Mã</a>
+  <a class="t-btn" href="../../index.html" target="_top">Mở thư viện</a>
+</header>
+
+<main class="wrap">
+  <section class="gr-title">
+    <h1>Mỗi điểm một nhịp<span>Hiệu ứng và khối giao diện kiểu chấm</span></h1>
+    <a class="t-btn" href="#phoi">Xem cách phối →</a>
+  </section>
+
+  <section class="gr-band">
+    <canvas data-signature aria-hidden="true"></canvas>
+    <div class="gr-panel">
+      <header><span>Dot Motion Lab</span><span class="soft">HTML, CSS, JS thuần</span></header>
+      <div class="cols">
+        <div>
+          <p>Kho kiểu chấm</p>
+          <div class="t-stat"><b>134</b><span>120 hiệu ứng và 14 khối</span></div>
+          <p class="soft">Chép ra là chạy, không phụ thuộc.</p>
+        </div>
+        <div>
+          <table>
+            <thead><tr><th scope="col">Nhóm</th><th scope="col"></th></tr></thead>
+            <tbody>
+              <tr><td>Loader</td><td>32</td></tr>
+              <tr><td>Nền và hero</td><td>27</td></tr>
+              <tr><td>Chữ</td><td>12</td></tr>
+              <tr><td>Chuyển trang</td><td>12</td></tr>
+              <tr><td>Con trỏ</td><td>10</td></tr>
+              <tr><td>Dữ liệu</td><td>9</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section grid gr-section" id="phoi" style="border-top:0">
+    <p class="gr-num c5"><span>01</span>Phối</p>
+    <div class="from6 stack">
+      <h2 class="gr-two">Một họ hoạ tiết<span>lặp lại từ hero đến ô minh hoạ</span></h2>
+      <p class="soft">Chọn theo nhóm mục đích và chi phí, giữ một họ, rồi xem ở 375 và 1440.</p>
+    </div>
+    <div class="gr-three grid">
+      <figure class="c4"><div class="art"><canvas data-ornament="0" aria-hidden="true"></canvas></div><figcaption><h3 class="t-label">Tra cứu</h3><p>Chọn theo nhóm mục đích và chi phí trước khi mở mã.</p></figcaption></figure>
+      <figure class="c4"><div class="art"><canvas data-ornament="1" aria-hidden="true"></canvas></div><figcaption><h3 class="t-label">Phối</h3><p>Giữ một họ hoạ tiết và lặp lại ở nhiều vai trò.</p></figcaption></figure>
+      <figure class="c4"><div class="art"><canvas data-ornament="2" aria-hidden="true"></canvas></div><figcaption><h3 class="t-label">Kiểm tra</h3><p>Chữ từ 14px, không tràn ngang.</p></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section grid gr-section" id="ma">
+    <p class="gr-num c5"><span>02</span>Đổi gu</p>
+    <div class="from6 stack">
+      <h2 class="gr-two">Đổi một file token<span>mã của mục giữ nguyên</span></h2>
+<pre class="t-code" style="width:100%"><code>const css = getComputedStyle(document.documentElement);
+const pal = ['--ground', '--ink', '--accent']
+  .map((name) => css.getPropertyValue(name).trim());
+
+run(canvas, fxHalftoneWave(), { pal });</code></pre>
+      <div class="row">
+        <a class="t-btn" href="../../index.html" target="_top">Mở thư viện</a>
+        <a class="t-btn t-btn--ghost" href="taste.md">Luật của gu này</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="../../lib/core.js"></script>
+<script src="signature.js"></script>
+<script src="../mount.js"></script>
+</body>
+</html>

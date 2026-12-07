@@ -1,0 +1,59 @@
+/* Hồ sơ gu "paper": nền giấy sáng, chữ đen đậm khít, nút viên thuốc. Luật đi kèm: taste.md */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=Geist+Mono:wght@400&display=swap');
+
+:root {
+  color-scheme: light;
+
+  /* màu theo vai trò; hiệu ứng canvas nhận pal = [--ground, --ink, --accent] (viết dạng #rrggbb) */
+  --ground: #f7f5f3;
+  --surface: #ffffff;
+  --ink: #0d0d0d;
+  --ink-soft: #6e6a69;
+  --line: rgba(13, 13, 13, .12);
+  --accent: #0700ff;
+  --action: #0d0d0d;
+  --action-ink: #ffffff;
+
+  /* mực cho tác phẩm trưng bày (bản in), không dùng cho giao diện */
+  --art-1: #c4452d;
+  --art-2: #d79a2b;
+  --art-3: #2f673c;
+  --art-4: #8aa0b8;
+
+  --sans:'Inter Tight', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, monospace;
+
+  --radius-control: 999px;
+  --radius: 16px;
+
+  /* thang chữ: chỉ dùng 6 cỡ này */
+  --fs-sm: 14px;
+  --fs-body: 16px;
+  --fs-lead: 20px;
+  --fs-h3: 26px;
+  --fs-h2: clamp(34px, 4vw, 48px);
+  --fs-display: clamp(44px, 5.6vw, 72px);
+  --weight-body: 400;
+  --weight-strong: 500;
+  --weight-display: 700;
+  --leading-body: 1.4;
+  --leading-display: 1;
+  --track-body: -.015em;
+  --track-display: -.04em;
+
+  /* thang khoảng cách */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 80px;
+  --space-7: 120px;
+
+  --maxw: 1440px;
+  --gutter: 32px;
+
+  --ease: cubic-bezier(0, 0, .2, 1);
+  --dur-fast: 150ms;
+  --dur: 400ms;
+}
