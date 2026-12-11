@@ -17846,6 +17846,1861 @@
    },
    "html": "<div class=\"u4is\"><div class=\"u4ig\"><button class=\"u4ib\" style=\"--i:0\" aria-label=\"Nhập kho: 1.240 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Nhập kho<b>1.240</b></em></button><button class=\"u4ib\" style=\"--i:1\" aria-label=\"SMT: 980 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>SMT<b>980</b></em></button><button class=\"u4ib\" style=\"--i:2\" aria-label=\"AOI: 962 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>AOI<b>962</b></em></button><button class=\"u4ib\" style=\"--i:3\" aria-label=\"Lắp ráp: 940 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Lắp ráp<b>940</b></em></button><button class=\"u4ib\" style=\"--i:4\" aria-label=\"Kiểm tra: 931 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Kiểm tra<b>931</b></em></button><button class=\"u4ib\" style=\"--i:5\" aria-label=\"Xuất: 925 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Xuất<b>925</b></em></button></div></div>",
    "css": ".u4is{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#fff);overflow:hidden}.u4ig{display:grid;grid-template-columns:repeat(3,52px);gap:14px 22px;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;margin-top:30px}.u4ib{position:relative;width:52px;height:52px;padding:0;border:0;background:none;transform-style:preserve-3d;transform:translateZ(calc(var(--h,10) * 1px));transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}.u4ib .t{position:absolute;inset:0;background:var(--c,var(--ink));outline:2px solid var(--dark)}.u4ib .l,.u4ib .r{position:absolute;background:var(--dark)}.u4ib .l{left:0;top:100%;width:100%;height:calc(var(--h,10) * 1px);transform-origin:top;transform:rotateX(-90deg)}.u4ib .r{top:0;left:100%;height:100%;width:calc(var(--h,10) * 1px);transform-origin:left;transform:rotateY(90deg);background:color-mix(in oklab,var(--dark),white 25%)}.u4ib:nth-child(3n+2){--c:var(--bg)}.u4ib:nth-child(3n){--c:var(--acc)}.u4ib em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateZ(45deg) rotateX(-55deg) translateY(-34px);font:700 .6875rem Archivo,sans-serif;font-style:normal;color:var(--dark);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}.u4ib em b{display:block;font-size:.875rem;font-variant-numeric:tabular-nums}.u4ib:hover,.u4ib:focus-visible{--h:34}.u4ib:hover em,.u4ib:focus-visible em{opacity:1}.u4ib:focus-visible .t{outline:3px solid var(--bg)}@media (prefers-reduced-motion:reduce){.u4ib{transition:none}}"
+  },
+  {
+   "name": "Kính mờ trên khối màu",
+   "group": "Nền & hero",
+   "desc": "Các khối màu của bảng trôi rất chậm phía sau một tấm kính mờ; tiêu đề nằm trên vùng đục hơn nên luôn đọc được.",
+   "fit": "Hero SaaS, trang sản phẩm, màn đăng nhập",
+   "avoid": "Trang nhiều chữ nhỏ trải dài, máy yếu",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-bg\"><i></i><i></i><i></i><div class=\"xg-s xg-bgp\"><b>Kính mờ</b><span>Nền chuyển động nhẹ phía sau</span></div></div>",
+   "css": ".xg-bg{position:absolute;inset:0;overflow:hidden;background:var(--bg);display:grid;place-items:center}.xg-bg>i{position:absolute;width:46%;aspect-ratio:1;border-radius:28%;animation:xgb 16s ease-in-out infinite alternate}.xg-bg>i:nth-child(1){background:var(--ink);left:-6%;top:-12%}.xg-bg>i:nth-child(2){background:var(--acc);right:-8%;top:18%;animation-duration:21s;animation-direction:alternate-reverse}.xg-bg>i:nth-child(3){background:var(--dark);left:30%;bottom:-30%;animation-duration:26s}@keyframes xgb{to{transform:translate(12%,10%) rotate(24deg)}}.xg-bgp{position:relative;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);border-radius:18px;padding:18px 22px;display:grid;gap:4px;min-width:60%}.xg-bgp b{font:800 26px Archivo,sans-serif;color:var(--dark);background:color-mix(in srgb,var(--paper,#fff) 70%,transparent);border-radius:8px;padding:2px 8px;justify-self:start}.xg-bgp span{font-size:13px;color:var(--dark);background:color-mix(in srgb,var(--paper,#fff) 70%,transparent);border-radius:6px;padding:2px 8px;justify-self:start}@media (prefers-reduced-motion:reduce){.xg-bg>i{animation:none}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Tiêu đề trên dải kính có vệt sáng",
+   "group": "Chữ & tiêu đề",
+   "desc": "Tiêu đề đặt trên một dải kính; rê chuột hoặc Tab tới nút thì một vệt sáng lướt qua mặt kính một lần.",
+   "fit": "Tiêu đề hero, banner ra mắt, thẻ giới thiệu",
+   "avoid": "Đoạn văn dài, chữ nhỏ dưới 16px",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-tx\"><div class=\"xg-s xg-txs\"><h4>Thiết kế trong suốt</h4><a href=\"#\" class=\"xg-txa\">Xem bộ sưu tập</a></div></div>",
+   "css": ".xg-tx{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--bg),var(--ink));overflow:hidden}.xg-txs{position:relative;overflow:hidden;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);border-radius:16px;padding:18px 22px;display:grid;gap:12px;justify-items:start}.xg-txs::after{content:\"\";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 66%);transform:translateX(-110%);pointer-events:none}.xg-txs:hover::after,.xg-txs:focus-within::after{transition:transform .9s cubic-bezier(.2,0,0,1);transform:translateX(110%)}.xg-txs h4{margin:0;font:800 28px/1.1 Archivo,sans-serif;color:var(--dark);background:color-mix(in srgb,var(--paper,#fff) 72%,transparent);padding:4px 10px;border-radius:8px}.xg-txa{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--dark);color:#fff;font:600 14px Archivo,sans-serif;text-decoration:none}.xg-txa:focus-visible{outline:3px solid var(--paper,#fff);outline-offset:2px}@media (prefers-reduced-motion:reduce){.xg-txs:hover::after,.xg-txs:focus-within::after{transition:none;transform:translateX(-110%)}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Thẻ kính viền sáng theo con trỏ",
+   "group": "Thẻ, nút & hover",
+   "desc": "Viền thẻ sáng lên đúng chỗ con trỏ đang ở; khi Tab tới, viền sáng ở góc trên. Ánh sáng chỉ trang trí, nội dung không phụ thuộc.",
+   "fit": "Thẻ tính năng, bảng giá, thẻ dự án",
+   "avoid": "Giao diện cảm ứng thuần (không có hover)",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-cd\"><a href=\"#\" class=\"xg-s xg-cdc\"><small>Gói Pro</small><b>490.000 ₫<span>/tháng</span></b><p>Không giới hạn dự án, xuất file gốc, hỗ trợ trong 4 giờ.</p></a></div>",
+   "css": ".xg-cd{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,var(--ink),transparent 55%),radial-gradient(circle at 80% 90%,var(--acc),transparent 50%),var(--bg)}.xg-cdc{--x:0px;--y:0px;position:relative;display:grid;gap:6px;width:min(250px,86%);padding:18px;border-radius:18px;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);color:var(--dark);text-decoration:none}.xg-cdc::before{content:\"\";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:radial-gradient(140px circle at var(--x) var(--y),#fff,transparent 70%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .2s;pointer-events:none}.xg-cdc:hover::before,.xg-cdc:focus-visible::before{opacity:1}.xg-cdc:focus-visible{outline:none}.xg-cdc small,.xg-cdc b,.xg-cdc p{background:color-mix(in srgb,var(--paper,#fff) 70%,transparent);border-radius:6px;padding:2px 8px;justify-self:start}.xg-cdc small{font-size:12px;font-weight:700}.xg-cdc b{font:800 24px Archivo,sans-serif;font-variant-numeric:tabular-nums}.xg-cdc b span{font-size:13px;font-weight:500}.xg-cdc p{margin:0;font-size:13px;line-height:1.45}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Thanh tab kính nổi",
+   "group": "Mobile & cử chỉ",
+   "desc": "Tab bar là một viên kính nổi phía trên nội dung; nội dung cuộn ngay bên dưới nên vẫn thấy màu qua kính. Phím mũi tên đổi tab.",
+   "fit": "App tiêu dùng, ảnh, nhạc, bản đồ",
+   "avoid": "App doanh nghiệp nhiều chữ, cần tương phản tuyệt đối",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-ph\"><div class=\"xg-phl\"><div style=\"--h:1\"><i></i><span>Mục 1</span></div><div style=\"--h:2\"><i></i><span>Mục 2</span></div><div style=\"--h:3\"><i></i><span>Mục 3</span></div><div style=\"--h:4\"><i></i><span>Mục 4</span></div><div style=\"--h:5\"><i></i><span>Mục 5</span></div><div style=\"--h:6\"><i></i><span>Mục 6</span></div></div><div class=\"xg-s xg-tb\" role=\"tablist\" aria-label=\"Điều hướng chính\"><button role=\"tab\" aria-selected=\"true\" tabindex=\"0\">Nhà</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Tìm</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Lưu</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Tôi</button></div></div>",
+   "css": ".xg-ph{position:relative;width:200px;height:240px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:var(--paper,#fff);font-size:13px;color:#1a1210}.xg-phl{position:absolute;inset:0;overflow-y:auto;padding:12px 12px 70px;display:grid;gap:8px;touch-action:pan-y}.xg-phl div{display:flex;align-items:center;gap:10px;font-weight:600}.xg-phl i{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--bg),var(--ink));filter:hue-rotate(calc(var(--h)*40deg))}.xg-tb{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);border-radius:22px;padding:4px}.xg-tb button{min-height:44px;border:0;border-radius:18px;background:transparent;color:#1a1210;font:600 12px Archivo,sans-serif;cursor:pointer;padding:0}.xg-tb button[aria-selected=true]{background:color-mix(in srgb,var(--paper,#fff) 80%,transparent);box-shadow:0 1px 4px rgba(0,0,0,.12)}.xg-tb button:focus-visible{outline:2px solid var(--dark);outline-offset:-2px}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Header hoá kính khi cuộn",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Ở đầu trang header trong suốt; cuộn xuống vài pixel thì header thành kính mờ có bóng, để nội dung trôi bên dưới vẫn đọc được tiêu đề.",
+   "fit": "Header website, app có ảnh lớn ở đầu",
+   "avoid": "Trang ngắn không cuộn",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-sc\"><div class=\"xg-sch\">Cửa hàng<span>Giỏ (2)</span></div><div class=\"xg-scb\"><div class=\"xg-sch0\"></div><p>Cuộn trong khung này để thấy header đổi chất liệu.</p><div class=\"xg-sci\" style=\"--h:1\">Sản phẩm 1</div><div class=\"xg-sci\" style=\"--h:2\">Sản phẩm 2</div><div class=\"xg-sci\" style=\"--h:3\">Sản phẩm 3</div><div class=\"xg-sci\" style=\"--h:4\">Sản phẩm 4</div><div class=\"xg-sci\" style=\"--h:5\">Sản phẩm 5</div></div></div>",
+   "css": ".xg-sc{position:absolute;inset:0;overflow:hidden;background:var(--paper,#fff);color:#1a1210}.xg-sch{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;font:800 16px Archivo,sans-serif;color:#fff;border-bottom:1px solid transparent;transition:background .25s,color .25s,box-shadow .25s,border-color .25s}.xg-sch span{font-size:13px;font-weight:600}.xg-sc.on .xg-sch{color:#1a1210;background:color-mix(in srgb,var(--paper,#fff) 60%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border-color:color-mix(in srgb,#1a1210 10%,transparent);box-shadow:0 6px 18px rgba(0,0,0,.08)}.xg-scb{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y}.xg-sch0{height:130px;background:linear-gradient(135deg,var(--bg),var(--ink))}.xg-scb p{margin:12px 16px;font-size:13px}.xg-sci{margin:0 16px 10px;height:64px;border-radius:12px;display:flex;align-items:end;padding:8px 12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--bg),var(--dark));filter:hue-rotate(calc(var(--h)*30deg))}@media (prefers-reduced-motion:reduce){.xg-sch{transition:none}}"
+  },
+  {
+   "name": "Ống kính tiến độ",
+   "group": "Loading",
+   "desc": "Thanh tiến độ là một ống kính có đường sáng mép trên; phần đã xong là màu nhấn bên trong. Có phần trăm bằng số và role progressbar.",
+   "fit": "Tải tệp, tiến độ cài đặt, bước onboarding",
+   "avoid": "Khi không biết trước thời lượng (dùng loading không xác định)",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-ld\"><div class=\"xg-s xg-ldt\" role=\"progressbar\" aria-label=\"Đang tải tệp\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><i></i></div><b>0%</b></div>",
+   "css": ".xg-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(120deg,var(--bg),var(--ink))}.xg-ldt{position:relative;width:62%;height:22px;border-radius:99px;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);padding:4px;overflow:hidden}.xg-ldt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}.xg-ld b{font:800 15px Archivo,sans-serif;color:var(--paper,#fff);font-variant-numeric:tabular-nums;min-width:3.2em;text-shadow:0 1px 2px rgba(0,0,0,.3)}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Toast kính xếp chồng",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Mỗi lần bấm thêm một thông báo kính trượt lên; giữ tối đa 3, cái cũ lùi về sau và mờ dần. Đọc được bằng trình đọc màn hình qua role status.",
+   "fit": "Xác nhận lưu, sao chép, gửi thành công",
+   "avoid": "Lỗi cần người dùng xử lý (dùng hộp thoại hoặc thông báo cố định)",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-fb\"><button class=\"xg-fbb\">Lưu thay đổi</button><div class=\"xg-fbs\" role=\"status\" aria-live=\"polite\"></div></div>",
+   "css": ".xg-fb{position:absolute;inset:0;background:linear-gradient(160deg,var(--ink),var(--bg));display:grid;place-items:center}.xg-fbb{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--dark);color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}.xg-fbs{position:absolute;left:50%;bottom:16px;width:min(240px,86%);transform:translateX(-50%);display:grid}.xg-fbs div{grid-area:1/1;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);border-radius:14px;padding:10px 14px;font:600 13px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--paper,#fff) 75%,transparent);transition:transform .35s cubic-bezier(.2,0,0,1),opacity .35s}@media (prefers-reduced-motion:reduce){.xg-fbs div{transition:opacity .2s}}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Đổi trang qua lớp kính mờ",
+   "group": "Chuyển trang",
+   "desc": "Khi đổi trang, một lớp kính phủ lên làm mờ trang cũ, nội dung đổi ở giữa rồi kính tan ra. Giảm chuyển động thì chỉ đổi mờ ngắn.",
+   "fit": "Đổi tab lớn, đổi chế độ xem, bước trong form dài",
+   "avoid": "Điều hướng tần suất cao (mỗi giây vài lần)",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "page-trans"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-tr\"><div class=\"xg-trp\"><b>Tổng quan</b><i style=\"--w:72%\"></i><i style=\"--w:48%\"></i></div><div class=\"xg-tro\" aria-hidden=\"true\"></div><button class=\"xg-trb\">Sang trang Báo cáo</button></div>",
+   "css": ".xg-tr{position:absolute;inset:0;background:linear-gradient(135deg,var(--bg),var(--ink));overflow:hidden}.xg-trp{position:absolute;inset:16px 16px 70px;border-radius:14px;background:var(--paper,#fff);padding:16px;display:grid;align-content:start;gap:10px;color:#1a1210}.xg-trp b{font:800 20px Archivo,sans-serif}.xg-trp i{height:12px;width:var(--w);border-radius:6px;background:color-mix(in srgb,var(--bg) 30%,#eee)}.xg-tro{position:absolute;inset:0;background:color-mix(in srgb,var(--paper,#fff) 20%,transparent);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;pointer-events:none}.xg-trb{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--dark);color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Kính sọc trước ảnh",
+   "group": "Ảnh & gallery",
+   "desc": "Một tấm kính sọc (reeded glass) đặt trước ảnh, các sọc dọc làm nhoè và lệch hình như kính thật. Kéo thanh trượt để dời tấm kính.",
+   "fit": "Ảnh hero thương hiệu, nội thất, mỹ phẩm, bìa bài viết",
+   "avoid": "Ảnh sản phẩm cần thấy rõ chi tiết",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-im\"><div class=\"xg-ims\" aria-hidden=\"true\"><i></i><u></u></div><div class=\"xg-imr\" aria-hidden=\"true\"></div><label class=\"xg-iml\">Vị trí kính<input type=\"range\" min=\"0\" max=\"100\" value=\"55\"></label></div>",
+   "css": ".xg-im{--p:55%;position:absolute;inset:0;overflow:hidden}.xg-ims{position:absolute;inset:0;background:linear-gradient(var(--acc),color-mix(in srgb,var(--ink) 60%,var(--acc)) 60%,var(--dark) 61%)}.xg-ims i{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:var(--bg);left:18%;top:14%}.xg-ims u{position:absolute;left:-10%;right:-10%;bottom:0;height:46%;background:var(--dark);clip-path:polygon(0 40%,30% 5%,55% 45%,80% 0,100% 30%,100% 100%,0 100%)}.xg-imr{position:absolute;top:0;bottom:0;left:var(--p);width:46%;transform:translateX(-50%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,rgba(255,255,255,0) 2px 9px,rgba(0,0,0,.12) 9px 11px,rgba(255,255,255,.06) 11px 14px);box-shadow:inset 1px 0 0 rgba(255,255,255,.6),inset -1px 0 0 rgba(255,255,255,.4)}.xg-iml{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--paper,#fff) 80%,transparent);border-radius:10px;padding:0 10px;font:600 12px Archivo,sans-serif;color:#1a1210}.xg-iml input{flex:1;height:44px;accent-color:var(--dark)}"
+  },
+  {
+   "name": "Ô số liệu kính",
+   "group": "Dữ liệu & interface",
+   "desc": "Ba ô KPI kính trên nền màu loang; số dùng chữ số đều cột, xu hướng ghi bằng chữ và mũi tên, không chỉ bằng màu.",
+   "fit": "Dashboard tổng quan, màn chào app quản lý",
+   "avoid": "Bảng số liệu dày đặc (dùng bảng đục)",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-dt\"><div class=\"xg-s xg-dtc\"><small>Doanh thu</small><b>128,4 tr ₫</b><span>▲ 12% so với tuần trước</span></div><div class=\"xg-s xg-dtc\"><small>Đơn mới</small><b>342</b><span>▲ 5%</span></div><div class=\"xg-s xg-dtc\"><small>Hoàn hàng</small><b>1,8%</b><span>▼ 0,4 điểm</span></div></div>",
+   "css": ".xg-dt{position:absolute;inset:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));align-content:center;gap:10px;padding:16px;background:radial-gradient(circle at 15% 25%,var(--ink),transparent 45%),radial-gradient(circle at 85% 80%,var(--acc),transparent 45%),var(--bg)}.xg-dtc{display:grid;gap:4px;border-radius:14px;padding:12px;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);background:color-mix(in srgb,var(--paper,#fff) 72%,transparent);color:#1a1210}.xg-dtc small{font-size:12px;font-weight:600;opacity:.75}.xg-dtc b{font:800 20px Archivo,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}.xg-dtc span{font-size:11px;font-weight:600}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}"
+  },
+  {
+   "name": "Tấm kính dày nghiêng",
+   "group": "3D & xúc giác",
+   "desc": "Một tấm kính có độ dày thật (mép sáng, bóng đổ) nghiêng theo con trỏ; khi được chọn bằng Tab, phím mũi tên nghiêng tấm kính.",
+   "fit": "Thẻ thành viên, vé, thẻ quà tặng, hero sản phẩm",
+   "avoid": "Nội dung cần đọc lâu trên thẻ",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-3\"><div class=\"xg-3c\" tabindex=\"0\" role=\"img\" aria-label=\"Thẻ kính nghiêng, dùng phím mũi tên để nghiêng\"><b>DML</b><span>Thẻ thành viên · 2026</span></div></div>",
+   "css": ".xg-3{position:absolute;inset:0;display:grid;place-items:center;perspective:700px;background:radial-gradient(circle at 30% 30%,var(--ink),var(--bg) 60%)}.xg-3c{--rx:0deg;--ry:0deg;width:min(230px,80%);aspect-ratio:1.6;border-radius:16px;padding:16px;display:grid;align-content:space-between;color:#1a1210;background:color-mix(in srgb,var(--paper,#fff) 30%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),1px 1px 0 rgba(255,255,255,.35),2px 2px 0 rgba(255,255,255,.25),3px 3px 0 rgba(255,255,255,.15),12px 18px 30px rgba(0,0,0,.25);transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s linear;outline:none}.xg-3c:focus-visible{box-shadow:0 0 0 3px var(--dark),12px 18px 30px rgba(0,0,0,.25)}.xg-3c b{font:800 22px Archivo,sans-serif;background:color-mix(in srgb,var(--paper,#fff) 65%,transparent);justify-self:start;padding:0 8px;border-radius:6px}.xg-3c span{font-size:12px;font-weight:600;background:color-mix(in srgb,var(--paper,#fff) 65%,transparent);justify-self:start;padding:2px 8px;border-radius:6px}@media (prefers-reduced-motion:reduce){.xg-3c{transition:none}}"
+  },
+  {
+   "name": "Thấu kính kính theo con trỏ",
+   "group": "Con trỏ (desktop)",
+   "desc": "Một thấu kính tròn bằng kính đi theo chuột, làm chữ và màu bên dưới rực hơn một chút. Chỉ trên máy có chuột; chạm thì ẩn.",
+   "fit": "Portfolio, trang trưng bày, landing sáng tạo",
+   "avoid": "Form, trang thao tác, máy cảm ứng",
+   "factory": "dom",
+   "style": "glass",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "chuột (desktop)",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "không (cần chuột)",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xg-cu\"><p>Rê chuột trên vùng này để thấy thấu kính kính đi theo con trỏ.</p><i aria-hidden=\"true\"></i></div>",
+   "css": ".xg-cu{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(45deg,var(--bg) 0 14px,color-mix(in srgb,var(--bg),var(--ink) 35%) 14px 28px);display:grid;place-items:center;cursor:none}.xg-cu p{max-width:70%;margin:0;font:800 20px/1.25 Archivo,sans-serif;color:var(--paper,#fff);text-align:center}.xg-cu i{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;-webkit-backdrop-filter:saturate(1.8) brightness(1.15) contrast(1.1);backdrop-filter:saturate(1.8) brightness(1.15) contrast(1.1);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(0,0,0,.15),0 8px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}.xg-cu.on i{opacity:1}@media (hover:none){.xg-cu{cursor:auto}.xg-cu i{display:none}}"
+  },
+  {
+   "name": "Khối đất sét trôi",
+   "group": "Nền & hero",
+   "desc": "Vài khối đất sét tròn, viên, hạt đậu trôi nhẹ và lắc lư trên nền sáng; mỗi khối có bóng trong và bóng đổ riêng.",
+   "fit": "Hero app giáo dục, trẻ em, sức khoẻ, onboarding",
+   "avoid": "Thương hiệu sang trọng, tài chính trang trọng",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-bg\"><i></i><i></i><i></i><i></i><b>Mềm như đất sét</b></div>",
+   "css": ".xc-bg{position:absolute;inset:0;overflow:hidden;background:color-mix(in srgb,var(--acc) 40%,#fff);display:grid;place-items:center}.xc-bg i{position:absolute;animation:xcb 7s ease-in-out infinite alternate}.xc-bg i:nth-child(1){width:90px;height:90px;border-radius:50%;left:8%;top:12%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25))}.xc-bg i:nth-child(2){width:120px;height:56px;border-radius:30px;right:6%;top:20%;background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25));animation-duration:9s;animation-delay:-2s}.xc-bg i:nth-child(3){width:70px;height:70px;border-radius:22px;left:22%;bottom:10%;background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25));animation-duration:8s;animation-delay:-4s}.xc-bg i:nth-child(4){width:54px;height:54px;border-radius:50%;right:20%;bottom:14%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));animation-duration:6s;animation-delay:-1s}@keyframes xcb{50%{transform:translateY(-10px) rotate(-6deg) scale(1.03,.97)}to{transform:translateY(6px) rotate(5deg)}}.xc-bg b{position:relative;font:800 26px Archivo,sans-serif;color:var(--dark)}@media (prefers-reduced-motion:reduce){.xc-bg i{animation:none}}"
+  },
+  {
+   "name": "Chữ phồng đất sét",
+   "group": "Chữ & tiêu đề",
+   "desc": "Tiêu đề dày như nặn bằng đất sét nhờ nhiều lớp bóng chữ; rê chuột hoặc Tab tới thì chữ lún xuống rồi nảy lại.",
+   "fit": "Tiêu đề onboarding, game, sản phẩm cho trẻ em",
+   "avoid": "Văn bản dài, giao diện nghiêm túc",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-tx\"><a href=\"#\" class=\"xc-txa\">Xin chào!</a></div>",
+   "css": ".xc-tx{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 45%,#fff)}.xc-txa{font:800 52px/1 Archivo,sans-serif;text-decoration:none;color:color-mix(in srgb,var(--bg) 70%,#fff);-webkit-text-stroke:1.5px color-mix(in srgb,var(--bg) 70%,#000);text-shadow:1px 1px 0 color-mix(in srgb,var(--bg) 60%,#000),2px 2px 0 color-mix(in srgb,var(--bg) 55%,#000),3px 3px 0 color-mix(in srgb,var(--bg) 50%,#000),4px 5px 0 color-mix(in srgb,var(--bg) 45%,#000),8px 12px 14px rgba(0,0,0,.25);transition:transform .35s cubic-bezier(.34,1.56,.64,1),text-shadow .35s;border-radius:12px;padding:4px 10px}.xc-txa:hover,.xc-txa:focus-visible{transform:translate(3px,4px) scale(1.02,.96);text-shadow:1px 1px 0 color-mix(in srgb,var(--bg) 55%,#000),2px 2px 6px rgba(0,0,0,.2)}.xc-txa:focus-visible{outline:3px solid var(--dark);outline-offset:4px}@media (prefers-reduced-motion:reduce){.xc-txa{transition:none}}"
+  },
+  {
+   "name": "Thẻ đất sét nhấn lún",
+   "group": "Thẻ, nút & hover",
+   "desc": "Thẻ phồng như đất sét; nhấn chuột, chạm hoặc Enter thì thẻ lún xuống (bóng trong đảo chiều) rồi nảy lên. Trạng thái chọn ghi bằng chữ và aria-pressed.",
+   "fit": "Chọn gói, chọn chủ đề, thẻ lựa chọn trong onboarding",
+   "avoid": "Danh sách dài, bảng dữ liệu",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-cd\"><button class=\"xc-cdc\" aria-pressed=\"true\" style=\"--c:var(--bg)\"><span aria-hidden=\"true\">🍓</span>Trái cây<small>Đã chọn</small></button><button class=\"xc-cdc\" aria-pressed=\"false\" style=\"--c:var(--ink)\"><span aria-hidden=\"true\">🥦</span>Rau củ<small>Chọn</small></button><button class=\"xc-cdc\" aria-pressed=\"false\" style=\"--c:var(--acc)\"><span aria-hidden=\"true\">🧀</span>Sữa<small>Chọn</small></button></div>",
+   "css": ".xc-cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-cdc{display:grid;justify-items:center;gap:4px;width:84px;padding:14px 6px;border:0;border-radius:26px;cursor:pointer;font:800 13px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.25));transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}.xc-cdc span{font-size:28px}.xc-cdc small{font-size:11px;font-weight:600}.xc-cdc:active{transform:scale(.94,.9)}.xc-cdc[aria-pressed=true]{box-shadow:inset 8px 8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),inset -4px -4px 10px rgba(255,255,255,.5),2px 3px 6px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.2));transform:translateY(2px)}.xc-cdc:focus-visible{outline:3px solid var(--dark);outline-offset:3px}@media (prefers-reduced-motion:reduce){.xc-cdc{transition:none}.xc-cdc:active{transform:none}}"
+  },
+  {
+   "name": "Tab bar viên đất sét",
+   "group": "Mobile & cử chỉ",
+   "desc": "Chỉ báo tab là một viên đất sét; khi đổi tab viên kéo dài ra theo hướng đi rồi co lại (squash and stretch). Phím mũi tên đổi tab.",
+   "fit": "App vui, học tập, thói quen, sức khoẻ",
+   "avoid": "App tài chính trang trọng",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-ph\"><div class=\"xc-phc\"><b>Hôm nay</b><p>Uống đủ 8 cốc nước</p></div><div class=\"xc-tb\" role=\"tablist\" aria-label=\"Điều hướng chính\"><span class=\"xc-tbi\" aria-hidden=\"true\"></span><button role=\"tab\" aria-selected=\"true\" tabindex=\"0\">Hôm nay</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Mục tiêu</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Bạn bè</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Tôi</button></div></div>",
+   "css": ".xc-ph{position:relative;width:200px;height:240px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:color-mix(in srgb,var(--acc) 35%,#fff);color:#1a1210;font-size:13px}.xc-phc{padding:18px 16px}.xc-phc b{font-size:18px}.xc-phc p{margin:6px 0 0}.xc-tb{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:repeat(4,1fr);border-radius:24px;padding:5px;background:color-mix(in srgb,var(--paper,#fff) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--paper,#fff) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--paper,#fff) 30%,rgba(0,0,0,.25))}.xc-tbi{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:19px;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));transform-origin:center}.xc-tb button{position:relative;z-index:1;min-height:44px;border:0;background:transparent;font:700 10.5px Archivo,sans-serif;color:#1a1210;cursor:pointer;padding:0}.xc-tb button[aria-selected=true]{color:#1a1210}.xc-tb button:focus-visible{outline:2px solid var(--dark);outline-offset:-3px;border-radius:16px}"
+  },
+  {
+   "name": "Thẻ đất sét bật lên khi cuộn",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Trong danh sách cuộn, mỗi thẻ đất sét bật lên (phồng quá đà rồi về cỡ) khi vào khung nhìn. Giảm chuyển động thì thẻ hiện sẵn.",
+   "fit": "Danh sách bài học, thành tích, bước hướng dẫn",
+   "avoid": "Danh sách dài hàng trăm dòng",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-sc\"><p>Cuộn xuống</p><div class=\"xc-sci\" style=\"--c:var(--bg)\">Bài 1 · Chào hỏi</div><div class=\"xc-sci\" style=\"--c:var(--ink)\">Bài 2 · Số đếm</div><div class=\"xc-sci\" style=\"--c:var(--acc)\">Bài 3 · Màu sắc</div><div class=\"xc-sci\" style=\"--c:var(--bg)\">Bài 4 · Đồ ăn</div><div class=\"xc-sci\" style=\"--c:var(--ink)\">Bài 5 · Gia đình</div><div class=\"xc-sci\" style=\"--c:var(--acc)\">Bài 6 · Thời tiết</div></div>",
+   "css": ".xc-sc{position:absolute;inset:0;overflow-y:auto;padding:16px 18px 30px;background:color-mix(in srgb,var(--acc) 35%,#fff);touch-action:pan-y}.xc-sc p{margin:0 0 70px;font:700 14px Archivo,sans-serif;color:#1a1210}.xc-sci{margin:0 0 16px;min-height:60px;display:flex;align-items:center;padding:0 18px;border-radius:22px;font:800 15px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.25));opacity:0;transform:scale(.7)}.xc-sci.in{opacity:1;transform:none;animation:xcs .5s cubic-bezier(.34,1.56,.64,1)}@keyframes xcs{from{opacity:0;transform:scale(.7)}60%{transform:scale(1.05,.95)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.xc-sci{opacity:1;transform:none}.xc-sci.in{animation:none}}"
+  },
+  {
+   "name": "Ba viên đất sét nảy",
+   "group": "Loading",
+   "desc": "Ba viên đất sét nảy lần lượt, chạm đáy thì bẹt ra, bật lên thì dài ra. Có nhãn chữ cho trình đọc màn hình.",
+   "fit": "Chờ ngắn 1–3 giây trong app vui, game, giáo dục",
+   "avoid": "Tải lâu cần biết tiến độ",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-ld\" role=\"status\" aria-label=\"Đang tải\"><i></i><i></i><i></i></div>",
+   "css": ".xc-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-ld i{width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));animation:xcl 1s cubic-bezier(.5,0,.5,1) infinite;transform-origin:50% 100%}.xc-ld i:nth-child(2){animation-delay:.15s;background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25))}.xc-ld i:nth-child(3){animation-delay:.3s}@keyframes xcl{0%,100%{transform:translateY(0) scale(1.25,.75)}15%{transform:translateY(0) scale(1)}50%{transform:translateY(-26px) scale(.9,1.1)}}@media (prefers-reduced-motion:reduce){.xc-ld i{animation:xclr 1.6s ease-in-out infinite}@keyframes xclr{50%{opacity:.45}}}"
+  },
+  {
+   "name": "Huy hiệu xong việc phồng lên",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Bấm Hoàn thành: nút đất sét lún xuống, dấu tích phồng lên như được bơm hơi, chữ đổi thành Đã xong. Bấm lại để làm lại.",
+   "fit": "Hoàn thành bài học, nhiệm vụ, thói quen hằng ngày",
+   "avoid": "Xác nhận thanh toán (cần rõ ràng, nghiêm túc hơn)",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-fb\"><button class=\"xc-fbb\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg><span>Hoàn thành</span></button></div>",
+   "css": ".xc-fb{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-fbb{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 12px;border:0;border-radius:30px;cursor:pointer;font:800 16px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--paper,#fff) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--paper,#fff) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--paper,#fff) 30%,rgba(0,0,0,.25))}.xc-fbb svg{width:36px;height:36px;border-radius:50%;padding:6px;background:color-mix(in srgb,var(--acc) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--acc) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--acc) 30%,rgba(0,0,0,.25));fill:none;stroke:#1a1210;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:scale(.8)}.xc-fbb svg path{stroke-dasharray:24;stroke-dashoffset:24}.xc-fbb[aria-pressed=true] svg{background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25));animation:xcf .55s cubic-bezier(.34,1.56,.64,1) forwards}.xc-fbb[aria-pressed=true] svg path{transition:stroke-dashoffset .35s .15s ease-out;stroke-dashoffset:0}.xc-fbb:active{box-shadow:inset 8px 8px 14px color-mix(in srgb,var(--paper,#fff) 45%,#000 20%),inset -4px -4px 10px rgba(255,255,255,.5),2px 3px 6px color-mix(in srgb,var(--paper,#fff) 30%,rgba(0,0,0,.2))}.xc-fbb:focus-visible{outline:3px solid var(--dark);outline-offset:3px}@keyframes xcf{0%{transform:scale(.6)}60%{transform:scale(1.25,1.1)}to{transform:scale(1)}}@media (prefers-reduced-motion:reduce){.xc-fbb[aria-pressed=true] svg{animation:none;transform:none}.xc-fbb[aria-pressed=true] svg path{transition:none}}"
+  },
+  {
+   "name": "Viên đất sét phồng lấp trang",
+   "group": "Chuyển trang",
+   "desc": "Từ nút bấm, một viên đất sét phồng to phủ kín khung, trang đổi ở giữa rồi viên xẹp lại về góc. Giảm chuyển động thì chỉ đổi mờ.",
+   "fit": "Chuyển màn trong app vui, game, onboarding",
+   "avoid": "Ứng dụng làm việc cần chuyển nhanh",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "page-trans"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-tr\"><div class=\"xc-trp\"><b>Bước 1</b><p>Chọn món bạn thích</p></div><i aria-hidden=\"true\"></i><button class=\"xc-trb\">Tiếp tục</button></div>",
+   "css": ".xc-tr{position:absolute;inset:0;overflow:hidden;background:color-mix(in srgb,var(--acc) 35%,#fff);color:#1a1210}.xc-trp{padding:22px}.xc-trp b{font:800 24px Archivo,sans-serif}.xc-trp p{margin:6px 0 0}.xc-tr>i{position:absolute;right:30px;bottom:30px;width:40px;height:40px;margin:-20px -20px 0 0;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));transform:scale(0);pointer-events:none}.xc-trb{position:absolute;right:16px;bottom:14px;min-height:48px;padding:0 20px;border:0;border-radius:26px;cursor:pointer;font:800 14px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25))}.xc-trb:focus-visible{outline:3px solid var(--dark);outline-offset:3px}"
+  },
+  {
+   "name": "Gallery viên đất sét",
+   "group": "Ảnh & gallery",
+   "desc": "Ảnh thu nhỏ là các viên đất sét; chọn viên nào thì ảnh lớn đổi theo và viên đó lún xuống. Ảnh minh hoạ bằng gradient, thay bằng ảnh thật khi dùng.",
+   "fit": "Chọn màu sản phẩm, avatar, chủ đề",
+   "avoid": "Thư viện ảnh lớn cần lưới dày",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-im\"><div class=\"xc-imv\" role=\"img\" aria-label=\"Ảnh lớn: màu Cam\"></div><div class=\"xc-imt\" role=\"radiogroup\" aria-label=\"Chọn màu\"><button role=\"radio\" aria-checked=\"true\" tabindex=\"0\" aria-label=\"Cam\" style=\"--c:var(--bg)\"></button><button role=\"radio\" aria-checked=\"false\" tabindex=\"-1\" aria-label=\"Vàng\" style=\"--c:var(--ink)\"></button><button role=\"radio\" aria-checked=\"false\" tabindex=\"-1\" aria-label=\"Kem\" style=\"--c:var(--acc)\"></button><button role=\"radio\" aria-checked=\"false\" tabindex=\"-1\" aria-label=\"Tối\" style=\"--c:var(--dark)\"></button></div></div>",
+   "css": ".xc-im{position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;gap:12px;padding:14px;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-imv{--c:var(--bg);border-radius:26px;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--c) 40%,#fff),var(--c) 70%);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.25));transition:background .3s}.xc-imt{display:flex;justify-content:center;gap:12px}.xc-imt button{width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;background:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.25))}.xc-imt button[aria-checked=true]{box-shadow:inset 8px 8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),inset -4px -4px 10px rgba(255,255,255,.5),2px 3px 6px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.2))}.xc-imt button:focus-visible{outline:3px solid var(--dark);outline-offset:3px}"
+  },
+  {
+   "name": "Biểu đồ cột đất sét",
+   "group": "Dữ liệu & interface",
+   "desc": "Mỗi cột là một viên đất sét dài, mọc lên lần lượt rồi nảy nhẹ; số nằm trên đầu cột và có bảng ẩn cho trình đọc màn hình.",
+   "fit": "Thống kê tuần trong app thói quen, học tập, thể thao",
+   "avoid": "Báo cáo tài chính cần đọc chính xác nhiều cột",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-dt\"><div class=\"xc-dtb\" aria-hidden=\"true\"><div><b>4</b><i style=\"--v:4;--d:0ms\"></i><span>T2</span></div><div><b>7</b><i style=\"--v:7;--d:90ms\"></i><span>T3</span></div><div><b>5</b><i style=\"--v:5;--d:180ms\"></i><span>T4</span></div><div><b>9</b><i style=\"--v:9;--d:270ms\"></i><span>T5</span></div><div><b>6</b><i style=\"--v:6;--d:360ms\"></i><span>T6</span></div></div><table class=\"xc-sr\"><caption>Số cốc nước mỗi ngày</caption><tr><th>T2</th><td>4</td></tr><tr><th>T3</th><td>7</td></tr><tr><th>T4</th><td>5</td></tr><tr><th>T5</th><td>9</td></tr><tr><th>T6</th><td>6</td></tr></table></div>",
+   "css": ".xc-dt{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-dtb{display:flex;align-items:flex-end;gap:12px;height:180px}.xc-dtb div{display:grid;justify-items:center;gap:4px;font:800 13px Archivo,sans-serif;color:#1a1210;font-variant-numeric:tabular-nums}.xc-dtb i{width:30px;height:calc(var(--v)*14px);border-radius:16px;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));transform-origin:bottom;animation:xcd .6s var(--d) cubic-bezier(.34,1.56,.64,1) both}.xc-dtb div:nth-child(4) i{background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25))}.xc-dtb span{font-weight:600;font-size:12px}@keyframes xcd{from{transform:scaleY(0)}}.xc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media (prefers-reduced-motion:reduce){.xc-dtb i{animation:none}}"
+  },
+  {
+   "name": "Nút bấm đất sét có độ sâu",
+   "group": "3D & xúc giác",
+   "desc": "Nút to như phím đồ chơi: có thân dày bên dưới; nhấn thì mặt nút tụt xuống sát thân, thả thì bật lên. Dùng được bằng chuột, chạm, Enter, Space.",
+   "fit": "Nút hành động chính trong game, app trẻ em, kiosk",
+   "avoid": "Nhiều nút cạnh nhau trong form",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-3\"><button class=\"xc-3b\"><span>Bắt đầu</span></button></div>",
+   "css": ".xc-3{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-3b{position:relative;border:0;padding:0;background:color-mix(in srgb,var(--bg) 70%,#000);border-radius:30px;cursor:pointer;box-shadow:0 14px 20px rgba(0,0,0,.2)}.xc-3b span{display:block;min-height:60px;padding:18px 34px;border-radius:30px;font:800 20px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));transform:translateY(-10px);transition:transform .12s cubic-bezier(.3,0,.2,1)}.xc-3b:hover span{transform:translateY(-12px)}.xc-3b:active span{transform:translateY(-2px)}.xc-3b:focus-visible{outline:3px solid var(--dark);outline-offset:4px}@media (prefers-reduced-motion:reduce){.xc-3b span{transition:none}}"
+  },
+  {
+   "name": "Con trỏ viên đất sét",
+   "group": "Con trỏ (desktop)",
+   "desc": "Một viên đất sét bám theo chuột, kéo dài theo hướng đi khi chuột chạy nhanh và tròn lại khi dừng. Chỉ trên máy có chuột.",
+   "fit": "Portfolio vui, trang sự kiện, landing cho trẻ em",
+   "avoid": "Form, trang thao tác chính xác",
+   "factory": "dom",
+   "style": "clay",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chuột (desktop)",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "không (cần chuột)",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xc-cu\"><p>Rê chuột thật nhanh trong khung</p><i aria-hidden=\"true\"></i></div>",
+   "css": ".xc-cu{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-cu p{font:800 18px Archivo,sans-serif;color:#1a1210}.xc-cu i{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));pointer-events:none;opacity:0;transition:opacity .2s}.xc-cu.on i{opacity:1}@media (hover:none){.xc-cu i{display:none}}"
+  },
+  {
+   "name": "Thép xước có dải sáng theo chuột",
+   "group": "Nền & hero",
+   "desc": "Nền thép xước mảnh; một dải sáng chéo chạy theo con trỏ như ánh đèn trên kim loại. Không có chuột thì dải sáng đứng giữa.",
+   "fit": "Hero sản phẩm công nghiệp, ô tô, đồng hồ, âm thanh",
+   "avoid": "Trang đọc dài, giao diện mềm mại",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-bg\"><b>Thép xước</b></div>",
+   "css": ".xm-bg{--x:50%;position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(105deg,transparent calc(var(--x) - 18%),rgba(255,255,255,.55) var(--x),transparent calc(var(--x) + 18%)),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#8d929a,color-mix(in srgb,var(--ink) 18%,#c9ccd2) 50%,#6f747c)}.xm-bg b{font:800 30px Archivo,sans-serif;color:#2a2d31;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.35)}"
+  },
+  {
+   "name": "Chữ chrome đổi ánh",
+   "group": "Chữ & tiêu đề",
+   "desc": "Tiêu đề lớn mạ chrome bằng gradient cắt theo chữ; rê chuột thì dải sáng trên chữ dịch theo. Trình duyệt không hỗ trợ thì về chữ màu thép đặc.",
+   "fit": "Logo chữ, tiêu đề ra mắt sản phẩm, nhạc, thời trang",
+   "avoid": "Chữ dưới 24px, đoạn văn",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-tx\"><h4 class=\"xm-txh\">CHROME</h4></div>",
+   "css": ".xm-tx{--y:50%;position:absolute;inset:0;display:grid;place-items:center;background:var(--dark)}.xm-txh{margin:0;font:800 clamp(40px,9vw,64px)/1 Archivo,sans-serif;letter-spacing:.02em;color:#c9ccd2}@supports ((-webkit-background-clip:text) or (background-clip:text)){.xm-txh{color:transparent;background:linear-gradient(180deg,#ffffff 0%,#dfe2e6 calc(var(--y) - 22%),#6b7078 calc(var(--y) - 2%),#f2f3f5 var(--y),#9aa0a8 calc(var(--y) + 18%),#4f545b 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}}"
+  },
+  {
+   "name": "Thẻ kim loại phản sáng",
+   "group": "Thẻ, nút & hover",
+   "desc": "Thẻ kim loại có vân xước; điểm sáng phản chiếu dịch theo con trỏ, viền vát sáng mép trên. Chữ khắc chìm màu tối, đọc rõ.",
+   "fit": "Thẻ ngân hàng, gói cao cấp, thẻ VIP, phần cứng",
+   "avoid": "Danh sách thẻ dày đặc",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-cd\"><a href=\"#\" class=\"xm-cdc\"><small>THẺ ĐEN</small><b>4821 •••• 9012</b><span>NGUYEN VAN A · 09/29</span></a></div>",
+   "css": ".xm-cd{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg)}.xm-cdc{--x:30%;--y:20%;width:min(250px,86%);aspect-ratio:1.6;border-radius:14px;padding:16px;display:grid;align-content:space-between;text-decoration:none;color:#25282c;background:radial-gradient(160px circle at var(--x) var(--y),rgba(255,255,255,.7),transparent 60%),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#f4f5f7 0%,#c9ccd2 18%,#7c818a 40%,#e9ebee 52%,#9aa0a8 70%,#5c6169 86%,#d6d9de 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.35),0 14px 28px rgba(0,0,0,.35)}.xm-cdc small{font:800 12px Archivo,sans-serif;letter-spacing:.12em}.xm-cdc b{font:700 18px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(255,255,255,.55)}.xm-cdc span{font:600 11px Archivo,sans-serif;letter-spacing:.06em}.xm-cdc:focus-visible{outline:3px solid var(--paper,#fff);outline-offset:3px}"
+  },
+  {
+   "name": "Công tắc kim loại",
+   "group": "Mobile & cử chỉ",
+   "desc": "Công tắc có rãnh chìm và núm thép; bật thì núm trượt sang, rãnh sáng màu nhấn và chữ đổi Bật/Tắt. Dùng role switch, Space bật tắt.",
+   "fit": "Cài đặt app phần cứng, nhà thông minh, âm thanh",
+   "avoid": "Form dài nhiều lựa chọn (dùng checkbox)",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-ph\"><div class=\"xm-row\"><span id=\"xm-l1\">Chống ồn</span><button class=\"xm-sw\" role=\"switch\" aria-checked=\"true\" aria-labelledby=\"xm-l1\"><i></i></button><em>Bật</em></div><div class=\"xm-row\"><span id=\"xm-l2\">Âm trầm</span><button class=\"xm-sw\" role=\"switch\" aria-checked=\"false\" aria-labelledby=\"xm-l2\"><i></i></button><em>Tắt</em></div></div>",
+   "css": ".xm-ph{position:relative;width:200px;height:240px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#2b2e33,#1b1d20);color:#e9ebee;padding:26px 16px;display:grid;align-content:start;gap:18px;font:600 14px Archivo,sans-serif}.xm-row{display:grid;grid-template-columns:1fr auto 30px;align-items:center;gap:8px}.xm-row em{font-style:normal;font-size:12px;color:#aab0b8}.xm-sw{position:relative;width:56px;height:32px;padding:0;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(180deg,#0f1012,#2a2d31);box-shadow:inset 0 2px 4px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.12);transition:background .2s}.xm-sw[aria-checked=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 70%,#000),var(--ink))}.xm-sw i{position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),radial-gradient(circle at 35% 30%,#fff,#b8bcc3 45%,#6b7078);box-shadow:0 2px 3px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.3);transition:transform .25s cubic-bezier(.3,1.4,.6,1)}.xm-sw[aria-checked=true] i{transform:translateX(24px)}.xm-sw:focus-visible{outline:2px solid #fff;outline-offset:3px}@media (prefers-reduced-motion:reduce){.xm-sw i{transition:none}}"
+  },
+  {
+   "name": "Thanh tiến độ đọc bằng thép",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Một thanh thép mỏng ở đầu khung dài dần theo phần đã cuộn, có số phần trăm. Dùng scroll của chính khung, không đụng tới trang.",
+   "fit": "Bài viết dài, tài liệu kỹ thuật, hướng dẫn",
+   "avoid": "Trang ngắn",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-sc\"><div class=\"xm-scb\" role=\"progressbar\" aria-label=\"Đã đọc\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><i></i><b>0%</b></div><div class=\"xm-scc\"><h4>Bảo dưỡng máy định kỳ</h4><p>Kiểm tra dầu bôi trơn, độ căng dây đai, nhiệt độ ổ trục và ghi lại số giờ chạy. Thay lọc khí sau mỗi 500 giờ hoặc khi áp suất chênh vượt ngưỡng.</p><p>Kiểm tra dầu bôi trơn, độ căng dây đai, nhiệt độ ổ trục và ghi lại số giờ chạy. Thay lọc khí sau mỗi 500 giờ hoặc khi áp suất chênh vượt ngưỡng.</p><p>Kiểm tra dầu bôi trơn, độ căng dây đai, nhiệt độ ổ trục và ghi lại số giờ chạy. Thay lọc khí sau mỗi 500 giờ hoặc khi áp suất chênh vượt ngưỡng.</p><p>Kiểm tra dầu bôi trơn, độ căng dây đai, nhiệt độ ổ trục và ghi lại số giờ chạy. Thay lọc khí sau mỗi 500 giờ hoặc khi áp suất chênh vượt ngưỡng.</p><p>Kiểm tra dầu bôi trơn, độ căng dây đai, nhiệt độ ổ trục và ghi lại số giờ chạy. Thay lọc khí sau mỗi 500 giờ hoặc khi áp suất chênh vượt ngưỡng.</p></div></div>",
+   "css": ".xm-sc{position:absolute;inset:0;background:var(--paper,#fff);color:#1a1210}.xm-scb{position:absolute;top:0;left:0;right:0;z-index:2;height:28px;background:#25282c;display:flex;align-items:center}.xm-scb i{position:absolute;left:0;top:0;bottom:0;width:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#f4f5f7 0%,#c9ccd2 18%,#7c818a 40%,#e9ebee 52%,#9aa0a8 70%,#5c6169 86%,#d6d9de 100%)}.xm-scb b{position:relative;margin-left:auto;padding:0 10px;font:700 12px Archivo,sans-serif;color:#fff;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px #000}.xm-scc{position:absolute;inset:28px 0 0;overflow-y:auto;padding:14px 16px;touch-action:pan-y}.xm-scc h4{margin:0 0 8px;font:800 18px Archivo,sans-serif}.xm-scc p{margin:0 0 10px;font-size:14px;line-height:1.55}"
+  },
+  {
+   "name": "Vòng chrome xoay",
+   "group": "Loading",
+   "desc": "Vòng tải bằng chrome có dải sáng chạy quanh; giảm chuyển động thì vòng đứng yên và chỉ nhấp nháy dịu. Có nhãn Đang tải.",
+   "fit": "Chờ ngắn trong app phần cứng, âm thanh, ô tô",
+   "avoid": "Tải lâu cần tiến độ cụ thể",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-ld\"><i role=\"status\" aria-label=\"Đang tải\"></i></div>",
+   "css": ".xm-ld{position:absolute;inset:0;display:grid;place-items:center;background:var(--dark)}.xm-ld i{width:64px;height:64px;border-radius:50%;background:conic-gradient(from 0deg,#5c6169,#f4f5f7 12%,#7c818a 25%,#e9ebee 40%,#4f545b 55%,#d6d9de 70%,#6b7078 85%,#5c6169);-webkit-mask:radial-gradient(circle,transparent 21px,#000 22px);mask:radial-gradient(circle,transparent 21px,#000 22px);animation:xml 1.1s linear infinite;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}@keyframes xml{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){.xm-ld i{animation:xmlr 1.6s ease-in-out infinite}@keyframes xmlr{50%{opacity:.55}}}"
+  },
+  {
+   "name": "Gạt để xác nhận",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Kéo núm thép hết rãnh để xác nhận thao tác quan trọng; thả giữa chừng thì núm trôi về. Có nút thay thế bấm được và phím Enter cho người không kéo được.",
+   "fit": "Mở khoá thiết bị, xác nhận lệnh chạy máy, thanh toán tại quầy",
+   "avoid": "Thao tác thường ngày (thêm một bước thừa)",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-fb\"><div class=\"xm-fbt\"><span>Gạt để chạy máy</span><button class=\"xm-fbk\" aria-label=\"Gạt để chạy máy, hoặc nhấn Enter\">›</button></div><p class=\"xm-fbs\" role=\"status\" aria-live=\"polite\"></p></div>",
+   "css": ".xm-fb{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:var(--bg)}.xm-fbt{position:relative;width:min(260px,86%);height:56px;border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#3a3e44,#1c1e21);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.25);display:grid;place-items:center;touch-action:none}.xm-fbt span{font:700 14px Archivo,sans-serif;color:#c9ccd2;padding-left:40px}.xm-fbk{position:absolute;left:4px;top:4px;width:48px;height:48px;border:0;border-radius:50%;cursor:grab;font:800 24px Archivo,sans-serif;color:#25282c;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),radial-gradient(circle at 35% 30%,#fff,#c3c7cd 45%,#6b7078);box-shadow:0 3px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.3)}.xm-fbk:focus-visible{outline:3px solid #fff;outline-offset:2px}.xm-fbs{margin:0;min-height:1.4em;font:700 14px Archivo,sans-serif;color:var(--paper,#fff)}"
+  },
+  {
+   "name": "Cửa chớp kim loại",
+   "group": "Chuyển trang",
+   "desc": "Các lá thép đóng xuống che trang cũ, nội dung đổi rồi lá thép kéo lên lần lượt. Giảm chuyển động thì đổi mờ nhanh.",
+   "fit": "Chuyển màn trong app công nghiệp, game, trang ra mắt",
+   "avoid": "Chuyển trang thường xuyên trong app làm việc",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "page-trans"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-tr\"><div class=\"xm-trp\"><b>Dây chuyền A</b><p>OEE 86%</p></div><div class=\"xm-trs\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i></div><button class=\"xm-trb\">Sang dây chuyền B</button></div>",
+   "css": ".xm-tr{position:absolute;inset:0;overflow:hidden;background:var(--paper,#fff);color:#1a1210}.xm-trp{padding:22px}.xm-trp b{font:800 24px Archivo,sans-serif}.xm-trp p{margin:6px 0 0;font-size:15px}.xm-trs{position:absolute;inset:0;display:grid;grid-template-rows:repeat(6,1fr);pointer-events:none}.xm-trs i{background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#f4f5f7 0%,#c9ccd2 18%,#7c818a 40%,#e9ebee 52%,#9aa0a8 70%,#5c6169 86%,#d6d9de 100%);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35);transform:scaleY(0);transform-origin:top}.xm-trb{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#25282c;color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Ảnh mạ chrome",
+   "group": "Ảnh & gallery",
+   "desc": "Phủ lên ảnh một lớp chrome theo độ sáng (đen thành thép tối, sáng thành bạc), kéo thanh trượt để chỉnh độ mạ. Ảnh minh hoạ bằng gradient.",
+   "fit": "Poster nhạc, thời trang, ra mắt sản phẩm công nghệ",
+   "avoid": "Ảnh người cần màu da tự nhiên",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-im\"><div class=\"xm-ima\" role=\"img\" aria-label=\"Ảnh minh hoạ mạ chrome\"><i></i><u></u></div><label>Độ mạ<input type=\"range\" min=\"0\" max=\"100\" value=\"80\"></label></div>",
+   "css": ".xm-im{--m:.8;position:absolute;inset:0;display:grid;grid-template-rows:1fr auto;background:var(--dark)}.xm-ima{position:relative;overflow:hidden;background:linear-gradient(var(--acc),var(--ink) 55%,var(--bg))}.xm-ima i{position:absolute;width:38%;aspect-ratio:1;border-radius:50%;left:31%;top:16%;background:radial-gradient(circle at 35% 30%,#fff,var(--bg) 70%)}.xm-ima u{position:absolute;inset:auto -5% 0;height:40%;background:var(--dark);clip-path:polygon(0 50%,20% 15%,45% 55%,70% 5%,100% 40%,100% 100%,0 100%)}.xm-ima::after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,#f4f5f7 0%,#c9ccd2 18%,#7c818a 40%,#e9ebee 52%,#9aa0a8 70%,#5c6169 86%,#d6d9de 100%);mix-blend-mode:color;opacity:var(--m)}.xm-ima::before{content:\"\";position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px);opacity:calc(var(--m)*.8)}.xm-im label{display:flex;align-items:center;gap:10px;padding:0 14px;font:600 12px Archivo,sans-serif;color:#e9ebee}.xm-im input{flex:1;height:44px;accent-color:#c9ccd2}"
+  },
+  {
+   "name": "Đồng hồ đo vành thép",
+   "group": "Dữ liệu & interface",
+   "desc": "Đồng hồ đo có vành thép và kim; đổi giá trị thì kim xoay tới theo spring rồi dừng. Số hiện bên dưới, có role meter.",
+   "fit": "Áp suất, nhiệt độ, tốc độ, OEE trong dashboard sản xuất",
+   "avoid": "So sánh nhiều chỉ số cạnh nhau (dùng cột)",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-dt\"><div class=\"xm-g\" role=\"meter\" aria-label=\"Áp suất\" aria-valuemin=\"0\" aria-valuemax=\"10\" aria-valuenow=\"6.2\"><svg viewBox=\"0 0 120 120\" aria-hidden=\"true\"><circle cx=\"60\" cy=\"60\" r=\"46\" fill=\"none\" stroke=\"#2b2e33\" stroke-width=\"8\" stroke-dasharray=\"216.8 72.3\" transform=\"rotate(135 60 60)\"/><circle class=\"xm-ga\" cx=\"60\" cy=\"60\" r=\"46\" fill=\"none\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-dasharray=\"0 289\" transform=\"rotate(135 60 60)\"/><line class=\"xm-gn\" x1=\"60\" y1=\"60\" x2=\"60\" y2=\"22\" stroke=\"#e9ebee\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"60\" cy=\"60\" r=\"7\" fill=\"#c9ccd2\"/></svg><b>6,2 bar</b></div><button class=\"xm-dtb\">Đổi số đo</button></div>",
+   "css": ".xm-dt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;background:var(--bg)}.xm-g{position:relative;width:150px;height:150px;border-radius:50%;padding:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#f4f5f7 0%,#c9ccd2 18%,#7c818a 40%,#e9ebee 52%,#9aa0a8 70%,#5c6169 86%,#d6d9de 100%);box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 1px 0 #fff}.xm-g svg{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#2b2e33,#121315);box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}.xm-ga{stroke:var(--ink)}.xm-g b{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:700 13px Archivo,sans-serif;color:#e9ebee;font-variant-numeric:tabular-nums}.xm-dtb{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--dark);color:#fff;font:600 13px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Đồng xu lật",
+   "group": "3D & xúc giác",
+   "desc": "Đồng xu kim loại có mép dày; bấm hoặc Enter để lật, mặt sau hiện kết quả. Có chữ trên nút cho biết mặt đang hiện.",
+   "fit": "Mini game, phần thưởng, bốc thăm, tung đồng xu chọn",
+   "avoid": "Quyết định nghiêm túc cần minh bạch",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-3\"><button class=\"xm-co\" aria-label=\"Lật đồng xu. Đang hiện mặt Sấp\"><span class=\"f\">S</span><span class=\"b\">N</span></button><p aria-hidden=\"true\">Sấp</p></div>",
+   "css": ".xm-3{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:var(--bg);perspective:600px}.xm-3 p{margin:0;font:800 16px Archivo,sans-serif;color:var(--paper,#fff)}.xm-co{position:relative;width:110px;height:110px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;transform-style:preserve-3d}.xm-co span{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;font:800 40px Archivo,sans-serif;color:#3a3e44;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--ink) 18%,#c9ccd2) 45%,#6b7078);box-shadow:inset 0 0 0 6px rgba(255,255,255,.35),inset 0 0 0 8px rgba(0,0,0,.25);text-shadow:0 1px 0 #fff,0 -1px 0 rgba(0,0,0,.4);backface-visibility:hidden}.xm-co .b{transform:rotateY(180deg)}.xm-co::before{content:\"\";position:absolute;inset:0;border-radius:50%;background:#5c6169;transform:translateZ(-4px)}.xm-co:focus-visible{outline:3px solid var(--paper,#fff);outline-offset:6px}"
+  },
+  {
+   "name": "Điểm sáng phản chiếu trên thép",
+   "group": "Con trỏ (desktop)",
+   "desc": "Bề mặt thép xước; chuột tới đâu thì một điểm sáng phản chiếu tròn kéo dài theo vân xước tới đó. Chỉ trên máy có chuột.",
+   "fit": "Hero sản phẩm cao cấp, trang giới thiệu phần cứng",
+   "avoid": "Form, nội dung cần đọc",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chuột (desktop)",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "không (cần chuột)",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xm-cu\"><b>Rê chuột trên mặt thép</b></div>",
+   "css": ".xm-cu{--x:-200px;--y:-200px;position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(90px 26px at var(--x) var(--y),rgba(255,255,255,.85),transparent),radial-gradient(220px 60px at var(--x) var(--y),rgba(255,255,255,.3),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#8d929a,color-mix(in srgb,var(--ink) 18%,#c9ccd2) 50%,#6f747c)}.xm-cu b{font:800 18px Archivo,sans-serif;color:#2a2d31;text-shadow:0 1px 0 rgba(255,255,255,.6)}"
+  },
+  {
+   "name": "Giấy in riso hai mực",
+   "group": "Nền & hero",
+   "desc": "Hai lớp mực (hồng và xanh pha từ bảng màu) in chồng lên giấy có hạt; chỗ chồng nhau ra màu thứ ba, khuôn in lệch nhẹ và trôi rất chậm.",
+   "fit": "Poster sự kiện, quán cà phê, sách, thương hiệu thủ công",
+   "avoid": "Giao diện ngân hàng, y tế trang trọng",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-bg\"><i></i><i></i><b>In riso</b></div>",
+   "css": ".xr-bg{position:absolute;inset:0;overflow:hidden;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");display:grid;place-items:center}.xr-bg i{position:absolute;mix-blend-mode:multiply;opacity:.9}.xr-bg i:nth-child(1){width:58%;aspect-ratio:1;border-radius:50%;left:6%;top:-14%;background:color-mix(in srgb,var(--bg) 85%,#ff4a6e);animation:xrb 18s ease-in-out infinite alternate}.xr-bg i:nth-child(2){width:62%;height:56%;right:-6%;bottom:-8%;background:color-mix(in srgb,var(--ink) 70%,#2f6fd6);clip-path:polygon(10% 0,100% 18%,88% 100%,0 80%);animation:xrb 23s ease-in-out infinite alternate-reverse}@keyframes xrb{to{transform:translate(3%,2%) rotate(3deg)}}.xr-bg b{position:relative;font:800 34px Archivo,sans-serif;color:#1d1a2a;mix-blend-mode:multiply}.xr-bg::after{content:\"\";position:absolute;inset:0;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");opacity:.5;pointer-events:none}@media (prefers-reduced-motion:reduce){.xr-bg i{animation:none}}"
+  },
+  {
+   "name": "Chữ in lệch khuôn",
+   "group": "Chữ & tiêu đề",
+   "desc": "Tiêu đề in bằng hai mực lệch khuôn vài pixel; rê chuột hoặc Tab tới thì hai lớp khớp lại thành chữ sắc nét. Chữ thật chỉ có một bản, lớp lệch là trang trí.",
+   "fit": "Tiêu đề poster, menu quán, bìa zine, thương hiệu trẻ",
+   "avoid": "Chữ nhỏ, nội dung cần đọc nhanh",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-tx\"><a href=\"#\" class=\"xr-txa\" data-t=\"Chợ phiên\">Chợ phiên</a></div>",
+   "css": ".xr-tx{position:absolute;inset:0;display:grid;place-items:center;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\")}.xr-txa{position:relative;font:800 52px/1 Archivo,sans-serif;text-decoration:none;color:color-mix(in srgb,var(--ink) 70%,#2f6fd6);mix-blend-mode:multiply;border-radius:6px;padding:2px 6px}.xr-txa::before{content:attr(data-t);position:absolute;left:6px;top:2px;color:color-mix(in srgb,var(--bg) 85%,#ff4a6e);mix-blend-mode:multiply;transform:translate(4px,3px);transition:transform .45s cubic-bezier(.2,0,0,1);pointer-events:none}.xr-txa:hover::before,.xr-txa:focus-visible::before{transform:none}.xr-txa:focus-visible{outline:3px dashed #1d1a2a;outline-offset:4px}@media (prefers-reduced-motion:reduce){.xr-txa::before{transition:none}}"
+  },
+  {
+   "name": "Thẻ giấy dán băng keo",
+   "group": "Thẻ, nút & hover",
+   "desc": "Thẻ giấy hơi nghiêng, dán hai mẩu băng keo ở góc; rê chuột hoặc Tab tới thì thẻ thẳng lại và nhấc lên một chút.",
+   "fit": "Lời chứng thực, ghi chú, bảng tin cộng đồng, portfolio",
+   "avoid": "Danh sách sản phẩm cần thẳng hàng",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-cd\"><a href=\"#\" class=\"xr-cdc\"><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><p>“Bánh mì ở đây giòn nhất phố, sáng nào cũng phải ghé.”</p><small>Chị Lan · khách quen</small></a></div>",
+   "css": ".xr-cd{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 25%,#e9dcc8);background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\")}.xr-cdc{position:relative;display:grid;gap:8px;width:min(230px,82%);padding:22px 18px 16px;text-decoration:none;color:#1d1a2a;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 18px rgba(0,0,0,.14);transform:rotate(-3deg);transition:transform .3s cubic-bezier(.3,1.3,.6,1),box-shadow .3s}.xr-cdc:hover,.xr-cdc:focus-visible{transform:rotate(0) translateY(-4px);box-shadow:0 2px 0 rgba(0,0,0,.08),0 18px 26px rgba(0,0,0,.18)}.xr-cdc:focus-visible{outline:3px dashed #1d1a2a;outline-offset:4px}.xr-cdc i{position:absolute;top:-10px;width:64px;height:22px;background:color-mix(in srgb,var(--acc) 60%,rgba(255,255,255,.4));opacity:.85;clip-path:polygon(3% 0,97% 6%,100% 94%,0 100%)}.xr-cdc i:first-child{left:-14px;transform:rotate(-28deg)}.xr-cdc i:nth-child(2){right:-14px;transform:rotate(24deg)}.xr-cdc p{margin:0;font:600 15px/1.45 Georgia,serif}.xr-cdc small{font:700 12px Archivo,sans-serif}@media (prefers-reduced-motion:reduce){.xr-cdc{transition:none}}"
+  },
+  {
+   "name": "Sổ tay lật trang",
+   "group": "Mobile & cử chỉ",
+   "desc": "Vuốt ngang để lật trang sổ giấy; trang cũ cong và lật qua. Có nút Trước, Sau và phím mũi tên; số trang ghi bằng chữ.",
+   "fit": "Công thức nấu ăn, nhật ký, hướng dẫn từng bước, menu",
+   "avoid": "Nội dung cần tìm kiếm, lọc",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-ph\"><div class=\"xr-pg\" tabindex=\"0\" aria-roledescription=\"sổ tay\" aria-label=\"Trang 1 trên 3\"><b>Trang 1</b><p>Ngâm đậu xanh 2 tiếng, vo sạch.</p></div><div class=\"xr-nv\"><button aria-label=\"Trang trước\">‹</button><span>1/3</span><button aria-label=\"Trang sau\">›</button></div></div>",
+   "css": ".xr-ph{position:relative;width:200px;height:240px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#d9ccb6;perspective:700px;color:#1d1a2a}.xr-pg{position:absolute;inset:14px 14px 60px;padding:16px;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");box-shadow:2px 2px 0 rgba(0,0,0,.08),4px 4px 10px rgba(0,0,0,.15);transform-origin:left center;touch-action:pan-y;outline:none;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\"),repeating-linear-gradient(transparent 0 23px,color-mix(in srgb,color-mix(in srgb,var(--ink) 70%,#2f6fd6) 35%,transparent) 23px 24px)}.xr-pg:focus-visible{box-shadow:0 0 0 3px var(--dark)}.xr-pg b{font:800 18px Archivo,sans-serif}.xr-pg p{margin:8px 0 0;font:500 14px/24px Georgia,serif}.xr-nv{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;align-items:center;gap:12px;font:700 13px Archivo,sans-serif}.xr-nv button{width:44px;height:44px;border:0;border-radius:50%;background:#f3ecdf;color:#1d1a2a;font:800 20px Archivo,sans-serif;cursor:pointer}.xr-nv button:focus-visible{outline:2px solid #1d1a2a}"
+  },
+  {
+   "name": "Sticker dán khi cuộn tới",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Cuộn trong khung, mỗi sticker giấy rơi xuống và dán vào chỗ với góc nghiêng riêng, như được tay dán. Giảm chuyển động thì sticker nằm sẵn.",
+   "fit": "Trang cộng đồng, sự kiện, giới thiệu đội ngũ, zine",
+   "avoid": "Trang thông tin nghiêm túc",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story",
+     "number"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-sc\"><p>Cuộn xuống để dán sticker</p><div class=\"xr-st\" style=\"--r:-8deg;--c:var(--bg)\">Mới!</div><div class=\"xr-st\" style=\"--r:6deg;--c:var(--ink)\">Tự làm</div><div class=\"xr-st\" style=\"--r:-4deg;--c:var(--bg)\">Giao 2h</div><div class=\"xr-st\" style=\"--r:9deg;--c:var(--ink)\">Ngon</div><div class=\"xr-st\" style=\"--r:-6deg;--c:var(--bg)\">Có chay</div></div>",
+   "css": ".xr-sc{position:absolute;inset:0;overflow-y:auto;padding:16px 20px 40px;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");touch-action:pan-y;color:#1d1a2a}.xr-sc p{margin:0 0 80px;font:700 14px Archivo,sans-serif}.xr-st{width:max-content;margin:0 0 28px;padding:10px 18px;font:800 20px Archivo,sans-serif;background:color-mix(in srgb,var(--c) 55%,#fff);border:3px solid #fff;border-radius:12px;box-shadow:0 3px 6px rgba(0,0,0,.2);transform:rotate(var(--r));opacity:0}.xr-st:nth-child(even){margin-left:auto}.xr-st.in{opacity:1;animation:xrs .42s cubic-bezier(.3,1.4,.6,1)}@keyframes xrs{from{opacity:0;transform:translateY(-30px) rotate(calc(var(--r)*-2)) scale(1.3)}to{opacity:1;transform:rotate(var(--r))}}@media (prefers-reduced-motion:reduce){.xr-st{opacity:1}.xr-st.in{animation:none}}"
+  },
+  {
+   "name": "Mực loang trên giấy",
+   "group": "Loading",
+   "desc": "Một giọt mực thấm loang trên giấy có hạt rồi nhạt dần, lặp lại. Giảm chuyển động thì giọt mực đứng yên và nhấp nháy dịu.",
+   "fit": "Chờ ngắn trong app viết, đọc sách, thư pháp, thủ công",
+   "avoid": "Tải cần tiến độ cụ thể",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-ld\" role=\"status\" aria-label=\"Đang tải\"><i></i><i></i></div>",
+   "css": ".xr-ld{position:absolute;inset:0;display:grid;place-items:center;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\")}.xr-ld i{grid-area:1/1;width:70px;height:70px;border-radius:46% 54% 50% 50%/52% 48% 52% 48%;background:color-mix(in srgb,var(--ink) 70%,#2f6fd6);mix-blend-mode:multiply;filter:blur(1px);animation:xrl 2.2s ease-out infinite}.xr-ld i:nth-child(2){background:color-mix(in srgb,var(--bg) 85%,#ff4a6e);animation-delay:1.1s}@keyframes xrl{0%{transform:scale(.1);opacity:.95}70%{opacity:.6}to{transform:scale(1);opacity:0}}@media (prefers-reduced-motion:reduce){.xr-ld i{animation:xrlr 1.8s ease-in-out infinite;transform:scale(.6)}@keyframes xrlr{50%{opacity:.4}}}"
+  },
+  {
+   "name": "Tem mực đóng dấu",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Bấm Duyệt: con dấu mực đập xuống giấy, rung nhẹ, để lại vết mực hơi loang chữ ĐÃ DUYỆT. Trạng thái báo cho trình đọc màn hình.",
+   "fit": "Duyệt đơn, xác nhận phiếu, hoàn thành nhiệm vụ trong app có chất thủ công",
+   "avoid": "Xác nhận cần trang trọng tối giản",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-fb\"><div class=\"xr-doc\"><b>Phiếu nhập kho #0912</b><i style=\"--w:80%\"></i><i style=\"--w:60%\"></i><span class=\"xr-sp\" aria-hidden=\"true\">ĐÃ DUYỆT</span></div><button class=\"xr-fbb\">Duyệt phiếu</button><p class=\"xr-sr\" role=\"status\" aria-live=\"polite\"></p></div>",
+   "css": ".xr-fb{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:12px;background:#d9ccb6;color:#1d1a2a}.xr-doc{position:relative;width:min(230px,80%);padding:16px;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");box-shadow:0 6px 14px rgba(0,0,0,.15);display:grid;gap:8px}.xr-doc b{font:800 14px Archivo,sans-serif}.xr-doc i{height:9px;width:var(--w);background:#d8cdb9}.xr-sp{position:absolute;right:10px;bottom:8px;padding:4px 10px;border:3px solid color-mix(in srgb,var(--bg) 85%,#ff4a6e);border-radius:6px;color:color-mix(in srgb,var(--bg) 85%,#ff4a6e);font:800 16px Archivo,sans-serif;letter-spacing:.06em;mix-blend-mode:multiply;transform:rotate(-12deg) scale(2);opacity:0}.xr-fb.on .xr-sp{animation:xrf .35s cubic-bezier(.5,0,.7,1) forwards}@keyframes xrf{70%{opacity:.9;transform:rotate(-12deg) scale(.92)}to{opacity:.9;transform:rotate(-12deg) scale(1)}}.xr-fb.on .xr-doc{animation:xrsh .25s .25s}@keyframes xrsh{30%{transform:translateY(2px)}60%{transform:translateY(-1px)}}.xr-fbb{min-height:44px;padding:0 18px;border:2px solid #1d1a2a;border-radius:10px;background:#f3ecdf;color:#1d1a2a;font:700 14px Archivo,sans-serif;cursor:pointer}.xr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}@media (prefers-reduced-motion:reduce){.xr-fb.on .xr-sp{animation:none;opacity:.9;transform:rotate(-12deg)}.xr-fb.on .xr-doc{animation:none}}"
+  },
+  {
+   "name": "Xé giấy sang trang",
+   "group": "Chuyển trang",
+   "desc": "Trang giấy cũ bị xé theo một đường răng cưa ngẫu nhiên và trôi đi, để lộ trang mới bên dưới. Giảm chuyển động thì đổi mờ nhanh.",
+   "fit": "Chuyển chương trong truyện, zine, lịch, kỷ niệm",
+   "avoid": "Chuyển trang trong công cụ làm việc",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "page-trans"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-tr\"><div class=\"xr-trn\"><b>Tháng 2</b><p>Tết · gói bánh chưng</p></div><div class=\"xr-tro\"><b>Tháng 1</b><p>Dọn nhà · sắm đồ</p></div><button class=\"xr-trb\">Lật sang tháng sau</button></div>",
+   "css": ".xr-tr{position:absolute;inset:0;overflow:hidden;background:#d9ccb6;color:#1d1a2a}.xr-trn,.xr-tro{position:absolute;inset:14px 14px 66px;padding:18px;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");box-shadow:0 4px 10px rgba(0,0,0,.12)}.xr-trn b,.xr-tro b{font:800 26px Archivo,sans-serif}.xr-trn p,.xr-tro p{margin:6px 0 0;font:500 15px Georgia,serif}.xr-tro{background-color:color-mix(in srgb,var(--acc) 35%,#f3ecdf)}.xr-tro i{position:absolute;inset:0}.xr-trb{position:absolute;left:14px;bottom:12px;min-height:44px;padding:0 16px;border:2px solid #1d1a2a;border-radius:10px;background:#f3ecdf;color:#1d1a2a;font:700 14px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Ảnh in riso hai mực",
+   "group": "Ảnh & gallery",
+   "desc": "Biến ảnh thành bản in riso hai mực: vùng tối in mực xanh, vùng trung in mực hồng, có hạt giấy và lệch khuôn. Vẽ một lần bằng canvas, không chạy liên tục.",
+   "fit": "Ảnh bìa bài viết, poster sự kiện, ảnh đội ngũ phong cách zine",
+   "avoid": "Ảnh sản phẩm cần màu thật",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "canvas",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"xr-im\"><canvas role=\"img\" aria-label=\"Ảnh minh hoạ in riso hai mực\"></canvas><button class=\"xr-imb\">Đổi độ lệch khuôn</button></div>",
+   "css": ".xr-im{position:absolute;inset:0;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\")}.xr-im canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.xr-imb{position:absolute;left:12px;bottom:10px;min-height:44px;padding:0 14px;border:2px solid #1d1a2a;border-radius:10px;background:#f3ecdf;color:#1d1a2a;font:700 13px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Biểu đồ vẽ tay trên giấy",
+   "group": "Dữ liệu & interface",
+   "desc": "Biểu đồ cột vẽ bằng nét bút hơi run, tô gạch chéo như vẽ tay trên giấy kẻ; số liệu ghi thẳng trên cột, có bảng ẩn cho trình đọc màn hình.",
+   "fit": "Báo cáo cộng đồng, infographic thân thiện, bài blog",
+   "avoid": "Dashboard cần đọc số chính xác thường xuyên",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-dt\"><svg viewBox=\"0 0 240 150\" aria-hidden=\"true\"></svg><table class=\"xr-sr\"><caption>Số cốc bán theo ngày</caption><tr><th>T2</th><td>32</td></tr><tr><th>T3</th><td>45</td></tr><tr><th>T4</th><td>28</td></tr><tr><th>T5</th><td>60</td></tr><tr><th>T6</th><td>52</td></tr></table></div>",
+   "css": ".xr-dt{position:absolute;inset:0;display:grid;place-items:center;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\"),repeating-linear-gradient(transparent 0 19px,color-mix(in srgb,color-mix(in srgb,var(--ink) 70%,#2f6fd6) 25%,transparent) 19px 20px)}.xr-dt svg{width:min(300px,92%);height:auto;overflow:visible}.xr-dt path{fill:none;stroke:#1d1a2a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.xr-dt .h{stroke:color-mix(in srgb,var(--bg) 85%,#ff4a6e);stroke-width:1.2}.xr-dt text{font:700 11px Archivo,sans-serif;fill:#1d1a2a;text-anchor:middle}.xr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+  },
+  {
+   "name": "Thiệp giấy gấp đôi",
+   "group": "3D & xúc giác",
+   "desc": "Thiệp giấy gấp đôi; bấm hoặc Enter để mở, nửa trên lật lên quanh nếp gấp và đổ bóng lên nửa dưới. Nội dung bên trong là chữ thật.",
+   "fit": "Thiệp mời, lời cảm ơn, ưu đãi bất ngờ, mở quà",
+   "avoid": "Nội dung chính phải thấy ngay",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xr-3\"><button class=\"xr-cdf\" aria-expanded=\"false\"><span class=\"in\"><b>Mời bạn</b><small>Tiệc tân gia · 19h thứ Bảy</small></span><span class=\"top\" aria-hidden=\"true\">Mở thiệp</span></button></div>",
+   "css": ".xr-3{position:absolute;inset:0;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 30%,#d9ccb6);perspective:700px}.xr-cdf{position:relative;width:200px;height:150px;padding:0;border:0;background:transparent;cursor:pointer;transform-style:preserve-3d;color:#1d1a2a}.xr-cdf .in{position:absolute;inset:0;display:grid;place-content:center;gap:6px;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");box-shadow:0 8px 16px rgba(0,0,0,.18)}.xr-cdf .in b{font:800 22px Archivo,sans-serif}.xr-cdf .in small{font:600 12px Archivo,sans-serif}.xr-cdf .top{position:absolute;inset:0;display:grid;place-items:center;font:800 16px Archivo,sans-serif;background-color:color-mix(in srgb,var(--ink) 40%,#f3ecdf);background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");transform-origin:top;backface-visibility:hidden;transition:transform .6s cubic-bezier(.3,0,.2,1);box-shadow:0 6px 12px rgba(0,0,0,.18)}.xr-cdf[aria-expanded=true] .top{transform:rotateX(-178deg)}.xr-cdf:focus-visible{outline:3px dashed #1d1a2a;outline-offset:6px}@media (prefers-reduced-motion:reduce){.xr-cdf .top{transition:opacity .2s}.xr-cdf[aria-expanded=true] .top{transform:none;opacity:0}}"
+  },
+  {
+   "name": "Vệt bút chì theo chuột",
+   "group": "Con trỏ (desktop)",
+   "desc": "Rê chuột trên giấy để lại nét chì xám có hạt, mờ dần sau vài giây. Chỉ trên máy có chuột; có nút xoá.",
+   "fit": "Trang portfolio vẽ tay, trang giới thiệu studio, trò chơi nhỏ",
+   "avoid": "Form, trang thao tác",
+   "factory": "dom",
+   "style": "grain",
+   "meta": {
+    "engine": "canvas",
+    "cost": "vừa",
+    "input": "chuột (desktop)",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "không (cần chuột)",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"xr-cu\"><canvas aria-hidden=\"true\"></canvas><p>Rê chuột để vẽ chì</p><button class=\"xr-cub\">Xoá</button></div>",
+   "css": ".xr-cu{position:absolute;inset:0;background-color:#f3ecdf;background-image:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E\");cursor:crosshair}.xr-cu canvas{position:absolute;inset:0;width:100%;height:100%}.xr-cu p{position:absolute;left:14px;top:10px;margin:0;font:700 13px Archivo,sans-serif;color:#1d1a2a;pointer-events:none}.xr-cub{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border:2px solid #1d1a2a;border-radius:10px;background:#f3ecdf;color:#1d1a2a;font:700 13px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Ống neon uốn",
+   "group": "Nền & hero",
+   "desc": "Hai ống neon uốn cong trên tường tối, sáng thở chậm; ánh sáng hắt xuống nền như phản chiếu trên tường. Giảm chuyển động thì sáng đều.",
+   "fit": "Hero quán bar, sự kiện đêm, game, âm nhạc",
+   "avoid": "Trang ban ngày, nội dung nhiều chữ",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-bg\"><svg viewBox=\"0 0 300 200\" preserveAspectRatio=\"xMidYMid slice\" aria-hidden=\"true\"><path class=\"a\" d=\"M20 150 C80 40 140 180 200 70 S270 40 290 120\"/><path class=\"b\" d=\"M10 60 C70 120 120 20 170 110 S250 170 295 50\"/></svg><b>Mở cửa tới 2h</b></div>",
+   "css": ".xn-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%);display:grid;place-items:center;overflow:hidden}.xn-bg svg{position:absolute;inset:0;width:100%;height:100%}.xn-bg path{fill:none;stroke-width:3;stroke-linecap:round}.xn-bg .a{stroke:#ffe6fb;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ink) 60%,#ff3df0)) drop-shadow(0 0 10px color-mix(in srgb,var(--ink) 60%,#ff3df0));animation:xnp 4s ease-in-out infinite}.xn-bg .b{stroke:#e6fdff;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 40%,#30e6ff)) drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 40%,#30e6ff));animation:xnp 5s ease-in-out infinite reverse}@keyframes xnp{50%{opacity:.75}}.xn-bg b{position:relative;font:800 26px Archivo,sans-serif;color:#fff;text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 14px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 28px color-mix(in srgb,var(--acc) 40%,#30e6ff)}@media (prefers-reduced-motion:reduce){.xn-bg path{animation:none}}"
+  },
+  {
+   "name": "Biển chữ neon bật tắt",
+   "group": "Chữ & tiêu đề",
+   "desc": "Biển chữ neon có công tắc; bật thì chữ chập chờn vài lần rồi sáng hẳn, tắt thì chỉ còn ống thuỷ tinh mờ. Công tắc dùng role switch.",
+   "fit": "Biển hiệu quán, tiêu đề sự kiện, màn hình game",
+   "avoid": "Chữ nội dung, giao diện ban ngày",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-tx on\"><h4>Phở đêm</h4><button class=\"xn-sw\" role=\"switch\" aria-checked=\"true\">Đèn: bật</button></div>",
+   "css": ".xn-tx{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-tx h4{margin:0;font:800 52px/1 Archivo,sans-serif;color:rgba(255,255,255,.18);-webkit-text-stroke:1px rgba(255,255,255,.25)}.xn-tx.on h4{color:#fff;-webkit-text-stroke:0;text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 14px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 28px color-mix(in srgb,var(--ink) 60%,#ff3df0);animation:xnf 1.1s steps(1) both}@keyframes xnf{0%{opacity:.2}12%{opacity:1}18%{opacity:.3}26%{opacity:1}40%{opacity:.5}46%,100%{opacity:1}}.xn-sw{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.35);border-radius:99px;background:transparent;color:#fff;font:600 13px Archivo,sans-serif;cursor:pointer}.xn-sw[aria-checked=true]{box-shadow:0 0 0 1px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 8px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 22px color-mix(in srgb,color-mix(in srgb,var(--acc) 40%,#30e6ff) 60%,transparent),inset 0 0 10px color-mix(in srgb,color-mix(in srgb,var(--acc) 40%,#30e6ff) 50%,transparent)}.xn-sw:focus-visible{outline:2px solid #fff;outline-offset:3px}@media (prefers-reduced-motion:reduce){.xn-tx.on h4{animation:none}}"
+  },
+  {
+   "name": "Thẻ viền neon bật sáng",
+   "group": "Thẻ, nút & hover",
+   "desc": "Thẻ tối có viền ống neon tắt; rê chuột hoặc Tab tới thì ống bật sáng từ góc chạy quanh viền rồi sáng đều.",
+   "fit": "Thẻ sự kiện, vé, gói game, thẻ sản phẩm công nghệ",
+   "avoid": "Giao diện sáng, danh sách dày",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-cd\"><a href=\"#\" class=\"xn-cdc\"><small>Thứ Bảy · 21:00</small><b>Đêm nhạc điện tử</b><span>Còn 42 vé</span></a></div>",
+   "css": ".xn-cd{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-cdc{position:relative;display:grid;gap:6px;width:min(240px,84%);padding:18px;border-radius:14px;background:#0f0b16;color:#fff;text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.15);transition:box-shadow .35s}.xn-cdc::before{content:\"\";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from 200deg,color-mix(in srgb,var(--ink) 60%,#ff3df0),color-mix(in srgb,var(--acc) 40%,#30e6ff),color-mix(in srgb,var(--ink) 60%,#ff3df0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .25s}.xn-cdc:hover,.xn-cdc:focus-visible{box-shadow:0 0 18px color-mix(in srgb,color-mix(in srgb,var(--ink) 60%,#ff3df0) 50%,transparent),0 0 40px color-mix(in srgb,color-mix(in srgb,var(--acc) 40%,#30e6ff) 30%,transparent)}.xn-cdc:hover::before,.xn-cdc:focus-visible::before{opacity:1;animation:xnc .5s steps(1)}@keyframes xnc{0%{opacity:.4}30%{opacity:1}45%{opacity:.5}60%,100%{opacity:1}}.xn-cdc:focus-visible{outline:2px solid #fff;outline-offset:4px}.xn-cdc small{font:600 12px Archivo,sans-serif;color:#d9d3e6}.xn-cdc b{font:800 20px Archivo,sans-serif}.xn-cdc span{font:700 13px Archivo,sans-serif;color:#fff}@media (prefers-reduced-motion:reduce){.xn-cdc:hover::before,.xn-cdc:focus-visible::before{animation:none}.xn-cdc,.xn-cdc::before{transition:none}}"
+  },
+  {
+   "name": "Tab bar đèn neon",
+   "group": "Mobile & cử chỉ",
+   "desc": "Tab đang chọn sáng như đèn neon (lõi trắng, quầng màu) và có gạch chân; các tab khác là ống tắt nhưng vẫn đủ tương phản để đọc. Phím mũi tên đổi tab.",
+   "fit": "App game, nhạc, đặt vé sự kiện, chế độ tối",
+   "avoid": "App ban ngày, người dùng lớn tuổi",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-ph\"><div class=\"xn-phc\"><b>Khám phá</b><p>3 sự kiện gần bạn tối nay</p></div><div class=\"xn-tb\" role=\"tablist\" aria-label=\"Điều hướng chính\"><button role=\"tab\" aria-selected=\"true\" tabindex=\"0\">Khám phá</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Vé</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Bạn bè</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Tôi</button></div></div>",
+   "css": ".xn-ph{position:relative;width:200px;height:240px;border:3px solid #2a2333;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%);color:#fff;font-size:13px}.xn-phc{padding:18px 16px}.xn-phc b{font-size:18px}.xn-phc p{margin:6px 0 0;color:#d9d3e6}.xn-tb{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 4px 10px;background:#0b0811;border-top:1px solid rgba(255,255,255,.1)}.xn-tb button{position:relative;min-height:44px;border:0;background:transparent;color:#b9b0c8;font:700 11px Archivo,sans-serif;cursor:pointer;padding:0}.xn-tb button[aria-selected=true]{color:#fff;text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 14px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 28px color-mix(in srgb,var(--ink) 60%,#ff3df0)}.xn-tb button[aria-selected=true]::after{content:\"\";position:absolute;left:25%;right:25%;bottom:4px;height:2px;border-radius:2px;background:#fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 8px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 22px color-mix(in srgb,color-mix(in srgb,var(--ink) 60%,#ff3df0) 60%,transparent),inset 0 0 10px color-mix(in srgb,color-mix(in srgb,var(--ink) 60%,#ff3df0) 50%,transparent)}.xn-tb button:focus-visible{outline:2px solid #fff;outline-offset:-4px;border-radius:8px}"
+  },
+  {
+   "name": "Đường neon vẽ theo cuộn",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Một ống neon tự vẽ dài dần theo phần đã cuộn trong khung, đi qua từng mốc; mốc đã qua thì sáng lên. Dùng stroke-dashoffset, không tốn máy.",
+   "fit": "Lộ trình, lịch sử công ty, các bước quy trình, timeline sự kiện",
+   "avoid": "Trang không có trình tự",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-sc\"><svg viewBox=\"0 0 40 600\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><path d=\"M20 0 C40 100 0 200 20 300 S40 500 20 600\"/></svg><div class=\"xn-scc\"><div class=\"xn-m\"><b>2019</b><span>Mở xưởng đầu tiên</span></div><div class=\"xn-m\"><b>2021</b><span>Đạt chuẩn ISO 9001</span></div><div class=\"xn-m\"><b>2023</b><span>Dây chuyền SMT thứ 2</span></div><div class=\"xn-m\"><b>2025</b><span>Xuất khẩu sang Nhật</span></div><div class=\"xn-m\"><b>2026</b><span>Nhà máy thông minh</span></div></div></div>",
+   "css": ".xn-sc{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%);color:#fff}.xn-scc{position:absolute;inset:0;overflow-y:auto;padding:20px 16px 60px 62px;touch-action:pan-y}.xn-sc svg{position:absolute;left:14px;top:0;width:28px;height:100%;pointer-events:none}.xn-sc path{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:1000;stroke-dashoffset:1000;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 40%,#30e6ff)) drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 40%,#30e6ff))}.xn-m{min-height:90px;display:grid;align-content:start;gap:2px;opacity:.55;transition:opacity .3s}.xn-m b{font:800 20px Archivo,sans-serif}.xn-m span{font-size:13px;color:#e4dff0}.xn-m.on{opacity:1}.xn-m.on b{text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 14px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 28px color-mix(in srgb,var(--acc) 40%,#30e6ff)}@media (prefers-reduced-motion:reduce){.xn-m{transition:none}}"
+  },
+  {
+   "name": "Vòng neon",
+   "group": "Loading",
+   "desc": "Một cung neon chạy quanh vòng ống tắt; lõi trắng, quầng màu. Giảm chuyển động thì vòng sáng đứng yên và thở dịu. Có nhãn Đang tải.",
+   "fit": "Chờ ngắn trong app tối, game, nhạc",
+   "avoid": "Giao diện sáng, chờ lâu cần tiến độ",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-ld\"><svg viewBox=\"0 0 60 60\" role=\"img\" aria-label=\"Đang tải\"><circle cx=\"30\" cy=\"30\" r=\"22\" class=\"t\"/><circle cx=\"30\" cy=\"30\" r=\"22\" class=\"a\"/></svg></div>",
+   "css": ".xn-ld{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-ld svg{width:72px;height:72px;overflow:visible}.xn-ld circle{fill:none;stroke-width:3;stroke-linecap:round}.xn-ld .t{stroke:rgba(255,255,255,.14)}.xn-ld .a{stroke:#fff;stroke-dasharray:40 99;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ink) 60%,#ff3df0)) drop-shadow(0 0 8px color-mix(in srgb,var(--ink) 60%,#ff3df0));transform-origin:center;animation:xnl 1s linear infinite}@keyframes xnl{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){.xn-ld .a{animation:xnlr 1.8s ease-in-out infinite;stroke-dasharray:none}@keyframes xnlr{50%{opacity:.5}}}"
+  },
+  {
+   "name": "Đèn trạng thái neon",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Ba đèn trạng thái máy: chạy, chờ, dừng; mỗi đèn có chữ đi kèm và hình dạng khác nhau (tròn, tam giác, vuông) nên không phụ thuộc màu. Bấm để đổi trạng thái.",
+   "fit": "Bảng điều khiển máy, trạng thái server, phòng họp trống/bận",
+   "avoid": "Thông báo cần người dùng hành động",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-fb\"><button class=\"xn-fbs\" data-k=\"0\"><i aria-hidden=\"true\"></i><span>Máy SMT-02</span><b>Đang chạy</b></button></div>",
+   "css": ".xn-fb{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-fbs{--c:#39ff88;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;min-width:200px;padding:14px 18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:#0f0b16;color:#fff;text-align:left;cursor:pointer;font:600 13px Archivo,sans-serif}.xn-fbs i{grid-row:span 2;width:22px;height:22px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px var(--c),0 0 8px var(--c),0 0 22px color-mix(in srgb,var(--c) 60%,transparent),inset 0 0 10px color-mix(in srgb,var(--c) 50%,transparent);transition:border-radius .2s,clip-path .2s}.xn-fbs[data-k=\"1\"]{--c:#ffd23d}.xn-fbs[data-k=\"1\"] i{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}.xn-fbs[data-k=\"2\"]{--c:#ff4d5e}.xn-fbs[data-k=\"2\"] i{border-radius:3px}.xn-fbs span{color:#d9d3e6}.xn-fbs b{font:800 17px Archivo,sans-serif;color:#fff;text-shadow:0 0 8px var(--c)}.xn-fbs:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+  },
+  {
+   "name": "Tắt đèn đổi cảnh",
+   "group": "Chuyển trang",
+   "desc": "Đổi trang như tắt đèn: màn tối sập xuống còn một vạch sáng ngang, rồi bật lại ra trang mới. Giảm chuyển động thì chỉ mờ nhanh.",
+   "fit": "Đổi màn trong game, app sự kiện đêm, trình chiếu",
+   "avoid": "Ứng dụng làm việc ban ngày",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "page-trans"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-tr\"><div class=\"xn-trp\"><b>Sân khấu A</b><p>DJ Linh · 21:00</p></div><i aria-hidden=\"true\"></i><button class=\"xn-trb\">Sang sân khấu B</button></div>",
+   "css": ".xn-tr{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%);color:#fff}.xn-trp{position:absolute;inset:0;padding:22px}.xn-trp b{font:800 26px Archivo,sans-serif;text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 14px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 28px color-mix(in srgb,var(--ink) 60%,#ff3df0)}.xn-trp p{margin:6px 0 0;color:#e4dff0}.xn-tr>i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 10px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 24px color-mix(in srgb,var(--acc) 40%,#30e6ff);transform:scaleX(0);pointer-events:none}.xn-trb{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:#0f0b16;color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}"
+  },
+  {
+   "name": "Ảnh khung neon phản chiếu",
+   "group": "Ảnh & gallery",
+   "desc": "Ảnh đặt trong khung ống neon, ánh sáng hắt lên mép ảnh và phản chiếu mờ xuống sàn bóng bên dưới. Ảnh minh hoạ bằng gradient.",
+   "fit": "Ảnh nghệ sĩ, poster sự kiện, bìa album",
+   "avoid": "Ảnh sản phẩm cần màu thật, giao diện sáng",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-im\"><div class=\"xn-imf\" role=\"img\" aria-label=\"Ảnh nghệ sĩ trong khung neon\"><i></i></div></div>",
+   "css": ".xn-im{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-imf{position:relative;width:46%;aspect-ratio:3/4;border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--bg) 60%,#2a1440),#120a1c);border:2px solid #fff;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 8px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 22px color-mix(in srgb,color-mix(in srgb,var(--ink) 60%,#ff3df0) 60%,transparent),inset 0 0 10px color-mix(in srgb,color-mix(in srgb,var(--ink) 60%,#ff3df0) 50%,transparent);-webkit-box-reflect:below 10px linear-gradient(transparent 55%,rgba(255,255,255,.22))}.xn-imf i{position:absolute;left:28%;right:28%;top:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--acc) 70%,#fff),color-mix(in srgb,var(--bg) 60%,#000))}.xn-imf::after{content:\"\";position:absolute;left:18%;right:18%;bottom:0;height:38%;border-radius:50% 50% 0 0;background:color-mix(in srgb,var(--bg) 50%,#000)}"
+  },
+  {
+   "name": "Biểu đồ đường neon",
+   "group": "Dữ liệu & interface",
+   "desc": "Đường biểu đồ là ống neon tự vẽ ra khi xuất hiện, điểm cuối sáng nhất kèm số. Có bảng ẩn cho trình đọc màn hình.",
+   "fit": "Dashboard chế độ tối, giám sát thời gian thực, crypto, game",
+   "avoid": "Báo cáo in, so sánh nhiều đường",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xn-dt\"><svg viewBox=\"0 0 260 150\" aria-hidden=\"true\"><g class=\"gr\"><path d=\"M10 130H250M10 90H250M10 50H250\"/></g><path class=\"ln\" d=\"M10 120 L50 104 L90 110 L130 76 L170 84 L210 48 L250 36\"/><circle cx=\"250\" cy=\"36\" r=\"4\"/><text x=\"246\" y=\"24\">1.284</text></svg><table class=\"xn-sr\"><caption>Người dùng đang hoạt động theo giờ</caption><tr><th>18h</th><td>430</td></tr><tr><th>19h</th><td>590</td></tr><tr><th>20h</th><td>540</td></tr><tr><th>21h</th><td>860</td></tr><tr><th>22h</th><td>790</td></tr><tr><th>23h</th><td>1.130</td></tr><tr><th>24h</th><td>1.284</td></tr></table></div>",
+   "css": ".xn-dt{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-dt svg{width:min(320px,92%);overflow:visible}.xn-dt .gr path{stroke:rgba(255,255,255,.1);stroke-width:1}.xn-dt .ln{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 40%,#30e6ff)) drop-shadow(0 0 9px color-mix(in srgb,var(--acc) 40%,#30e6ff));animation:xnd 1.4s .2s cubic-bezier(.3,0,.2,1) forwards}.xn-dt circle{fill:#fff;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ink) 60%,#ff3df0))}.xn-dt text{font:800 13px Archivo,sans-serif;fill:#fff;text-anchor:end}@keyframes xnd{to{stroke-dashoffset:0}}.xn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media (prefers-reduced-motion:reduce){.xn-dt .ln{animation:none;stroke-dashoffset:0}}"
+  },
+  {
+   "name": "Đường hầm neon",
+   "group": "3D & xúc giác",
+   "desc": "Các vòng neon nối nhau thành đường hầm lao về phía trước; con trỏ lái hướng nhìn. Dừng khi ra khỏi màn hình, đứng yên khi giảm chuyển động.",
+   "fit": "Hero game, sự kiện âm nhạc, màn chờ tải lớn",
+   "avoid": "Phía sau chữ nội dung, máy yếu",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"u-st\"><canvas aria-hidden=\"true\"></canvas></div>"
+  },
+  {
+   "name": "Vệt sáng neon theo chuột",
+   "group": "Con trỏ (desktop)",
+   "desc": "Con trỏ kéo theo một vệt neon thuôn nhỏ dần rồi tắt. Chỉ trên máy có chuột; giảm chuyển động thì không có vệt.",
+   "fit": "Landing game, sự kiện, portfolio chế độ tối",
+   "avoid": "Form, trang đọc, máy cảm ứng",
+   "factory": "dom",
+   "style": "neon",
+   "meta": {
+    "engine": "canvas",
+    "cost": "vừa",
+    "input": "chuột (desktop)",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "không (cần chuột)",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"xn-cu\"><canvas aria-hidden=\"true\"></canvas><p>Rê chuột trong khung tối</p></div>",
+   "css": ".xn-cu{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-cu canvas{position:absolute;inset:0;width:100%;height:100%}.xn-cu p{position:absolute;left:0;right:0;top:44%;margin:0;text-align:center;font:700 15px Archivo,sans-serif;color:#d9d3e6;pointer-events:none}"
+  },
+  {
+   "name": "Lá holo theo con trỏ",
+   "group": "Nền & hero",
+   "desc": "Nền là lá kim loại óng ánh: dải cầu vồng dịch theo con trỏ như khi nghiêng tấm thẻ dưới đèn, có vệt sáng gắt chạy chéo. Chữ nằm trên tấm trắng đặc.",
+   "fit": "Hero mỹ phẩm, thời trang, vé sự kiện, sản phẩm phiên bản giới hạn",
+   "avoid": "Trang công cụ nghiêm túc, nhiều chữ",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-bg\"><div class=\"xh-bgf\" aria-hidden=\"true\"></div><p>Bộ sưu tập Xuân 2027</p></div>",
+   "css": ".xh-bg{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--dark) 85%,#1a1530)}.xh-bgf{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,200% 200%;background-position:0 0,var(--px,50%) var(--py,50%);filter:saturate(1.1);transition:background-position .4s cubic-bezier(.2,.7,.3,1)}.xh-bg p{position:relative;margin:0;padding:12px 18px;font:800 20px Archivo,sans-serif;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px}@media (prefers-reduced-motion:reduce){.xh-bgf{transition:none}}"
+  },
+  {
+   "name": "Chữ óng ánh cầu vồng",
+   "group": "Chữ & tiêu đề",
+   "desc": "Tiêu đề đậm phủ lá holo, dải màu trôi chậm qua chữ. Viền tối mảnh giữ nét chữ trên mọi nền; trình duyệt không hỗ trợ cắt nền theo chữ thì chữ tối thường.",
+   "fit": "Tiêu đề ngắn của sản phẩm cao cấp, sự kiện, quà tặng",
+   "avoid": "Chữ nội dung, chữ nhỏ dưới 24px",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-tx\"><h4>Phiên bản<br>giới hạn</h4></div>",
+   "css": ".xh-tx{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper)}.xh-tx h4{margin:0;text-align:center;font:900 44px/1 Archivo,sans-serif;color:var(--dark)}@supports ((-webkit-background-clip:text) or (background-clip:text)){.xh-tx h4{background:linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--dark) 70%,transparent);animation:xht 6s linear infinite}}@keyframes xht{to{background-position:300% 0}}@media (prefers-reduced-motion:reduce){.xh-tx h4{animation:none}}"
+  },
+  {
+   "name": "Thẻ sưu tầm holo",
+   "group": "Thẻ, nút & hover",
+   "desc": "Thẻ sưu tầm nghiêng theo con trỏ; lớp holo và vệt sáng dịch ngược hướng nghiêng nên trông như lá kim loại thật. Phần chữ nằm trên dải trắng đặc. Rời chuột thì thẻ về thẳng bằng lò xo.",
+   "fit": "Thẻ thành viên, NFT, quà tặng số, thẻ nhân vật game",
+   "avoid": "Lưới nhiều thẻ, máy cảm ứng (chỉ thấy tĩnh)",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-cd\"><div class=\"xh-cdc\" tabindex=\"0\" aria-label=\"Thẻ hội viên hạng Kim cương\"><i aria-hidden=\"true\"></i><div class=\"txt\"><small>Hội viên</small><b>Kim cương</b><span>Nguyễn Minh Anh · 2027</span></div></div></div>",
+   "css": ".xh-cd{position:absolute;inset:0;display:grid;place-items:center;perspective:700px;background:color-mix(in srgb,var(--dark) 85%,#1a1530)}.xh-cdc{position:relative;width:150px;aspect-ratio:5/7;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--dark) 70%,#2b2545);box-shadow:0 18px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.3);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d}.xh-cdc i{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.75),transparent 40%),repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,100% 100%,250% 250%;background-position:0 0,0 0,var(--gx,50%) var(--gy,50%);mix-blend-mode:screen;opacity:.85}.xh-cdc .txt{position:absolute;left:8px;right:8px;bottom:8px;display:grid;gap:2px;padding:8px 10px;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px;font:600 11px Archivo,sans-serif}.xh-cdc .txt b{font:900 18px Archivo,sans-serif}.xh-cdc:focus-visible{outline:3px solid #fff;outline-offset:4px}"
+  },
+  {
+   "name": "Thẻ thành viên holo trong ví",
+   "group": "Mobile & cử chỉ",
+   "desc": "Thẻ thành viên trong app ví: kéo ngang trên thẻ (hoặc phím mũi tên khi thẻ đang chọn) để nghiêng và thấy lá holo đổi màu, như thẻ chống giả thật. Mã thành viên nằm trên vùng trắng.",
+   "fit": "App thành viên, ví vé, thẻ khách hàng thân thiết",
+   "avoid": "Thông tin cần đọc nhanh khi đang nghiêng",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-ph\"><p>Ví của tôi</p><div class=\"xh-mc\" tabindex=\"0\" role=\"img\" aria-label=\"Thẻ thành viên Vàng, mã 0482 1937\"><i aria-hidden=\"true\"></i><div class=\"txt\"><b>Thành viên Vàng</b><span>0482 1937</span></div></div><small>Kéo ngang trên thẻ để kiểm tra lớp holo</small></div>",
+   "css": ".xh-ph{width:200px;height:240px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:var(--paper);display:grid;align-content:start;gap:10px;padding:16px 14px;color:var(--dark);perspective:600px;font-size:12px}.xh-ph p{margin:0;font:800 16px Archivo,sans-serif}.xh-mc{position:relative;height:104px;border-radius:12px;overflow:hidden;touch-action:pan-y;background:color-mix(in srgb,var(--dark) 75%,#3a2f10);box-shadow:0 10px 18px rgba(0,0,0,.25);transform:rotateY(var(--ry,0deg));cursor:grab}.xh-mc i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,260% 100%;background-position:0 0,var(--gx,50%) 0;mix-blend-mode:screen;opacity:.8}.xh-mc .txt{position:absolute;left:8px;right:8px;bottom:8px;display:grid;padding:6px 10px;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px}.xh-mc .txt b{font:800 13px Archivo,sans-serif}.xh-mc .txt span{font:700 14px ui-monospace,monospace;letter-spacing:.08em}.xh-mc:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.xh-ph small{color:color-mix(in srgb,var(--dark) 75%,transparent)}"
+  },
+  {
+   "name": "Dải holo đổi màu theo cuộn",
+   "group": "Cuộn & kể chuyện",
+   "desc": "Khi cuộn danh sách bên trong, góc của lá holo ở thanh tiêu đề và vạch chỉ mục xoay theo, như tấm foil đang được nghiêng dần. Chữ trong danh sách vẫn trên nền giấy.",
+   "fit": "Trang bộ sưu tập, danh mục quà tặng, lookbook",
+   "avoid": "Bảng dữ liệu, trang cần tập trung",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "cuộn",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "story"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-sc\"><header><b>Quà Tết 2027</b></header><div class=\"xh-scc\"><p><i aria-hidden=\"true\"></i>Hộp trà Shan tuyết<span>180k</span></p><p><i aria-hidden=\"true\"></i>Bánh pía sầu riêng<span>225k</span></p><p><i aria-hidden=\"true\"></i>Rượu vang Đà Lạt<span>270k</span></p><p><i aria-hidden=\"true\"></i>Hạt điều rang muối<span>315k</span></p><p><i aria-hidden=\"true\"></i>Mứt gừng Huế<span>360k</span></p><p><i aria-hidden=\"true\"></i>Cà phê Cầu Đất<span>405k</span></p><p><i aria-hidden=\"true\"></i>Nước mắm Phú Quốc<span>450k</span></p><p><i aria-hidden=\"true\"></i>Bánh cốm Hà Nội<span>495k</span></p></div></div>",
+   "css": ".xh-sc{position:absolute;inset:0;background:var(--paper);color:var(--dark)}.xh-sc header{position:absolute;left:0;right:0;top:0;height:52px;display:flex;align-items:center;padding:0 16px;background:conic-gradient(from var(--h,0deg),#ff9ad5,#ffd28a,#b6ff9e,#8ae9ff,#b49cff,#ff9ad5);z-index:1}.xh-sc header b{padding:6px 12px;font:800 16px Archivo,sans-serif;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px}.xh-scc{position:absolute;inset:52px 0 0;overflow-y:auto;padding:6px 16px 20px;touch-action:pan-y}.xh-scc p{display:flex;align-items:center;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--dark) 12%,transparent);font:600 14px Archivo,sans-serif}.xh-scc span{margin-left:auto;font-weight:800}.xh-scc i{width:6px;height:22px;border-radius:3px;background:conic-gradient(from var(--h,0deg),#ff9ad5,#ffd28a,#b6ff9e,#8ae9ff,#b49cff,#ff9ad5)}"
+  },
+  {
+   "name": "Thanh tiến độ óng ánh",
+   "group": "Loading",
+   "desc": "Thanh tiến độ bằng lá holo, vệt sáng chạy dọc phần đã xong; con số phần trăm nằm ngoài thanh để luôn đọc được. Dùng role progressbar.",
+   "fit": "Tải lên ảnh, tạo thiết kế, đổi điểm thưởng",
+   "avoid": "Tiến độ cần nghiêm túc như thanh toán",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-ld\"><p id=\"xh-ldl\">Đang tạo thiệp chúc Tết</p><div class=\"xh-bar\" role=\"progressbar\" aria-labelledby=\"xh-ldl\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><i></i></div><b>0%</b></div>",
+   "css": ".xh-ld{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:0 24px;background:var(--paper);color:var(--dark);font:600 13px Archivo,sans-serif}.xh-ld p{margin:0}.xh-bar{width:220px;height:14px;border-radius:99px;background:color-mix(in srgb,var(--dark) 10%,transparent);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}.xh-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 45%,transparent 60%),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:200% 100%,220px 100%;animation:xhl 1.4s linear infinite}@keyframes xhl{from{background-position:200% 0,0 0}to{background-position:-100% 0,0 0}}.xh-ld b{font:800 18px Archivo,sans-serif}@media (prefers-reduced-motion:reduce){.xh-bar i{animation:none}}"
+  },
+  {
+   "name": "Tem chống giả đã xác thực",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Bấm Kiểm tra, tem holo quét một vệt sáng rồi hiện dấu tích và dòng Hàng chính hãng; thông báo đọc qua role status. Phù hợp màn quét mã QR sản phẩm.",
+   "fit": "Xác thực sản phẩm, bảo hành điện tử, vé chính chủ",
+   "avoid": "Thông báo lỗi hoặc cảnh báo",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-fb\"><div class=\"xh-seal\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></div><div class=\"xh-fbt\"><b>Mã SP-2027-0419</b><span role=\"status\">Chưa kiểm tra</span></div><button>Kiểm tra</button></div>",
+   "css": ".xh-fb{position:absolute;inset:0;display:grid;grid-template-columns:auto 1fr;align-content:center;gap:12px 14px;padding:0 22px;background:var(--paper);color:var(--dark)}.xh-seal{position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),conic-gradient(from var(--h,0deg),#ff9ad5,#ffd28a,#b6ff9e,#8ae9ff,#b49cff,#ff9ad5);box-shadow:0 0 0 3px #fff,0 0 0 4px color-mix(in srgb,var(--dark) 25%,transparent)}.xh-seal::after{content:\"\";position:absolute;inset:-30%;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%);transform:translateX(-100%)}.xh-seal.on::after{animation:xhs .7s ease-out}@keyframes xhs{to{transform:translateX(100%)}}.xh-seal svg{position:absolute;inset:14px;fill:none;stroke:var(--dark);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;background:rgba(255,255,255,.85);border-radius:50%;padding:4px;box-sizing:border-box;opacity:0}.xh-seal.on svg{opacity:1;transition:stroke-dashoffset .4s .5s,opacity .2s .45s;stroke-dashoffset:0}.xh-fbt{display:grid;gap:2px;font:600 13px Archivo,sans-serif}.xh-fbt b{font:800 16px Archivo,sans-serif}.xh-fb button{grid-column:1/-1;justify-self:start;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--dark);color:var(--paper);font:700 14px Archivo,sans-serif;cursor:pointer}.xh-fb button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}@media (prefers-reduced-motion:reduce){.xh-seal.on::after{animation:none}.xh-seal.on svg{transition:none}}"
+  },
+  {
+   "name": "Quét cầu vồng sang trang",
+   "group": "Chuyển trang",
+   "desc": "Một dải lá holo quét chéo qua khung, nội dung mới hiện ra sau dải. Giảm chuyển động thì chỉ mờ chéo nhanh.",
+   "fit": "Mở hộp quà, đổi bước khi nhận ưu đãi, chuyển chương lookbook",
+   "avoid": "Đổi trang thường xuyên trong công cụ",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "page-trans"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-tr\"><div class=\"xh-trp\"><small>Bước 1/2</small><b>Chọn hộp quà</b></div><i aria-hidden=\"true\"></i><button>Mở hộp</button></div>",
+   "css": ".xh-tr{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--dark)}.xh-trp{position:absolute;inset:0;padding:22px;display:grid;align-content:start;gap:4px}.xh-trp small{font:600 12px Archivo,sans-serif}.xh-trp b{font:800 24px Archivo,sans-serif}.xh-tr>i{position:absolute;top:-20%;bottom:-20%;left:0;width:70%;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);transform:translateX(-130%) skewX(-18deg);pointer-events:none}.xh-tr button{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--dark);color:var(--paper);font:700 14px Archivo,sans-serif;cursor:pointer}.xh-tr button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}"
+  },
+  {
+   "name": "Ảnh phủ lớp holo",
+   "group": "Ảnh & gallery",
+   "desc": "Ảnh sản phẩm có lớp holo hoà trộn kiểu color-dodge chỉ ở viền và vùng sáng; rê chuột hoặc kéo thanh trượt để đổi góc lá. Ảnh minh hoạ bằng gradient.",
+   "fit": "Ảnh hộp quà, mỹ phẩm, bao bì phiên bản đặc biệt",
+   "avoid": "Ảnh cần đúng màu thật",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-im\"><div class=\"xh-imf\" role=\"img\" aria-label=\"Ảnh hộp quà phủ lớp holo\"><i></i></div><label>Góc lá <input type=\"range\" min=\"0\" max=\"100\" value=\"40\"></label></div>",
+   "css": ".xh-im{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:var(--paper);color:var(--dark);font:600 12px Archivo,sans-serif}.xh-imf{position:relative;width:150px;height:150px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--acc) 70%,#fff) 0 22%,transparent 23%),linear-gradient(160deg,color-mix(in srgb,var(--bg) 80%,#fff),color-mix(in srgb,var(--bg) 70%,#000))}.xh-imf i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,260% 260%;background-position:0 0,var(--gx,40%) var(--gx,40%);mix-blend-mode:color-dodge;opacity:.55;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 75%);mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 75%)}.xh-im label{display:flex;align-items:center;gap:8px}.xh-im input{width:130px;min-height:44px}"
+  },
+  {
+   "name": "Vòng KPI óng ánh",
+   "group": "Dữ liệu & interface",
+   "desc": "Vòng tròn KPI tô bằng dải holo hình nón, chạy từ 0 tới giá trị khi xuất hiện; số lớn ở giữa trên nền đặc. Dùng role meter.",
+   "fit": "Điểm thưởng, hạng thành viên, mục tiêu doanh số chiến dịch",
+   "avoid": "So sánh nhiều chỉ số cùng lúc",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-dt\"><div class=\"xh-ring\" role=\"meter\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"72\" aria-label=\"Tiến độ lên hạng Kim cương\"><div><b>72%</b><span>tới Kim cương</span></div></div></div>",
+   "css": ".xh-dt{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);color:var(--dark)}.xh-ring{--v:0;position:relative;width:150px;height:150px;border-radius:50%;background:conic-gradient(from -90deg,transparent calc(var(--v)*1%),color-mix(in srgb,var(--dark) 10%,transparent) 0),conic-gradient(from -90deg,#ff9ad5,#ffd28a,#b6ff9e,#8ae9ff,#b49cff,#ff9ad5);display:grid;place-items:center}.xh-ring>div{width:108px;height:108px;border-radius:50%;background:var(--paper);display:grid;place-content:center;text-align:center;box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}.xh-ring b{font:900 30px Archivo,sans-serif}.xh-ring span{font:600 11px Archivo,sans-serif}"
+  },
+  {
+   "name": "Lăng kính xoay",
+   "group": "3D & xúc giác",
+   "desc": "Một lăng kính tam giác xoay chậm trong không gian, các mặt phủ lá holo với góc màu lệch nhau nên đổi sắc liên tục. Bấm để dừng hoặc chạy tiếp.",
+   "fit": "Biểu tượng thương hiệu, màn chào, trang sản phẩm công nghệ",
+   "avoid": "Phía sau chữ, máy yếu",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-3d\"><button class=\"xh-pr\" aria-pressed=\"false\" aria-label=\"Dừng lăng kính xoay\"><span class=\"f a\"></span><span class=\"f b\"></span><span class=\"f c\"></span></button></div>",
+   "css": ".xh-3d{position:absolute;inset:0;display:grid;place-items:center;perspective:600px;background:color-mix(in srgb,var(--dark) 85%,#1a1530)}.xh-pr{position:relative;width:90px;height:130px;border:0;padding:0;background:transparent;transform-style:preserve-3d;animation:xhp 9s linear infinite;cursor:pointer}.xh-pr[aria-pressed=true]{animation-play-state:paused}.xh-pr:focus-visible{outline:3px solid #fff;outline-offset:12px}.xh-pr .f{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,300% 100%;opacity:.92;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.xh-pr .a{transform:rotateY(0deg) translateZ(26px);background-position:0 0,0% 0}.xh-pr .b{transform:rotateY(120deg) translateZ(26px);background-position:0 0,50% 0}.xh-pr .c{transform:rotateY(240deg) translateZ(26px);background-position:0 0,100% 0}@keyframes xhp{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(1turn)}}@media (prefers-reduced-motion:reduce){.xh-pr{animation:none;transform:rotateX(-12deg) rotateY(30deg)}}"
+  },
+  {
+   "name": "Đèn soi óng ánh",
+   "group": "Con trỏ (desktop)",
+   "desc": "Con trỏ là một đốm đèn soi: chỗ nó đi qua, lá holo ẩn dưới nền hiện ra (như soi tem chống giả). Chỉ trên máy có chuột; máy cảm ứng thấy một dải holo tĩnh.",
+   "fit": "Trang giới thiệu tem chống giả, bao bì cao cấp, landing quà tặng",
+   "avoid": "Form, trang đọc nhiều",
+   "factory": "dom",
+   "style": "holo",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chuột (desktop)",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "",
+    "touch": "không (cần chuột)",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"xh-cu\"><div class=\"xh-cuf\" aria-hidden=\"true\"></div><p>Soi tem bằng con trỏ</p></div>",
+   "css": ".xh-cu{position:absolute;inset:0;overflow:hidden;background:var(--paper);display:grid;place-items:center}.xh-cuf{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,200% 200%;-webkit-mask:radial-gradient(circle 70px at var(--x,-200px) var(--y,-200px),#000 30%,transparent 100%);mask:radial-gradient(circle 70px at var(--x,-200px) var(--y,-200px),#000 30%,transparent 100%)}.xh-cu p{position:relative;margin:0;padding:10px 16px;font:800 17px Archivo,sans-serif;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px;pointer-events:none}@media (hover:none){.xh-cuf{-webkit-mask:linear-gradient(transparent 40%,#000 40% 60%,transparent 60%);mask:linear-gradient(transparent 40%,#000 40% 60%,transparent 60%)}}"
   }
  ],
  "foundations": [

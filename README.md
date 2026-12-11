@@ -8,7 +8,7 @@ Mở `index.html` bằng trình duyệt là chạy.
 
 | Phần | Số lượng | Nội dung |
 |---|---:|---|
-| Hiệu ứng / component | 310 | 12 nhóm mục đích × 5 phong cách: Soft, Dot, Liquid, Flow, Graphic |
+| Hiệu ứng / component | 382 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo |
 | Blocks | 50 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
 | Application UI | 41 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…) và AI kit |
 | UX patterns | 191 | Section, component, layout, mobile — chung và theo 12 ngành |
@@ -32,6 +32,7 @@ lib/                  mã nguồn từng phần
   core.js             engine canvas cho hiệu ứng dot
   fx-*.js             hiệu ứng canvas/WebGL (nền, chữ, ảnh, UI, flow, shader)
   uic*.js             component DOM/CSS (soft, liquid, flow, graphic) — mỗi mục {c,s,n,d,fit,html,css,run}
+  mat-*.js            chất liệu: glass, clay, metal, grain, neon, holo — 12 component mỗi chất liệu, cùng khuôn với uic*.js
   blocks2.js          block landing/website
   appx.js             application UI primitives + AI kit
   patterns.js, industry.js   UX pattern, flow, template
