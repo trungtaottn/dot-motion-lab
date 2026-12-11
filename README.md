@@ -10,7 +10,7 @@ Mở `index.html` bằng trình duyệt là chạy.
 |---|---:|---|
 | Hiệu ứng / component | 382 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo |
 | Blocks | 50 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
-| Application UI | 41 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…) và AI kit |
+| Application UI | 51 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…), AI kit, 5 bố cục theo khung (bento, masonry, breakout, sticky stack, auto-grid có trần cột), 4 mẫu có script (command palette tìm mờ, tree view, splitter, hàng đợi toast) và bộ icon riêng 86 icon |
 | UX patterns | 191 | Section, component, layout, mobile — chung và theo 12 ngành |
 | Flows / Templates | 27 / 27 | Luồng nhiều màn, bố cục cả trang (kể cả landing chiến dịch Tết/dịp lễ) |
 | Foundations | 27 | Chữ, khoảng cách, bo góc, màu, mật độ… nội dung, nhấn mạnh, hình ảnh, nhịp, trang trí, art direction… và căn bảng, căn số, căn chữ, primitive bố cục, canonical layout, trạng thái component, hệ màu, bo góc lồng nhau |
@@ -36,6 +36,8 @@ lib/                  mã nguồn từng phần
   mat-*.js            chất liệu: glass, clay, metal, grain, neon, holo — 12 component mỗi chất liệu, cùng khuôn với uic*.js
   blocks2.js          block landing/website
   appx.js             application UI primitives + AI kit
+  appx2.js            application UI: bố cục theo khung, mẫu có script, trang bộ icon
+  icons.js            bộ icon tự vẽ: dmIconKit() → DMI.svg(tên, {size, corner, weight})
   patterns.js, industry.js   UX pattern, flow, template
   found.js, found2.js, found3.js   foundations
   motion.js           motion
