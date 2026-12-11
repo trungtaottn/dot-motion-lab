@@ -16,6 +16,7 @@ Mở `index.html` bằng trình duyệt là chạy.
 | Foundations | 27 | Chữ, khoảng cách, bo góc, màu, mật độ… nội dung, nhấn mạnh, hình ảnh, nhịp, trang trí, art direction… và căn bảng, căn số, căn chữ, primitive bố cục, canonical layout, trạng thái component, hệ màu, bo góc lồng nhau |
 | Motion | 50 | Chuyển màn, micro-interaction, cuộn, spring system, image showcase, trang trí + ngân sách chuyển động |
 | Video | — | Storyboard mẫu, loại cảnh, quy tắc; dữ liệu khớp skill `ak-motion-video` (arc, hook, shot, camera, 70 style) |
+| Bộ SME & doanh nghiệp | 81 | Mục `biz:*` cho quán, tiệm, xưởng Việt Nam: 12 phần nền (tiền VND và bằng chữ, mã số thuế, địa chỉ 2 cấp, VietQR, Zalo, in nhiệt, A4), 8 bố cục, 10 đặt món, 9 đặt lịch, 12 chứng từ gửi khách, 16 section website quán, 14 section website B2B |
 | Sắp nghiên cứu | 22 | Nhóm đã đặt chỗ, chưa có nội dung |
 
 ## Agent dùng thế nào
@@ -43,6 +44,9 @@ lib/                  mã nguồn từng phần
   video.js, akvideo.js, akstyles.js   dữ liệu video
   guide.js            "Chọn nhanh", tìm kiếm chung, catalog
   ux.js               tab UX + export patterns.json
+  biz-format.js       bộ SME: định dạng VN, VietQR + mã QR tự viết, nhãn trạng thái, bizMount
+  biz-ui.js, biz-order.js, biz-docs.js, biz-blocks.js   bộ SME: phần nền, bố cục, đặt món, đặt lịch, chứng từ, section website
+  biz-gallery.js      bộ SME: thẻ xem trước, đổi trạng thái/vị/chế độ, Copy chạy độc lập, đưa vào catalog
 data/                 catalog.json, patterns.json (bản cho agent)
 scripts/export-data.py  tạo lại data từ thư viện
 docs/                 AGENT.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
