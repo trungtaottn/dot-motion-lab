@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dot Motion Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: loud, festive, printed — a brand-guideline book that moves
    IDEA: a Pantone-style swatch book; every component is a printed chip with a white spec strip
@@ -90,6 +90,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .pkgrid button{display:flex;align-items:center;gap:8px;border:0;min-height:44px;padding:0 10px;text-align:left;font-size:13px}.pkgrid b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .spd{display:flex;align-items:center;gap:12px}.spd input{flex:1;accent-color:var(--ink);height:44px}
 .spd output{font-variant-numeric:tabular-nums;width:3.5em;text-align:right}
+.spd select{min-height:44px;flex:1;font:inherit;border:1px solid color-mix(in srgb,var(--txt) 25%,transparent);border-radius:8px;background:var(--paper,#fff);color:var(--txt);padding:0 .5em}
 @media(max-width:760px){.top{grid-template-columns:1fr}}
 </style>
 <header class="wrap top">
@@ -102,6 +103,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
     <span class="lbl">Bảng màu cho cả bộ · 198 bộ</span>
     <div class="pkw"><button id="pkBtn" class="pkb" aria-expanded="false" aria-controls="pk"></button><button id="pkRand" class="pkr" aria-label="Bảng màu ngẫu nhiên">Ngẫu nhiên</button>
       <div id="pk" class="pk" hidden><input id="pkQ" class="pkq" placeholder="Tìm tên: Mint, Sumi, Cobalt…" aria-label="Tìm bảng màu"><div id="pkG" class="pkg scroll"></div><div id="pkGrid" class="pkgrid"></div></div></div>
+    <label class="spd"><span class="lbl">Cảm giác spring</span><select id="feel"><option value="dot">Dot · gọn, nảy nhẹ</option><option value="soft">Soft · chậm, gần như không nảy</option><option value="liquid">Liquid · nảy như giọt nước</option><option value="flow">Flow · trôi, không nảy</option><option value="graphic">Graphic · nhanh, dừng gắt</option></select></label>
     <label class="spd"><span class="lbl">Tốc độ</span><input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><output id="spdOut">1.00×</output></label>
   </div>
 </header>
@@ -326,14 +328,14 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
     <style>.ap-db{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:520px}.ap-db .sb{border-right:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
     .ap-db .lg{font-weight:800;font-size:20px;display:flex;gap:8px;align-items:center;padding:0 10px 18px}.ap-db .sb a{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;min-height:42px;padding:0 10px;font-weight:600}
     .ap-db .sb a::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.35;transition:all .25s}.ap-db .sb a[aria-current=page]{background:color-mix(in srgb,var(--ink) 16%,transparent);color:var(--ink)}.ap-db .sb a[aria-current=page]::before{opacity:1;width:6px;height:18px;border-radius:3px;background:var(--ink)}
-    .ap-db main{padding:20px;display:flex;flex-direction:column;gap:14px}.ap-db .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ap-db h2{font-size:24px;font-weight:800}.ap-db .hd .kin{max-width:260px;min-height:42px}
+    .ap-db .db-m{padding:20px;display:flex;flex-direction:column;gap:14px}.ap-db .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.ap-db h2{font-size:24px;font-weight:800}.ap-db .hd .kin{max-width:260px;min-height:42px}
     .ap-db .k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ap-db .k .n{font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}.ap-db .k .s{position:relative;height:44px;margin-top:8px}.ap-db canvas{position:absolute;inset:0;width:100%;height:100%}
     .ap-db .ch{position:relative;flex:1;min-height:240px;padding:0}.ap-db .ch b{position:absolute;left:16px;top:12px;z-index:1}
     @media(max-width:760px){.ap-db{grid-template-columns:1fr}.ap-db .sb{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent)}.ap-db .lg{padding:0 10px}.ap-db .sb a{white-space:nowrap}.ap-db .k{grid-template-columns:1fr}}</style>
     <div class="ap-db" data-js="nav"><nav class="sb"><div class="lg"><i class="kdot"></i>Dotline</div><a href="#app-ui" aria-current="page">Tổng quan</a><a href="#app-ui">Máy</a><a href="#app-ui">Lệnh sản xuất</a><a href="#app-ui">Chất lượng</a><a href="#app-ui">Bảo trì</a><a href="#app-ui">Cài đặt</a></nav>
-    <main><div class="hd"><h2>Tổng quan · Ca 2</h2><input class="kin" placeholder="Tìm máy, lệnh, lô…" aria-label="Tìm kiếm"></div>
+    <div class="db-m"><div class="hd"><h2>Tổng quan · Ca 2</h2><input class="kin" placeholder="Tìm máy, lệnh, lô…" aria-label="Tìm kiếm"></div>
       <div class="k"><div class="kcard"><span class="kmuted">Sản lượng</span><div class="n">12.480</div><div class="s"><canvas data-fx="fxSparkline"></canvas></div></div><div class="kcard"><span class="kmuted">OEE</span><div class="n">81,6%</div><div class="s"><canvas data-fx="fxSparkline"></canvas></div></div><div class="kcard"><span class="kmuted">Máy đang chạy</span><div class="n">42 / 48</div><div class="s"><canvas data-fx="fxSparkline"></canvas></div></div></div>
-      <div class="kcard ch"><b>Sản lượng theo ngày</b><canvas data-fx="fxDotChart"></canvas></div></main></div>
+      <div class="kcard ch"><b>Sản lượng theo ngày</b><canvas data-fx="fxDotChart"></canvas></div></div></div>
   </div></div>
 
   <div class="blk full" data-name="Machine table"><div class="bh"><h3>Data table · trạng thái</h3><p>Chấm trạng thái nhịp theo mức độ, cột OEE là thanh chấm.</p><button data-copyblk>Copy</button></div><div class="pv">
@@ -574,8 +576,8 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .ma{position:relative;width:100%;height:120px}.mav{position:absolute;inset:0;background:#fff;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800}
 .mbt,.mtab{display:flex;gap:8px}.mtab button{background:#fff!important;color:var(--dark)!important}.mtab button[aria-pressed=true]{background:var(--dark)!important;color:#fff!important}
 .mph{position:relative;width:170px;height:200px;border:3px solid var(--dark);border-radius:22px;overflow:hidden;background:#fff}.mph>div{position:absolute;inset:0;padding:16px 12px;display:flex;flex-direction:column;gap:12px;font-weight:800;font-size:18px;background:#fff}.mph .pg2{background:#fff8f0;box-shadow:-8px 0 20px rgba(0,0,0,.15)}.mph button{font-size:12px!important;min-height:34px!important}
-.mbd{position:absolute;inset:0;background:rgba(26,18,16,.45);z-index:3}.msh{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px;z-index:4}.msh i{width:40px;height:4px;border-radius:2px;background:#d6ccc6;align-self:center}
-.mdr{position:absolute;top:0;right:0;bottom:0;width:62%;background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px;z-index:4;font-size:14px}.mdr button{margin-top:auto}
+.mbd{position:absolute;inset:0;background:rgba(26,18,16,.45);z-index:3}.msh{position:absolute;left:0;right:0;bottom:0;background:var(--paper,#fff);touch-action:none;border-radius:18px 18px 0 0;padding:10px 16px 16px;display:flex;flex-direction:column;gap:8px;z-index:4}.msh i{width:40px;height:4px;border-radius:2px;background:#d6ccc6;align-self:center}
+.mdr{position:absolute;top:0;right:0;bottom:0;width:62%;background:var(--paper,#fff);touch-action:none;padding:16px;display:flex;flex-direction:column;gap:10px;z-index:4;font-size:14px}.mdr button{margin-top:auto}
 .mthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}.mt,.mbig{background:linear-gradient(135deg,var(--bg),var(--ink))!important;filter:hue-rotate(calc(var(--h) * 1deg));aspect-ratio:1;border-radius:10px!important;padding:0!important}.mbig{position:absolute;z-index:3;aspect-ratio:auto}
 .mmod{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;z-index:4;min-width:200px}
 .mls{display:flex;flex-direction:column;gap:6px;width:80%}.mls div{background:#fff;padding:8px 12px;border-radius:8px;font-weight:600}
@@ -638,6 +640,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/uic3-liquid.js"></script>
 <script src="lib/uic3-flow.js"></script>
 <script src="lib/uic3-graphic.js"></script>
+<script src="lib/uic4.js"></script>
 <script src="lib/patterns.js"></script>
 <script src="lib/industry.js"></script>
 <script src="lib/fit.js"></script>
@@ -646,16 +649,22 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/ux.js"></script>
 <script src="lib/found.js"></script>
 <script src="lib/motion.js"></script>
+<script src="lib/mosys.js"></script>
+<script src="lib/mosys2.js"></script>
+<script src="lib/mosys3.js"></script>
+<script src="lib/mosys4.js"></script>
 <script src="lib/gen.js"></script>
 <script src="lib/diagrams.js"></script>
 <script src="lib/appx.js"></script>
 <script src="lib/blocks2.js"></script>
 <script src="lib/guide.js"></script>
 <script src="lib/found2.js"></script>
+<script src="lib/found3.js"></script>
 <script src="lib/video.js"></script>
 <script src="lib/akstyles.js"></script>
 <script src="lib/akvideo.js"></script>
-<script>(()=>{const st=document.createElement("style");st.textContent=FD2CSS+MOCSS2+PLNCSS;document.head.appendChild(st)})();oldMeta();plannedBuild();uxInit();fdBuild();fdBuild2();moBuild();moBuild2();genBuild();dgBuild();guideBuild();vidBuild();akvBuild();searchInit();window.REFMISS=resolveRefs(buildCatalog());document.querySelectorAll("[data-copyblk]").forEach(b=>{const x=document.createElement("button");x.className="peek";x.dataset.peek="";x.textContent="Xem code";b.after(x)})</script>
+<script src="lib/nav.js"></script>
+<script>(()=>{const st=document.createElement("style");st.textContent=FD2CSS+MOCSS2+PLNCSS;document.head.appendChild(st)})();oldMeta();plannedBuild();uxInit();fdBuild();fdBuild2();fd3Build();moBuild();moBuild2();genBuild();dgBuild();guideBuild();vidBuild();akvBuild();searchInit();window.REFMISS=resolveRefs(buildCatalog());document.querySelectorAll("[data-copyblk]").forEach(b=>{const x=document.createElement("button");x.className="peek";x.dataset.peek="";x.textContent="Xem code";b.after(x)});navInit()</script>
 <dialog id="cd" class="cd"><div class="cd-h"><h3></h3><button data-cdcopy>Copy</button><button onclick="this.closest('dialog').close()">Đóng</button></div><pre></pre></dialog>
 </body>
 </html>

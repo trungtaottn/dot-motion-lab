@@ -9285,6 +9285,49 @@
    },
    {
     "kind": "footer",
+    "name": "Footer · minh hoạ cảnh",
+    "desc": "Footer theo style Illustrative của footer.design: một cảnh minh hoạ lớn (đồi, mặt trời, đường) ôm đáy trang, liên kết nằm trên nền cảnh.",
+    "use": "Brand có câu chuyện, du lịch, giáo dục trẻ em, dịp lễ",
+    "avoid": "SaaS doanh nghiệp nghiêm túc",
+    "industries": [
+     "travel",
+     "edu",
+     "media",
+     "ecommerce"
+    ],
+    "css": ".fo5{position:relative;padding:60px clamp(18px,4vw,56px) 22px;overflow:hidden;background:linear-gradient(#fdf6e3,#f3e2c2);color:#3d2c1e}.fo5 .scene{position:absolute;inset:auto 0 0 0;height:120px;background:radial-gradient(circle at 78% 8%,#f5b94e 0 34px,transparent 35px),radial-gradient(ellipse 130% 90% at 20% 130%,#7a9e5f 0 60%,transparent 61%),radial-gradient(ellipse 150% 100% at 85% 140%,#5d8148 0 62%,transparent 63%);pointer-events:none}.fo5 .g{position:relative;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.fo5 b{font-size:20px}.fo5 nav{display:flex;gap:18px;flex-wrap:wrap}.fo5 a{color:inherit;text-decoration:none;opacity:.8}.fo5 a:hover{opacity:1}.fo5 .cp{position:relative;margin-top:70px;font-size:13px;opacity:.7}",
+    "html": "<footer class=\"fo5\"><div class=\"scene\"></div><div class=\"g\"><b>◐ Đồng Nội</b><nav><a href=\"#\">Vùng miền</a><a href=\"#\">Mùa vụ</a><a href=\"#\">Câu chuyện</a><a href=\"#\">Đặt hàng</a></nav></div><div class=\"cp\">© 2026 Đồng Nội · Từ ruộng tới bàn ăn</div></footer>"
+   },
+   {
+    "kind": "footer",
+    "name": "Footer · marquee chữ chạy",
+    "desc": "Footer theo style Animated: một dải chữ lớn chạy vô hạn phía trên liên kết — dấu ấn thương hiệu cuối trang.",
+    "use": "Agency, portfolio, sự kiện, brand trẻ",
+    "avoid": "Trang tối giản, doanh nghiệp bảo thủ",
+    "industries": [
+     "media",
+     "social",
+     "ai"
+    ],
+    "css": ".fo6{padding:34px 0 22px;overflow:hidden}.fo6 .mq{white-space:nowrap;font-size:clamp(40px,8vw,90px);font-weight:800;letter-spacing:-.02em;color:var(--ink);opacity:.9}.fo6 .mq{display:flex;width:max-content;animation:fo6mq 18s linear infinite}.fo6 .mq span{display:block}@keyframes fo6mq{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.fo6 .mq{animation:none}}.fo6 .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:18px clamp(18px,4vw,56px) 0;font-size:14px}.fo6 a{color:inherit;text-decoration:none;opacity:.8}",
+    "html": "<footer class=\"fo6\"><div class=\"mq\"><span>LÀM VIỆC CÙNG NHAU — LÀM VIỆC CÙNG NHAU — LÀM VIỆC CÙNG NHAU — LÀM VIỆC CÙNG NHAU —&nbsp;</span><span aria-hidden=\"true\">LÀM VIỆC CÙNG NHAU — LÀM VIỆC CÙNG NHAU — LÀM VIỆC CÙNG NHAU — LÀM VIỆC CÙNG NHAU —&nbsp;</span></div><div class=\"r\"><span>© 2026 Studio</span><nav><a href=\"#\">Instagram</a> · <a href=\"#\">Behance</a> · <a href=\"#\">Email</a></nav></div></footer>"
+   },
+   {
+    "kind": "footer",
+    "name": "Footer · thẻ liên kết",
+    "desc": "Footer theo style Cards: mỗi nhóm liên kết là một thẻ bo góc có nền — quét nhanh, bấm dễ trên mobile.",
+    "use": "SaaS, ecommerce, mobile-first",
+    "avoid": "Editorial tối giản",
+    "industries": [
+     "saas",
+     "ecommerce",
+     "fintech"
+    ],
+    "css": ".fo7{padding:36px clamp(18px,4vw,56px) 22px}.fo7 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.fo7 .cd{border:1.5px solid color-mix(in srgb,var(--txt) 15%,transparent);border-radius:12px;padding:14px;background:color-mix(in srgb,var(--txt) 4%,transparent)}.fo7 .cd b{display:block;margin-bottom:8px;font-size:14px}.fo7 .cd a{display:block;color:inherit;text-decoration:none;opacity:.75;padding:3px 0;font-size:14px}.fo7 .cd a:hover{opacity:1;color:var(--ink)}.fo7 .lg{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:13px;opacity:.7}",
+    "html": "<footer class=\"fo7\"><div class=\"g\"><div class=\"cd\"><b>Sản phẩm</b><a href=\"#\">Tính năng</a><a href=\"#\">Bảng giá</a><a href=\"#\">Tích hợp</a></div><div class=\"cd\"><b>Công ty</b><a href=\"#\">Giới thiệu</a><a href=\"#\">Tuyển dụng</a></div><div class=\"cd\"><b>Hỗ trợ</b><a href=\"#\">Trợ giúp</a><a href=\"#\">API</a></div><div class=\"cd\"><b>Kết nối</b><a href=\"#\">Zalo</a><a href=\"#\">Facebook</a></div></div><div class=\"lg\"><span>© 2026 Brandly</span><span>Điều khoản · Bảo mật</span></div></footer>"
+   },
+   {
+    "kind": "footer",
     "name": "Footer · CTA lớn + liên kết",
     "desc": "Khối CTA lớn ngay trong footer rồi tới liên kết; chốt lần cuối.",
     "use": "Landing chuyển đổi, agency",
@@ -9460,8 +9503,8 @@
    "name": "Spotlight tour",
    "desc": "Hướng dẫn tính năng: phủ tối, khoét sáng phần tử đang nói, bong bóng có Tiếp/Trước/Bỏ qua, Esc để thoát.",
    "group": "primitive",
-   "css": ".px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.pxtr{position:relative;width:min(520px,100%);min-height:260px;overflow:hidden}.pxtr-app{display:grid;grid-template-columns:120px 1fr;gap:10px;height:220px}.pxtr-app aside{background:#f6f1ee;border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start}.pxtr-app aside i{height:12px;border-radius:6px;background:#e5dbd5}.pxtr-app main{display:grid;grid-template-rows:auto 1fr;gap:10px}.pxtr-top{display:flex;gap:8px;justify-content:flex-end}.pxtr-top i{width:34px;height:34px;border-radius:10px;background:#efe6e1}.pxtr-top .px-b{min-height:34px}.pxtr-cv{background:#faf6f3;border-radius:10px}.pxtr-hole{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(26,18,16,.62);transition:all .45s cubic-bezier(.2,0,0,1);pointer-events:none;z-index:3}.pxtr-pop{position:absolute;z-index:4;width:230px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:all .45s cubic-bezier(.2,0,0,1)}.pxtr-pop p{margin:4px 0 10px;font-size:14px}.pxtr-pop div{display:flex;gap:6px;justify-content:space-between;align-items:center}.pxtr-pop .px-g,.pxtr-pop .px-b{min-height:32px}.pxtr[data-off] .pxtr-hole,.pxtr[data-off] .pxtr-pop{opacity:0;pointer-events:none}.pxtr-go{position:absolute;inset:auto 0 12px 0;text-align:center;z-index:2}",
-   "html": "<div class=\"px-s pxtr\" data-js=\"px_tour\" data-off><div class=\"pxtr-app\"><aside data-t=\"0\"><i></i><i></i><i></i><i style=\"width:60%\"></i></aside><main><div class=\"pxtr-top\"><i data-t=\"1\"></i><button class=\"px-b\" data-t=\"2\">+ Dự án</button></div><div class=\"pxtr-cv\" data-t=\"3\"></div></main></div><div class=\"pxtr-hole\"></div><div class=\"pxtr-pop\" role=\"dialog\" aria-live=\"polite\"><b></b><p></p><div><span class=\"px-m\"></span><span><button class=\"px-g pxtr-pv\">Trước</button> <button class=\"px-b pxtr-nx\">Tiếp</button></span></div></div><div class=\"pxtr-go\"><button class=\"px-b\">Bắt đầu hướng dẫn</button></div></div>",
+   "css": ".px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.pxtr{position:relative;width:min(520px,100%);min-height:260px;overflow:hidden}.pxtr-app{display:grid;grid-template-columns:120px 1fr;gap:10px;height:220px}.pxtr-app aside{background:#f6f1ee;border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start}.pxtr-app aside i{height:12px;border-radius:6px;background:#e5dbd5}.pxtr-app .pxm{display:grid;grid-template-rows:auto 1fr;gap:10px}.pxtr-top{display:flex;gap:8px;justify-content:flex-end}.pxtr-top i{width:34px;height:34px;border-radius:10px;background:#efe6e1}.pxtr-top .px-b{min-height:34px}.pxtr-cv{background:#faf6f3;border-radius:10px}.pxtr-hole{position:absolute;border-radius:12px;box-shadow:0 0 0 9999px rgba(26,18,16,.62);transition:all .45s cubic-bezier(.2,0,0,1);pointer-events:none;z-index:3}.pxtr-pop{position:absolute;z-index:4;width:230px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 14px 40px rgba(0,0,0,.3);transition:all .45s cubic-bezier(.2,0,0,1)}.pxtr-pop p{margin:4px 0 10px;font-size:14px}.pxtr-pop div{display:flex;gap:6px;justify-content:space-between;align-items:center}.pxtr-pop .px-g,.pxtr-pop .px-b{min-height:32px}.pxtr[data-off] .pxtr-hole,.pxtr[data-off] .pxtr-pop{opacity:0;pointer-events:none}.pxtr-go{position:absolute;inset:auto 0 12px 0;text-align:center;z-index:2}",
+   "html": "<div class=\"px-s pxtr\" data-js=\"px_tour\" data-off><div class=\"pxtr-app\"><aside data-t=\"0\"><i></i><i></i><i></i><i style=\"width:60%\"></i></aside><div class=\"pxm\"><div class=\"pxtr-top\"><i data-t=\"1\"></i><button class=\"px-b\" data-t=\"2\">+ Dự án</button></div><div class=\"pxtr-cv\" data-t=\"3\"></div></div></div><div class=\"pxtr-hole\"></div><div class=\"pxtr-pop\" role=\"dialog\" aria-live=\"polite\"><b></b><p></p><div><span class=\"px-m\"></span><span><button class=\"px-g pxtr-pv\">Trước</button> <button class=\"px-b pxtr-nx\">Tiếp</button></span></div></div><div class=\"pxtr-go\"><button class=\"px-b\">Bắt đầu hướng dẫn</button></div></div>",
    "js": "function(r){const S=[['Thanh điều hướng','Mọi không gian làm việc ở đây.'],['Tìm kiếm','Bấm / ở bất cứ đâu để tìm.'],['Tạo dự án','Bắt đầu từ trống hoặc từ mẫu.'],['Khu làm việc','Kéo thả để sắp xếp nội dung.']];let i=0;const h=r.querySelector('.pxtr-hole'),p=r.querySelector('.pxtr-pop'),go=r.querySelector('.pxtr-go');\n  const show=()=>{const el=r.querySelector('[data-t=\"'+i+'\"]'),R=r.getBoundingClientRect(),B=el.getBoundingClientRect(),x=B.left-R.left-6,y=B.top-R.top-6;Object.assign(h.style,{left:x+'px',top:y+'px',width:B.width+12+'px',height:B.height+12+'px'});const px=Math.min(Math.max(8,x),R.width-238),py=y+B.height+18<R.height-120?y+B.height+18:Math.max(8,y-130);Object.assign(p.style,{left:px+'px',top:py+'px'});p.querySelector('b').textContent=S[i][0];p.querySelector('p').textContent=S[i][1];p.querySelector('.px-m').textContent=(i+1)+'/'+S.length;r.querySelector('.pxtr-nx').textContent=i===S.length-1?'Xong':'Tiếp';r.querySelector('.pxtr-pv').disabled=i===0};\n  const end=()=>{r.setAttribute('data-off','');go.hidden=false};go.querySelector('button').onclick=()=>{i=0;r.removeAttribute('data-off');go.hidden=true;show();r.querySelector('.pxtr-nx').focus()};\n  r.querySelector('.pxtr-nx').onclick=()=>{if(i===S.length-1)return end();i++;show()};r.querySelector('.pxtr-pv').onclick=()=>{i=Math.max(0,i-1);show()};r.addEventListener('keydown',e=>{if(e.key==='Escape')end();if(e.key==='ArrowRight'&&!r.hasAttribute('data-off'))r.querySelector('.pxtr-nx').click()})}"
   },
   {
@@ -17599,6 +17642,210 @@
    },
    "html": "<div class=\"sf-df\"><i></i><a href=\"#\" onclick=\"return false\">Rê vào liên kết</a></div>",
    "css": ".sf-df{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper)}.sf-df i{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--dark);border-radius:50%;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s}.sf-df.hv i{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--bg) 20%,transparent);border-color:var(--bg)}.sf-df a{color:var(--dark);font:700 18px Archivo,sans-serif}"
+  },
+  {
+   "name": "Tab bar chấm halftone",
+   "group": "Mobile & cử chỉ",
+   "desc": "Thanh tab dưới cùng; chỉ báo là cụm chấm halftone trượt và nở dưới tab đang chọn. Dùng được bằng phím mũi tên.",
+   "fit": "App mobile có 3–5 mục chính, thương hiệu chất dot",
+   "avoid": "App cần nhiều hơn 5 mục chính",
+   "factory": "dom",
+   "style": "dot",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4ph\"><div class=\"u4tb-c\"><b>Trang chủ</b><p>Nội dung của tab đang chọn.</p></div><div class=\"u4tb\" role=\"tablist\" aria-label=\"Điều hướng chính\"><span class=\"u4tb-i\" aria-hidden=\"true\"></span><button role=\"tab\" aria-selected=\"true\" tabindex=\"0\">Trang chủ</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Lệnh</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Máy</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Tôi</button></div></div>",
+   "css": ".u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4tb-c{padding:18px 16px}.u4tb-c b{font-size:1.125rem}.u4tb-c p{margin:6px 0 0;color:#6b5c57}.u4tb{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e6dcd7;padding:6px 4px 10px}.u4tb button{position:relative;z-index:1;min-height:44px;border:0;background:transparent;font:600 .6875rem Archivo,sans-serif;color:#6b5c57;padding:18px 0 0;border-radius:10px;cursor:pointer}.u4tb button[aria-selected=true]{color:var(--dark)}.u4tb button:focus-visible{outline:2px solid var(--dark);outline-offset:-2px}.u4tb-i{position:absolute;top:8px;left:4px;width:calc((100% - 8px)/4);height:22px;background:radial-gradient(circle,var(--bg) 0 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}@media (prefers-reduced-motion:reduce){.u4tb-i{transition:none}}"
+  },
+  {
+   "name": "Kéo làm mới dạng giọt",
+   "group": "Mobile & cử chỉ",
+   "desc": "Kéo danh sách xuống, một giọt chất lỏng giãn theo lực kéo rồi tách thành vòng tải. Có nút \"Làm mới\" cho người không kéo được.",
+   "fit": "Feed, hộp thư, danh sách đơn trên mobile",
+   "avoid": "Trang tĩnh, desktop dùng chuột",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4ph\"><svg class=\"u4dr\" viewBox=\"0 0 200 90\" aria-hidden=\"true\"><path fill=\"var(--bg)\"></path><circle cx=\"100\" r=\"9\" fill=\"none\" stroke=\"var(--bg)\" stroke-width=\"3\" stroke-dasharray=\"40 20\"></circle></svg><div class=\"u4dl\"><button class=\"u4db\">Làm mới</button><p>Đơn #2207 · đã giao</p><p>Đơn #2210 · đang đóng gói</p><p>Đơn #2198 · chờ duyệt</p><p>Đơn #2205 · đã giao</p><p>Đơn #2211 · mới</p></div><span class=\"u4ds\" role=\"status\"></span></div>",
+   "css": ".u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4dr{position:absolute;top:0;left:0;width:100%;height:90px}.u4dr circle{opacity:0;transform-origin:100px 50px}.u4dl{position:absolute;inset:0;padding:12px;background:#f6f1ed;touch-action:pan-x;user-select:none}.u4dl p{background:#fff;margin:0 0 8px;padding:11px 12px;border-radius:12px}.u4db{min-height:32px;margin:0 0 8px auto;display:block;border:0;border-radius:99px;background:color-mix(in oklab,var(--bg),white 82%);color:#1a1210;font:600 .75rem Archivo,sans-serif;padding:0 12px;cursor:pointer}.u4db:focus-visible{outline:2px solid var(--dark);outline-offset:2px}.u4ds{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+  },
+  {
+   "name": "Story có thanh tiến trình",
+   "group": "Mobile & cử chỉ",
+   "desc": "Màn story nhiều trang: thanh tiến trình chảy, chạm trái/phải để lùi/tới, giữ để tạm dừng, có nút Dừng. Bật giảm chuyển động thì không tự chuyển trang.",
+   "fit": "Giới thiệu tính năng, tin nhanh, hướng dẫn 3–6 bước",
+   "avoid": "Nội dung dài cần đọc kỹ",
+   "factory": "dom",
+   "style": "flow",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "hữu cơ, mềm mại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4ph u4st\"><div class=\"u4sb\" aria-hidden=\"true\"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><button class=\"u4sp\" aria-label=\"Tạm dừng\">❚❚</button><div class=\"u4sv\" aria-live=\"polite\"></div><button class=\"u4sz l\" aria-label=\"Trang trước\"></button><button class=\"u4sz r\" aria-label=\"Trang sau\"></button></div>",
+   "css": ".u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4st{background:var(--dark);color:#fff}.u4sb{position:absolute;top:10px;left:10px;right:44px;display:flex;gap:4px;z-index:2}.u4sb i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.u4sb b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}.u4sp{position:absolute;top:2px;right:6px;z-index:3;min-width:32px;min-height:32px;border:0;border-radius:99px;background:transparent;color:#fff;font-size:.625rem;cursor:pointer}.u4sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 16px 26px;background:linear-gradient(transparent 40%,rgba(0,0,0,.55)),var(--sg,var(--bg))}.u4sv b{font-size:1.25rem;line-height:1.25;text-wrap:balance}.u4sv p{margin:6px 0 0;font-size:.8125rem;opacity:.9}.u4sz{position:absolute;top:44px;bottom:0;width:40%;border:0;background:transparent;cursor:pointer;z-index:1}.u4sz.l{left:0}.u4sz.r{right:0;width:60%}.u4sz:focus-visible,.u4sp:focus-visible{outline:2px solid #fff;outline-offset:-4px}"
+  },
+  {
+   "name": "Thẻ vuốt poster",
+   "group": "Mobile & cử chỉ",
+   "desc": "Chồng thẻ màu phẳng, vuốt phải để chọn, trái để bỏ qua; thẻ xoay nhẹ theo tay. Có hai nút cho người dùng bàn phím và trình đọc màn hình.",
+   "fit": "Chọn nhanh: sản phẩm, ứng viên, mẫu thiết kế",
+   "avoid": "Quyết định cần so sánh kỹ nhiều tiêu chí",
+   "factory": "dom",
+   "style": "graphic",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "táo bạo, poster",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4ph u4sw\"><div class=\"u4sk\"></div><div class=\"u4sa\"><button data-a=\"-1\" aria-label=\"Bỏ qua\">✕</button><button data-a=\"1\" aria-label=\"Chọn\">♥</button></div><span class=\"u4ss\" role=\"status\"></span></div>",
+   "css": ".u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4sw{background:var(--paper,#fff)}.u4sk{position:absolute;inset:16px 16px 70px}.u4sk article{position:absolute;inset:0;border:3px solid var(--dark);border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--dark);touch-action:pan-y;user-select:none;box-shadow:5px 5px 0 var(--dark);cursor:grab}.u4sk article b{font-size:1.375rem;line-height:1.1;text-wrap:balance}.u4sk article small{font-size:.75rem;font-weight:600}.u4sk article i{position:absolute;top:14px;left:14px;width:46px;height:46px;border-radius:50%;background:var(--dark)}.u4sk article i.sq{border-radius:4px;transform:rotate(12deg)}.u4sk article i.tr{width:0;height:0;border-radius:0;background:none;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid var(--dark)}.u4sa{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:18px}.u4sa button{width:46px;height:46px;border-radius:50%;border:3px solid var(--dark);background:var(--paper,#fff);color:var(--dark);font-size:1.125rem;cursor:pointer;box-shadow:3px 3px 0 var(--dark)}.u4sa button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--dark)}.u4sa button:focus-visible{outline:3px solid var(--bg);outline-offset:2px}.u4ss{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}"
+  },
+  {
+   "name": "Thẻ nghiêng ánh sáng mềm",
+   "group": "3D & xúc giác",
+   "desc": "Thẻ nghiêng nhẹ theo con trỏ hoặc khi được focus, vệt sáng mềm chạy theo; thả ra thì về phẳng. Giảm chuyển động: chỉ đổi bóng, không nghiêng.",
+   "fit": "Thẻ sản phẩm, thẻ thành viên, ưu đãi nổi bật",
+   "avoid": "Lưới dày nhiều thẻ (rối mắt), mobile không có con trỏ",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "mobile"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4tl\"><a href=\"#\" class=\"u4tc\" aria-label=\"Thẻ thành viên Vàng\"><b>Thành viên Vàng</b><span>Giảm 12% mọi đơn · hạn 12/2027</span><i aria-hidden=\"true\"></i></a></div>",
+   "css": ".u4tl{position:absolute;inset:0;display:grid;place-items:center;perspective:700px;background:color-mix(in oklab,var(--bg),white 85%)}.u4tc{position:relative;width:min(78%,240px);aspect-ratio:1.6;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#1a1210;text-decoration:none;background:linear-gradient(140deg,color-mix(in oklab,var(--ink),white 55%),color-mix(in oklab,var(--ink),white 10%));box-shadow:0 10px 30px -12px rgba(26,18,16,.45);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s;overflow:clip}.u4tc b{font-size:1.125rem}.u4tc span{font-size:.75rem;opacity:.8}.u4tc i{position:absolute;inset:0;background:radial-gradient(circle at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.55),transparent 55%);pointer-events:none}.u4tc:focus-visible{outline:3px solid var(--dark);outline-offset:4px}.u4tc.on{transition:transform .08s linear,box-shadow .3s;box-shadow:0 18px 40px -14px rgba(26,18,16,.55)}@media (prefers-reduced-motion:reduce){.u4tc{transform:none!important}}"
+  },
+  {
+   "name": "Lớp kính lơ lửng",
+   "group": "3D & xúc giác",
+   "desc": "Ba tấm kính mờ xếp theo chiều sâu, trượt lệch nhau theo con trỏ (parallax), nền màu loang phía sau. Không tự chạy.",
+   "fit": "Hero app, màn giới thiệu tính năng, thẻ thống kê",
+   "avoid": "Máy yếu (backdrop-filter tốn), trang nhiều chữ",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4gl\" aria-hidden=\"true\"><span class=\"b1\"></span><span class=\"b2\"></span><div class=\"p p3\"></div><div class=\"p p2\"><small>Hiệu suất OEE</small><b>86,4%</b></div><div class=\"p p1\"><small>Máy đang chạy</small><b>23/25</b></div></div>",
+   "css": ".u4gl{position:absolute;inset:0;overflow:hidden;background:color-mix(in oklab,var(--bg),black 20%);perspective:600px}.u4gl span{position:absolute;border-radius:50%;filter:blur(18px)}.u4gl .b1{width:55%;aspect-ratio:1;left:-8%;top:-10%;background:var(--ink)}.u4gl .b2{width:45%;aspect-ratio:1;right:-6%;bottom:-12%;background:var(--acc)}.u4gl .p{position:absolute;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);color:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transform:translate3d(calc(var(--x,0) * var(--d)),calc(var(--y,0) * var(--d)),0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}.u4gl small{font-size:.6875rem;opacity:.85}.u4gl b{font-size:1.25rem;font-variant-numeric:tabular-nums}.u4gl .p3{--d:6px;width:62%;height:56%;left:19%;top:18%}.u4gl .p2{--d:14px;width:44%;left:10%;top:30%}.u4gl .p1{--d:24px;width:44%;right:10%;bottom:20%}@media (prefers-reduced-motion:reduce){.u4gl .p{transform:none;transition:none}}"
+  },
+  {
+   "name": "Dải lụa 3D",
+   "group": "3D & xúc giác",
+   "desc": "Dải lụa gồm nhiều sợi xoắn trong không gian, xoay chậm; con trỏ nghiêng trục nhìn. Dừng khi ra khỏi màn hình, đứng yên khi giảm chuyển động.",
+   "fit": "Hero công nghệ, AI, âm thanh; nền section giới thiệu",
+   "avoid": "Phía sau chữ nhỏ, trang cần tiết kiệm pin",
+   "factory": "dom",
+   "style": "flow",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "hữu cơ, mềm mại",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"u-st\"><canvas></canvas></div>"
+  },
+  {
+   "name": "Khối isometric xếp tầng",
+   "group": "3D & xúc giác",
+   "desc": "Các khối isometric phẳng màu đậm; rê chuột hoặc Tab tới khối nào thì khối đó nhô lên và hiện số liệu. Chỉ CSS, không tự chạy.",
+   "fit": "Infographic, sơ đồ quy trình, landing B2B",
+   "avoid": "Dữ liệu cần đọc chính xác (dùng bảng/biểu đồ)",
+   "factory": "dom",
+   "style": "graphic",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "táo bạo, poster",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"u4is\"><div class=\"u4ig\"><button class=\"u4ib\" style=\"--i:0\" aria-label=\"Nhập kho: 1.240 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Nhập kho<b>1.240</b></em></button><button class=\"u4ib\" style=\"--i:1\" aria-label=\"SMT: 980 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>SMT<b>980</b></em></button><button class=\"u4ib\" style=\"--i:2\" aria-label=\"AOI: 962 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>AOI<b>962</b></em></button><button class=\"u4ib\" style=\"--i:3\" aria-label=\"Lắp ráp: 940 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Lắp ráp<b>940</b></em></button><button class=\"u4ib\" style=\"--i:4\" aria-label=\"Kiểm tra: 931 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Kiểm tra<b>931</b></em></button><button class=\"u4ib\" style=\"--i:5\" aria-label=\"Xuất: 925 bo mạch\"><span class=\"t\"></span><span class=\"l\"></span><span class=\"r\"></span><em>Xuất<b>925</b></em></button></div></div>",
+   "css": ".u4is{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#fff);overflow:hidden}.u4ig{display:grid;grid-template-columns:repeat(3,52px);gap:14px 22px;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;margin-top:30px}.u4ib{position:relative;width:52px;height:52px;padding:0;border:0;background:none;transform-style:preserve-3d;transform:translateZ(calc(var(--h,10) * 1px));transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}.u4ib .t{position:absolute;inset:0;background:var(--c,var(--ink));outline:2px solid var(--dark)}.u4ib .l,.u4ib .r{position:absolute;background:var(--dark)}.u4ib .l{left:0;top:100%;width:100%;height:calc(var(--h,10) * 1px);transform-origin:top;transform:rotateX(-90deg)}.u4ib .r{top:0;left:100%;height:100%;width:calc(var(--h,10) * 1px);transform-origin:left;transform:rotateY(90deg);background:color-mix(in oklab,var(--dark),white 25%)}.u4ib:nth-child(3n+2){--c:var(--bg)}.u4ib:nth-child(3n){--c:var(--acc)}.u4ib em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateZ(45deg) rotateX(-55deg) translateY(-34px);font:700 .6875rem Archivo,sans-serif;font-style:normal;color:var(--dark);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}.u4ib em b{display:block;font-size:.875rem;font-variant-numeric:tabular-nums}.u4ib:hover,.u4ib:focus-visible{--h:34}.u4ib:hover em,.u4ib:focus-visible em{opacity:1}.u4ib:focus-visible .t{outline:3px solid var(--bg)}@media (prefers-reduced-motion:reduce){.u4ib{transition:none}}"
   }
  ],
  "foundations": [
@@ -17884,6 +18131,175 @@
     "Emoji làm icon, bóng phát sáng, mọi thứ căn giữa",
     "Chỉ dùng đỏ + vàng kim cho cả trang Tết (nặng, rẻ tiền)"
    ]
+  },
+  {
+   "id": "table",
+   "title": "Căn bảng dữ liệu",
+   "rule": "Chữ căn trái (start), số căn phải (end) để hàng đơn vị thẳng cột, tiêu đề cột căn theo đúng dữ liệu bên dưới. Số trong bảng luôn dùng chữ số đều bề rộng (tabular-nums). Đơn vị đưa lên tiêu đề cột, không lặp trong từng ô.",
+   "dos": [
+    "Cột số: text-align:end + font-variant-numeric:tabular-nums; cùng số chữ số thập phân trong một cột",
+    "Tiêu đề cột số cũng căn phải; tiêu đề có đơn vị: \"Thực tế (pcs)\"",
+    "Bảng có &lt;caption&gt;, &lt;th scope&gt;; bảng rộng bọc trong vùng cuộn có tabindex=\"0\" và tên",
+    "Dấu âm thật (−) hoặc màu + ký hiệu; không chỉ dùng màu để báo xấu/tốt",
+    "Dòng kẻ ngang mảnh thay vì kẻ ô; tiêu đề dính (sticky) khi bảng dài"
+   ],
+   "donts": [
+    "Căn giữa cột số: hàng đơn vị lệch nhau, không so được",
+    "Lặp đơn vị trong từng ô (\"12000 pcs\")",
+    "Số không có dấu phân cách hàng nghìn",
+    "Kẻ khung mọi ô, nền ngựa vằn đậm",
+    "Cắt cột hẹp tới mức số xuống dòng"
+   ],
+   "tokens": ".table-wrap{overflow:auto;max-inline-size:100%;container-type:inline-size}\ntable{border-collapse:separate;border-spacing:0;inline-size:100%}\nth,td{padding-block:.5rem;padding-inline:.75rem;border-block-end:1px solid var(--line,#e6dcd7);white-space:nowrap;text-align:start}\nthead th{position:sticky;inset-block-start:0;z-index:1;background:var(--paper,#fff);font-size:.75rem;vertical-align:bottom}\n.num,th.num{text-align:end;font-variant-numeric:tabular-nums lining-nums}\ncaption{text-align:start;font-weight:700;padding-block-end:.5rem}"
+  },
+  {
+   "id": "num",
+   "title": "Định dạng & căn số",
+   "rule": "Số thay đổi (đồng hồ, giá, KPI, bộ đếm) dùng tabular-nums để không nhảy bề rộng. Định dạng bằng Intl.NumberFormat theo ngôn ngữ trang (vi-VN: 1.234.567,5 · 1.250.000 ₫), không tự nối chuỗi. Số trong câu văn có thể dùng chữ số tỉ lệ (proportional) cho đẹp.",
+   "dos": [
+    "vi-VN: dấu chấm phân cách nghìn, dấu phẩy thập phân, ₫ sau số có khoảng trắng không ngắt (&amp;nbsp;)",
+    "Intl.NumberFormat(\"vi-VN\",{style:\"currency\",currency:\"VND\"}) và {notation:\"compact\"} cho số lớn",
+    "Khoảng số dùng gạch ngang (–): 10–20 pcs; phần trăm: 12,5%",
+    "Số nhấn mạnh (KPI) to, đơn vị nhỏ hơn và nhạt hơn, căn baseline",
+    "Cùng một cột/thẻ: cùng số chữ số thập phân"
+   ],
+   "donts": [
+    "Bộ đếm/đồng hồ dùng chữ số tỉ lệ: chữ rung khi số đổi",
+    "Trộn \"1,234.5\" kiểu Mỹ trên trang tiếng Việt",
+    "Viết tắt tự chế (1.2tr, 1t5) trong giao diện",
+    "Làm tròn khác nhau giữa bảng và biểu đồ"
+   ],
+   "tokens": ":root{--num-feature:tabular-nums lining-nums}\n.kpi,.price,.counter,td.num{font-variant-numeric:var(--num-feature)}\n.kpi{display:flex;align-items:baseline;gap:.25em}\n.kpi .unit{font-size:.6em;opacity:.7}\n/* JS */\n/* const vnd=new Intl.NumberFormat(\"vi-VN\",{style:\"currency\",currency:\"VND\"}); vnd.format(1250000) -> \"1.250.000 ₫\" */\n/* const compact=new Intl.NumberFormat(\"vi-VN\",{notation:\"compact\",maximumFractionDigits:1}); */"
+  },
+  {
+   "id": "textalign",
+   "title": "Căn chữ & xuống dòng (tiếng Việt)",
+   "rule": "Đoạn văn căn đầu dòng (text-align:start), không căn đều hai bên. Dòng 45–75 ký tự (tối đa khoảng 80). Tiêu đề dùng text-wrap:balance, đoạn văn dùng text-wrap:pretty để không còn một chữ mồ côi. Tiếng Việt có dấu chồng (ẩ, ễ, Ộ) nên tiêu đề cần line-height ≥ 1.2, chữ thân ≥ 1.5.",
+   "dos": [
+    "h1–h3, &lt;th&gt;: text-wrap:balance; p, blockquote: text-wrap:pretty (không áp cho *)",
+    "max-inline-size:65ch cho văn bản dài; căn giữa chỉ khi ≤ 3 dòng",
+    "Tiêu đề tiếng Việt: line-height 1.2–1.3; chữ thân 1.5–1.65",
+    "overflow-wrap:anywhere cho URL, mã lô dài",
+    "Chịu được WCAG 1.4.12: dãn dòng 1.5, chữ 0.12em vẫn không vỡ"
+   ],
+   "donts": [
+    "text-align:justify cho tiếng Việt (tạo \"sông\" trắng, không có tách âm tiết)",
+    "line-height:1 cho tiêu đề có dấu: dấu chạm dòng trên",
+    "Viết hoa toàn bộ để nhấn mạnh đoạn dài",
+    "balance trên phần tử có nền/viền (để trống cuối hộp)",
+    "Đặt chiều cao cố định cho khối chứa chữ"
+   ],
+   "tokens": "h1,h2,h3,th{text-wrap:balance}\np,li,blockquote{text-wrap:pretty}\n:root{--lh-heading:1.25;--lh-body:1.6;--measure:65ch}\nh1,h2,h3{line-height:var(--lh-heading)}\nbody{line-height:var(--lh-body)}\n.prose{max-inline-size:var(--measure);text-align:start;overflow-wrap:break-word}"
+  },
+  {
+   "id": "trim",
+   "title": "Căn giữa quang học (cắt leading)",
+   "rule": "Chữ có khoảng leading trên dưới nên nút, badge, nhãn cạnh icon trông lệch xuống dù padding đều. text-box: trim-both cap alphabetic cắt leading tới đỉnh chữ hoa và baseline, để padding đúng bằng khoảng nhìn thấy. Đây là nâng cấp dần: trình duyệt chưa hỗ trợ vẫn hiển thị bình thường.",
+   "dos": [
+    "Dùng cho nút, badge, tab, nhãn cạnh icon, tiêu đề cần thẳng mép trên với ảnh",
+    "Đặt trên chính phần tử chứa chữ (text-box không kế thừa)",
+    "Luôn khai báo cả hai mép: cap alphabetic"
+   ],
+   "donts": [
+    "Áp cho chữ thân nhiều dòng",
+    "Áp cho mọi phần tử bằng *",
+    "Dùng padding lệch (top nhỏ hơn bottom) để \"chữa\" thay vì cắt leading"
+   ],
+   "tokens": ".btn>span,.badge,.tab>span{text-box:trim-both cap alphabetic}\n.with-icon{display:inline-flex;align-items:center;gap:.5rem}\n.title-flush{text-box:trim-start cap alphabetic}"
+  },
+  {
+   "id": "layoutp",
+   "title": "Primitive bố cục",
+   "rule": "Hầu hết bố cục là vài khuôn lặp lại. Chọn từ trên xuống, dừng ở khuôn đầu tiên hợp: một hàng/cột → flex; hai chiều → grid; số mục không biết trước → repeat(auto-fit, minmax()); con phải thẳng cột với lưới cha → subgrid; theo bề rộng thành phần → container query. Khoảng cách luôn bằng gap, không dùng margin con.",
+   "dos": [
+    "Stack: display:flex; flex-direction:column; gap",
+    "Cluster: flex-wrap:wrap; gap; flex-wrap:balance nếu trình duyệt có",
+    "Grid thẻ: repeat(auto-fit, minmax(min(100%, 16rem), 1fr))",
+    "Sidebar: flex-wrap:wrap; cột phụ flex-basis cố định, cột chính flex-grow 999, min-inline-size 50%",
+    "Thuộc tính logic: inline-size, margin-inline, padding-block"
+   ],
+   "donts": [
+    "Margin trên từng con để tạo khoảng (vỡ khi đổi thứ tự)",
+    "Media query cho mọi thành phần thay vì container query",
+    "order hoặc row-reverse trên nội dung bấm được (lệch thứ tự Tab)",
+    "overflow:hidden để giấu lỗi tràn",
+    "100vw cho phần tử toàn chiều ngang (gây cuộn ngang)"
+   ],
+   "tokens": ".stack{display:flex;flex-direction:column;gap:var(--space,1rem)}\n.cluster{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}\n.sidebar{display:flex;flex-wrap:wrap;gap:1rem}\n.sidebar>:first-child{flex-basis:16rem;flex-grow:1}\n.sidebar>:last-child{flex-basis:0;flex-grow:999;min-inline-size:50%}\n.switcher{display:flex;flex-wrap:wrap;gap:1rem}\n.switcher>*{flex-grow:1;flex-basis:calc((40rem - 100%) * 999)}\n.center{box-sizing:content-box;max-inline-size:65ch;margin-inline:auto;padding-inline:1rem}\n.cover{display:flex;flex-direction:column;min-block-size:100dvb;padding:1rem}.cover>.main{margin-block:auto}\n.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}\n.reel{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}.reel>*{flex:0 0 min(80%,20rem);scroll-snap-align:start}\n.frame{aspect-ratio:16/9;overflow:clip}.frame>img{inline-size:100%;block-size:100%;object-fit:cover}\n.cq{container-type:inline-size}"
+  },
+  {
+   "id": "compose",
+   "title": "Bố cục màn hình & canonical layout",
+   "rule": "Màn hình ứng dụng thường thuộc một trong ba khuôn chuẩn (Material/Android): danh sách–chi tiết, nội dung + ngăn phụ, và feed. Chọn khuôn theo nhiệm vụ, đổi số cột theo bề rộng cửa sổ (compact < 600, medium 600–839, expanded ≥ 840 dp). Nhóm bằng khoảng cách: khoảng trong nhóm nhỏ hơn rõ rệt khoảng giữa các nhóm.",
+   "dos": [
+    "Compact: 1 cột, chi tiết mở thành màn mới; medium: 2 ngăn nếu đủ 600dp; expanded: luôn 2 ngăn",
+    "Mỗi màn có một điểm nhìn chính (tiêu đề, số lớn, ảnh) và một hành động chính",
+    "Ít đường căn: mọi khối bám vài mép trái chung",
+    "Khoảng giữa nhóm ≥ 2× khoảng trong nhóm",
+    "Đặt nội dung quan trọng theo hướng đọc: trên-trái trước"
+   ],
+   "donts": [
+    "Kéo giãn một cột chữ toàn màn hình rộng",
+    "Mọi khối cùng khoảng cách: mắt không thấy nhóm",
+    "Mỗi khối một mép căn riêng",
+    "Chi tiết mở thành modal trên màn hình rộng thay vì ngăn bên"
+   ],
+   "tokens": ".list-detail{display:grid;gap:1rem;grid-template-columns:1fr}\n@container (inline-size >= 600px){.list-detail{grid-template-columns:minmax(16rem,1fr) 2fr}}\n.supporting{display:grid;gap:1rem;grid-template-columns:1fr}\n@container (inline-size >= 840px){.supporting{grid-template-columns:2fr minmax(16rem,1fr)}}\n.feed{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}\n:root{--gap-in:.5rem;--gap-between:1.5rem}"
+  },
+  {
+   "id": "compimpl",
+   "title": "Triển khai component: trạng thái & token",
+   "rule": "Mỗi component bấm được cần đủ trạng thái: mặc định, hover, focus-visible, active, disabled, loading, lỗi. Kích thước bằng min-block-size và padding, không đặt height cố định. Vùng bấm tối thiểu 24×24 px (WCAG 2.5.8), 44 px cho cảm ứng. Màu đi qua 3 lớp token: gốc → ngữ nghĩa → component.",
+   "dos": [
+    "Dùng phần tử gốc (&lt;button&gt;, &lt;a href&gt;, &lt;dialog&gt;) trước ARIA",
+    "Focus bằng :focus-visible, outline ≥ 3:1 so với nền, outline-offset",
+    "Loading: giữ nguyên bề rộng nút, khoá bấm, báo bằng aria-busy hoặc &lt;progress&gt;",
+    "Disabled cần giữ focus → aria-disabled + chặn click trong JS",
+    "Component đọc token ngữ nghĩa, không đọc mã màu trực tiếp"
+   ],
+   "donts": [
+    "height cố định cho nút/tab/badge (chữ to hơn là tràn)",
+    "outline:none mà không thay bằng gì",
+    "Chỉ đổi màu để báo lỗi, không có chữ/biểu tượng",
+    "Thêm tabindex=\"0\" vào &lt;button&gt;",
+    "touch-action:none cho thẻ vuốt (dùng pan-y)"
+   ],
+   "tokens": ":root{--red-600:#C81E16;--ink-900:#1a1210}\n:root{--color-action:var(--ink-900);--color-danger:var(--red-600);--focus-ring:3px solid var(--ink-900)}\n.btn{--btn-bg:var(--color-action);min-block-size:2.75rem;padding-inline:1rem;border-radius:.5rem;background:var(--btn-bg);color:#fff;font:600 1rem/1.2 inherit}\n.btn:hover{--btn-bg:color-mix(in oklab,var(--color-action),white 15%)}\n.btn:focus-visible{outline:var(--focus-ring);outline-offset:3px}\n.btn:active{scale:.97}\n.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed}\n.btn[aria-busy=true]{color:transparent;pointer-events:none}\n.btn.error{--btn-bg:var(--color-danger)}\n@media (pointer:coarse){.btn{min-block-size:3rem}}\n@media (forced-colors:active){.btn{border:1px solid ButtonText}}"
+  },
+  {
+   "id": "colorsys",
+   "title": "Hệ màu: thang sáng tối & vai trò",
+   "rule": "Sinh thang tint/shade từ màu thương hiệu bằng color-mix(in oklab, …, white/black), không chỉnh riêng kênh L của oklch (trình duyệt chưa gamut-map). Mỗi màu có vai trò (nền, chữ, hành động, viền, trạng thái). Chữ đạt 4.5:1, chữ lớn và viền/biểu tượng đạt 3:1. Hỗ trợ prefers-color-scheme + color-scheme và forced-colors.",
+   "dos": [
+    "--brand-50 … --brand-900 sinh bằng color-mix in oklab với white/black theo %",
+    "Đặt tên theo vai trò: --surface, --on-surface, --action, --border, --danger",
+    "Trạng thái luôn kèm chữ hoặc biểu tượng, không chỉ màu",
+    "@media (prefers-contrast:more) chỉ để đậm thêm màu đã đạt",
+    "@media (forced-colors:active): viền bằng CanvasText/ButtonText"
+   ],
+   "donts": [
+    "color-mix in oklch khi trộn với trắng/xám (ra ám hồng do hue 0°)",
+    "Đặt tên màu theo giá trị (--red2) trong component",
+    "Chữ xám nhạt trên nền trắng dưới 4.5:1",
+    "Viền/trạng thái chỉ bằng box-shadow hoặc gradient (mất khi forced-colors)"
+   ],
+   "tokens": ":root{color-scheme:light dark;--brand:#C81E16}\n:root{--brand-50:color-mix(in oklab,var(--brand),white 92%);--brand-100:color-mix(in oklab,var(--brand),white 80%);--brand-300:color-mix(in oklab,var(--brand),white 45%);--brand-500:var(--brand);--brand-700:color-mix(in oklab,var(--brand),black 30%);--brand-900:color-mix(in oklab,var(--brand),black 60%)}\n:root{--surface:#fff;--on-surface:#1a1210;--action:var(--brand-500);--on-action:#fff;--border:color-mix(in oklab,var(--on-surface),transparent 80%)}\n@media (prefers-color-scheme:dark){:root{--surface:#161110;--on-surface:#f3ece7;--action:var(--brand-300);--on-action:#161110}}\n@media (forced-colors:active){:root{--border:CanvasText;--action:ButtonText}}"
+  },
+  {
+   "id": "radius2",
+   "title": "Bo góc lồng nhau & thang bo góc",
+   "rule": "Góc trong = góc ngoài − khoảng đệm, nếu không hai đường cong không song song và trông \"phồng\". Dùng một thang bo góc nhỏ (4 · 8 · 12 · 16 · 24 · tròn), phần tử càng lớn góc càng lớn. Bo tròn hoàn toàn chỉ cho chip, nút nhỏ, avatar.",
+   "dos": [
+    "--radius-inner: calc(var(--radius-outer) - var(--pad)), tối thiểu 2–4px",
+    "Thẻ 12–16px, nút/ô nhập 8px, chip/badge tròn, modal 16–24px",
+    "Ảnh trong thẻ có đệm: bo theo công thức; ảnh tràn mép: bo bằng thẻ và overflow:clip"
+   ],
+   "donts": [
+    "Mọi thứ cùng bo 24px bất kể kích thước",
+    "Góc trong lớn hơn hoặc bằng góc ngoài",
+    "Trộn góc vuông và tròn không có lý do trong cùng màn"
+   ],
+   "tokens": ":root{--r-xs:.25rem;--r-sm:.5rem;--r-md:.75rem;--r-lg:1rem;--r-xl:1.5rem;--r-full:999px}\n.card{--pad:.75rem;--r-outer:var(--r-lg);border-radius:var(--r-outer);padding:var(--pad)}\n.card>.inner{border-radius:max(var(--r-xs),calc(var(--r-outer) - var(--pad)))}"
   }
  ],
  "motion": [
@@ -17939,7 +18355,7 @@
    "id": "sheet",
    "name": "Bottom sheet",
    "group": "Chuyển màn hình",
-   "spec": "350ms · emphasized",
+   "spec": "spring move · kéo 1:1 · vuốt nhanh để đóng",
    "use": "Bộ lọc, hành động phụ, chi tiết trên bản đồ (mobile).",
    "avoid": "Nội dung dài cần đọc kỹ."
   },
@@ -17947,7 +18363,7 @@
    "id": "drawer",
    "name": "Drawer bên",
    "group": "Chuyển màn hình",
-   "spec": "300ms · standard",
+   "spec": "spring move · kéo ngang 1:1 · vuốt nhanh để đóng",
    "use": "Điều hướng phụ, giỏ hàng, chi tiết bản ghi trên desktop.",
    "avoid": "Điều hướng chính trên desktop rộng."
   },
@@ -18086,6 +18502,190 @@
    "spec": "theo cuộn",
    "use": "Bài viết dài, tài liệu.",
    "avoid": "Trang ngắn."
+  },
+  {
+   "id": "copybtn",
+   "name": "Copy button có cảm xúc",
+   "group": "Spring system",
+   "spec": "spring drop · bề rộng tự khớp chữ · roll 2 dòng",
+   "use": "Nút copy, lưu, xác nhận nhanh — feedback vui nhưng không phá bố cục.",
+   "avoid": "Hành động phá huỷ; form dài cần xác nhận chính thức."
+  },
+  {
+   "id": "tabrubber",
+   "name": "Tab indicator giãn rubber",
+   "group": "Spring system",
+   "spec": "hai mép head + tail · tail chậm hơn tạo độ giãn",
+   "use": "Segmented control, tab bar — indicator giãn như cao su khi di chuyển xa.",
+   "avoid": "Tab không liên quan vị trí (dùng fade through)."
+  },
+  {
+   "id": "swspring",
+   "name": "Switch squash thật",
+   "group": "Spring system",
+   "spec": "spring tap · thumb giãn theo vận tốc",
+   "use": "Bật/tắt — thumb giãn theo vận tốc, bật nảy khi tới nơi.",
+   "avoid": "Thay đổi cần xác nhận thêm."
+  },
+  {
+   "id": "odometer",
+   "name": "Odometer số cuộn",
+   "group": "Spring system",
+   "spec": "mỗi cột 1 spring · carry ripple 45ms · stretch theo vận tốc",
+   "use": "KPI, giá tiền, sản lượng thay đổi — con số \"cuộn\" như đồng hồ cơ.",
+   "avoid": "Số cập nhật mỗi giây (gây mệt); bảng dày đặc."
+  },
+  {
+   "id": "weightwave",
+   "name": "Sóng weight variable font",
+   "group": "Spring system",
+   "spec": "gaussian lens · mỗi ký tự 1 spring · tự quét khi idle",
+   "use": "Headline hero, chữ kỹ thuật — con trỏ \"vuốt\" độ đậm chạy qua chữ.",
+   "avoid": "Thân bài dài; font không có trục wght (cần variable font, ví dụ Archivo 100–900)."
+  },
+  {
+   "id": "wordroll",
+   "name": "Word roll tiêu đề",
+   "group": "Spring system",
+   "spec": "roll từng ký tự · width-fit spring · tự xoay 2.4s, dừng khi rê chuột",
+   "use": "Headline \"We build ___\" xoay vòng từ khoá.",
+   "avoid": "Nội dung SEO chính; tốc độ xoay nhanh."
+  },
+  {
+   "id": "streamreply",
+   "name": "AI streaming reply",
+   "group": "Spring system",
+   "spec": "thinking pill → từng từ spring rise+unblur · bubble tự lớn",
+   "use": "Chat AI, trợ lý — câu trả lời \"mọc\" ra từng từ sống.",
+   "avoid": "Báo cáo tĩnh; nội dung load một lần."
+  },
+  {
+   "id": "springyinput",
+   "name": "Input ký tự nảy",
+   "group": "Spring system",
+   "spec": "mirror layer · char pop-in · đồng bộ cuộn ngang với input",
+   "use": "Form đăng ký, ô tìm kiếm — cảm giác gõ \"sống\".",
+   "avoid": "Mọi input trong app form dày đặc (quá ồn); ô mật khẩu."
+  },
+  {
+   "id": "rolllinks",
+   "name": "Link chữ cuộn khi hover",
+   "group": "Spring system",
+   "spec": "per-letter stagger 20ms · roll trong mask · cả hover lẫn focus bàn phím",
+   "use": "Nav, footer link, danh sách bài viết — hover có \"nhịp\".",
+   "avoid": "Link nhỏ trong đoạn văn."
+  },
+  {
+   "id": "readalong",
+   "name": "Read-along pill đọc từ",
+   "group": "Spring system",
+   "spec": "hai mép head/tail · nhảy thẳng khi xuống dòng",
+   "use": "Karaoke, đọc theo, hướng dẫn từng bước — mắt người đọc được dẫn.",
+   "avoid": "Văn bản dài tự đọc; không có audio/pace thật."
+  },
+  {
+   "id": "jellyslider",
+   "name": "Slider thạch",
+   "group": "Spring system",
+   "spec": "spring hold · giãn theo vận tốc · kéo lố biên rồi bật về · phím ←→ Home End",
+   "use": "Chọn giá trị vui: volume, giá, công suất — kéo có cảm giác vật liệu.",
+   "avoid": "Input chính xác tuyệt đối; form doanh nghiệp nghiêm túc."
+  },
+  {
+   "id": "loadingarc",
+   "name": "Loading arc sống",
+   "group": "Spring system",
+   "spec": "độ dài cung điều khiển bằng spring · không keyframe · vẫn quay khi giảm chuyển động (thiết yếu)",
+   "use": "Chờ tải ngắn, trong nút, trong card.",
+   "avoid": "Chờ > 3s không có thông tin (dùng skeleton + step)."
+  },
+  {
+   "id": "ghostaccept",
+   "name": "Ghost text accept",
+   "group": "Spring system",
+   "spec": "ghost mờ · Tab/Enter hoặc bấm để nhận · từng từ unblur 30ms/từ",
+   "use": "Autocomplete AI trong editor, soạn email — chấp nhận gợi ý thấy \"chữ thật hoá\".",
+   "avoid": "Gợi ý sai nhiều; form nhập tay thường."
+  },
+  {
+   "id": "thinkpulse",
+   "name": "Thinking pulse",
+   "group": "Spring system",
+   "spec": "3 chấm nhịp spring lệch pha · khung tĩnh khi giảm chuyển động",
+   "use": "AI đang xử lý, đang tải cá nhân hoá — nhịp \"thở\" thay vì spinner quay.",
+   "avoid": "Chờ tải dữ liệu thường (dùng skeleton)."
+  },
+  {
+   "id": "shreddelete",
+   "name": "Xoá xé dải",
+   "group": "Spring system",
+   "spec": "6 dải · rơi gravity + xoay lệch pha · hoàn tác sau 2.5s",
+   "use": "Xoá thẻ, email, ảnh trong UI vui — xoá được hoàn tác.",
+   "avoid": "Xoá dữ liệu nghiêm trọng không hoàn tác được; doanh nghiệp nghiêm túc."
+  },
+  {
+   "id": "orbitring",
+   "name": "Vòng orbit ảnh đứng thẳng",
+   "group": "Image showcase",
+   "spec": "8-12 ảnh · quay đều · constraint: ảnh luôn thẳng đứng",
+   "use": "Gallery logo, ảnh team, bộ sưu tập — vòng xoay vô hạn quanh chủ đề.",
+   "avoid": "Cần đọc chữ trên ảnh; ít hơn 5 ảnh."
+  },
+  {
+   "id": "coverflow",
+   "name": "Cover flow",
+   "group": "Image showcase",
+   "spec": "perspective · snap từng ảnh · kéo/click qua ảnh",
+   "use": "Album, sản phẩm nổi bật, lookbook — một ảnh trung tâm lớn.",
+   "avoid": "Lưới nhiều ảnh cần so sánh."
+  },
+  {
+   "id": "tickerrows",
+   "name": "Ticker 2 hàng ngược chiều",
+   "group": "Image showcase",
+   "spec": "marquee liền mạch · hover chậm lại · tốc độ khác nhau",
+   "use": "Logo đối tác, ảnh hoạt động, sản phẩm — dải chạy vô hạn không cần tương tác.",
+   "avoid": "Ảnh cần xem kỹ; nội dung chữ chính."
+  },
+  {
+   "id": "deckpeel",
+   "name": "Deck peel xoay vòng",
+   "group": "Image showcase",
+   "spec": "spring drop · lá trên tuốt ra sau · xếp lại dưới",
+   "use": "Chồng ảnh/tin — xem tuần tự, tự xoay hoặc bấm.",
+   "avoid": "Cần so sánh nhiều ảnh cùng lúc."
+  },
+  {
+   "id": "spotlight",
+   "name": "Spotlight zoom tuần tự",
+   "group": "Image showcase",
+   "spec": "mỗi 2.2s một ảnh lớn lên bằng spring · bố cục giữ nguyên",
+   "use": "Grid ảnh/đội ngũ/sản phẩm — dẫn mắt tuần tự không cần người dùng làm gì.",
+   "avoid": "Nội dung cần đọc kỹ từng ảnh."
+  },
+  {
+   "id": "bentoshuffle",
+   "name": "Bento shuffle",
+   "group": "Image showcase",
+   "spec": "FLIP + spring move · tile đổi chỗ mượt · layout không cắt",
+   "use": "Bento grid sống: sản phẩm, tính năng, số liệu — layout tự xáo nhẹ giữ chú ý.",
+   "avoid": "Dashboard cần vị trí cố định để thao tác."
+  },
+  {
+   "id": "isocascade",
+   "name": "Isometric cascade",
+   "group": "Image showcase",
+   "spec": "lưới iso nghiêng · ảnh trồi lên so le theo cột · loop",
+   "use": "Hero sản phẩm, gallery kiến trúc — khối lưới 3D nhẹ không cần WebGL.",
+   "avoid": "Trang cần đọc nhiều; mobile hẹp (tắt nghiêng)."
+  },
+  {
+   "id": "depthscroll",
+   "name": "Depth layers tự trôi",
+   "group": "Image showcase",
+   "spec": "3 lớp parallax tỉ lệ khác nhau · loop vô hạn · transform only",
+   "use": "Hero kể chuyện có chiều sâu — nền, trung cảnh, tiền cảnh trôi khác tốc độ.",
+   "avoid": "Nội dung chữ chính (khi người dùng bật giảm chuyển động, các lớp tự đứng yên)."
   },
   {
    "id": "decor",
