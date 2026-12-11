@@ -20561,7 +20561,7 @@
  ],
  "biz": {
   "note": "Bộ SME & doanh nghiệp. Gốc mỗi mục có data-biz=\"<id>\", đọc el.data hoặc <script type=\"application/json\"> con, phát CustomEvent \"biz:<tên>\" nổi bọt, không gọi mạng. CSS nền: base. Hàm dùng chung: formatVND, vndWords, formatDateVN, bzPhone, vietqrPayload, qrSvg, bzTag, bizMount. Lấy code chạy được bằng nút Copy trên thẻ.",
-  "base": ".bz{--bz-bg:#fff;--bz-fg:#1b1d21;--bz-mut:#5b6170;--bz-line:#dfe2e8;--bz-soft:#f4f5f8;--bz-act:#0b57d0;--bz-on:#fff;--bz-ok:#17663f;--bz-warn:#8a4b00;--bz-bad:#b3261e;--bz-info:#1d5aa8;--bz-r:12px;--bz-tap:44px;--bz-f:Archivo,system-ui,sans-serif;--bz-fd:var(--bz-f);display:block;container-type:inline-size;background:var(--bz-bg);color:var(--bz-fg);font:400 16px/1.5 var(--bz-f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}.bz[data-taste=shop]{--bz-bg:#fbf7f1;--bz-fg:#2a1d14;--bz-mut:#6b5a4c;--bz-line:#e7dccd;--bz-soft:#f3ebdf;--bz-act:#a3401c;--bz-r:16px;--bz-fd:Georgia,\"Times New Roman\",serif}.bz[data-taste=factory]{--bz-bg:#f5f6f7;--bz-fg:#15191e;--bz-mut:#525b66;--bz-line:#d5d9de;--bz-soft:#e9ecef;--bz-act:#1f4e79;--bz-r:6px}.bz[data-mode=dark]{--bz-bg:#14161a;--bz-fg:#eceef2;--bz-mut:#a3a9b5;--bz-line:#2d3139;--bz-soft:#1d2026;--bz-act:#8ab4ff;--bz-on:#0b1a33;--bz-ok:#6fd39b;--bz-warn:#f2b45c;--bz-bad:#ff8a80;--bz-info:#8ab4ff}.bz[data-mode=hc]{--bz-bg:#fff;--bz-fg:#000;--bz-mut:#222;--bz-line:#000;--bz-soft:#fff;--bz-act:#0033a0;--bz-ok:#004d26;--bz-warn:#5c3200;--bz-bad:#8b0000;--bz-info:#0033a0}.bz-i{flex:none}.bz a{color:var(--bz-act)}.bz *{box-sizing:border-box}.bz button,.bz input,.bz select,.bz textarea{font:inherit;color:inherit}.bz h1,.bz h2,.bz h3,.bz h4,.bz p{margin:0}.bz-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--bz-tap);padding:0 18px;border-radius:calc(var(--bz-r) - 2px);border:1.5px solid var(--bz-act);background:var(--bz-act);color:var(--bz-on);font-weight:700;cursor:pointer;text-decoration:none}.bz-b.o{background:transparent;color:var(--bz-act)}.bz-b.q{border-color:var(--bz-line);background:var(--bz-bg);color:var(--bz-fg)}.bz-b.w{width:100%}.bz-b:disabled{opacity:.45;cursor:not-allowed}.bz-b:focus-visible,.bz-in:focus-visible,.bz [tabindex]:focus-visible,.bz-chip:focus-visible{outline:2px solid var(--bz-act);outline-offset:2px}.bz-in{width:100%;min-height:var(--bz-tap);padding:0 12px;border:1.5px solid var(--bz-line);border-radius:calc(var(--bz-r) - 4px);background:var(--bz-bg)}.bz-in[aria-invalid=true]{border-color:var(--bz-bad)}textarea.bz-in{padding:10px 12px;min-height:84px;resize:vertical}.bz-lb{display:grid;gap:6px;font-size:14px;font-weight:600}.bz-hint{font-size:13px;color:var(--bz-mut);font-weight:400}.bz-err{font-size:13px;color:var(--bz-bad);font-weight:600}.bz-m{color:var(--bz-mut);font-size:14px}.bz-card{background:var(--bz-bg);border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:16px}.bz-soft{background:var(--bz-soft);border-radius:var(--bz-r);padding:14px}.bz-row{display:flex;align-items:center;gap:10px}.bz-sp{margin-left:auto}.bz-st{display:grid;gap:12px}.bz-h{font:800 20px/1.25 var(--bz-fd)}.bz-hx{font:800 clamp(26px,5vw,40px)/1.1 var(--bz-fd)}.bz-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:99px;font-size:13px;font-weight:700;line-height:22px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bz-bg))}.bz-tag i{font-style:normal}.bz-tag.solid{background:var(--c);color:var(--bz-bg)}.bz-t-ok{--c:var(--bz-ok)}.bz-t-warn{--c:var(--bz-warn)}.bz-t-bad{--c:var(--bz-bad)}.bz-t-info{--c:var(--bz-info)}.bz-t-mut{--c:var(--bz-mut)}.bz-t-act{--c:var(--bz-act)}.bz-money{white-space:nowrap;font-variant-numeric:tabular-nums}.bz-money.lg{font:800 32px/1.1 var(--bz-f);letter-spacing:-.01em}.bz-money.lg small{font-size:.5em;vertical-align:.7em;margin-left:3px}.bz-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--bz-line);border-radius:99px;background:var(--bz-bg);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}.bz-chip[aria-pressed=true],.bz-chip[aria-checked=true],.bz-chip[aria-selected=true]{border-color:var(--bz-act);background:color-mix(in srgb,var(--bz-act) 10%,var(--bz-bg));color:var(--bz-act)}.bz-chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}.bz-scr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bz-scr::-webkit-scrollbar{display:none}.bz-tbl{width:100%;border-collapse:collapse;font-size:14px}.bz-tbl th{text-align:left;font-weight:700;color:var(--bz-mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-bottom:1.5px solid var(--bz-fg)}.bz-tbl td{padding:8px 6px;border-bottom:1px solid var(--bz-line);vertical-align:top}.bz-tbl .n{text-align:right;white-space:nowrap}.bz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bz-qr{display:block;width:100%;height:auto;image-rendering:pixelated}.bz-sk{background:linear-gradient(90deg,var(--bz-soft),var(--bz-line),var(--bz-soft));background-size:200% 100%;animation:bzsk 1.2s linear infinite;border-radius:6px;min-height:14px}@keyframes bzsk{to{background-position:-200% 0}}.bz-pic{background:linear-gradient(135deg,color-mix(in srgb,var(--bz-act) 22%,var(--bz-soft)),var(--bz-soft));border-radius:var(--bz-r);display:grid;place-items:center;color:var(--bz-mut);font-size:13px;overflow:hidden}@media (prefers-reduced-motion:reduce){.bz *,.bz *::before,.bz *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}.bz-brand{display:flex;align-items:center;gap:10px}.bz-brand b{display:block;font:800 16px/1.2 var(--bz-fd)}.bz-brand small{display:block;color:var(--bz-mut);font-size:13px}.bz-logo{width:40px;height:40px;border-radius:calc(var(--bz-r) - 2px);background:var(--bz-act);color:var(--bz-on);display:grid;place-items:center;font:800 18px/1 var(--bz-fd);flex:none}.bz-b.sm{min-height:36px;padding:0 10px;font-size:13px;font-weight:700}.bz-stars{display:inline-block;width:5.4em;height:1em;vertical-align:-.12em;background:linear-gradient(90deg,var(--bz-line) 0 0);-webkit-mask:var(--sm);mask:var(--sm);--sm:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 108 20%27%3E%3Cpath id=%27s%27 d=%27M10 1l2.7 5.9 6.3.6-4.8 4.2 1.4 6.3L10 14.8 4.4 18l1.4-6.3L1 7.5l6.3-.6z%27/%3E%3Cuse href=%27%23s%27 x=%2722%27/%3E%3Cuse href=%27%23s%27 x=%2744%27/%3E%3Cuse href=%27%23s%27 x=%2766%27/%3E%3Cuse href=%27%23s%27 x=%2788%27/%3E%3C/svg%3E\") center/100% 100% no-repeat;position:relative}.bz-stars i{position:absolute;inset:0;width:var(--p);background:#c98a00}.bz-lines td b{font-weight:700}.bz-lines .c-ln{display:none}@container (max-width:520px){.bz-lines .c-up,.bz-lines .c-spec,.bz-lines th:nth-child(2),.bz-lines td:nth-child(2):not(:last-child){display:none}.bz-lines .c-ln{display:inline}}.bz-totals{display:grid;gap:4px;margin-left:auto;width:min(340px,100%)}.bz-trow{display:flex;justify-content:space-between;gap:12px;font-size:15px}.bz-trow.tt{border-top:1.5px solid var(--bz-fg);padding-top:8px;margin-top:4px;font-size:17px}.bz-words{font-style:italic;color:var(--bz-mut);font-size:14px;margin-top:4px}.bz-vqr{display:grid;gap:16px;justify-items:center;text-align:center;background:#fff;color:#111;border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:18px}.bz-vqr-code{position:relative;width:min(220px,70%)}.bz-vqr.is-exp .bz-qr{opacity:.15}.bz-vqr-x{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#8b1a12}.bz-vqr-info{display:grid;gap:10px;width:100%}.bz-vqr-amt{color:#111}.bz-vqr-row{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;background:#f4f5f8;border-radius:10px;padding:8px 8px 8px 12px}.bz-vqr-row small{display:block;color:#4a5160;font-size:12px}.bz-vqr-row b{font-size:15px;word-break:break-all}.bz-vqr-row .bz-b{color:#111;background:#fff;border-color:#cfd4dc}.bz-vqr .bz-b.w{background:var(--bz-act);color:var(--bz-on)}.bz-vqr-wait{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:#4a5160}.bz-spin{width:16px;height:16px;border-radius:50%;border:2px solid #cfd4dc;border-top-color:var(--bz-act);animation:bzspin 1s linear infinite}@keyframes bzspin{to{transform:rotate(1turn)}}.bz-vqr.is-paid{padding:28px 18px}.bz-vqr-ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#17663f;color:#fff;animation:bzpop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes bzpop{from{transform:scale(.4);opacity:0}}.bz-vqr.v-inline{grid-template-columns:150px 1fr;text-align:left;justify-items:stretch;align-items:center}.bz-vqr.v-inline .bz-vqr-code{width:100%}@container (max-width:460px){.bz-vqr.v-inline{grid-template-columns:1fr;justify-items:center}}.bz-vqr.v-print{border:1px solid #000;border-radius:0;grid-template-columns:120px 1fr;text-align:left;justify-items:stretch;padding:10px}.bz-vqr.v-print .bz-vqr-code{width:100%}.bz-vqr.v-print .bz-vqr-row{background:none;padding:0}.bz-vqr.v-print .bz-money.lg{font-size:22px}.bzo{display:grid;gap:12px;padding:16px;max-width:480px;margin:0 auto}.bzo-sheet{background:var(--bz-bg);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.12);overflow:hidden;max-width:480px;margin:0 auto}.bzo-sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--bz-line);margin:8px auto 0}.bzo-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bz-line);background:var(--bz-bg)}.bzo-bar small{display:block;color:var(--bz-mut);font-size:13px}.bzo-bar .bz-b{margin-left:auto}.bzo-step{display:inline-flex;align-items:center;gap:6px}.bzo-step .bz-b{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}.bzo-step b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}.bzd{background:var(--bz-soft);padding:14px 12px 0;display:grid;gap:12px}.bzd-face{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.bzd-col{width:min(640px,100%);margin:0 auto;display:grid;gap:14px;align-content:start;padding-bottom:12px}.bzd-act{position:sticky;bottom:0;display:grid;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bz-soft) 28%)}.bzd-paper{display:grid;justify-items:center;padding-bottom:14px}.bzd-sec{background:var(--bz-bg);border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:14px;display:grid;gap:10px}.bzd-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.bzd-kv dt{color:var(--bz-mut)}.bzd-kv dd{margin:0;text-align:right;font-weight:600}.bzb{display:grid;gap:12px;padding:16px;max-width:460px;margin:0 auto}.bzb-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bz-line);background:var(--bz-bg)}.bzb-bar small{display:block;color:var(--bz-mut);font-size:13px}.bzb-bar .bz-b{margin-left:auto}.bzs{padding:clamp(20px,5cqi,48px) clamp(16px,4cqi,40px);display:grid;gap:18px}.bzs-hd{display:grid;gap:4px}.bzs-hd .bz-h{font-size:clamp(22px,4cqi,30px)}.bz-map{width:100%;height:auto;display:block;border-radius:var(--bz-r);border:1px solid var(--bz-line)}.bz-map g.on path{filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}.bzs-vr{display:flex;gap:6px;flex-wrap:wrap}.bzs-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}@container (max-width:640px){.bzs-two{grid-template-columns:1fr}}.bz-mono{font-family:ui-monospace,\"SF Mono\",Menlo,monospace;font-variant-numeric:tabular-nums}",
+  "base": ".bz{--bz-bg:#fff;--bz-fg:#1b1d21;--bz-mut:#5b6170;--bz-line:#dfe2e8;--bz-soft:#f4f5f8;--bz-act:#0b57d0;--bz-on:#fff;--bz-ok:#17663f;--bz-warn:#8a4b00;--bz-bad:#b3261e;--bz-info:#1d5aa8;--bz-r:12px;--bz-tap:44px;--bz-f:Archivo,system-ui,sans-serif;--bz-fd:var(--bz-f);display:block;container-type:inline-size;background:var(--bz-bg);color:var(--bz-fg);font:400 16px/1.5 var(--bz-f);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}.bz[data-taste=shop]{--bz-bg:#fbf7f1;--bz-fg:#2a1d14;--bz-mut:#6b5a4c;--bz-line:#e7dccd;--bz-soft:#f3ebdf;--bz-act:#a3401c;--bz-r:16px;--bz-fd:Georgia,\"Times New Roman\",serif}.bz[data-taste=factory]{--bz-bg:#f5f6f7;--bz-fg:#15191e;--bz-mut:#525b66;--bz-line:#d5d9de;--bz-soft:#e9ecef;--bz-act:#1f4e79;--bz-r:6px}.bz[data-mode=dark]{--bz-bg:#14161a;--bz-fg:#eceef2;--bz-mut:#a3a9b5;--bz-line:#2d3139;--bz-soft:#1d2026;--bz-act:#8ab4ff;--bz-on:#0b1a33;--bz-ok:#6fd39b;--bz-warn:#f2b45c;--bz-bad:#ff8a80;--bz-info:#8ab4ff}.bz[data-mode=hc]{--bz-bg:#fff;--bz-fg:#000;--bz-mut:#222;--bz-line:#000;--bz-soft:#fff;--bz-act:#0033a0;--bz-ok:#004d26;--bz-warn:#5c3200;--bz-bad:#8b0000;--bz-info:#0033a0}.bz-i{flex:none}.bz a{color:var(--bz-act)}.bz *{box-sizing:border-box}.bz button,.bz input,.bz select,.bz textarea{font:inherit;color:inherit}.bz h1,.bz h2,.bz h3,.bz h4,.bz p{margin:0}.bz-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--bz-tap);padding:0 18px;border-radius:calc(var(--bz-r) - 2px);border:1.5px solid var(--bz-act);background:var(--bz-act);color:var(--bz-on);font-weight:700;cursor:pointer;text-decoration:none}.bz-b.o{background:transparent;color:var(--bz-act)}.bz-b.q{border-color:var(--bz-line);background:var(--bz-bg);color:var(--bz-fg)}.bz-b.w{width:100%}.bz-b:disabled{opacity:.45;cursor:not-allowed}.bz-b:focus-visible,.bz-in:focus-visible,.bz [tabindex]:focus-visible,.bz-chip:focus-visible{outline:2px solid var(--bz-act);outline-offset:2px}.bz-in{width:100%;min-height:var(--bz-tap);padding:0 12px;border:1.5px solid var(--bz-line);border-radius:calc(var(--bz-r) - 4px);background:var(--bz-bg)}.bz-in[aria-invalid=true]{border-color:var(--bz-bad)}textarea.bz-in{padding:10px 12px;min-height:84px;resize:vertical}.bz-lb{display:grid;gap:6px;font-size:14px;font-weight:600}.bz-hint{font-size:13px;color:var(--bz-mut);font-weight:400}.bz-err{font-size:13px;color:var(--bz-bad);font-weight:600}.bz-m{color:var(--bz-mut);font-size:14px}.bz-card{background:var(--bz-bg);border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:16px}.bz-soft{background:var(--bz-soft);border-radius:var(--bz-r);padding:14px}.bz-row{display:flex;align-items:center;gap:10px}.bz-sp{margin-left:auto}.bz-st{display:grid;gap:12px}.bz-h{font:800 20px/1.25 var(--bz-fd)}.bz-hx{font:800 clamp(26px,5vw,40px)/1.1 var(--bz-fd)}.bz-tag{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:99px;font-size:13px;font-weight:700;line-height:22px;white-space:nowrap;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bz-bg))}.bz-tag i{font-style:normal}.bz-tag.solid{background:var(--c);color:var(--bz-bg)}.bz-t-ok{--c:var(--bz-ok)}.bz-t-warn{--c:var(--bz-warn)}.bz-t-bad{--c:var(--bz-bad)}.bz-t-info{--c:var(--bz-info)}.bz-t-mut{--c:var(--bz-mut)}.bz-t-act{--c:var(--bz-act)}.bz-money{white-space:nowrap;font-variant-numeric:tabular-nums}.bz-money.lg{font:800 32px/1.1 var(--bz-f);letter-spacing:-.01em}.bz-money.lg small{font-size:.5em;vertical-align:.7em;margin-left:3px}.bz-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1.5px solid var(--bz-line);border-radius:99px;background:var(--bz-bg);cursor:pointer;font-size:14px;font-weight:600;white-space:nowrap}.bz-chip[aria-pressed=true],.bz-chip[aria-checked=true],.bz-chip[aria-selected=true]{border-color:var(--bz-act);background:color-mix(in srgb,var(--bz-act) 10%,var(--bz-bg));color:var(--bz-act)}.bz-chip:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}.bz-scr{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.bz-scr::-webkit-scrollbar{display:none}.bz-tbl{width:100%;border-collapse:collapse;font-size:14px}.bz-tbl th{text-align:left;font-weight:700;color:var(--bz-mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-bottom:1.5px solid var(--bz-fg)}.bz-tbl td{padding:8px 6px;border-bottom:1px solid var(--bz-line);vertical-align:top}.bz-tbl .n{text-align:right;white-space:nowrap}.bz-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.bz-qr{display:block;width:100%;height:auto;image-rendering:pixelated}.bz-sk{background:linear-gradient(90deg,var(--bz-soft),var(--bz-line),var(--bz-soft));background-size:200% 100%;animation:bzsk 1.2s linear infinite;border-radius:6px;min-height:14px}@keyframes bzsk{to{background-position:-200% 0}}.bz-pic{background:linear-gradient(135deg,color-mix(in srgb,var(--bz-act) 22%,var(--bz-soft)),var(--bz-soft));border-radius:var(--bz-r);display:grid;place-items:center;color:var(--bz-mut);font-size:13px;overflow:hidden}@media (prefers-reduced-motion:reduce){.bz *,.bz *::before,.bz *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}.bz-brand{display:flex;align-items:center;gap:10px}.bz-brand b{display:block;font:800 16px/1.2 var(--bz-fd)}.bz-brand small{display:block;color:var(--bz-mut);font-size:13px}.bz-logo{width:40px;height:40px;border-radius:calc(var(--bz-r) - 2px);background:var(--bz-act);color:var(--bz-on);display:grid;place-items:center;font:800 18px/1 var(--bz-fd);flex:none}.bz-b.sm{min-height:36px;padding:0 10px;font-size:13px;font-weight:700}.bz-stars{display:inline-block;width:5.4em;height:1em;vertical-align:-.12em;background:linear-gradient(90deg,var(--bz-line) 0 0);-webkit-mask:var(--sm);mask:var(--sm);--sm:url(\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 108 20%27%3E%3Cpath id=%27s%27 d=%27M10 1l2.7 5.9 6.3.6-4.8 4.2 1.4 6.3L10 14.8 4.4 18l1.4-6.3L1 7.5l6.3-.6z%27/%3E%3Cuse href=%27%23s%27 x=%2722%27/%3E%3Cuse href=%27%23s%27 x=%2744%27/%3E%3Cuse href=%27%23s%27 x=%2766%27/%3E%3Cuse href=%27%23s%27 x=%2788%27/%3E%3C/svg%3E\") center/100% 100% no-repeat;position:relative}.bz-stars i{position:absolute;inset:0;width:var(--p);background:#c98a00}.bz-lines td b{font-weight:700}.bz-lines .c-ln{display:none}@container (max-width:520px){.bz-lines .c-up,.bz-lines .c-spec,.bz-lines th:nth-child(2),.bz-lines td:nth-child(2):not(:last-child){display:none}.bz-lines .c-ln{display:inline}}.bz-totals{display:grid;gap:4px;margin-left:auto;width:min(340px,100%)}.bz-trow{display:flex;justify-content:space-between;gap:12px;font-size:15px}.bz-trow.tt{border-top:1.5px solid var(--bz-fg);padding-top:8px;margin-top:4px;font-size:17px}.bz-words{font-style:italic;color:var(--bz-mut);font-size:14px;margin-top:4px}.bz-vqr{display:grid;gap:16px;justify-items:center;text-align:center;background:#fff;color:#111;border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:18px}.bz-vqr-code{position:relative;width:min(220px,70%)}.bz-vqr.is-exp .bz-qr{opacity:.15}.bz-vqr-x{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#8b1a12}.bz-vqr-info{display:grid;gap:10px;width:100%}.bz-vqr-amt{color:#111}.bz-vqr-row{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;background:#f4f5f8;border-radius:10px;padding:8px 8px 8px 12px}.bz-vqr-row small{display:block;color:#4a5160;font-size:12px}.bz-vqr-row b{font-size:15px;word-break:break-all}.bz-vqr-row .bz-b{color:#111;background:#fff;border-color:#cfd4dc}.bz-vqr .bz-b.w{background:var(--bz-act);color:var(--bz-on)}.bz-vqr-wait{display:flex;gap:8px;align-items:center;justify-content:center;font-size:14px;color:#4a5160}.bz-spin{width:16px;height:16px;border-radius:50%;border:2px solid #cfd4dc;border-top-color:var(--bz-act);animation:bzspin 1s linear infinite}@keyframes bzspin{to{transform:rotate(1turn)}}.bz-vqr.is-paid{padding:28px 18px}.bz-vqr-ok{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:#17663f;color:#fff;animation:bzpop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes bzpop{from{transform:scale(.4);opacity:0}}.bz-vqr.v-inline{grid-template-columns:150px 1fr;text-align:left;justify-items:stretch;align-items:center}.bz-vqr.v-inline .bz-vqr-code{width:100%}@container (max-width:460px){.bz-vqr.v-inline{grid-template-columns:1fr;justify-items:center}}.bz-vqr.v-print{border:1px solid #000;border-radius:0;grid-template-columns:120px 1fr;text-align:left;justify-items:stretch;padding:10px}.bz-vqr.v-print .bz-vqr-code{width:100%}.bz-vqr.v-print .bz-vqr-row{background:none;padding:0}.bz-vqr.v-print .bz-money.lg{font-size:22px}.bzo{display:grid;gap:12px;padding:16px;max-width:480px;margin:0 auto}.bzo-sheet{background:var(--bz-bg);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.12);overflow:hidden;max-width:480px;margin:0 auto}.bzo-sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--bz-line);margin:8px auto 0}.bzo-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bz-line);background:var(--bz-bg)}.bzo-bar small{display:block;color:var(--bz-mut);font-size:13px}.bzo-bar .bz-b{margin-left:auto}.bzo-step{display:inline-flex;align-items:center;gap:6px}.bzo-step .bz-b{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%}.bzo-step b{min-width:24px;text-align:center;font-variant-numeric:tabular-nums}.bzd{background:var(--bz-soft);padding:14px 12px 0;display:grid;gap:12px}.bzd-face{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.bzd-col{width:min(640px,100%);margin:0 auto;display:grid;gap:14px;align-content:start;padding-bottom:12px}.bzd-act{position:sticky;bottom:0;display:grid;gap:8px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bz-soft) 28%)}.bzd-paper{display:grid;justify-items:center;padding-bottom:14px}.bzd-sec{background:var(--bz-bg);border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:14px;display:grid;gap:10px}.bzd-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}.bzd-kv dt{color:var(--bz-mut)}.bzd-kv dd{margin:0;text-align:right;font-weight:600}.bzb{display:grid;gap:12px;padding:16px;max-width:460px;margin:0 auto}.bzb-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bz-line);background:var(--bz-bg)}.bzb-bar small{display:block;color:var(--bz-mut);font-size:13px}.bzb-bar .bz-b{margin-left:auto}.bzs{padding:clamp(20px,5cqi,48px) clamp(16px,4cqi,40px);display:grid;gap:18px}.bzs-hd{display:grid;gap:4px}.bzs-hd .bz-h{font-size:clamp(22px,4cqi,30px)}.bz-map{width:100%;height:auto;display:block;border-radius:var(--bz-r);border:1px solid var(--bz-line)}.bz-map g.on path{filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}.bzs-vr{display:flex;gap:6px;flex-wrap:wrap}.bzs-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}@container (max-width:640px){.bzs-two{grid-template-columns:1fr}}.bz-mono{font-family:ui-monospace,\"SF Mono\",Menlo,monospace;font-variant-numeric:tabular-nums}.bzw-ph{max-width:420px;margin:0 auto;padding:16px;display:grid;gap:12px;background:var(--bz-soft)}.bzw-c{border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:16px;display:grid;gap:8px;background:var(--bz-bg);position:relative}.bzw-c .q{font:600 14px/1.3 var(--bz-f);color:var(--bz-mut);display:flex;gap:8px;align-items:center;justify-content:space-between}.bzw-c .big{font:800 28px/1.15 var(--bz-f);letter-spacing:-.01em}.bzw-c .sub{font-size:14px;color:var(--bz-mut)}.bzw-c .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.bzw-c.t-warn{border-left:4px solid var(--bz-warn)}.bzw-c.t-bad{border-left:4px solid var(--bz-bad)}.bzw-c.t-ok{border-left:4px solid var(--bz-ok)}.bzw-bar{position:relative;display:block;height:8px;border-radius:99px;background:var(--bz-line)}.bzw-bar i{display:block;height:100%;border-radius:inherit;background:var(--bz-act)}.bzw-bar.t-warn i{background:var(--bz-warn)}.bzw-bar.t-bad i{background:var(--bz-bad)}.bzw-bar.t-ok i{background:var(--bz-ok)}.bzw-bar b{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--bz-fg)}.bzw-sp{width:100%;height:36px;color:var(--bz-act);display:block}.bzw-dl{font-weight:700;font-size:14px}.bzw-dl i{font-style:normal}.bzw-dl.up{color:var(--bz-ok)}.bzw-dl.dn{color:var(--bz-bad)}.bzw-rows{list-style:none;margin:0;padding:0;display:grid}.bzw-rows>li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--bz-line);font-size:15px}.bzw-rows>li:first-child{border-top:0}.bzw-rows .n{margin-left:auto;text-align:right;white-space:nowrap}.bzw-note{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:calc(var(--bz-r) - 4px);font-size:14px;background:color-mix(in srgb,var(--bz-warn) 12%,var(--bz-bg))}.bzw-note.bad{background:color-mix(in srgb,var(--bz-bad) 10%,var(--bz-bg))}.bzw-note.ok{background:color-mix(in srgb,var(--bz-ok) 10%,var(--bz-bg))}.bzw-note.info{background:color-mix(in srgb,var(--bz-info) 9%,var(--bz-bg))}.bzw-seg{display:inline-flex;border:1.5px solid var(--bz-line);border-radius:99px;padding:2px;gap:2px}.bzw-seg button{border:0;background:none;border-radius:99px;min-height:36px;padding:0 12px;font-weight:600;font-size:14px;cursor:pointer}.bzw-seg button[aria-selected=true],.bzw-seg button[aria-checked=true]{background:var(--bz-act);color:var(--bz-on)}.bzt{--bz-tap:56px}.bzt .bz-chip{min-height:48px}.bzt-step{display:inline-flex;align-items:center;gap:4px}.bzt-step .bz-b{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%}.bzt-step b{min-width:28px;text-align:center}.bzt-sw{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600}.bzt-sw [role=switch]{width:48px;height:28px;border-radius:99px;border:1.5px solid var(--bz-line);background:var(--bz-line);position:relative;cursor:pointer;flex:none}.bzt-sw [role=switch]::after{content:\"\";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--bz-bg);transition:transform .15s}.bzt-sw [role=switch][aria-checked=true]{background:var(--bz-act);border-color:var(--bz-act)}.bzt-sw [role=switch][aria-checked=true]::after{transform:translateX(20px)}.bzt-hold{position:relative;overflow:hidden;--p:0;touch-action:none;user-select:none;-webkit-user-select:none}.bzt-hold::before{content:\"\";position:absolute;inset:0;background:color-mix(in srgb,var(--bz-on) 28%,transparent);transform-origin:left;transform:scaleX(var(--p));transition:transform var(--t,.15s) linear}.bzt-hold span{position:relative}.bzt-phone{max-width:420px;margin:0 auto;min-height:520px;display:grid;grid-template-rows:auto 1fr auto;background:var(--bz-bg);border-inline:1px solid var(--bz-line)}.bzt-phone>header{padding:12px 16px;border-bottom:1px solid var(--bz-line);display:grid;gap:2px}.bzt-phone>header small{color:var(--bz-mut)}.bzt-phone>.bd{padding:14px 16px;display:grid;gap:14px;align-content:start}.bzt-phone>footer{position:sticky;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--bz-line);background:var(--bz-bg);display:grid;gap:8px}.bzt-file{position:relative}.bzt-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.bzt-file:focus-within{outline:2px solid var(--bz-act);outline-offset:2px}.bzt-den{display:grid;gap:4px}.bzt-den .rw{display:grid;grid-template-columns:84px auto 1fr;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--bz-line)}.bzt-den .v{font-weight:700}.bzt-den .s{text-align:right;color:var(--bz-mut);font-size:14px}.bzt-den input{width:56px;min-height:44px;text-align:center;padding:0 4px}.bzx{background:var(--bz-bg);display:grid;gap:12px;padding:16px;min-height:420px;align-content:start}.bzx-tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bzx-tb .bz-in{width:auto;min-width:150px;flex:0 1 auto}.bzx-tb .bz-sp{margin-left:auto}.bzx-tw{overflow:auto;border:1px solid var(--bz-line);border-radius:var(--bz-r)}.bzx-tw .bz-tbl{width:100%;margin:0}.bzx-tw th{position:sticky;top:0;background:var(--bz-soft);z-index:1;text-align:left;white-space:nowrap}.bzx-tw th.n,.bzx-tw td.n{text-align:right;font-variant-numeric:tabular-nums}.bzx-tw tr[data-row]{cursor:pointer}.bzx-tw tr[data-row]:hover{background:var(--bz-soft)}.bzx-tw tr[data-row]:focus-visible{outline:2px solid var(--bz-act);outline-offset:-2px}.bzx-tw tr[aria-selected=true]{background:color-mix(in srgb,var(--bz-act) 9%,var(--bz-bg))}.bzx-tw tr[hidden]{display:none}.bzx-tw th button{all:unset;cursor:pointer;font-weight:700}.bzx-tw th button:focus-visible{outline:2px solid var(--bz-act)}.bzx-pos{color:var(--bz-ok);font-weight:700}.bzx-neg{color:var(--bz-bad);font-weight:700}.bzx-split{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}@container (max-width:760px){.bzx-split{grid-template-columns:1fr}}.bzx-drw{border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:14px;display:grid;gap:10px;align-content:start;background:var(--bz-soft)}.bzx-drw .bz-b{width:100%}.bzx-kpi{display:flex;gap:10px;flex-wrap:wrap}.bzx-kpi>div{flex:1;min-width:140px;padding:10px 12px;border:1px solid var(--bz-line);border-radius:var(--bz-r);display:grid;gap:2px}.bzx-kpi small{color:var(--bz-mut);font-size:12px}.bzx-kpi b{font-size:18px;font-variant-numeric:tabular-nums}.bzx del{color:var(--bz-mut)}.bzx ins{text-decoration:none;font-weight:800}.bzx-age{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);white-space:nowrap}.bzx-drop{border:2px dashed var(--bz-line);border-radius:var(--bz-r);padding:22px;display:grid;justify-items:center;gap:8px;text-align:center;background:var(--bz-soft);position:relative}.bzx-drop.on{border-color:var(--bz-act);background:color-mix(in srgb,var(--bz-act) 8%,var(--bz-bg))}.bzx-drop input{position:absolute;inset:0;opacity:0;cursor:pointer}.bzx-drop:focus-within{outline:2px solid var(--bz-act);outline-offset:2px}.bzx-steps{display:flex;gap:6px;list-style:none;margin:0;padding:0;counter-reset:s}.bzx-steps li{flex:1;display:flex;gap:8px;align-items:center;font-size:13px;color:var(--bz-mut);counter-increment:s}.bzx-steps li::before{content:counter(s);width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1.5px solid currentColor;font-weight:800;flex:none}.bzx-steps li[aria-current]{color:var(--bz-act);font-weight:700}.bzx-steps li.ok{color:var(--bz-ok)}.bzx-steps li.ok::before{content:\"✓\"}.bzx-tabs{display:flex;gap:4px;border-bottom:1px solid var(--bz-line)}.bzx-tabs [role=tab]{all:unset;padding:8px 12px;cursor:pointer;font-weight:600;color:var(--bz-mut);border-bottom:2px solid transparent}.bzx-tabs [role=tab][aria-selected=true]{color:var(--bz-fg);border-color:var(--bz-act)}.bzx-tabs [role=tab]:focus-visible{outline:2px solid var(--bz-act)}.bzp{background:var(--bz-bg);display:grid;gap:12px;padding:16px;min-height:420px;align-content:start}.bzp-tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bzp-tb .bz-sp{margin-left:auto}.bzp-cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,1fr);gap:10px;overflow-x:auto;padding-bottom:4px}.bzp-col{background:var(--bz-soft);border-radius:var(--bz-r);padding:10px;display:grid;gap:8px;align-content:start;min-height:200px;border:2px dashed transparent}.bzp-col.dz{border-color:var(--bz-act)}.bzp-col>h3{margin:0;font:800 13px/1.2 var(--bz-f);color:var(--bz-mut);display:flex;justify-content:space-between}.bzp-card{all:unset;box-sizing:border-box;cursor:grab;background:var(--bz-bg);border:1px solid var(--bz-line);border-radius:10px;padding:10px;display:grid;gap:6px;font-size:14px}.bzp-card[aria-pressed=true]{border-color:var(--bz-act);box-shadow:0 0 0 2px color-mix(in srgb,var(--bz-act) 25%,transparent)}.bzp-card:focus-visible{outline:2px solid var(--bz-act);outline-offset:2px}.bzp-card small{color:var(--bz-mut)}.bzp-card.late{border-left:4px solid var(--bz-bad)}.bzp-big{font:800 40px/1 var(--bz-f);font-variant-numeric:tabular-nums}.bzp-chips{display:flex;flex-wrap:wrap;gap:6px}.bzp-floor{max-width:420px;margin:0 auto;width:100%;display:grid;gap:12px}.bzp-floor .bz-b{min-height:64px;font-size:18px}",
   "status": {
    "draft": [
     "Nháp",
@@ -20717,6 +20717,166 @@
     "Bị từ chối nhận",
     "✕",
     "bad"
+   ],
+   "low": [
+    "Sắp hết",
+    "◔",
+    "warn"
+   ],
+   "out": [
+    "Hết hàng",
+    "✕",
+    "bad"
+   ],
+   "negative": [
+    "Âm kho",
+    "!",
+    "bad"
+   ],
+   "late": [
+    "Trễ hạn",
+    "!",
+    "bad"
+   ],
+   "planned": [
+    "Kế hoạch",
+    "○",
+    "mut"
+   ],
+   "released": [
+    "Đã phát lệnh",
+    "↗",
+    "info"
+   ],
+   "inprogress": [
+    "Đang làm",
+    "●",
+    "act"
+   ],
+   "paused": [
+    "Tạm dừng",
+    "‖",
+    "warn"
+   ],
+   "balanced": [
+    "Khớp tiền",
+    "✓",
+    "ok"
+   ],
+   "over": [
+    "Thừa",
+    "+",
+    "warn"
+   ],
+   "short": [
+    "Thiếu",
+    "−",
+    "bad"
+   ],
+   "unmatched": [
+    "Chưa khớp",
+    "?",
+    "warn"
+   ],
+   "free": [
+    "Bàn trống",
+    "○",
+    "ok"
+   ],
+   "occupied": [
+    "Có khách",
+    "●",
+    "act"
+   ],
+   "billing": [
+    "Chờ tính tiền",
+    "◷",
+    "warn"
+   ],
+   "reserved": [
+    "Đã đặt trước",
+    "◉",
+    "info"
+   ],
+   "dispatched": [
+    "Đã xuất xe",
+    "✓",
+    "ok"
+   ],
+   "overload": [
+    "Quá tải",
+    "!",
+    "bad"
+   ],
+   "onshift": [
+    "Đang trong ca",
+    "●",
+    "ok"
+   ],
+   "onbreak": [
+    "Đang nghỉ",
+    "‖",
+    "warn"
+   ],
+   "failed": [
+    "Không thành công",
+    "✕",
+    "bad"
+   ],
+   "arrived": [
+    "Đã đến nơi",
+    "◉",
+    "info"
+   ],
+   "queued": [
+    "Chờ gửi",
+    "◷",
+    "warn"
+   ],
+   "fresh": [
+    "Mới",
+    "●",
+    "info"
+   ],
+   "ok": [
+    "Đủ hàng",
+    "✓",
+    "ok"
+   ],
+   "draftn": [
+    "Bản nháp",
+    "○",
+    "mut"
+   ],
+   "activen": [
+    "Đang dùng",
+    "✓",
+    "ok"
+   ],
+   "received": [
+    "Đã nhận đủ",
+    "✓",
+    "ok"
+   ],
+   "partrecv": [
+    "Nhận một phần",
+    "◑",
+    "info"
+   ],
+   "diff": [
+    "Lệch",
+    "!",
+    "warn"
+   ],
+   "unrec": [
+    "Chưa đối chiếu",
+    "!",
+    "warn"
+   ],
+   "soon": [
+    "Sắp đến hạn",
+    "◷",
+    "warn"
    ]
   },
   "groups": {
@@ -20755,6 +20915,30 @@
     "kind": "block",
     "group": "sme-site",
     "desc": "Section cho trang một trang của quán: đang mở cửa, thực đơn, dịch vụ, giờ và chỉ đường, chi nhánh, đánh giá, khuyến mãi, thanh hành động trên điện thoại… Dữ liệu vào là một object nội dung."
+   },
+   "owner": {
+    "name": "SME · điện thoại của chủ quán",
+    "kind": "app-ui",
+    "group": "owner",
+    "desc": "Trang chủ và 9 thẻ trả lời câu hỏi của chủ: tiền đang có, hôm nay bán bao nhiêu, ai nợ, hàng sắp hết, ca hôm nay, chờ duyệt, huỷ món, hạn thuế, món bán chạy. Một khung thẻ chung: câu hỏi, một câu trả lời lớn, một dòng so sánh, một hành động."
+   },
+   "staff": {
+    "name": "SME · nhân viên ở quầy và ngoài đường",
+    "kind": "app-ui",
+    "group": "staff",
+    "desc": "Màn bán hàng ở quầy (ô món, đơn, thu tiền, xác nhận đã thu), sơ đồ bàn, phiếu và màn hình bếp, mở và đóng ca, huỷ món có lý do, đặt hàng ngoài thị trường, chuyến giao hàng, chấm công. Vùng chạm 56 px."
+   },
+   "office": {
+    "name": "SME · văn phòng trên máy tính",
+    "kind": "app-ui",
+    "group": "back-office",
+    "desc": "Sổ quỹ, ghi chi phí kèm ảnh, công nợ, ghi nhận trả một phần, hạn mức nợ, tồn kho, nhập hàng, kiểm kê, gộp mặt hàng trùng, nhập từ Excel, hồ sơ khách, xin duyệt, phân quyền, nhật ký thao tác, lịch thuế. Dùng bàn phím được, xuất Excel ở mọi bảng."
+   },
+   "ops": {
+    "name": "SME · sản xuất và giao hàng",
+    "kind": "app-ui",
+    "group": "operations",
+    "desc": "Lệnh sản xuất (bảng kanban và màn hình dưới xưởng), định mức vật tư có cộng giá thành, báo cáo sản lượng theo ca có OEE, kế hoạch xếp xe có cảnh báo quá tải."
    },
    "b2b": {
     "name": "SME · website doanh nghiệp B2B",
@@ -24450,6 +24634,3261 @@
       "Thưởng tháng 13",
       "Đóng bảo hiểm đủ lương"
      ]
+    }
+   },
+   {
+    "id": "biz:owner-home",
+    "name": "Trang chủ của chủ quán",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "s1",
+     "s0",
+     "s2",
+     "first",
+     "offline"
+    ],
+    "events": [
+     "biz:refresh",
+     "biz:card-open",
+     "biz:setup-start",
+     "biz:import-start",
+     "biz:shop-switch",
+     "biz:tab"
+    ],
+    "desc": "Lời chào và ngày, chồng thẻ trả lời câu hỏi xếp theo việc chủ quán quan tâm nhất (topJobs), thẻ gấp (chờ duyệt, lệch tiền) tự lên đầu với viền màu. Quán nhỏ 3 thẻ, quán vừa 5, chuỗi đến 8 và có ô đổi chi nhánh. Ngày đầu chỉ có một thẻ với việc hữu ích đầu tiên, không có bảng trống. Kéo xuống để tải lại. Phát biz:card-open {card}, biz:refresh, biz:shop-switch, biz:tab, biz:setup-start.",
+    "css": ".bzh-home{display:grid;grid-template-rows:auto 1fr auto;max-width:420px;min-height:560px;margin:0 auto;background:var(--bz-soft);border-inline:1px solid var(--bz-line)}.bzh-home .hd{padding:16px 16px 8px;display:grid;gap:8px}.bzh-home .hd small{color:var(--bz-mut)}.bzh-home .hd select{min-height:40px}.bzh-home .rf{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--bz-mut)}.bzh-home .rf .bz-b{min-height:32px;padding:0 10px;font-size:13px}.bzh-home .st{display:grid;gap:10px;padding:4px 16px 16px;align-content:start;overscroll-behavior:contain;transition:transform .2s}.bzh-home .st .bzw-c{gap:4px;padding:14px}.bzh-home .go{position:absolute;inset:0;border:0;background:none;border-radius:inherit;cursor:pointer}.bzh-home .go:focus-visible{outline:2px solid var(--bz-act);outline-offset:2px}.bzh-home .chev{position:absolute;right:12px;top:14px;color:var(--bz-mut)}.bzh-home nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--bz-line);background:var(--bz-bg);position:sticky;bottom:0}.bzh-home nav button{display:grid;justify-items:center;gap:2px;padding:8px 0 calc(8px + env(safe-area-inset-bottom));min-height:56px;border:0;background:none;font-size:11px;color:var(--bz-mut);cursor:pointer}.bzh-home nav button[aria-current=page]{color:var(--bz-act);font-weight:700}.bzh-home.off .st .bzw-c{opacity:.7}",
+    "sample": {
+     "owner": "chị Mai",
+     "at": "09:42",
+     "topJobs": [
+      "sales",
+      "cash",
+      "owe",
+      "low",
+      "shift",
+      "best",
+      "tax",
+      "voids"
+     ],
+     "shops": [
+      "Quán Mộc · Nguyễn Huệ",
+      "Quán Mộc · Thảo Điền"
+     ],
+     "shop": 0,
+     "tab": "home",
+     "cards": [
+      {
+       "id": "approvals",
+       "q": "Đang chờ tôi duyệt",
+       "t": "2 yêu cầu",
+       "s": "Chi 1.200.000 ₫ mua đá; giảm giá bàn 6",
+       "urg": 1,
+       "lv": 1
+      },
+      {
+       "id": "sales",
+       "q": "Hôm nay bán được bao nhiêu",
+       "m": 5820000,
+       "s": "Cao hơn thứ Năm tuần trước, cùng giờ, 12%",
+       "lv": 0
+      },
+      {
+       "id": "cash",
+       "q": "Tiền đang có",
+       "m": 22270000,
+       "s": "Két 3.250.000 ₫ · ngân hàng 18.400.000 ₫ · MoMo 620.000 ₫",
+       "lv": 0
+      },
+      {
+       "id": "owe",
+       "q": "Ai đang nợ tôi",
+       "m": 12600000,
+       "s": "3 khách quá hạn, lâu nhất 68 ngày",
+       "lv": 1
+      },
+      {
+       "id": "low",
+       "q": "Hàng sắp hết",
+       "t": "4 món",
+       "s": "Cà phê hạt còn 2,5 kg, đủ dùng khoảng 2 ngày",
+       "lv": 1
+      },
+      {
+       "id": "shift",
+       "q": "Ca hôm nay",
+       "t": "Hà đang trực",
+       "s": "Mở ca lúc 06:45 · ca tối qua thiếu 20.000 ₫",
+       "lv": 2
+      },
+      {
+       "id": "best",
+       "q": "Món bán chạy",
+       "t": "Bạc xỉu",
+       "s": "412 ly trong 7 ngày, lên 2 bậc",
+       "lv": 0
+      },
+      {
+       "id": "tax",
+       "q": "Hạn thuế gần nhất",
+       "t": "Còn 27 ngày",
+       "s": "Tờ khai quý 4/2026",
+       "lv": 2
+      },
+      {
+       "id": "voids",
+       "q": "Huỷ món hôm nay",
+       "t": "3 lần",
+       "s": "112.000 ₫, như thường ngày",
+       "lv": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:card-cash-now",
+    "name": "Thẻ: Tiền đang có",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "normal",
+     "unreconciled"
+    ],
+    "events": [
+     "biz:reconcile-start",
+     "biz:cashbook-open"
+    ],
+    "desc": "Tổng tiền đang có ngay lúc này, tách ba dòng két, ngân hàng, ví; tiền vào và ra hôm nay. Có khoản chuyển khoản chưa khớp đơn thì thẻ chuyển cảnh báo và mời khớp. Phát biz:reconcile-start, biz:cashbook-open.",
+    "css": ".bzh-cash .bzw-rows .ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bz-soft);color:var(--bz-mut)}.bzh-cash .io{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}.bzh-cash .io .in{color:var(--bz-ok);font-weight:700}.bzh-cash .io .out{color:var(--bz-bad);font-weight:700}",
+    "sample": {
+     "accounts": [
+      {
+       "k": "Két tiền mặt",
+       "v": 3250000,
+       "ic": "cash"
+      },
+      {
+       "k": "Vietcombank",
+       "v": 18400000,
+       "ic": "file"
+      },
+      {
+       "k": "Ví MoMo",
+       "v": 620000,
+       "ic": "phone"
+      }
+     ],
+     "today": {
+      "in": 7800000,
+      "out": 1150000
+     },
+     "unmatched": {
+      "amount": 450000,
+      "from": "TRAN THI BICH",
+      "at": "14:02"
+     }
+    }
+   },
+   {
+    "id": "biz:card-sales-today",
+    "name": "Thẻ: Hôm nay bán được bao nhiêu",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "during",
+     "before",
+     "after"
+    ],
+    "events": [
+     "biz:report-open"
+    ],
+    "desc": "Doanh thu, số đơn, giá trị trung bình một đơn, so với cùng thứ tuần trước (mũi tên kèm chữ, không chỉ màu), biểu đồ nhỏ theo giờ một màu. Trước giờ mở cửa và sau giờ đóng cửa có câu riêng. Phát biz:report-open.",
+    "css": ".bzh-sales .meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px}.bzh-sales .meta b{font-variant-numeric:tabular-nums}.bzh-sales .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--bz-mut)}",
+    "sample": {
+     "revenue": 5820000,
+     "orders": 74,
+     "compare": {
+      "label": "thứ Năm tuần trước, cùng giờ",
+      "revenue": 5190000,
+      "fullDay": 7420000
+     },
+     "closed": {
+      "revenue": 8360000,
+      "orders": 112
+     },
+     "opensAt": "07:00",
+     "hourly": [
+      0,
+      180000,
+      620000,
+      940000,
+      710000,
+      430000,
+      380000,
+      520000,
+      610000,
+      690000,
+      740000
+     ]
+    }
+   },
+   {
+    "id": "biz:card-who-owes",
+    "name": "Thẻ: Ai đang nợ tôi",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "overdue",
+     "calm"
+    ],
+    "events": [
+     "biz:remind",
+     "biz:debts-open"
+    ],
+    "desc": "Tổng phải thu, thanh tuổi nợ ba đoạn (0–30, 31–60, trên 60 ngày) có chú thích bằng chữ, ba khách quá hạn lâu nhất với nút “Nhắc nợ” mở mẫu nhắc nợ. Không ai quá hạn thì thẻ nói một câu bình thản. Phát biz:remind {partnerId}, biz:debts-open.",
+    "css": ".bzh-owe .age{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:2px;background:var(--bz-line)}.bzh-owe .age i{display:block;height:100%}.bzh-owe .lg{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--bz-mut)}.bzh-owe .lg span::before{content:\"\";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}.bzh-owe li small{display:block;color:var(--bz-mut);font-size:13px}",
+    "sample": {
+     "debts": [
+      {
+       "id": "p1",
+       "name": "Nhà hàng Sen",
+       "amt": 3400000,
+       "days": 42
+      },
+      {
+       "id": "p2",
+       "name": "Chị Lan (mua sỉ)",
+       "amt": 1850000,
+       "days": 68
+      },
+      {
+       "id": "p3",
+       "name": "Công ty An Lành",
+       "amt": 4200000,
+       "days": 12
+      },
+      {
+       "id": "p4",
+       "name": "Tiệm bánh Ngọc",
+       "amt": 980000,
+       "days": 35
+      },
+      {
+       "id": "p5",
+       "name": "Anh Tuấn",
+       "amt": 2170000,
+       "days": 21
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:card-low-stock",
+    "name": "Thẻ: Hàng sắp hết",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "low",
+     "out",
+     "fine"
+    ],
+    "events": [
+     "biz:reorder-start"
+    ],
+    "desc": "Số mặt hàng dưới mức báo, năm món thấp nhất với thanh tồn so với mức báo (vạch đen là mức báo), nút “Nhập hàng”. Đủ hàng thì nói món gần chạm mức nhất. Phát biz:reorder-start {items}.",
+    "css": ".bzh-low li{display:grid!important;grid-template-columns:1fr auto;gap:4px 10px}.bzh-low li .bzw-bar{grid-column:1/-1}.bzh-low li small{color:var(--bz-mut);font-size:13px}",
+    "sample": {
+     "items": [
+      {
+       "id": "i1",
+       "name": "Cà phê hạt Robusta",
+       "unit": "kg",
+       "on": 2.5,
+       "alert": 5
+      },
+      {
+       "id": "i2",
+       "name": "Sữa đặc",
+       "unit": "lon",
+       "on": 6,
+       "alert": 12
+      },
+      {
+       "id": "i3",
+       "name": "Bột mì số 13",
+       "unit": "kg",
+       "on": 4,
+       "alert": 10
+      },
+      {
+       "id": "i4",
+       "name": "Đá viên",
+       "unit": "bao",
+       "on": 3,
+       "alert": 4
+      },
+      {
+       "id": "i5",
+       "name": "Ly nhựa 500 ml",
+       "unit": "cái",
+       "on": 420,
+       "alert": 300
+      },
+      {
+       "id": "i6",
+       "name": "Trân châu",
+       "unit": "kg",
+       "on": 1.2,
+       "alert": 2
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:card-shift",
+    "name": "Thẻ: Ca hôm nay",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "open",
+     "none",
+     "short",
+     "balanced"
+    ],
+    "events": [
+     "biz:shift-report-open",
+     "biz:shift-remind"
+    ],
+    "desc": "Ca đang mở với tên thu ngân, giờ mở và doanh số đến giờ, kèm kết quả ca đóng gần nhất. Lệch tiền hiện có dấu, có màu và bằng chữ (“Thiếu 20.000 ₫”), kèm tên người đóng ca và ghi chú. Phát biz:shift-report-open, biz:shift-remind.",
+    "css": ".bzh-shift .last{font-size:14px}",
+    "sample": {
+     "shift": {
+      "cashier": "Hà",
+      "start": "06:45",
+      "sales": 3260000,
+      "orders": 41
+     },
+     "lastClosed": {
+      "cashier": "Tuấn",
+      "end": "22:10",
+      "diff": -20000,
+      "note": "Thối nhầm cho khách bàn 3"
+     }
+    }
+   },
+   {
+    "id": "biz:card-approvals",
+    "name": "Thẻ: Đang chờ tôi duyệt",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "waiting",
+     "none",
+     "decided"
+    ],
+    "events": [
+     "biz:approval-decide",
+     "biz:approval-undo"
+    ],
+    "desc": "Số yêu cầu và từng dòng: ai xin, xin gì, bao nhiêu, lý do. Duyệt một chạm; từ chối cần chọn hoặc gõ lý do ngắn. Vừa quyết xong có nút hoàn tác trong 5 giây. Phát biz:approval-decide {id, decision, reason}, biz:approval-undo {id}.",
+    "css": ".bzh-apr .rq{display:grid;gap:6px;padding:12px 0;border-top:1px solid var(--bz-line)}.bzh-apr .rq:first-child{border-top:0;padding-top:0}.bzh-apr .rq small{color:var(--bz-mut);font-size:13px}.bzh-apr .rq .bz-row{flex-wrap:wrap}.bzh-apr .why{display:grid;gap:8px;padding:10px;border-radius:calc(var(--bz-r) - 4px);background:var(--bz-soft)}.bzh-apr .why .bz-scr{flex-wrap:wrap}.bzh-apr .dn{display:flex;align-items:center;gap:8px;font-size:14px}",
+    "sample": {
+     "requests": [
+      {
+       "id": "r1",
+       "who": "Hà (thu ngân)",
+       "what": "Chi tiền mua đá",
+       "amt": 1200000,
+       "reason": "Nhà cung cấp giao thêm 20 bao cho tiệc tối"
+      },
+      {
+       "id": "r2",
+       "who": "Minh (phục vụ)",
+       "what": "Giảm giá bàn 6",
+       "amt": 85000,
+       "reason": "Món ra chậm 25 phút"
+      },
+      {
+       "id": "r3",
+       "who": "Tuấn (kho)",
+       "what": "Huỷ phiếu nhập NK-0912",
+       "amt": 2350000,
+       "reason": "Phiếu bị nhập trùng hai lần"
+      }
+     ],
+     "decided": [],
+     "rej": null,
+     "why": ""
+    }
+   },
+   {
+    "id": "biz:card-voids",
+    "name": "Thẻ: Huỷ món, sửa đơn hôm nay",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "some",
+     "none",
+     "unusual"
+    ],
+    "events": [
+     "biz:audit-open"
+    ],
+    "desc": "Số lần và tổng tiền huỷ hôm nay, từng dòng: món, ai huỷ, lý do, giờ. Nhiều hơn thường ngày thì thẻ cảnh báo và nói ai huỷ nhiều. Chạm dòng mở nhật ký thao tác đã lọc sẵn. Phát biz:audit-open {filter}.",
+    "css": ".bzh-void li{cursor:pointer;position:relative}.bzh-void li small{display:block;color:var(--bz-mut);font-size:13px}.bzh-void .rw{all:unset;position:absolute;inset:0;cursor:pointer;border-radius:6px}.bzh-void .rw:focus-visible{outline:2px solid var(--bz-act)}",
+    "sample": {
+     "usual": 4,
+     "voids": [
+      {
+       "item": "Bạc xỉu lớn",
+       "by": "Minh",
+       "reason": "Khách đổi món",
+       "at": "09:12",
+       "amt": 42000
+      },
+      {
+       "item": "Bánh mì bơ tỏi",
+       "by": "Hà",
+       "reason": "Làm sai",
+       "at": "10:40",
+       "amt": 25000
+      },
+      {
+       "item": "Trà đào",
+       "by": "Minh",
+       "reason": "Khách huỷ",
+       "at": "11:05",
+       "amt": 45000
+      }
+     ],
+     "extra": [
+      {
+       "item": "Cold brew cam sả",
+       "by": "Minh",
+       "reason": "Khác",
+       "at": "13:20",
+       "amt": 49000
+      },
+      {
+       "item": "Bạc xỉu",
+       "by": "Minh",
+       "reason": "Khác",
+       "at": "13:41",
+       "amt": 35000
+      },
+      {
+       "item": "Cà phê sữa đá",
+       "by": "Minh",
+       "reason": "Khách đổi món",
+       "at": "14:02",
+       "amt": 29000
+      },
+      {
+       "item": "Croissant bơ Pháp",
+       "by": "Minh",
+       "reason": "Khác",
+       "at": "14:15",
+       "amt": 38000
+      },
+      {
+       "item": "Trà đào",
+       "by": "Minh",
+       "reason": "Khác",
+       "at": "14:30",
+       "amt": 45000
+      },
+      {
+       "item": "Bạc xỉu lớn",
+       "by": "Minh",
+       "reason": "Khác",
+       "at": "14:52",
+       "amt": 42000
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:card-tax-due",
+    "name": "Thẻ: Hạn thuế gần nhất",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "far",
+     "soon",
+     "overdue"
+    ],
+    "events": [
+     "biz:tax-calendar-open",
+     "biz:obligation-done"
+    ],
+    "desc": "Hạn nộp gần nhất, phải nộp gì, còn bao nhiêu ngày (đếm ngược bằng số lớn). Trong 7 ngày thì cảnh báo, quá hạn thì báo đỏ. Dữ liệu mẫu, hạn thật lấy từ lịch thuế của doanh nghiệp. Phát biz:tax-calendar-open, biz:obligation-done.",
+    "css": "",
+    "sample": {
+     "nextDue": {
+      "id": "q4-2026",
+      "what": "Tờ khai thuế quý 4/2026",
+      "who": "Hộ kinh doanh Quán Mộc",
+      "how": "Nộp trên eTax Mobile hoặc nhờ kế toán nộp"
+     },
+     "days": {
+      "far": 27,
+      "soon": 5,
+      "overdue": -3
+     }
+    }
+   },
+   {
+    "id": "biz:card-best-items",
+    "name": "Thẻ: Món bán chạy",
+    "group": "owner",
+    "layout": "L4 điện thoại",
+    "states": [
+     "ready",
+     "notenough"
+    ],
+    "events": [
+     "biz:item-open"
+    ],
+    "desc": "Năm món đứng đầu theo doanh thu hoặc theo lãi gộp (nút chuyển), thanh nhỏ so với món đầu, bậc tăng giảm so với kỳ trước. Chưa đủ số liệu thì nói cần thêm bao nhiêu ngày. Phát biz:item-open {itemId}.",
+    "css": ".bzh-best ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:r}.bzh-best li{display:grid;grid-template-columns:22px 1fr auto;gap:2px 8px;align-items:center;counter-increment:r;cursor:pointer}.bzh-best li::before{content:counter(r);font-weight:800;color:var(--bz-mut);grid-row:1/3}.bzh-best li .bzw-bar{grid-column:2/4;height:6px}.bzh-best .mv{font-size:12px;font-weight:700}.bzh-best .mv.up{color:var(--bz-ok)}.bzh-best .mv.dn{color:var(--bz-bad)}.bzh-best .mv.nw{color:var(--bz-info)}.bzh-best li button{all:unset;cursor:pointer}.bzh-best li button:focus-visible{outline:2px solid var(--bz-act)}",
+    "sample": {
+     "by": "rev",
+     "period": "7 ngày qua so với 7 ngày trước",
+     "days": 2,
+     "need": 7,
+     "rev": [
+      {
+       "id": "m2",
+       "name": "Bạc xỉu",
+       "v": 14420000,
+       "prev": 3
+      },
+      {
+       "id": "m1",
+       "name": "Cà phê sữa đá",
+       "v": 11310000,
+       "prev": 1
+      },
+      {
+       "id": "m3",
+       "name": "Cold brew cam sả",
+       "v": 8820000,
+       "prev": 2
+      },
+      {
+       "id": "m4",
+       "name": "Bánh mì bơ tỏi",
+       "v": 5150000,
+       "prev": 4
+      },
+      {
+       "id": "m6",
+       "name": "Trà đào",
+       "v": 4680000,
+       "prev": 0
+      }
+     ],
+     "mar": [
+      {
+       "id": "m3",
+       "name": "Cold brew cam sả",
+       "v": 6350000,
+       "prev": 2
+      },
+      {
+       "id": "m2",
+       "name": "Bạc xỉu",
+       "v": 9520000,
+       "prev": 1
+      },
+      {
+       "id": "m1",
+       "name": "Cà phê sữa đá",
+       "v": 7470000,
+       "prev": 3
+      },
+      {
+       "id": "m6",
+       "name": "Trà đào",
+       "v": 3270000,
+       "prev": 5
+      },
+      {
+       "id": "m4",
+       "name": "Bánh mì bơ tỏi",
+       "v": 2060000,
+       "prev": 4
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:pos-item-grid",
+    "name": "Ô món ở quầy",
+    "group": "staff",
+    "layout": "L5 máy tính bảng",
+    "states": [
+     "cafe",
+     "retail"
+    ],
+    "events": [
+     "biz:item-add",
+     "biz:item-options",
+     "biz:scan-start"
+    ],
+    "desc": "Tìm món, tab nhóm, hàng món hay bán, ô món lớn 4–6 cột. Chạm là thêm ngay, giữ lâu (hoặc chuột phải) mở tuỳ chọn; món có tuỳ chọn có chấm nhỏ; món hết bị mờ và không chạm được. Kiểu cửa hàng bán lẻ có ô tìm và quét mã: máy quét gõ mã rồi Enter là thêm. Phát biz:item-add {itemId}, biz:item-options {itemId}, biz:scan-start.",
+    "css": ".bzt-grid{display:grid;gap:12px;padding:14px;background:var(--bz-soft)}.bzt-grid .top{display:flex;gap:8px}.bzt-grid .top .bz-in{flex:1}.bzt-grid .top .bz-b{width:56px;padding:0}.bzt-grid .fav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--bz-mut)}.bzt-grid .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}@container (min-width:760px){.bzt-grid .tiles{grid-template-columns:repeat(6,1fr)}}.bzt-grid .tile{position:relative;min-height:96px;border:1.5px solid var(--bz-line);border-radius:var(--bz-r);background:var(--bz-bg);color:var(--bz-fg);display:grid;align-content:space-between;text-align:left;padding:10px 10px 10px 14px;cursor:pointer;font-weight:700;font-size:15px;line-height:1.25;touch-action:manipulation;-webkit-touch-callout:none;user-select:none;overflow:hidden}.bzt-grid .tile::before{content:\"\";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,transparent)}.bzt-grid .tile small{color:var(--bz-mut);font-weight:600;font-size:13px}.bzt-grid .tile .op{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bz-act)}.bzt-grid .tile .ct{position:absolute;top:6px;right:6px;min-width:26px;height:26px;border-radius:99px;background:var(--bz-act);color:var(--bz-on);display:grid;place-items:center;font-size:13px}.bzt-grid .tile:disabled{opacity:.45;cursor:not-allowed}.bzt-grid .tile:active:not(:disabled){transform:scale(.98)}.bzt-grid .tile[hidden]{display:none}.bzt-grid .code{font:500 12px/1 ui-monospace,monospace;color:var(--bz-mut)}",
+    "sample": {
+     "cat": "all",
+     "added": {},
+     "fav": [
+      "m2",
+      "m1",
+      "m4"
+     ],
+     "cafe": {
+      "cats": [
+       [
+        "cf",
+        "Cà phê"
+       ],
+       [
+        "tr",
+        "Trà"
+       ],
+       [
+        "bk",
+        "Bánh"
+       ]
+      ],
+      "items": [
+       {
+        "id": "m1",
+        "name": "Cà phê sữa đá",
+        "price": 29000,
+        "cat": "cf",
+        "c": "#7a4a2b"
+       },
+       {
+        "id": "m2",
+        "name": "Bạc xỉu",
+        "price": 35000,
+        "cat": "cf",
+        "c": "#a87a55",
+        "opt": 1
+       },
+       {
+        "id": "m3",
+        "name": "Cold brew cam sả",
+        "price": 49000,
+        "cat": "cf",
+        "c": "#c27a1b",
+        "opt": 1
+       },
+       {
+        "id": "m6",
+        "name": "Trà đào",
+        "price": 45000,
+        "cat": "tr",
+        "c": "#d9822b",
+        "opt": 1
+       },
+       {
+        "id": "m7",
+        "name": "Trà sen vàng",
+        "price": 45000,
+        "cat": "tr",
+        "c": "#a19a2a"
+       },
+       {
+        "id": "m4",
+        "name": "Bánh mì bơ tỏi",
+        "price": 25000,
+        "cat": "bk",
+        "c": "#b88a3e"
+       },
+       {
+        "id": "m5",
+        "name": "Croissant bơ Pháp",
+        "price": 38000,
+        "cat": "bk",
+        "c": "#c79a52",
+        "out": 1
+       },
+       {
+        "id": "m8",
+        "name": "Bánh flan",
+        "price": 20000,
+        "cat": "bk",
+        "c": "#d6b25e"
+       }
+      ]
+     },
+     "retail": {
+      "cats": [
+       [
+        "gv",
+        "Gia vị"
+       ],
+       [
+        "dk",
+        "Đồ khô"
+       ],
+       [
+        "nu",
+        "Nước uống"
+       ]
+      ],
+      "items": [
+       {
+        "id": "r1",
+        "name": "Nước mắm Phú Quốc 500 ml",
+        "price": 45000,
+        "cat": "gv",
+        "code": "8934563138165"
+       },
+       {
+        "id": "r2",
+        "name": "Dầu ăn 1 L",
+        "price": 52000,
+        "cat": "gv",
+        "code": "8936017366018"
+       },
+       {
+        "id": "r3",
+        "name": "Mì tôm chua cay (gói)",
+        "price": 4500,
+        "cat": "dk",
+        "code": "8934563119249"
+       },
+       {
+        "id": "r4",
+        "name": "Gạo ST25 túi 5 kg",
+        "price": 185000,
+        "cat": "dk",
+        "code": "8938505974013",
+        "opt": 1
+       },
+       {
+        "id": "r5",
+        "name": "Nước suối 500 ml",
+        "price": 6000,
+        "cat": "nu",
+        "code": "8934588012228"
+       },
+       {
+        "id": "r6",
+        "name": "Trà xanh 0 độ",
+        "price": 10000,
+        "cat": "nu",
+        "code": "8935049500124",
+        "out": 1
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "biz:pos-order-panel",
+    "name": "Đơn đang gọi",
+    "group": "staff",
+    "layout": "L5 cột phải · điện thoại: tấm kéo lên",
+    "states": [
+     "lines",
+     "empty",
+     "sent",
+     "paid"
+    ],
+    "events": [
+     "biz:order-change",
+     "biz:void-start",
+     "biz:table-pick",
+     "biz:kitchen-send",
+     "biz:pay-start",
+     "biz:order-new"
+    ],
+    "desc": "Kiểu đơn (tại bàn, mang đi, giao hàng), chip bàn, chip khách tra theo số điện thoại, các dòng món có tuỳ chọn và nút tăng giảm, giảm giá, ghi chú, tổng tiền và nút “Thu tiền” luôn thấy. Món đã gửi bếp muốn bớt thì phải qua huỷ món có lý do. Phát biz:order-change, biz:kitchen-send, biz:pay-start, biz:void-start, biz:table-pick, biz:order-new.",
+    "css": ".bzt-ord{display:grid;grid-template-rows:auto 1fr auto;max-width:400px;min-height:520px;margin:0 auto;border-inline:1px solid var(--bz-line);background:var(--bz-bg)}.bzt-ord .hd{display:grid;gap:10px;padding:12px;border-bottom:1px solid var(--bz-line)}.bzt-ord .hd .bz-row{flex-wrap:wrap}.bzt-ord .bzw-seg{width:100%}.bzt-ord .bzw-seg button{flex:1;min-height:44px}.bzt-ord ul{list-style:none;margin:0;padding:4px 12px;display:grid;align-content:start}.bzt-ord li{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:10px 0;border-bottom:1px solid var(--bz-line)}.bzt-ord li small{color:var(--bz-mut);font-size:13px}.bzt-ord li .pr{text-align:right}.bzt-ord li.snt .nm::after{content:\" · đã gửi bếp\";color:var(--bz-mut);font-weight:400;font-size:13px}.bzt-ord .emp{padding:28px 12px;text-align:center;color:var(--bz-mut)}.bzt-ord .ex{padding:8px 12px;display:grid;gap:8px}.bzt-ord .ex textarea{min-height:56px}.bzt-ord .ft{position:sticky;bottom:0;padding:12px;border-top:1px solid var(--bz-line);background:var(--bz-bg);display:grid;gap:8px}.bzt-ord .ft .tt{display:flex;justify-content:space-between;align-items:baseline}.bzt-ord .ft .bz-money.lg{font-size:28px}.bzt-ord .ft .bz-row .bz-b{flex:1}",
+    "sample": {
+     "order": {
+      "id": "DH-0428",
+      "type": "table",
+      "table": "Bàn 4",
+      "cust": null,
+      "disc": 0,
+      "note": "",
+      "lines": [
+       {
+        "id": "l1",
+        "name": "Bạc xỉu",
+        "opt": "Lớn · ít đá",
+        "qty": 2,
+        "price": 42000
+       },
+       {
+        "id": "l2",
+        "name": "Bánh mì bơ tỏi",
+        "opt": "",
+        "qty": 1,
+        "price": 25000
+       },
+       {
+        "id": "l3",
+        "name": "Cold brew cam sả",
+        "opt": "",
+        "qty": 1,
+        "price": 49000
+       }
+      ]
+     },
+     "look": false,
+     "phone": "",
+     "known": {
+      "0987654321": {
+       "name": "Chị Lan",
+       "pts": 120
+      }
+     }
+    }
+   },
+   {
+    "id": "biz:pos-pay",
+    "name": "Thu tiền",
+    "group": "staff",
+    "layout": "L5 · tấm phủ trên đơn",
+    "states": [
+     "waiting",
+     "partial",
+     "paid",
+     "failed"
+    ],
+    "events": [
+     "biz:order-paid",
+     "biz:pay-failed",
+     "biz:approval-request",
+     "biz:order-new"
+    ],
+    "desc": "Số tiền phải thu, bốn cách trả (tiền mặt, chuyển khoản VietQR, thẻ, ghi nợ). Tiền mặt có nút mệnh giá nhanh và “Đủ tiền”, tiền thối hiện chữ lớn. Thu nhiều lần thì cộng dồn và hiện còn lại bao nhiêu. Bật xuất hoá đơn thì nhập mã số thuế người mua. Ghi nợ vượt hạn mức thì gửi xin duyệt. Phát biz:order-paid {orderId, payments, invoiceRequested, buyer}, biz:pay-failed, biz:approval-request.",
+    "css": ".bzt-pay{display:grid;grid-template-columns:1fr 1fr;gap:0;min-height:480px;background:var(--bz-bg)}@container (max-width:700px){.bzt-pay{grid-template-columns:1fr}}.bzt-pay .l{padding:16px;border-right:1px solid var(--bz-line);display:grid;gap:12px;align-content:start}.bzt-pay .r{padding:16px;display:grid;gap:12px;align-content:start}.bzt-pay .due small{display:block;color:var(--bz-mut)}.bzt-pay .due .bz-money.lg{font-size:40px}.bzt-pay .pl{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}.bzt-pay .pl li{display:flex;justify-content:space-between}.bzt-pay [role=tablist]{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.bzt-pay [role=tab]{min-height:64px;border:1.5px solid var(--bz-line);border-radius:var(--bz-r);background:var(--bz-bg);color:var(--bz-fg);display:grid;justify-items:center;align-content:center;gap:2px;font-weight:700;font-size:13px;cursor:pointer}.bzt-pay [role=tab][aria-selected=true]{border-color:var(--bz-act);color:var(--bz-act);background:color-mix(in srgb,var(--bz-act) 8%,var(--bz-bg))}.bzt-pay .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bzt-pay .notes .bz-b{min-height:56px;font-size:16px}.bzt-pay .chg{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;border-radius:var(--bz-r);background:var(--bz-soft)}.bzt-pay .chg .bz-money.lg{font-size:36px}.bzt-pay .chg.ok .bz-money.lg{color:var(--bz-ok)}.bzt-pay .go{min-height:64px;font-size:18px}.bzt-pay .ok{display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 0}.bzt-pay .ok .ic{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:var(--bz-ok);color:#fff;animation:bzpop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes bzpop{from{transform:scale(.4);opacity:0}}",
+    "sample": {
+     "order": {
+      "id": "DH-0428",
+      "due": 184000
+     },
+     "method": "cash",
+     "given": 0,
+     "pays": [],
+     "inv": false,
+     "buyer": {
+      "taxId": "",
+      "name": ""
+     },
+     "qr": "waiting",
+     "debtor": "",
+     "asked": false,
+     "debtors": [
+      {
+       "id": "c1",
+       "name": "Chị Lan",
+       "room": 1500000
+      },
+      {
+       "id": "c2",
+       "name": "Nhà hàng Sen",
+       "room": 0
+      }
+     ],
+     "bank": {
+      "bin": "970436",
+      "name": "Vietcombank",
+      "account": "1023456789",
+      "holder": "CONG TY TNHH MOC"
+     }
+    }
+   },
+   {
+    "id": "biz:pos-paid-moment",
+    "name": "Xác nhận đã thu",
+    "group": "staff",
+    "layout": "L5 · thay tấm thu tiền",
+    "states": [
+     "paid",
+     "invoice"
+    ],
+    "events": [
+     "biz:receipt-print",
+     "biz:share",
+     "biz:order-new"
+    ],
+    "desc": "Dấu tích, số tiền, cách trả, dòng chuyển khoản đã khớp, nút in phiếu, gửi Zalo, “Đơn mới”. Hiện xong dưới 600 ms rồi sẵn sàng cho đơn tiếp. Có hoá đơn thì hiện số và ký hiệu hoá đơn đã phát hành. Phát biz:receipt-print, biz:share, biz:order-new.",
+    "css": ".bzt-done{display:grid;justify-items:center;gap:10px;text-align:center;padding:28px 18px;max-width:420px;margin:0 auto}.bzt-done .ic{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--bz-ok);color:#fff;animation:bzpop .45s cubic-bezier(.2,1.4,.4,1)}@keyframes bzpop{from{transform:scale(.4);opacity:0}}.bzt-done .bz-money.lg{font-size:40px}.bzt-done .mt{display:grid;gap:4px;font-size:14px;color:var(--bz-mut)}.bzt-done .bz-row{width:100%}.bzt-done .bz-row .bz-b{flex:1}.bzt-done .bz-b.w{min-height:64px;font-size:18px}",
+    "sample": {
+     "orderId": "DH-0428",
+     "amount": 184000,
+     "method": "Chuyển khoản",
+     "match": {
+      "from": "NGUYEN VAN AN",
+      "at": "14:02",
+      "ref": "DH0428"
+     },
+     "invoice": {
+      "no": "00000123",
+      "series": "1C26TMM",
+      "buyer": "Công ty CP Thực phẩm An Lành"
+     }
+    }
+   },
+   {
+    "id": "biz:table-map",
+    "name": "Sơ đồ bàn",
+    "group": "staff",
+    "layout": "L5 máy tính bảng",
+    "states": [
+     "floor",
+     "move"
+    ],
+    "events": [
+     "biz:table-move",
+     "biz:table-merge",
+     "biz:table-open",
+     "biz:bill-start",
+     "biz:bill-split"
+    ],
+    "desc": "Tab khu vực, bàn đặt trên lưới theo vị trí thật, màu và chữ cho trạng thái (trống, có khách, chờ tính tiền, đã đặt) kèm số phút khách ngồi. Chọn bàn để mở, chuyển, gộp, tính tiền; kéo thả bàn có khách sang bàn khác để chuyển (bàn trống) hoặc gộp (bàn có khách). Phát biz:table-open, biz:table-move {from,to}, biz:table-merge {from,to}, biz:bill-start, biz:bill-split.",
+    "css": ".bzt-map{display:grid;grid-template-columns:1fr 260px;min-height:460px;background:var(--bz-bg)}@container (max-width:700px){.bzt-map{grid-template-columns:1fr}}.bzt-map .fl{padding:14px;display:grid;gap:12px;align-content:start}.bzt-map .fp{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:96px;gap:14px;padding:14px;border-radius:var(--bz-r);background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--bz-line) 60%,transparent) 23px 24px),var(--bz-soft)}.bzt-map .tb{--c:var(--bz-ok);border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bz-bg));color:var(--bz-fg);display:grid;place-content:center;justify-items:center;gap:2px;cursor:pointer;font-weight:800;font-size:18px;line-height:1.1;border-radius:14px;min-width:0}.bzt-map .tb.r{border-radius:50%;aspect-ratio:1;justify-self:center;height:100%}.bzt-map .tb small{font-size:12px;font-weight:600}.bzt-map .tb[aria-pressed=true]{outline:3px solid var(--bz-act);outline-offset:3px}.bzt-map .tb.occupied{--c:var(--bz-act)}.bzt-map .tb.billing{--c:var(--bz-warn)}.bzt-map .tb.reserved{--c:var(--bz-info);border-style:dashed}.bzt-map .tb.tgt{animation:bzt-pulse 1s ease-in-out infinite alternate}@keyframes bzt-pulse{to{box-shadow:0 0 0 4px color-mix(in srgb,var(--bz-act) 40%,transparent)}}.bzt-map .tb.dz{outline:3px dashed var(--bz-act)}.bzt-map .lg{display:flex;flex-wrap:wrap;gap:6px}.bzt-map aside{border-left:1px solid var(--bz-line);padding:14px;display:grid;gap:10px;align-content:start;background:var(--bz-soft)}.bzt-map aside .bz-b{width:100%}",
+    "sample": {
+     "area": 0,
+     "areas": [
+      "Trong nhà",
+      "Sân vườn"
+     ],
+     "sel": null,
+     "mode": null,
+     "tables": [
+      {
+       "id": "1",
+       "a": 0,
+       "x": 1,
+       "y": 1,
+       "sh": "r",
+       "seats": 2,
+       "st": "free"
+      },
+      {
+       "id": "2",
+       "a": 0,
+       "x": 2,
+       "y": 1,
+       "sh": "r",
+       "seats": 2,
+       "st": "occupied",
+       "min": 12,
+       "amt": 84000
+      },
+      {
+       "id": "3",
+       "a": 0,
+       "x": 3,
+       "y": 1,
+       "sh": "r",
+       "seats": 2,
+       "st": "free"
+      },
+      {
+       "id": "4",
+       "a": 0,
+       "x": 1,
+       "y": 2,
+       "sh": "s",
+       "seats": 4,
+       "st": "occupied",
+       "min": 47,
+       "amt": 245000
+      },
+      {
+       "id": "5",
+       "a": 0,
+       "x": 2,
+       "y": 2,
+       "sh": "s",
+       "seats": 4,
+       "st": "billing",
+       "min": 62,
+       "amt": 412000
+      },
+      {
+       "id": "6",
+       "a": 0,
+       "x": 3,
+       "y": 2,
+       "sh": "s",
+       "seats": 4,
+       "st": "reserved",
+       "at": "19:00",
+       "who": "anh Hùng, 6 người"
+      },
+      {
+       "id": "7",
+       "a": 0,
+       "x": 1,
+       "y": 3,
+       "w": 2,
+       "sh": "s",
+       "seats": 8,
+       "st": "free"
+      },
+      {
+       "id": "8",
+       "a": 0,
+       "x": 3,
+       "y": 3,
+       "sh": "r",
+       "seats": 2,
+       "st": "occupied",
+       "min": 5,
+       "amt": 35000
+      },
+      {
+       "id": "V1",
+       "a": 1,
+       "x": 1,
+       "y": 1,
+       "sh": "r",
+       "seats": 4,
+       "st": "free"
+      },
+      {
+       "id": "V2",
+       "a": 1,
+       "x": 2,
+       "y": 1,
+       "sh": "r",
+       "seats": 4,
+       "st": "occupied",
+       "min": 20,
+       "amt": 156000
+      },
+      {
+       "id": "V3",
+       "a": 1,
+       "x": 3,
+       "y": 2,
+       "sh": "s",
+       "seats": 6,
+       "st": "free"
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:kitchen-ticket",
+    "name": "Phiếu bếp và màn hình bếp",
+    "group": "staff",
+    "layout": "L5 màn hình bếp · L8 in nhiệt",
+    "states": [
+     "screen",
+     "late",
+     "print"
+    ],
+    "events": [
+     "biz:ticket-start",
+     "biz:ticket-done",
+     "biz:ticket-ready"
+    ],
+    "desc": "Màn hình bếp ba cột (mới, đang làm, xong). Phiếu đổi màu theo thời gian chờ, quá giờ mục tiêu thì báo trễ bằng chữ. Chạm từng món để đánh dấu xong (gạch ngang), đủ món thì phiếu sang cột xong. Bản in nhiệt 80 mm dùng chung dữ liệu, chữ to. Phát biz:ticket-start, biz:ticket-done {ticketId, itemId}, biz:ticket-ready.",
+    "css": ".bzt-kds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:12px;background:var(--bz-soft);min-height:440px;align-items:start}@container (max-width:720px){.bzt-kds{grid-template-columns:1fr}}.bzt-kds h3{font:800 15px/1 var(--bz-f);display:flex;justify-content:space-between;padding:4px 2px 8px;margin:0}.bzt-kds .col{display:grid;gap:10px;align-content:start}.bzt-kds .tk{--c:var(--bz-line);border:1px solid var(--bz-line);border-top:6px solid var(--c);border-radius:var(--bz-r);background:var(--bz-bg);display:grid;gap:6px;padding:10px}.bzt-kds .tk.mid{--c:var(--bz-warn)}.bzt-kds .tk.late{--c:var(--bz-bad);background:color-mix(in srgb,var(--bz-bad) 6%,var(--bz-bg))}.bzt-kds .tk.done{opacity:.75}.bzt-kds .tk header{display:flex;justify-content:space-between;align-items:center;gap:8px}.bzt-kds .tk header b{font-size:17px}.bzt-kds .tm{font-weight:700;font-size:14px}.bzt-kds .tk.late .tm{color:var(--bz-bad)}.bzt-kds .it{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;min-height:52px;padding:8px;border:1px solid var(--bz-line);border-radius:10px;background:var(--bz-bg);color:var(--bz-fg);cursor:pointer;font-size:16px}.bzt-kds .it b{font-size:18px;min-width:28px}.bzt-kds .it small{display:block;color:var(--bz-bad);font-weight:700;font-size:14px}.bzt-kds .it[aria-pressed=true]{background:var(--bz-soft)}.bzt-kds .it[aria-pressed=true] span{text-decoration:line-through;color:var(--bz-mut)}.bzt-kp{padding:18px;background:var(--bz-soft);display:grid;justify-items:center}.bzt-kp .th{background:#fff;color:#000;font:14px/1.4 ui-monospace,\"Courier New\",monospace;padding:12px 10px;width:80mm;max-width:100%;box-shadow:0 2px 10px rgba(0,0,0,.15)}.bzt-kp .th hr{border:0;border-top:1px dashed #000;margin:6px 0}.bzt-kp .k{font-size:1.5em;font-weight:800;text-align:center}.bzt-kp .ln{display:flex;gap:8px;font-size:1.2em;font-weight:700}.bzt-kp .nt{padding-left:2.4em;font-style:italic}.bzt-kp .c{text-align:center}",
+    "sample": {
+     "target": 12,
+     "tickets": [
+      {
+       "id": "K41",
+       "tb": "Bàn 4",
+       "min": 3,
+       "col": "new",
+       "items": [
+        {
+         "id": "a",
+         "name": "Bạc xỉu",
+         "qty": 2,
+         "note": "ít đá"
+        },
+        {
+         "id": "b",
+         "name": "Bánh mì bơ tỏi",
+         "qty": 1,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "id": "K40",
+       "tb": "Mang đi #18",
+       "min": 8,
+       "col": "doing",
+       "items": [
+        {
+         "id": "a",
+         "name": "Cold brew cam sả",
+         "qty": 1,
+         "note": "",
+         "done": 1
+        },
+        {
+         "id": "b",
+         "name": "Trà đào",
+         "qty": 2,
+         "note": "ít ngọt"
+        }
+       ]
+      },
+      {
+       "id": "K39",
+       "tb": "Bàn 7",
+       "min": 11,
+       "col": "doing",
+       "items": [
+        {
+         "id": "a",
+         "name": "Cà phê sữa đá",
+         "qty": 3,
+         "note": ""
+        },
+        {
+         "id": "b",
+         "name": "Bánh flan",
+         "qty": 2,
+         "note": ""
+        }
+       ]
+      },
+      {
+       "id": "K38",
+       "tb": "Bàn 2",
+       "min": 16,
+       "col": "done",
+       "items": [
+        {
+         "id": "a",
+         "name": "Bạc xỉu",
+         "qty": 1,
+         "note": "",
+         "done": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:shift-open",
+    "name": "Mở ca",
+    "group": "staff",
+    "layout": "L5 máy tính bảng · điện thoại",
+    "states": [
+     "filling",
+     "opened"
+    ],
+    "events": [
+     "biz:shift-open",
+     "biz:sell-start"
+    ],
+    "desc": "Chọn thu ngân, giờ mở ca, tiền đầu ca đếm theo từng mệnh giá (nút tăng giảm, tổng cập nhật ngay) hoặc gõ thẳng tổng. Phát biz:shift-open {staffId, cash, denoms}, biz:sell-start.",
+    "css": ".bzt-so .tt{display:flex;justify-content:space-between;align-items:baseline}.bzt-so .ok{display:grid;justify-items:center;gap:8px;text-align:center;padding:24px 0}",
+    "sample": {
+     "staff": [
+      {
+       "id": "s1",
+       "name": "Hà"
+      },
+      {
+       "id": "s2",
+       "name": "Tuấn"
+      },
+      {
+       "id": "s3",
+       "name": "Minh"
+      }
+     ],
+     "staffId": "s1",
+     "mode": "den",
+     "total": "",
+     "den": {
+      "2000": 5,
+      "5000": 6,
+      "10000": 10,
+      "20000": 10,
+      "50000": 6,
+      "100000": 4,
+      "200000": 2
+     }
+    }
+   },
+   {
+    "id": "biz:shift-close",
+    "name": "Đóng ca",
+    "group": "staff",
+    "layout": "L5 máy tính bảng · điện thoại",
+    "states": [
+     "counting",
+     "balanced",
+     "over",
+     "short"
+    ],
+    "events": [
+     "biz:shift-closed",
+     "biz:shift-report-print"
+    ],
+    "desc": "Tiền mặt phải có (đầu ca + bán tiền mặt − chi ra), đếm theo mệnh giá, chênh lệch là con số chính (có màu và bằng chữ “Thiếu 20.000 ₫”), tổng chuyển khoản và thẻ. Lệch tiền thì phải ghi lý do mới đóng được ca. In báo cáo ca khổ 80 mm. Phát biz:shift-closed {shiftId, counted, difference, note}.",
+    "css": ".bzt-sc{display:grid;grid-template-columns:1fr 1fr;background:var(--bz-bg);min-height:480px}@container (max-width:700px){.bzt-sc{grid-template-columns:1fr}}.bzt-sc>div{padding:16px;display:grid;gap:12px;align-content:start}.bzt-sc>div+div{border-left:1px solid var(--bz-line);background:var(--bz-soft)}.bzt-sc .hero{display:grid;gap:4px;padding:16px;border-radius:var(--bz-r);background:var(--bz-bg);border:2px solid var(--c,var(--bz-line))}.bzt-sc .hero .big{color:var(--c,var(--bz-fg));font:800 32px/1.15 var(--bz-f)}.bzt-sc .kv{display:grid;gap:4px;font-size:15px}.bzt-sc .kv div{display:flex;justify-content:space-between;gap:8px}.bzt-sc .kv .t{border-top:1.5px solid var(--bz-fg);padding-top:6px;font-weight:800}",
+    "sample": {
+     "shift": {
+      "id": "CA-1211-S",
+      "cashier": "Hà",
+      "start": "06:45",
+      "end": "14:05"
+     },
+     "exp": {
+      "open": 1500000,
+      "cashSales": 3110000,
+      "cashOut": 260000
+     },
+     "transfer": 2480000,
+     "card": 640000,
+     "note": "",
+     "closed": false,
+     "den": null,
+     "sets": {
+      "counting": {},
+      "balanced": {
+       "2000": 5,
+       "5000": 4,
+       "10000": 5,
+       "20000": 6,
+       "50000": 5,
+       "100000": 7,
+       "200000": 6,
+       "500000": 4
+      },
+      "over": {
+       "2000": 5,
+       "5000": 4,
+       "10000": 5,
+       "20000": 6,
+       "50000": 6,
+       "100000": 7,
+       "200000": 6,
+       "500000": 4
+      },
+      "short": {
+       "2000": 5,
+       "5000": 4,
+       "10000": 5,
+       "20000": 5,
+       "50000": 5,
+       "100000": 7,
+       "200000": 6,
+       "500000": 4
+      }
+     }
+    }
+   },
+   {
+    "id": "biz:void-reason",
+    "name": "Huỷ món có lý do",
+    "group": "staff",
+    "layout": "L5 · tấm phủ",
+    "states": [
+     "choosing",
+     "approval",
+     "confirmed"
+    ],
+    "events": [
+     "biz:approval-request",
+     "biz:order-back",
+     "biz:void"
+    ],
+    "desc": "Món cần huỷ, chip lý do (khách đổi món, làm sai, hết hàng, khác), ghi chú (bắt buộc khi chọn “khác”), nút giữ để xác nhận (1,2 giây) tránh chạm nhầm, bàn phím giữ phím cách. Trên mức tiền cài sẵn thì phải gửi quản lý duyệt. Phát biz:void {lineId, reason, note}, biz:approval-request, biz:order-back.",
+    "css": ".bzt-void .ln{display:grid;gap:2px;padding:12px;border-radius:var(--bz-r);background:var(--bz-soft)}.bzt-void .ln small{color:var(--bz-mut)}.bzt-void [role=radiogroup]{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bzt-void [role=radio]{justify-content:center}.bzt-void .bzt-hold{min-height:64px;font-size:17px}",
+    "sample": {
+     "line": {
+      "id": "l1",
+      "name": "Bạc xỉu lớn",
+      "opt": "ít đá",
+      "qty": 2,
+      "price": 42000,
+      "tb": "Bàn 4",
+      "at": "14:02"
+     },
+     "big": {
+      "id": "l9",
+      "name": "Lẩu Thái hải sản",
+      "opt": "",
+      "qty": 1,
+      "price": 329000,
+      "tb": "Bàn 7",
+      "at": "18:40"
+     },
+     "limit": 200000,
+     "approver": "chị Mai",
+     "reason": "",
+     "note": "",
+     "sentReq": false,
+     "done": false
+    }
+   },
+   {
+    "id": "biz:field-order",
+    "name": "Đặt hàng ngoài thị trường",
+    "group": "staff",
+    "layout": "điện thoại, một tay",
+    "states": [
+     "within",
+     "over",
+     "offline"
+    ],
+    "events": [
+     "biz:order-queued",
+     "biz:approval-request",
+     "biz:order-place"
+    ],
+    "desc": "Nhân viên bán hàng đi tuyến: chọn khách, thanh hạn mức nợ (đổi màu khi gần hạn mức), tìm sản phẩm theo giá của hạng khách, các dòng hàng, chụp kệ hàng của tiệm, gửi đơn. Vượt hạn mức thì gửi xin duyệt; mất mạng thì đơn nằm chờ trong trang và gửi khi có mạng. Phát biz:order-place, biz:approval-request, biz:order-queued.",
+    "css": ".bzt-fo .lim{display:grid;gap:6px;padding:12px;border-radius:var(--bz-r);background:var(--bz-soft)}.bzt-fo .lim .bz-row{font-size:14px}.bzt-fo ul{list-style:none;margin:0;padding:0;display:grid}.bzt-fo li{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--bz-line);align-items:center}.bzt-fo li[hidden]{display:none}.bzt-fo li small{color:var(--bz-mut);font-size:13px}.bzt-fo .ph{display:flex;align-items:center;gap:10px}.bzt-fo .tt{display:flex;justify-content:space-between;align-items:baseline}",
+    "sample": {
+     "cust": "c1",
+     "photo": "",
+     "lines": {
+      "p1": 2,
+      "p3": 3
+     },
+     "queue": 0,
+     "sent": false,
+     "customers": [
+      {
+       "id": "c1",
+       "name": "Tạp hoá Cô Ba",
+       "area": "Tuyến Quận 8",
+       "tier": "Sỉ",
+       "limit": 20000000,
+       "used": 12400000
+      },
+      {
+       "id": "c2",
+       "name": "Đại lý Hưng Thịnh",
+       "area": "Tuyến Bình Chánh",
+       "tier": "Đại lý",
+       "limit": 50000000,
+       "used": 46800000
+      }
+     ],
+     "products": [
+      {
+       "id": "p1",
+       "name": "Nước mắm Phú Quốc 500 ml",
+       "unit": "thùng 12 chai",
+       "p": {
+        "Sỉ": 486000,
+        "Đại lý": 462000
+       }
+      },
+      {
+       "id": "p2",
+       "name": "Dầu ăn 1 L",
+       "unit": "thùng 12 chai",
+       "p": {
+        "Sỉ": 564000,
+        "Đại lý": 540000
+       }
+      },
+      {
+       "id": "p3",
+       "name": "Mì tôm chua cay",
+       "unit": "thùng 30 gói",
+       "p": {
+        "Sỉ": 118000,
+        "Đại lý": 112000
+       }
+      },
+      {
+       "id": "p4",
+       "name": "Gạo ST25 túi 5 kg",
+       "unit": "bao 4 túi",
+       "p": {
+        "Sỉ": 690000,
+        "Đại lý": 664000
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:delivery-run",
+    "name": "Chuyến giao hàng",
+    "group": "staff",
+    "layout": "điện thoại",
+    "states": [
+     "running",
+     "failed",
+     "finished"
+    ],
+    "events": [
+     "biz:stop-arrived",
+     "biz:sign-start",
+     "biz:stop-done",
+     "biz:stop-failed",
+     "biz:run-finish"
+    ],
+    "desc": "Danh sách điểm giao theo thứ tự (khách, địa chỉ, hàng, tiền thu hộ). Điểm hiện tại là thẻ lớn với nút gọi, chỉ đường, đã đến, tiền đã thu, chụp ảnh giao, ký nhận; các điểm khác thu gọn. Giao không được phải chọn lý do. Phát biz:stop-arrived, biz:stop-done {stopId, cash, photo}, biz:stop-failed {stopId, reason}, biz:sign-start, biz:run-finish.",
+    "css": ".bzt-run .cur{border:2px solid var(--bz-act);border-radius:var(--bz-r);padding:14px;display:grid;gap:10px}.bzt-run .cur .bz-row{flex-wrap:wrap}.bzt-run .cur .bz-row .bz-b{flex:1}.bzt-run .ol{list-style:none;margin:0;padding:0;display:grid}.bzt-run .ol li{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bz-line);font-size:15px}.bzt-run .ol li small{display:block;color:var(--bz-mut);font-size:13px}.bzt-run .ol .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bz-soft);font-weight:800;flex:none}.bzt-run .why{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bzt-run .why .bz-chip{justify-content:center;white-space:normal;text-align:center}.bzt-run .sm{display:flex;justify-content:space-between;font-size:14px}",
+    "sample": {
+     "run": {
+      "id": "CX-1211-02",
+      "driver": "Anh Phúc",
+      "plate": "51C-123.45"
+     },
+     "why": null,
+     "photo": "",
+     "cash": "",
+     "stops": [
+      {
+       "id": "s1",
+       "name": "Tạp hoá Cô Ba",
+       "addr": "215 Phạm Thế Hiển, TP. Hồ Chí Minh",
+       "phone": "0903111222",
+       "items": "2 thùng nước mắm, 3 thùng mì",
+       "cod": 1326000,
+       "st": "delivered",
+       "got": 1326000
+      },
+      {
+       "id": "s2",
+       "name": "Quán cơm Bà Năm",
+       "addr": "48 Dương Bá Trạc, TP. Hồ Chí Minh",
+       "phone": "0908222333",
+       "items": "1 thùng dầu ăn",
+       "cod": 564000,
+       "st": "pending"
+      },
+      {
+       "id": "s3",
+       "name": "Đại lý Hưng Thịnh",
+       "addr": "Ấp 3, Bình Lợi, TP. Hồ Chí Minh",
+       "phone": "0912333444",
+       "items": "4 thùng nước mắm, 3 bao gạo",
+       "cod": 0,
+       "st": "pending"
+      },
+      {
+       "id": "s4",
+       "name": "Bếp ăn Công ty Minh Phát",
+       "addr": "Lô B2, KCN Mỹ Phước 3, TP. Hồ Chí Minh",
+       "phone": "02743812345",
+       "items": "6 bao gạo ST25",
+       "cod": 4140000,
+       "st": "pending"
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:attendance",
+    "name": "Chấm công",
+    "group": "staff",
+    "layout": "điện thoại",
+    "states": [
+     "notstarted",
+     "late",
+     "onshift",
+     "onbreak",
+     "done"
+    ],
+    "events": [
+     "biz:clock"
+    ],
+    "desc": "Một nút lớn kèm giờ hiện tại: vào ca, nghỉ giữa ca, quay lại, ra ca. Có lịch ca hôm nay, kiểm tra vị trí (cách quán bao nhiêu mét), ảnh tự chụp tuỳ chọn và lịch sử tuần này. Vào trễ thì báo rõ trễ bao nhiêu phút. Phát biz:clock {type, time, photo, geo}.",
+    "css": ".bzt-att .bd{justify-items:center;text-align:center}.bzt-att .clk{font:800 48px/1 var(--bz-f);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.bzt-att .big{width:200px;height:200px;border-radius:50%;font-size:22px;flex-direction:column;gap:6px;box-shadow:0 10px 30px color-mix(in srgb,var(--bz-act) 30%,transparent)}.bzt-att .big.out{background:var(--bz-bg);color:var(--bz-act);border:3px solid var(--bz-act)}.bzt-att .geo{display:flex;gap:8px;align-items:center;font-size:14px;margin:0}.bzt-att .hs{width:100%;text-align:left}.bzt-att .hs small{color:var(--bz-mut)}",
+    "sample": {
+     "staff": "Hà",
+     "shift": {
+      "name": "Ca sáng",
+      "start": "06:30",
+      "end": "14:30"
+     },
+     "geo": {
+      "place": "Quán Mộc · Nguyễn Huệ",
+      "dist": 18,
+      "ok": true
+     },
+     "lateMin": 12,
+     "log": [],
+     "photo": "",
+     "history": [
+      {
+       "d": "Thứ Tư",
+       "in": "06:27",
+       "out": "14:41"
+      },
+      {
+       "d": "Thứ Ba",
+       "in": "06:44",
+       "out": "14:35",
+       "late": 14
+      },
+      {
+       "d": "Thứ Hai",
+       "in": "06:25",
+       "out": "14:32"
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:cash-book",
+    "name": "Sổ quỹ",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "normal",
+     "unreconciled",
+     "empty"
+    ],
+    "events": [
+     "biz:receipt-open",
+     "biz:reconcile-start",
+     "biz:cash-entry-add"
+    ],
+    "desc": "Tab theo tài khoản (tiền mặt, ngân hàng), thanh công cụ (kỳ, thêm thu, thêm chi, xuất Excel), bảng các khoản có số dư chạy, khoản thu và chi khác màu kèm dấu. Khoản chưa đối chiếu có nhãn riêng. Biểu tượng chứng từ mở ảnh hoá đơn. Phát biz:cash-entry-add, biz:receipt-open, biz:reconcile-start.",
+    "css": ".bzx-cb form{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:12px;border:1px solid var(--bz-act);border-radius:var(--bz-r)}.bzx-cb form .bz-lb{flex:1;min-width:130px}.bzx-cb .emp{padding:28px;text-align:center;color:var(--bz-mut)}",
+    "sample": {
+     "acc": 0,
+     "add": null,
+     "accts": [
+      {
+       "name": "Tiền mặt",
+       "open": 4200000
+      },
+      {
+       "name": "Vietcombank ··6789",
+       "open": 58300000
+      }
+     ],
+     "cats": {
+      "in": [
+       "Bán hàng",
+       "Thu nợ khách",
+       "Thu khác"
+      ],
+      "out": [
+       "Nguyên liệu",
+       "Lương",
+       "Điện nước",
+       "Thuê mặt bằng",
+       "Chi khác"
+      ]
+     },
+     "entries": [
+      {
+       "id": "e1",
+       "d": "2026-12-01",
+       "a": 0,
+       "t": "in",
+       "cat": "Bán hàng",
+       "amt": 6250000,
+       "p": "Khách lẻ",
+       "att": 0,
+       "ok": 1
+      },
+      {
+       "id": "e2",
+       "d": "2026-12-02",
+       "a": 0,
+       "t": "out",
+       "cat": "Nguyên liệu",
+       "amt": 1840000,
+       "p": "Rau sạch Đà Lạt",
+       "att": 1,
+       "ok": 1
+      },
+      {
+       "id": "e3",
+       "d": "2026-12-03",
+       "a": 0,
+       "t": "out",
+       "cat": "Điện nước",
+       "amt": 960000,
+       "p": "Điện lực",
+       "att": 1,
+       "ok": 0
+      },
+      {
+       "id": "e4",
+       "d": "2026-12-05",
+       "a": 0,
+       "t": "in",
+       "cat": "Bán hàng",
+       "amt": 7110000,
+       "p": "Khách lẻ",
+       "att": 0,
+       "ok": 1
+      },
+      {
+       "id": "e5",
+       "d": "2026-12-06",
+       "a": 0,
+       "t": "out",
+       "cat": "Chi khác",
+       "amt": 350000,
+       "p": "Sửa ống nước",
+       "att": 0,
+       "ok": 0
+      },
+      {
+       "id": "e6",
+       "d": "2026-12-01",
+       "a": 1,
+       "t": "out",
+       "cat": "Thuê mặt bằng",
+       "amt": 18000000,
+       "p": "Chủ nhà",
+       "att": 1,
+       "ok": 1
+      },
+      {
+       "id": "e7",
+       "d": "2026-12-04",
+       "a": 1,
+       "t": "in",
+       "cat": "Thu nợ khách",
+       "amt": 12500000,
+       "p": "Nhà hàng Sen",
+       "att": 1,
+       "ok": 0
+      },
+      {
+       "id": "e8",
+       "d": "2026-12-10",
+       "a": 1,
+       "t": "out",
+       "cat": "Lương",
+       "amt": 24600000,
+       "p": "Nhân viên tháng 11",
+       "att": 0,
+       "ok": 1
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:expense-capture",
+    "name": "Ghi chi phí kèm hoá đơn",
+    "group": "back-office",
+    "layout": "điện thoại: camera trước · máy tính: kéo thả",
+    "states": [
+     "nophoto",
+     "photo",
+     "saved"
+    ],
+    "events": [
+     "biz:expense-add"
+    ],
+    "desc": "Ảnh hoá đơn ở trên (điện thoại mở camera, máy tính kéo thả file), dưới là số tiền, danh mục, nhà cung cấp, công tắc “được khấu trừ”, ghi chú. Chưa có ảnh vẫn lưu được nhưng có lời nhắc. Phát biz:expense-add {amount, category, supplier, deductible, note, photo}.",
+    "css": ".bzx-ex{max-width:520px;margin:0 auto}.bzx-ex .pv{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--bz-r);background:var(--bz-soft)}.bzx-ex .pv .th{width:72px;height:88px;border-radius:8px;background:var(--bz-line) center/cover;display:grid;place-items:center;color:var(--bz-mut);flex:none}.bzx-ex .bz-row .bz-lb{flex:1}",
+    "sample": {
+     "photo": "",
+     "url": "",
+     "amt": "",
+     "cat": "Nguyên liệu",
+     "sup": "",
+     "ded": true,
+     "note": "",
+     "cats": [
+      "Nguyên liệu",
+      "Bao bì",
+      "Điện nước",
+      "Sửa chữa",
+      "Văn phòng phẩm",
+      "Khác"
+     ],
+     "pre": {
+      "photo": "hoa-don-rau-1211.jpg",
+      "amt": "1.840.000",
+      "sup": "Công ty TNHH Rau sạch Đà Lạt"
+     }
+    }
+   },
+   {
+    "id": "biz:debt-ledger",
+    "name": "Sổ công nợ",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "all",
+     "overdue",
+     "overlimit"
+    ],
+    "events": [
+     "biz:remind",
+     "biz:payment-start",
+     "biz:statement-send"
+    ],
+    "desc": "Tab phải thu và phải trả, bảng đối tác (số dư, hạn cũ nhất, tuổi nợ, hạn mức) xếp theo hạn cũ nhất trước. Tuổi nợ là chip màu kèm chữ. Chọn dòng mở ngăn chi tiết với các chứng từ còn nợ và nút nhắc nợ, ghi nhận trả, gửi đối chiếu. Phát biz:remind, biz:payment-start, biz:statement-send.",
+    "css": ".bzx-dl .bzx-drw h3{margin:0;font:800 17px/1.3 var(--bz-f)}.bzx-dl .bzx-drw ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}.bzx-dl .bzx-drw li{display:flex;justify-content:space-between;gap:8px}",
+    "sample": {
+     "tab": "ar",
+     "sel": null,
+     "parts": {
+      "ar": [
+       {
+        "id": "p1",
+        "name": "Nhà hàng Sen",
+        "bal": 14500000,
+        "od": 74,
+        "limit": 50000000,
+        "docs": [
+         [
+          "HĐ 00000098",
+          "28/09/2026",
+          4200000
+         ],
+         [
+          "HĐ 00000112",
+          "20/10/2026",
+          6800000
+         ],
+         [
+          "HĐ 00000131",
+          "18/11/2026",
+          3500000
+         ]
+        ]
+       },
+       {
+        "id": "p2",
+        "name": "Tạp hoá Cô Ba",
+        "bal": 7600000,
+        "od": 12,
+        "limit": 20000000,
+        "docs": [
+         [
+          "HĐ 00000140",
+          "29/11/2026",
+          7600000
+         ]
+        ]
+       },
+       {
+        "id": "p3",
+        "name": "Đại lý Hưng Thịnh",
+        "bal": 53200000,
+        "od": 38,
+        "limit": 50000000,
+        "docs": [
+         [
+          "HĐ 00000118",
+          "03/11/2026",
+          28200000
+         ],
+         [
+          "HĐ 00000137",
+          "25/11/2026",
+          25000000
+         ]
+        ]
+       },
+       {
+        "id": "p4",
+        "name": "Công ty Minh Phát",
+        "bal": 9800000,
+        "od": -6,
+        "limit": 30000000,
+        "docs": [
+         [
+          "HĐ 00000149",
+          "06/12/2026",
+          9800000
+         ]
+        ]
+       }
+      ],
+      "ap": [
+       {
+        "id": "s1",
+        "name": "Rau sạch Đà Lạt",
+        "bal": 5520000,
+        "od": -3,
+        "limit": 0,
+        "docs": [
+         [
+          "HĐ 0004211",
+          "04/12/2026",
+          5520000
+         ]
+        ]
+       },
+       {
+        "id": "s2",
+        "name": "Cà phê Cầu Đất",
+        "bal": 18400000,
+        "od": 21,
+        "limit": 0,
+        "docs": [
+         [
+          "HĐ 0001902",
+          "15/11/2026",
+          18400000
+         ]
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "biz:partial-payment",
+    "name": "Ghi nhận trả nợ",
+    "group": "back-office",
+    "layout": "L6 · ngăn chi tiết",
+    "states": [
+     "part",
+     "full",
+     "over"
+    ],
+    "events": [
+     "biz:payment-record"
+    ],
+    "desc": "Đối tác, số tiền, cách trả, danh sách hoá đơn còn nợ tự phân bổ từ hoá đơn cũ nhất (có thể chỉnh tay), số còn lại cập nhật ngay khi gõ. Trả dư thì ghi thành tiền trả trước. Phát biz:payment-record {partnerId, amount, method, allocations, credit}.",
+    "css": ".bzx-pp .bz-row .bz-lb{flex:1}",
+    "sample": {
+     "partner": {
+      "id": "p1",
+      "name": "Nhà hàng Sen"
+     },
+     "amt": null,
+     "method": "bank",
+     "auto": true,
+     "man": {},
+     "done": false,
+     "invs": [
+      {
+       "no": "HĐ 00000098",
+       "date": "28/09/2026",
+       "left": 4200000
+      },
+      {
+       "no": "HĐ 00000112",
+       "date": "20/10/2026",
+       "left": 6800000
+      },
+      {
+       "no": "HĐ 00000131",
+       "date": "18/11/2026",
+       "left": 3500000
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:credit-limit",
+    "name": "Hạn mức nợ",
+    "group": "back-office",
+    "layout": "L6 · ngăn chi tiết",
+    "states": [
+     "under",
+     "near",
+     "over"
+    ],
+    "events": [
+     "biz:limit-change"
+    ],
+    "desc": "Hạn mức của từng khách, thanh đã dùng có vạch hạn mức và mốc 80%, quy tắc khi vượt (chặn bán nợ hoặc xin chủ duyệt), lịch sử thay đổi. Phát biz:limit-change {customerId, limit, rule}.",
+    "css": ".bzx-cl .bzw-bar{height:14px}.bzx-cl [role=radiogroup]{display:grid;gap:6px}.bzx-cl [role=radio]{justify-content:flex-start;text-align:left}",
+    "sample": {
+     "cust": {
+      "id": "p3",
+      "name": "Đại lý Hưng Thịnh"
+     },
+     "limit": 50000000,
+     "rule": "ask",
+     "use": {
+      "under": 21500000,
+      "near": 42800000,
+      "over": 53200000
+     },
+     "edit": null,
+     "saved": false,
+     "hist": [
+      [
+       "01/10/2026",
+       "Chị Mai",
+       "30.000.000 → 50.000.000",
+       "Khách mở thêm 2 điểm bán"
+      ],
+      [
+       "15/03/2026",
+       "Chị Mai",
+       "Tạo hạn mức 30.000.000",
+       "Khách mới"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "biz:stock-list",
+    "name": "Danh sách tồn kho",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "all",
+     "low"
+    ],
+    "events": [
+     "biz:receipt-start",
+     "biz:count-start"
+    ],
+    "desc": "Lọc theo kho, tìm nhanh, bảng (mã, tên, đơn vị, tồn, mức báo, giá vốn, giá trị) sắp xếp được theo cột, nút lọc hàng sắp hết. Tồn dưới mức báo có nhãn, hết hàng và âm kho có nhãn riêng. Phát biz:receipt-start, biz:count-start.",
+    "css": "",
+    "sample": {
+     "loc": "all",
+     "sort": "name",
+     "dir": 1,
+     "locs": [
+      [
+       "all",
+       "Tất cả kho"
+      ],
+      [
+       "k1",
+       "Kho chính"
+      ],
+      [
+       "k2",
+       "Quầy"
+      ]
+     ],
+     "items": [
+      {
+       "c": "CF-RB",
+       "n": "Cà phê Robusta rang",
+       "u": "kg",
+       "l": "k1",
+       "on": 18,
+       "al": 10,
+       "cost": 185000
+      },
+      {
+       "c": "CF-AR",
+       "n": "Cà phê Arabica Cầu Đất",
+       "u": "kg",
+       "l": "k1",
+       "on": 4,
+       "al": 6,
+       "cost": 320000
+      },
+      {
+       "c": "SD-01",
+       "n": "Sữa đặc lon 380 g",
+       "u": "lon",
+       "l": "k1",
+       "on": 46,
+       "al": 24,
+       "cost": 21500
+      },
+      {
+       "c": "SU-TT",
+       "n": "Sữa tươi không đường 1 L",
+       "u": "hộp",
+       "l": "k2",
+       "on": 0,
+       "al": 12,
+       "cost": 32000
+      },
+      {
+       "c": "DA-01",
+       "n": "Đào ngâm hộp 820 g",
+       "u": "hộp",
+       "l": "k1",
+       "on": 9,
+       "al": 6,
+       "cost": 58000
+      },
+      {
+       "c": "LY-16",
+       "n": "Ly nhựa 16 oz",
+       "u": "cái",
+       "l": "k2",
+       "on": -20,
+       "al": 200,
+       "cost": 900
+      },
+      {
+       "c": "DG-01",
+       "n": "Đường cát trắng",
+       "u": "kg",
+       "l": "k1",
+       "on": 22,
+       "al": 10,
+       "cost": 24000
+      },
+      {
+       "c": "BT-01",
+       "n": "Bơ lạt Anchor 227 g",
+       "u": "thỏi",
+       "l": "k2",
+       "on": 3,
+       "al": 5,
+       "cost": 68000
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:goods-receipt",
+    "name": "Phiếu nhập hàng",
+    "group": "back-office",
+    "layout": "L6 · máy quét mã vạch",
+    "states": [
+     "draft",
+     "partrecv",
+     "received"
+    ],
+    "events": [
+     "biz:goods-received"
+    ],
+    "desc": "Nhà cung cấp, số phiếu, ô quét hoặc tìm hàng (quét mã có sẵn thì tăng số lượng, kèm tiếng bíp ngắn), các dòng (số lượng, giá nhập, số lô, hạn dùng), tổng tiền, đính kèm hoá đơn nhà cung cấp, xác nhận. Nhận thiếu so với đơn đặt thì báo từng dòng. Phát biz:goods-received {supplier, doc, lines, partial}.",
+    "css": ".bzx-gr .bz-in.sm{width:96px;min-height:40px}.bzx-gr .tt{display:flex;justify-content:flex-end;gap:16px;align-items:baseline}",
+    "sample": {
+     "sup": "Cà phê Cầu Đất",
+     "doc": "PN-1211-03",
+     "file": "",
+     "msg": "",
+     "cat": [
+      {
+       "c": "8934563138165",
+       "n": "Cà phê Arabica Cầu Đất",
+       "u": "kg",
+       "cost": 320000
+      },
+      {
+       "c": "8936017366018",
+       "n": "Cà phê Robusta rang",
+       "u": "kg",
+       "cost": 185000
+      },
+      {
+       "c": "8934588012228",
+       "n": "Sữa đặc lon 380 g",
+       "u": "lon",
+       "cost": 21500
+      }
+     ],
+     "lines": [
+      {
+       "c": "8934563138165",
+       "n": "Cà phê Arabica Cầu Đất",
+       "u": "kg",
+       "ord": 20,
+       "qty": 20,
+       "cost": 320000,
+       "lot": "L2611",
+       "exp": "2027-11-30"
+      },
+      {
+       "c": "8936017366018",
+       "n": "Cà phê Robusta rang",
+       "u": "kg",
+       "ord": 30,
+       "qty": 30,
+       "cost": 185000,
+       "lot": "L2612",
+       "exp": "2027-12-15"
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:stock-count",
+    "name": "Kiểm kê kho",
+    "group": "back-office",
+    "layout": "điện thoại: quét và gõ · máy tính: xem chênh lệch",
+    "states": [
+     "count",
+     "review",
+     "adjusted"
+    ],
+    "events": [
+     "biz:count-submit",
+     "biz:stock-adjust"
+    ],
+    "desc": "Phiên kiểm kê theo kho, nhập số đếm từng món, cột chênh lệch hiện ngay. Bước xem chênh lệch xếp theo giá trị lệch, lệch lớn được đánh dấu. Điều chỉnh tồn kho xong có ghi nhận. Phát biz:count-submit, biz:stock-adjust {sessionId, lines}.",
+    "css": ".bzx-sc2 input.bz-in{width:96px;text-align:right}",
+    "sample": {
+     "sid": "KK-1211",
+     "loc": "Kho chính",
+     "big": 500000,
+     "cnt": {},
+     "items": [
+      {
+       "c": "CF-RB",
+       "n": "Cà phê Robusta rang",
+       "u": "kg",
+       "sys": 18,
+       "cost": 185000,
+       "r": 17.5
+      },
+      {
+       "c": "CF-AR",
+       "n": "Cà phê Arabica Cầu Đất",
+       "u": "kg",
+       "sys": 4,
+       "cost": 320000,
+       "r": 2
+      },
+      {
+       "c": "SD-01",
+       "n": "Sữa đặc lon 380 g",
+       "u": "lon",
+       "sys": 46,
+       "cost": 21500,
+       "r": 46
+      },
+      {
+       "c": "DA-01",
+       "n": "Đào ngâm hộp",
+       "u": "hộp",
+       "sys": 9,
+       "cost": 58000,
+       "r": 10
+      },
+      {
+       "c": "DG-01",
+       "n": "Đường cát trắng",
+       "u": "kg",
+       "sys": 22,
+       "cost": 24000,
+       "r": 21
+      },
+      {
+       "c": "BT-01",
+       "n": "Bơ lạt 227 g",
+       "u": "thỏi",
+       "sys": 3,
+       "cost": 68000,
+       "r": 3
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:item-merge",
+    "name": "Gộp hàng trùng tên",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "suggest",
+     "none",
+     "merged"
+    ],
+    "events": [
+     "biz:items-merge",
+     "biz:items-unmerge"
+    ],
+    "desc": "Nhóm gợi ý các mặt hàng tên gần giống nhau, đặt cạnh nhau để so; chọn mặt hàng giữ lại, xem trước tồn và lịch sử sau khi gộp, rồi gộp. Gộp xong có 10 giây để hoàn tác. Phát biz:items-merge {keepId, mergeIds}, biz:items-unmerge.",
+    "css": ".bzx-mg .card{border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:14px;display:grid;gap:10px}.bzx-mg .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}.bzx-mg .opts [role=radio]{all:unset;cursor:pointer;border:1.5px solid var(--bz-line);border-radius:10px;padding:10px;display:grid;gap:2px}.bzx-mg .opts [role=radio][aria-checked=true]{border-color:var(--bz-act);background:color-mix(in srgb,var(--bz-act) 8%,var(--bz-bg))}.bzx-mg .opts [role=radio]:focus-visible{outline:2px solid var(--bz-act)}.bzx-mg .opts small{color:var(--bz-mut)}",
+    "sample": {
+     "last": null,
+     "skip": [],
+     "groups": [
+      {
+       "id": "g1",
+       "keep": "i1",
+       "items": [
+        {
+         "id": "i1",
+         "n": "Sữa đặc Ông Thọ lon 380g",
+         "c": "SD-01",
+         "on": 46,
+         "sold": 312
+        },
+        {
+         "id": "i2",
+         "n": "Sua dac Ong Tho 380 g",
+         "c": "SD-1",
+         "on": 12,
+         "sold": 41
+        },
+        {
+         "id": "i3",
+         "n": "Sữa đặc ông thọ (lon)",
+         "c": "SDOT",
+         "on": 0,
+         "sold": 9
+        }
+       ]
+      },
+      {
+       "id": "g2",
+       "keep": "i4",
+       "items": [
+        {
+         "id": "i4",
+         "n": "Ly nhựa 16 oz",
+         "c": "LY-16",
+         "on": -20,
+         "sold": 880
+        },
+        {
+         "id": "i5",
+         "n": "Ly nhựa 16oz có nắp",
+         "c": "LY16N",
+         "on": 350,
+         "sold": 0
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:excel-import",
+    "name": "Nhập dữ liệu từ Excel",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "upload",
+     "mapping",
+     "check",
+     "imported"
+    ],
+    "events": [
+     "biz:import"
+    ],
+    "desc": "Bốn bước: tải file (CSV hoặc .xlsx, có file mẫu để tải), ghép cột (tự khớp theo tên cột, sửa được), kiểm tra (dòng lỗi được tô kèm lý do: thiếu tên, giá không phải số, trùng mã), nhập và tóm tắt. File đọc ngay trong trình duyệt, không gửi đi đâu. Phát biz:import {entity, rows, mapping}.",
+    "css": ".bzx-im tr.bad td{background:color-mix(in srgb,var(--bz-bad) 8%,transparent)}.bzx-im tr.bad td:last-child{color:var(--bz-bad);font-weight:600}.bzx-im .mp{display:grid;grid-template-columns:160px 1fr auto;gap:8px 12px;align-items:center}",
+    "sample": {
+     "entity": "Hàng hoá",
+     "file": "",
+     "err": "",
+     "map": null,
+     "fields": [
+      {
+       "k": "code",
+       "t": "Mã hàng",
+       "req": 1,
+       "syn": [
+        "ma",
+        "sku",
+        "code"
+       ]
+      },
+      {
+       "k": "name",
+       "t": "Tên hàng",
+       "req": 1,
+       "syn": [
+        "ten",
+        "name",
+        "san pham"
+       ]
+      },
+      {
+       "k": "unit",
+       "t": "Đơn vị",
+       "syn": [
+        "dvt",
+        "don vi",
+        "unit"
+       ]
+      },
+      {
+       "k": "price",
+       "t": "Giá bán",
+       "req": 1,
+       "num": 1,
+       "syn": [
+        "gia",
+        "price"
+       ]
+      },
+      {
+       "k": "stock",
+       "t": "Tồn đầu",
+       "num": 1,
+       "syn": [
+        "ton",
+        "stock",
+        "so luong"
+       ]
+      }
+     ],
+     "head": [
+      "Mã SP",
+      "Tên sản phẩm",
+      "ĐVT",
+      "Giá bán lẻ",
+      "Tồn"
+     ],
+     "rows": [
+      [
+       "CF-RB",
+       "Cà phê Robusta rang",
+       "kg",
+       "260000",
+       "18"
+      ],
+      [
+       "CF-AR",
+       "Cà phê Arabica Cầu Đất",
+       "kg",
+       "420000",
+       "4"
+      ],
+      [
+       "SD-01",
+       "",
+       "lon",
+       "29000",
+       "46"
+      ],
+      [
+       "TR-DA",
+       "Trà đào túi lọc",
+       "hộp",
+       "liên hệ",
+       "12"
+      ],
+      [
+       "CF-RB",
+       "Cà phê Robusta xay",
+       "kg",
+       "270000",
+       "5"
+      ],
+      [
+       "DG-01",
+       "Đường cát trắng",
+       "kg",
+       "32000",
+       "22"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "biz:customer-profile",
+    "name": "Hồ sơ khách hàng",
+    "group": "back-office",
+    "layout": "L6 · ngăn chi tiết · quầy",
+    "states": [
+     "returning",
+     "vip",
+     "newc"
+    ],
+    "events": [
+     "biz:partner-update",
+     "biz:partner-create"
+    ],
+    "desc": "Tra theo số điện thoại; khách mới thì tạo nhanh từ số đó. Đầu trang là tên, hạng, điểm và các con số chính (đã chi, số lần đến, lần cuối), nhãn ghi nhớ thêm được, tab lịch sử mua, công nợ, ghi chú. Phát biz:partner-create, biz:partner-update.",
+    "css": ".bzx-cp .hd{display:flex;gap:14px;align-items:center}.bzx-cp .av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--bz-soft);font:800 20px/1 var(--bz-f);flex:none}.bzx-cp .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bzx-cp .tags .bz-in{width:160px;min-height:36px}",
+    "sample": {
+     "tab": "hist",
+     "phone": null,
+     "nm": "",
+     "people": {
+      "0987654321": {
+       "id": "k1",
+       "name": "Chị Lan",
+       "tier": "Thân thiết",
+       "pts": 420,
+       "spent": 8640000,
+       "visits": 23,
+       "last": "08/12/2026",
+       "tags": [
+        "Ít ngọt",
+        "Hay đặt bàn tối thứ Sáu"
+       ],
+       "hist": [
+        [
+         "08/12/2026",
+         "Bạc xỉu lớn, bánh flan",
+         84000
+        ],
+        [
+         "01/12/2026",
+         "2 cà phê sữa đá, bánh mì",
+         83000
+        ],
+        [
+         "24/11/2026",
+         "Trà đào",
+         45000
+        ]
+       ],
+       "debt": [],
+       "note": "Thích ngồi bàn cạnh cửa sổ."
+      },
+      "0909888777": {
+       "id": "k2",
+       "name": "Anh Khoa",
+       "tier": "VIP",
+       "pts": 2860,
+       "spent": 46200000,
+       "visits": 118,
+       "last": "10/12/2026",
+       "tags": [
+        "Khách công ty",
+        "Xuất hoá đơn công ty"
+       ],
+       "hist": [
+        [
+         "10/12/2026",
+         "Tiệc 12 người, đặt trước",
+         3480000
+        ],
+        [
+         "02/12/2026",
+         "Cold brew x 6",
+         294000
+        ]
+       ],
+       "debt": [
+        [
+         "HĐ 00000146",
+         "02/12/2026",
+         3480000
+        ]
+       ],
+       "note": ""
+      }
+     },
+     "pre": {
+      "returning": "0987654321",
+      "vip": "0909888777",
+      "newc": "0912000111"
+     }
+    }
+   },
+   {
+    "id": "biz:approval-request",
+    "name": "Phiếu xin duyệt",
+    "group": "back-office",
+    "layout": "L6 · điện thoại",
+    "states": [
+     "draft",
+     "waiting",
+     "approved",
+     "rejected",
+     "expired"
+    ],
+    "events": [
+     "biz:approval-request",
+     "biz:approval-comment",
+     "biz:approval-decide"
+    ],
+    "desc": "Loại (chi tiền, giảm giá, vượt hạn mức, huỷ đơn), số tiền, lý do, tệp đính kèm, người duyệt, chuỗi trao đổi và quyết định đặt trên cùng. Người duyệt duyệt một chạm, từ chối thì phải ghi lý do. Quá 24 giờ không ai duyệt thì hết hạn và gửi lại được. Phát biz:approval-request, biz:approval-decide {decision, reason}, biz:approval-comment.",
+    "css": ".bzx-ap .tr{list-style:none;margin:0;padding:0;display:grid;gap:8px}.bzx-ap .tr li{padding:10px 12px;border-radius:var(--bz-r);background:var(--bz-soft);font-size:14px}.bzx-ap .tr li b{margin-right:6px}.bzx-ap .tr li small{color:var(--bz-mut)}.bzx-ap .bz-row .bz-lb{flex:1}",
+    "sample": {
+     "type": "Chi tiền",
+     "types": [
+      "Chi tiền",
+      "Giảm giá",
+      "Vượt hạn mức",
+      "Huỷ đơn"
+     ],
+     "amt": "3.500.000",
+     "why": "Sửa máy pha cà phê bị rò hơi, thợ báo giá kèm theo.",
+     "file": "bao-gia-sua-may.pdf",
+     "approver": "Anh Minh (chủ quán)",
+     "approvers": [
+      "Anh Minh (chủ quán)",
+      "Chị Mai (quản lý)"
+     ],
+     "by": "Hà",
+     "at": "09:12",
+     "rej": "",
+     "dec": null,
+     "trail": [
+      {
+       "w": "Hà",
+       "at": "09:12",
+       "t": "Máy pha bị rò hơi từ sáng, thợ báo 3,5 triệu, làm trong ngày."
+      }
+     ],
+     "cmt": ""
+    }
+   },
+   {
+    "id": "biz:roles-permissions",
+    "name": "Vai trò và quyền",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "standard",
+     "custom"
+    ],
+    "events": [
+     "biz:role-change",
+     "biz:role-create",
+     "biz:staff-role"
+    ],
+    "desc": "Danh sách vai trò (chủ, quản lý, thu ngân, kho, kế toán) và vai trò tự tạo, bảng quyền theo khu vực và thao tác (xem, thêm, sửa, xoá, duyệt), gán nhân viên vào vai trò. Vai trò chủ luôn đủ quyền và không sửa được. Phát biz:role-change {roleId, perms}, biz:role-create, biz:staff-role.",
+    "css": ".bzx-rp .rl{display:grid;gap:4px;align-content:start}.bzx-rp .rl [role=tab]{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;gap:8px}.bzx-rp .rl [role=tab][aria-selected=true]{background:color-mix(in srgb,var(--bz-act) 10%,var(--bz-bg));font-weight:700}.bzx-rp .rl [role=tab]:focus-visible{outline:2px solid var(--bz-act)}.bzx-rp .mx td,.bzx-rp .mx th{text-align:center}.bzx-rp .mx td:first-child,.bzx-rp .mx th:first-child{text-align:left}.bzx-rp .mx input{width:20px;height:20px;accent-color:var(--bz-act)}.bzx-rp .lay{display:grid;grid-template-columns:200px 1fr;gap:14px}@container (max-width:640px){.bzx-rp .lay{grid-template-columns:1fr}}",
+    "sample": {
+     "sel": "cash",
+     "dirty": false,
+     "newName": "",
+     "roles": [
+      {
+       "id": "owner",
+       "n": "Chủ",
+       "lock": 1
+      },
+      {
+       "id": "mgr",
+       "n": "Quản lý"
+      },
+      {
+       "id": "cash",
+       "n": "Thu ngân"
+      },
+      {
+       "id": "stock",
+       "n": "Kho"
+      },
+      {
+       "id": "acct",
+       "n": "Kế toán"
+      }
+     ],
+     "extra": {
+      "id": "night",
+      "n": "Pha chế ca tối",
+      "custom": 1
+     },
+     "areas": [
+      [
+       "sell",
+       "Bán hàng"
+      ],
+      [
+       "stock",
+       "Kho"
+      ],
+      [
+       "money",
+       "Thu chi"
+      ],
+      [
+       "report",
+       "Báo cáo"
+      ],
+      [
+       "staff",
+       "Nhân viên"
+      ],
+      [
+       "set",
+       "Cài đặt"
+      ]
+     ],
+     "acts": [
+      [
+       "view",
+       "Xem"
+      ],
+      [
+       "add",
+       "Thêm"
+      ],
+      [
+       "edit",
+       "Sửa"
+      ],
+      [
+       "del",
+       "Xoá"
+      ],
+      [
+       "ok",
+       "Duyệt"
+      ]
+     ],
+     "perms": {
+      "mgr": [
+       "sell.view",
+       "sell.add",
+       "sell.edit",
+       "sell.del",
+       "sell.ok",
+       "stock.view",
+       "stock.add",
+       "stock.edit",
+       "money.view",
+       "money.add",
+       "report.view",
+       "staff.view",
+       "staff.edit"
+      ],
+      "cash": [
+       "sell.view",
+       "sell.add",
+       "sell.edit",
+       "money.view",
+       "money.add"
+      ],
+      "stock": [
+       "stock.view",
+       "stock.add",
+       "stock.edit",
+       "sell.view"
+      ],
+      "acct": [
+       "money.view",
+       "money.add",
+       "money.edit",
+       "report.view",
+       "stock.view"
+      ],
+      "night": [
+       "sell.view",
+       "sell.add",
+       "stock.view"
+      ]
+     },
+     "staff": [
+      [
+       "Hà",
+       "cash"
+      ],
+      [
+       "Tuấn",
+       "cash"
+      ],
+      [
+       "Minh",
+       "stock"
+      ],
+      [
+       "Chị Mai",
+       "mgr"
+      ],
+      [
+       "Lan",
+       "acct"
+      ]
+     ]
+    }
+   },
+   {
+    "id": "biz:audit-log",
+    "name": "Nhật ký thao tác",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "normal",
+     "filtered",
+     "empty"
+    ],
+    "events": [],
+    "desc": "Bộ lọc (ai, thao tác, thời gian), mỗi dòng là thời điểm, nhân viên, thao tác, đối tượng, giá trị cũ gạch ngang và giá trị mới in đậm, lý do. Chỉ xem, không sửa được. Xuất Excel. Phát biz:audit-open.",
+    "css": ".bzx-au td{vertical-align:top}.bzx-au .ch{display:grid;gap:2px}.bzx-au .emp{padding:28px;text-align:center;color:var(--bz-mut)}",
+    "sample": {
+     "who": "",
+     "act": "",
+     "when": "7d",
+     "pre": {
+      "filtered": {
+       "who": "Hà"
+      },
+      "empty": {
+       "who": "Tuấn",
+       "act": "Sửa giá"
+      }
+     },
+     "rows": [
+      {
+       "at": "11/12 14:06",
+       "w": "Hà",
+       "a": "Huỷ món",
+       "o": "Đơn DH-0428",
+       "old": "2 × Bạc xỉu lớn",
+       "nw": "0",
+       "why": "Khách đổi món"
+      },
+      {
+       "at": "11/12 11:40",
+       "w": "Chị Mai",
+       "a": "Sửa giá",
+       "o": "Cold brew cam sả",
+       "old": "45.000",
+       "nw": "49.000",
+       "why": "Giá cam tăng"
+      },
+      {
+       "at": "11/12 09:15",
+       "w": "Minh",
+       "a": "Điều chỉnh kho",
+       "o": "Cà phê Arabica",
+       "old": "4 kg",
+       "nw": "2 kg",
+       "why": "Kiểm kê KK-1211"
+      },
+      {
+       "at": "10/12 21:58",
+       "w": "Hà",
+       "a": "Đóng ca",
+       "o": "CA-1210-T",
+       "old": "Phải có 3.420.000",
+       "nw": "Đếm 3.400.000",
+       "why": "Thối nhầm 20.000"
+      },
+      {
+       "at": "10/12 16:22",
+       "w": "Tuấn",
+       "a": "Giảm giá",
+       "o": "Đơn DH-0411",
+       "old": "0%",
+       "nw": "10%",
+       "why": "Khách quen"
+      },
+      {
+       "at": "10/12 08:03",
+       "w": "Chị Mai",
+       "a": "Đổi quyền",
+       "o": "Vai trò Thu ngân",
+       "old": "Không xoá đơn",
+       "nw": "Không xoá đơn",
+       "why": "Rà lại quyền"
+      },
+      {
+       "at": "09/12 19:30",
+       "w": "Hà",
+       "a": "Mở két",
+       "o": "Két quầy 1",
+       "old": "",
+       "nw": "Mở không bán",
+       "why": "Đổi tiền lẻ"
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:tax-calendar",
+    "name": "Lịch nghĩa vụ thuế",
+    "group": "back-office",
+    "layout": "L6 văn phòng",
+    "states": [
+     "upcoming",
+     "soon",
+     "overdue"
+    ],
+    "events": [
+     "biz:obligation-done",
+     "biz:reminder-set",
+     "biz:ledger-open"
+    ],
+    "desc": "Dải 12 tháng có chấm đánh dấu tháng có hạn, danh sách việc theo tháng (việc gì, kỳ nào, hạn nộp, trạng thái), nút đánh dấu đã nộp, bật nhắc trước hạn, lối vào sổ sách hộ kinh doanh. Hạn trong mẫu là dữ liệu mẫu theo kê khai quý; hạn thật tuỳ cách kê khai của từng nơi. Phát biz:obligation-done, biz:reminder-set, biz:ledger-open.",
+    "css": ".bzx-tx .yr{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}.bzx-tx .yr span{display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--bz-mut);padding:6px 0;border-radius:8px}.bzx-tx .yr span.now{background:var(--bz-soft);color:var(--bz-fg);font-weight:700}.bzx-tx .yr i{width:8px;height:8px;border-radius:50%;background:var(--c,transparent)}.bzx-tx h3{margin:6px 0 0;font:800 14px/1.3 var(--bz-f);color:var(--bz-mut)}.bzx-tx .ob{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px;border:1px solid var(--bz-line);border-radius:var(--bz-r);align-items:center}.bzx-tx .ob .bz-row{grid-column:1/-1;flex-wrap:wrap}",
+    "sample": {
+     "today": {
+      "upcoming": "2026-12-11",
+      "soon": "2027-01-26",
+      "overdue": "2027-02-03"
+     },
+     "rem": {
+      "o1": 1
+     },
+     "done": {},
+     "obs": [
+      {
+       "id": "o0",
+       "t": "Tờ khai thuế GTGT quý 3/2026",
+       "due": "2026-10-31",
+       "done": 1
+      },
+      {
+       "id": "o1",
+       "t": "Tờ khai thuế GTGT quý 4/2026",
+       "due": "2027-01-31"
+      },
+      {
+       "id": "o2",
+       "t": "Tờ khai thuế TNCN quý 4/2026",
+       "due": "2027-01-31"
+      },
+      {
+       "id": "o3",
+       "t": "Nộp tiền thuế quý 4/2026",
+       "due": "2027-01-31"
+      },
+      {
+       "id": "o4",
+       "t": "Quyết toán thuế TNDN năm 2026",
+       "due": "2027-03-31"
+      },
+      {
+       "id": "o5",
+       "t": "Quyết toán thuế TNCN năm 2026",
+       "due": "2027-03-31"
+      },
+      {
+       "id": "o6",
+       "t": "Tờ khai thuế GTGT quý 1/2027",
+       "due": "2027-04-30"
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:work-order",
+    "name": "Lệnh sản xuất",
+    "group": "operations",
+    "layout": "máy tính: kanban · xưởng: một lệnh",
+    "states": [
+     "planned",
+     "released",
+     "inprogress",
+     "paused",
+     "done",
+     "late"
+    ],
+    "events": [],
+    "desc": "Bảng kanban các lệnh theo công đoạn (kéo thả, hoặc dùng nút chuyển cột bằng bàn phím). Chọn một lệnh để xem đầu lệnh (sản phẩm, số lượng, hạn, đơn hàng), vật tư theo định mức có đủ hay thiếu, các công đoạn và tiến độ. Màn hình dưới xưởng chỉ một lệnh với nút lớn Bắt đầu, Tạm dừng (chọn lý do), Xong (nhập số đạt và số hỏng). Phát biz:wo-start, biz:wo-pause {reason}, biz:wo-done {qty, scrap}, biz:wo-move.",
+    "css": ".bzp-wo .det{border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:14px;display:grid;gap:10px}.bzp-wo .det h3{margin:0;font:800 17px/1.3 var(--bz-f)}.bzp-wo .mv{display:flex;gap:4px}.bzp-wo .opl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.bzp-wo .opl li{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;font-size:14px}",
+    "sample": {
+     "view": "board",
+     "sel": "LSX-118",
+     "pausing": false,
+     "finishing": false,
+     "today": "2026-12-11",
+     "reasons": [
+      "Hỏng máy",
+      "Chờ vật tư",
+      "Thiếu người",
+      "Đổi khuôn",
+      "Chờ kiểm tra"
+     ],
+     "orders": [
+      {
+       "id": "LSX-118",
+       "p": "Bàn làm việc BLV-120",
+       "qty": 40,
+       "done": 0,
+       "due": "2026-12-16",
+       "so": "ĐH 2611-07 · Văn phòng Minh Phát",
+       "st": "released",
+       "mats": [
+        [
+         "Ván MDF 18 mm",
+         "m²",
+         31.1,
+         48
+        ],
+        [
+         "Ống thép hộp 25×50",
+         "m",
+         263.7,
+         210
+        ],
+        [
+         "Sơn tĩnh điện đen",
+         "kg",
+         15.4,
+         22
+        ],
+        [
+         "Bộ ốc vít",
+         "bộ",
+         40,
+         120
+        ]
+       ],
+       "ops": [
+        [
+         "Cắt ván",
+         0
+        ],
+        [
+         "Dán cạnh",
+         0
+        ],
+        [
+         "Hàn khung",
+         0
+        ],
+        [
+         "Sơn",
+         0
+        ],
+        [
+         "Lắp ráp",
+         0
+        ]
+       ]
+      },
+      {
+       "id": "LSX-115",
+       "p": "Kệ sắt V lỗ 4 tầng",
+       "qty": 60,
+       "done": 36,
+       "due": "2026-12-12",
+       "so": "ĐH 2611-02 · Siêu thị Bình An",
+       "st": "inprogress",
+       "mats": [
+        [
+         "Thép V lỗ 40×40",
+         "m",
+         312,
+         400
+        ],
+        [
+         "Mâm tôn 0,6 mm",
+         "tấm",
+         240,
+         260
+        ]
+       ],
+       "ops": [
+        [
+         "Cắt",
+         100
+        ],
+        [
+         "Đột lỗ",
+         100
+        ],
+        [
+         "Sơn",
+         70
+        ],
+        [
+         "Đóng gói",
+         40
+        ]
+       ]
+      },
+      {
+       "id": "LSX-116",
+       "p": "Tủ hồ sơ 2 cánh",
+       "qty": 20,
+       "done": 8,
+       "due": "2026-12-10",
+       "so": "ĐH 2611-04 · Trường Sao Mai",
+       "st": "paused",
+       "why": "Chờ vật tư",
+       "mats": [
+        [
+         "Tôn 0,8 mm",
+         "tấm",
+         40,
+         26
+        ],
+        [
+         "Khoá tủ",
+         "cái",
+         20,
+         35
+        ]
+       ],
+       "ops": [
+        [
+         "Cắt tôn",
+         100
+        ],
+        [
+         "Chấn",
+         60
+        ],
+        [
+         "Hàn",
+         40
+        ],
+        [
+         "Sơn",
+         0
+        ]
+       ]
+      },
+      {
+       "id": "LSX-119",
+       "p": "Ghế xếp GX-02",
+       "qty": 120,
+       "done": 0,
+       "due": "2026-12-23",
+       "so": "Đơn lẻ, sản xuất tồn",
+       "st": "planned",
+       "mats": [
+        [
+         "Ống thép tròn 22",
+         "m",
+         396,
+         600
+        ],
+        [
+         "Mặt nhựa ghế",
+         "cái",
+         120,
+         80
+        ]
+       ],
+       "ops": [
+        [
+         "Cắt ống",
+         0
+        ],
+        [
+         "Uốn",
+         0
+        ],
+        [
+         "Hàn",
+         0
+        ],
+        [
+         "Sơn",
+         0
+        ],
+        [
+         "Lắp",
+         0
+        ]
+       ]
+      },
+      {
+       "id": "LSX-112",
+       "p": "Bàn học sinh BHS-60",
+       "qty": 80,
+       "done": 80,
+       "due": "2026-12-08",
+       "so": "ĐH 2611-01 · Trường Sao Mai",
+       "st": "done",
+       "mats": [],
+       "ops": [
+        [
+         "Cắt",
+         100
+        ],
+        [
+         "Sơn",
+         100
+        ],
+        [
+         "Lắp",
+         100
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:material-norm",
+    "name": "Định mức vật tư",
+    "group": "operations",
+    "layout": "L6 · cây và bảng",
+    "states": [
+     "active",
+     "draft",
+     "replaced"
+    ],
+    "events": [
+     "biz:norm-save"
+    ],
+    "desc": "Sản phẩm, phiên bản, cây cụm chi tiết (mở hoặc gập), mỗi dòng vật tư có số lượng trên một sản phẩm, đơn vị, % hao hụt, đơn giá và thành tiền. Giá thành cộng dồn lên từng cụm và cả sản phẩm, đổi số là cập nhật ngay. Bản đang dùng chỉ xem; sửa thì tạo bản nháp mới. Phát biz:norm-save {product, version, lines, cost}.",
+    "css": ".bzp-mn .tw{overflow-x:auto;border:1px solid var(--bz-line);border-radius:var(--bz-r)}.bzp-mn table{width:100%;margin:0}.bzp-mn th{text-align:left;background:var(--bz-soft);white-space:nowrap}.bzp-mn .n{text-align:right;font-variant-numeric:tabular-nums}.bzp-mn tr.grp td{background:color-mix(in srgb,var(--bz-soft) 60%,var(--bz-bg));font-weight:700}.bzp-mn tr.grp button{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center}.bzp-mn tr.grp button:focus-visible{outline:2px solid var(--bz-act)}.bzp-mn tr.leaf td:first-child{padding-left:32px}.bzp-mn input.bz-in{width:84px;min-height:36px;text-align:right}.bzp-mn tfoot td{font-weight:800}",
+    "sample": {
+     "open": {
+      "top": 1,
+      "frame": 1,
+      "acc": 1
+     },
+     "edits": {},
+     "saved": false,
+     "prod": "Bàn làm việc BLV-120",
+     "ver": 3,
+     "tree": [
+      {
+       "id": "top",
+       "n": "Mặt bàn",
+       "kids": [
+        {
+         "id": "m1",
+         "n": "Ván MDF 18 mm phủ melamine",
+         "u": "m²",
+         "q": 0.72,
+         "s": 8,
+         "p": 285000
+        },
+        {
+         "id": "m2",
+         "n": "Nẹp cạnh PVC 2 mm",
+         "u": "m",
+         "q": 4.2,
+         "s": 5,
+         "p": 6000
+        }
+       ]
+      },
+      {
+       "id": "frame",
+       "n": "Khung chân",
+       "kids": [
+        {
+         "id": "m3",
+         "n": "Ống thép hộp 25×50",
+         "u": "m",
+         "q": 6.4,
+         "s": 3,
+         "p": 38000
+        },
+        {
+         "id": "m4",
+         "n": "Sơn tĩnh điện đen",
+         "u": "kg",
+         "q": 0.35,
+         "s": 10,
+         "p": 120000
+        },
+        {
+         "id": "m6",
+         "n": "Chân tăng chỉnh",
+         "u": "cái",
+         "q": 4,
+         "s": 0,
+         "p": 2500
+        }
+       ]
+      },
+      {
+       "id": "acc",
+       "n": "Phụ kiện",
+       "kids": [
+        {
+         "id": "m5",
+         "n": "Bộ ốc vít lắp ráp",
+         "u": "bộ",
+         "q": 1,
+         "s": 0,
+         "p": 15000
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "id": "biz:production-report",
+    "name": "Báo cáo sản lượng ca",
+    "group": "operations",
+    "layout": "xưởng: điện thoại · máy tính",
+    "states": [
+     "filling",
+     "submitted",
+     "approved"
+    ],
+    "events": [
+     "biz:shift-report",
+     "biz:report-approve"
+    ],
+    "desc": "Ca và chuyền, sản lượng kế hoạch so với thực tế (số lớn), hàng hỏng theo lý do và thời gian dừng theo lý do nhập bằng chip và nút cộng trừ, đồng hồ OEE (sẵn sàng × hiệu suất × chất lượng) tính ngay, ghi chú, gửi. Phát biz:shift-report {...}, biz:report-approve.",
+    "css": ".bzp-pr .nums{display:flex;gap:12px;flex-wrap:wrap}.bzp-pr .nums>div{flex:1;min-width:140px;border:1px solid var(--bz-line);border-radius:var(--bz-r);padding:12px;display:grid;gap:4px}.bzp-pr .nums small{color:var(--bz-mut)}.bzp-pr .rs{display:grid;gap:6px}.bzp-pr .rs>div{display:flex;align-items:center;gap:8px}.bzp-pr .rs span{flex:1}.bzp-pr .rs b{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}.bzp-pr .g{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.bzp-pr .g dl{display:grid;grid-template-columns:auto auto;gap:4px 12px;margin:0;font-size:14px}.bzp-pr .g dd{margin:0;font-weight:700;text-align:right}.bzp-pr .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}@container (max-width:560px){.bzp-pr .two{grid-template-columns:1fr}}",
+    "sample": {
+     "shift": "Ca 1 · 06:00–14:00",
+     "line": "Chuyền sơn 2",
+     "target": 540,
+     "plan": 480,
+     "cycle": 0.8,
+     "good": 486,
+     "note": "",
+     "scrapR": {
+      "Trầy sơn": 8,
+      "Cong vênh": 4,
+      "Sai kích thước": 2,
+      "Khác": 0
+     },
+     "downR": {
+      "Đổi khuôn": 25,
+      "Chờ vật tư": 20,
+      "Hỏng máy": 0,
+      "Vệ sinh": 0
+     }
+    }
+   },
+   {
+    "id": "biz:dispatch-plan",
+    "name": "Kế hoạch xếp xe",
+    "group": "operations",
+    "layout": "L6 · cột theo xe",
+    "states": [
+     "planning",
+     "overload",
+     "dispatched"
+    ],
+    "events": [
+     "biz:dispatch",
+     "biz:notes-print"
+    ],
+    "desc": "Cột đơn chờ giao và một cột cho mỗi xe, mỗi xe có thanh tải trọng (kg) và thể tích (m³) so với sức chứa. Kéo đơn vào xe, hoặc chọn xe ở ô chọn của từng đơn. Xe quá tải hiện cảnh báo và không xuất được cho đến khi bớt đơn hoặc xác nhận vẫn đi. In phiếu giao theo xe. Phát biz:dispatch {vehicleId, orderIds}, biz:notes-print.",
+    "css": ".bzp-dp .bzp-col{min-height:220px}.bzp-dp .cap{display:grid;gap:4px;font-size:12px;color:var(--bz-mut)}.bzp-dp .bzp-card select{min-height:34px;font-size:13px}.bzp-dp .bzp-col.over{background:color-mix(in srgb,var(--bz-bad) 8%,var(--bz-soft))}",
+    "sample": {
+     "ok": {},
+     "done": [],
+     "vehicles": [
+      {
+       "id": "v1",
+       "n": "Xe tải 1,5 tấn · 51D-482.17",
+       "kg": 1500,
+       "m3": 8,
+       "drv": "Anh Tâm"
+      },
+      {
+       "id": "v2",
+       "n": "Xe ba gác máy",
+       "kg": 500,
+       "m3": 3,
+       "drv": "Anh Lộc"
+      }
+     ],
+     "orders": [
+      {
+       "id": "ĐH 2611-02",
+       "c": "Siêu thị Bình An · Thủ Đức",
+       "kg": 620,
+       "m3": 3.2,
+       "to": "v1"
+      },
+      {
+       "id": "ĐH 2611-07",
+       "c": "VP Minh Phát · Quận 3",
+       "kg": 540,
+       "m3": 2.8,
+       "to": "v1"
+      },
+      {
+       "id": "ĐH 2611-09",
+       "c": "Cửa hàng Hoà Phát · Bình Thạnh",
+       "kg": 180,
+       "m3": 1.1,
+       "to": "v2"
+      },
+      {
+       "id": "ĐH 2611-11",
+       "c": "Trường Sao Mai · Gò Vấp",
+       "kg": 460,
+       "m3": 2.4,
+       "to": ""
+      },
+      {
+       "id": "ĐH 2611-12",
+       "c": "Anh Dũng · Quận 7",
+       "kg": 95,
+       "m3": 0.6,
+       "to": ""
+      }
+     ],
+     "pre": {
+      "overload": {
+       "ĐH 2611-11": "v1"
+      }
+     }
     }
    }
   ]
