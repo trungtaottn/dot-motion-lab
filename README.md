@@ -8,13 +8,13 @@ Mở `index.html` bằng trình duyệt là chạy.
 
 | Phần | Số lượng | Nội dung |
 |---|---:|---|
-| Hiệu ứng / component | 302 | 12 nhóm mục đích × 5 phong cách: Soft, Dot, Liquid, Flow, Graphic |
-| Blocks | 47 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
+| Hiệu ứng / component | 310 | 12 nhóm mục đích × 5 phong cách: Soft, Dot, Liquid, Flow, Graphic |
+| Blocks | 50 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
 | Application UI | 41 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…) và AI kit |
 | UX patterns | 191 | Section, component, layout, mobile — chung và theo 12 ngành |
 | Flows / Templates | 27 / 27 | Luồng nhiều màn, bố cục cả trang (kể cả landing chiến dịch Tết/dịp lễ) |
-| Foundations | 18 | Chữ, khoảng cách, bo góc, màu, mật độ… và nội dung, nhấn mạnh, hình ảnh, nhịp, trang trí, art direction |
-| Motion | 27 | Chuyển màn, micro-interaction, cuộn, trang trí + ngân sách chuyển động |
+| Foundations | 27 | Chữ, khoảng cách, bo góc, màu, mật độ… nội dung, nhấn mạnh, hình ảnh, nhịp, trang trí, art direction… và căn bảng, căn số, căn chữ, primitive bố cục, canonical layout, trạng thái component, hệ màu, bo góc lồng nhau |
+| Motion | 50 | Chuyển màn, micro-interaction, cuộn, spring system, image showcase, trang trí + ngân sách chuyển động |
 | Video | — | Storyboard mẫu, loại cảnh, quy tắc; dữ liệu khớp skill `ak-motion-video` (arc, hook, shot, camera, 70 style) |
 | Sắp nghiên cứu | 22 | Nhóm đã đặt chỗ, chưa có nội dung |
 
@@ -27,7 +27,7 @@ Mở `index.html` bằng trình duyệt là chạy.
 ## Cấu trúc
 
 ```
-index.html            trang thư viện (10 tab)
+index.html            trang thư viện (10 tab, gom 4 nhóm; lọc theo nhãn)
 lib/                  mã nguồn từng phần
   core.js             engine canvas cho hiệu ứng dot
   fx-*.js             hiệu ứng canvas/WebGL (nền, chữ, ảnh, UI, flow, shader)
@@ -35,14 +35,16 @@ lib/                  mã nguồn từng phần
   blocks2.js          block landing/website
   appx.js             application UI primitives + AI kit
   patterns.js, industry.js   UX pattern, flow, template
-  found.js, found2.js        foundations
+  found.js, found2.js, found3.js   foundations
   motion.js           motion
+  mosys*.js           spring kernel + 23 mục spring/showcase
+  nav.js              thanh điều hướng, nhảy nhóm, nhãn lọc
   video.js, akvideo.js, akstyles.js   dữ liệu video
   guide.js            "Chọn nhanh", tìm kiếm chung, catalog
   ux.js               tab UX + export patterns.json
 data/                 catalog.json, patterns.json (bản cho agent)
 scripts/export-data.py  tạo lại data từ thư viện
-docs/                 AGENT.md, CONTRIBUTING.md
+docs/                 AGENT.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
 ```
 
 ## Cập nhật dữ liệu
