@@ -22,7 +22,7 @@ Tài liệu này ghi lại hai việc: (1) rà chất lượng PR thêm 23 mục
 
 ### Điểm cần anh quyết định
 
-Kiến trúc kernel và bộ giá trị spring (`follow 900/50`, `settle 280/22`, `soft 260/24`…) trùng với engine của designbookmark.com theo chính ghi chú của Devin ở issue #2 ("reverse-engineered verbatim"), danh sách mục cũng bám theo các component của trang đó. Công thức spring là kiến thức chung, nhưng nếu muốn kho mang chất riêng thì nên đổi bộ token và thiết kế lại hình thức các mục showcase.
+Kiến trúc kernel và bộ giá trị spring (`follow 900/50`, `settle 280/22`, `soft 260/24`…) trùng với engine của designbookmark.com theo chính ghi chú của Devin ở issue #2 ("reverse-engineered verbatim"), danh sách mục cũng bám theo các component của trang đó. Công thức spring là kiến thức chung, nhưng nếu muốn kho mang chất riêng thì nên đổi bộ token và thiết kế lại hình thức các mục showcase. Đã đổi: xem [Bộ thông số spring riêng](2026-12-spring-tham-so.md).
 
 ## 2. Rà toàn kho theo Modern Web Guidance
 

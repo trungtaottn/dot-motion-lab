@@ -18355,7 +18355,7 @@
    "id": "sheet",
    "name": "Bottom sheet",
    "group": "Chuyển màn hình",
-   "spec": "spring soft 260/24 · kéo 1:1 · velocity dismiss",
+   "spec": "spring move · kéo 1:1 · vuốt nhanh để đóng",
    "use": "Bộ lọc, hành động phụ, chi tiết trên bản đồ (mobile).",
    "avoid": "Nội dung dài cần đọc kỹ."
   },
@@ -18363,7 +18363,7 @@
    "id": "drawer",
    "name": "Drawer bên",
    "group": "Chuyển màn hình",
-   "spec": "spring soft 260/24 · kéo ngang 1:1 · velocity dismiss",
+   "spec": "spring move · kéo ngang 1:1 · vuốt nhanh để đóng",
    "use": "Điều hướng phụ, giỏ hàng, chi tiết bản ghi trên desktop.",
    "avoid": "Điều hướng chính trên desktop rộng."
   },
@@ -18507,7 +18507,7 @@
    "id": "copybtn",
    "name": "Copy button có cảm xúc",
    "group": "Spring system",
-   "spec": "spring settle · width-fit · roll 2 dòng",
+   "spec": "spring drop · bề rộng tự khớp chữ · roll 2 dòng",
    "use": "Nút copy, lưu, xác nhận nhanh — feedback vui nhưng không phá bố cục.",
    "avoid": "Hành động phá huỷ; form dài cần xác nhận chính thức."
   },
@@ -18515,7 +18515,7 @@
    "id": "tabrubber",
    "name": "Tab indicator giãn rubber",
    "group": "Spring system",
-   "spec": "twin-edge: lead 620/36 · trail 190/19",
+   "spec": "hai mép head + tail · tail chậm hơn tạo độ giãn",
    "use": "Segmented control, tab bar — indicator giãn như cao su khi di chuyển xa.",
    "avoid": "Tab không liên quan vị trí (dùng fade through)."
   },
@@ -18523,7 +18523,7 @@
    "id": "swspring",
    "name": "Switch squash thật",
    "group": "Spring system",
-   "spec": "pop 520/16 · thumb giãn theo vận tốc",
+   "spec": "spring tap · thumb giãn theo vận tốc",
    "use": "Bật/tắt — thumb giãn theo vận tốc, bật nảy khi tới nơi.",
    "avoid": "Thay đổi cần xác nhận thêm."
   },
@@ -18579,7 +18579,7 @@
    "id": "readalong",
    "name": "Read-along pill đọc từ",
    "group": "Spring system",
-   "spec": "twin-edge 620/36 · 190/19 · nhảy thẳng khi xuống dòng",
+   "spec": "hai mép head/tail · nhảy thẳng khi xuống dòng",
    "use": "Karaoke, đọc theo, hướng dẫn từng bước — mắt người đọc được dẫn.",
    "avoid": "Văn bản dài tự đọc; không có audio/pace thật."
   },
@@ -18587,7 +18587,7 @@
    "id": "jellyslider",
    "name": "Slider thạch",
    "group": "Spring system",
-   "spec": "follow 900/50 · stretch theo v · rubber band ngoài biên · phím ←→ Home End",
+   "spec": "spring hold · giãn theo vận tốc · kéo lố biên rồi bật về · phím ←→ Home End",
    "use": "Chọn giá trị vui: volume, giá, công suất — kéo có cảm giác vật liệu.",
    "avoid": "Input chính xác tuyệt đối; form doanh nghiệp nghiêm túc."
   },
@@ -18651,7 +18651,7 @@
    "id": "deckpeel",
    "name": "Deck peel xoay vòng",
    "group": "Image showcase",
-   "spec": "spring settle · lá trên tuốt ra sau · xếp lại dưới",
+   "spec": "spring drop · lá trên tuốt ra sau · xếp lại dưới",
    "use": "Chồng ảnh/tin — xem tuần tự, tự xoay hoặc bấm.",
    "avoid": "Cần so sánh nhiều ảnh cùng lúc."
   },
@@ -18667,7 +18667,7 @@
    "id": "bentoshuffle",
    "name": "Bento shuffle",
    "group": "Image showcase",
-   "spec": "FLIP + spring soft · tile đổi chỗ mượt · layout không cắt",
+   "spec": "FLIP + spring move · tile đổi chỗ mượt · layout không cắt",
    "use": "Bento grid sống: sản phẩm, tính năng, số liệu — layout tự xáo nhẹ giữ chú ý.",
    "avoid": "Dashboard cần vị trí cố định để thao tác."
   },
