@@ -1,1 +1,1 @@
-{"id":"appui:stepper","kind":"app-ui","name":"Stepper","group":"dashboard","desc":"LoadingNút & công tắc","code":"data/code/appui/stepper.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}
+{"id":"appui:stepper","kind":"app-ui","name":"Stepper","group":"dashboard","desc":"Tiến trình bước bằng chấm, bấm Tiếp để chuyển.","code":"data/code/appui/stepper.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

@@ -42,7 +42,7 @@ Quy tắc:
 - Không dùng `setInterval` chạy suốt: bật hẹn giờ khi khối hiện ra (IntersectionObserver) và tắt khi khuất, hoặc cập nhật theo sự kiện (visibilitychange, focusin).
 - Chỉ animate transform và opacity; không `transition: all`, không keyframes đổi width/height.
 - API còn mới (popover, anchor, `dialog.requestClose`, `closedby`) phải có đường dự phòng.
-- Thêm thẻ script vào `index.html` trước `lib/appx.js`, rồi gỡ nhóm đã làm khỏi `PLANNED` trong `lib/found2.js`.
+- File mới: thêm đường dẫn vào `"scripts"` trong `manifest.json`, trước `lib/appx.js` (đừng sửa thẻ script trong `index.html`, khối đó sinh từ manifest), rồi gỡ nhóm đã làm khỏi `PLANNED` trong `lib/found2.js`.
 
 ## Block (lib/blocks2.js)
 
@@ -52,6 +52,16 @@ Quy tắc:
 
 Wireframe DSL: hàng cách nhau bằng `/`, `kind:span` trên lưới 12 cột, `[a b]:span` xếp chồng, `=n` chiều cao × 8px.
 
+## id của mục
+
+id sinh từ tên (`appui:` + tên viết không dấu, nối bằng gạch). Agent và trang khác lưu id này, nên id đã công bố được ghi trong `data/ids.txt` và không được mất. Muốn đổi tên một mục đã có, giữ id cũ bằng trường `id`:
+
+```js
+{ id: 'command-palette-day-du-tim-mo-ctrl-k', n: 'Bảng lệnh · tìm mờ, Ctrl/⌘ K', … }
+```
+
+Trường `id` dùng được cho Application UI (`APPX`, `APPX3`), block (`BLOCKS2`) và hiệu ứng/component (`UIC`). Xoá hẳn một mục thì xoá dòng của nó trong `data/ids.txt`.
+
 ## Sau khi thêm
 
-Chạy `python scripts/export-data.py` để cập nhật `data/catalog.json`, `data/patterns.json` và dữ liệu cho agent (`llms.txt`, `data/index`, `data/items`, `data/code`), rồi `node scripts/agent-data.mjs --check` (id không trùng, file không vượt trần, code đúng cú pháp).
+Chạy `node scripts/build.mjs` (chỉ cần Node, không trình duyệt, không cài gì). Lệnh này viết lại khối script trong `index.html`, `data/catalog.json`, `data/patterns.json`, `data/ids.txt` và dữ liệu cho agent (`llms.txt`, `data/index`, `data/items`, `data/code`). Commit cả các file đó. `node scripts/build.mjs --check` là phép kiểm GitHub Actions chạy ở mỗi PR.

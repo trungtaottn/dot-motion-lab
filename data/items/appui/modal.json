@@ -1,1 +1,1 @@
-{"id":"appui:modal","kind":"app-ui","name":"Modal","group":"dashboard","desc":"Modal & lớp phủNền & hero","code":"data/code/appui/modal.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}
+{"id":"appui:modal","kind":"app-ui","name":"Modal","group":"dashboard","desc":"Lớp nền chấm lan ra, hộp thoại nảy lên. Esc để đóng.","code":"data/code/appui/modal.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

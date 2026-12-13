@@ -1,0 +1,6 @@
+# Application UI · In ấn & PDF (print) (2)
+
+Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/appui/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/appui/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
+
+- appui:bao-cao-in-a4-lap-tieu-de-bang-so-trang-chi-in-dung-tai-lieu | Báo cáo in A4 · lặp tiêu đề bảng, số trang, chỉ in đúng tài liệu | Xem trước trên khổ giấy A4 thu nhỏ. Bấm "In hoặc lưu PDF" thì báo cáo…
+- appui:hoa-don-gtgt-thue-suat-tung-dong-so-tien-bang-chu | Hoá đơn GTGT · thuế suất từng dòng, số tiền bằng chữ | Bố cục hoá đơn giá trị gia tăng: bên bán, bên mua, bảng hàng hoá có t…

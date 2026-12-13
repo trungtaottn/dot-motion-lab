@@ -626,6 +626,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 </style>
 <footer class="wrap foot">Cấu trúc tham khảo React Bits Pro (Text, Backgrounds, Images, Interface, 3D, Cursors) và kỹ thuật từ <a href="https://blog.maximeheckel.com/posts/shades-of-halftone/">Shades of Halftone</a>, <a href="https://shaders.paper.design/">Paper Shaders</a>, <a href="https://tympanus.net/codrops/2025/07/30/interactive-webgl-backgrounds-a-quick-guide-to-bayer-dithering/">Codrops – Bayer dithering</a>. Mọi canvas tự dừng khi ra khỏi màn hình.</footer>
 <div class="toast" id="toast" role="status"></div>
+<!-- build:scripts · sinh từ manifest.json bằng node scripts/build.mjs, đừng sửa tay -->
 <script src="lib/core.js"></script>
 <script src="lib/palettes.js"></script>
 <script src="lib/fx-bg.js"></script>
@@ -695,7 +696,9 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/akstyles.js"></script>
 <script src="lib/akvideo.js"></script>
 <script src="lib/nav.js"></script>
-<script>(()=>{const st=document.createElement("style");st.textContent=FD2CSS+MOCSS2+PLNCSS;document.head.appendChild(st)})();oldMeta();plannedBuild();uxInit();fdBuild();fdBuild2();fd3Build();moBuild();moBuild2();genBuild();dgBuild();guideBuild();vidBuild();akvBuild();searchInit();window.REFMISS=resolveRefs(buildCatalog());document.querySelectorAll("[data-copyblk]").forEach(b=>{const x=document.createElement("button");x.className="peek";x.dataset.peek="";x.textContent="Xem code";b.after(x)});navInit()</script>
+<script src="lib/boot.js"></script>
+<script>bootPage(["oldMeta","plannedBuild","uxInit","fdBuild","fdBuild2","fd3Build","moBuild","moBuild2","genBuild","dgBuild","guideBuild","vidBuild","akvBuild","searchInit"])</script>
+<!-- /build:scripts -->
 <dialog id="cd" class="cd"><div class="cd-h"><h3></h3><button data-cdcopy>Copy</button><button type="button" data-cdclose>Đóng</button></div><pre></pre></dialog>
 </body>
 </html>

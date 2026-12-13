@@ -1,4 +1,4 @@
-# Kiểm dữ liệu cho agent ở mỗi PR và mỗi lần đẩy lên main.
+# Kiểm mọi phần sinh ra (khối script trong index.html, catalog, patterns, id đã công bố, file cho agent) ở mỗi PR và mỗi lần đẩy lên main.
 # Chỉ dùng git và node có sẵn trên máy chạy GitHub, không dùng action của bên ngoài.
 name: agent-data
 on:
@@ -20,5 +20,5 @@ jobs:
           git init -q .
           git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth 1 "https://github.com/$REPO" "$SHA"
           git checkout -q FETCH_HEAD
-      - name: Kiểm llms.txt, chỉ mục, chi tiết, code chạy độc lập
-        run: node scripts/agent-data.mjs --check
+      - name: Kiểm phần sinh ra khớp mã nguồn, id cũ còn đủ, CSS không đè nhau, trong trần dung lượng
+        run: node scripts/build.mjs --check

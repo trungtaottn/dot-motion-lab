@@ -56,21 +56,23 @@ lib/                  mã nguồn từng phần
   biz-gallery.js      bộ SME: thẻ xem trước, đổi trạng thái/vị/chế độ, Copy chạy độc lập, đưa vào catalog
 llms.txt              cửa vào cho agent: cách đọc + chỉ mục theo loại
 data/                 catalog.json, patterns.json (bản đầy đủ)
-  index/              chỉ mục ngắn theo loại (fx/ chia theo nhóm mục đích)
+  index/              chỉ mục ngắn theo loại (fx/ theo nhóm mục đích, appui/ theo nhóm)
   items/              chi tiết từng mục, một file JSON mỗi id
   code/               code chạy độc lập, một file HTML mỗi mục hiệu ứng, block, app UI, SME
-scripts/export-data.py  tạo lại catalog.json, patterns.json từ thư viện (cần Chromium), rồi gọi agent-data.mjs
-scripts/agent-data.mjs  tạo lại llms.txt, data/index, data/items, data/code (chỉ cần Node, không trình duyệt); --check để kiểm
+manifest.json         thứ tự nạp file lib/ và các hàm dựng trang; khối script trong index.html sinh từ đây
+data/ids.txt          id đã công bố, chỉ thêm, không tự bớt
+scripts/build.mjs     dựng lại mọi phần sinh ra (khối script, catalog, patterns, file cho agent) chỉ bằng Node; --check để kiểm
+scripts/lib/vm-lib.mjs  nạp lib/ trong node:vm với DOM giả tự viết
 docs/                 AGENT.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
 ```
 
 ## Cập nhật dữ liệu
 
-Sau khi thêm/sửa mục trong `lib/`:
+Sau khi thêm/sửa mục trong `lib/` hoặc `manifest.json`, chỉ cần Node 18 trở lên, không trình duyệt, không cài gì:
 
 ```bash
-pip install playwright && playwright install chromium
-python scripts/export-data.py        # gọi luôn node scripts/agent-data.mjs ở cuối
+node scripts/build.mjs           # viết lại khối script trong index.html, data/catalog.json, data/patterns.json, data/ids.txt, llms.txt, data/index, data/items, data/code
+node scripts/build.mjs --check   # chỉ kiểm, GitHub Actions chạy lệnh này ở mỗi PR
 ```
 
-Chỉ sửa code mà chưa xuất lại được (máy không có Chromium): vẫn chạy được `node scripts/agent-data.mjs` để làm mới code chạy độc lập. GitHub Actions chạy `node scripts/agent-data.mjs --check` ở mỗi PR: báo lỗi nếu file cho agent cũ so với dữ liệu, vượt trần dung lượng (llms.txt 4 KB, chỉ mục 32 KB, chi tiết 64 KB, code 256 KB), id trùng, script trong code sai cú pháp, hoặc có lại bản trùng `lib/catalog.json`, `lib/patterns.json`.
+`--check` báo lỗi khi: file sinh ra chưa khớp mã nguồn (quên chạy build), một id trong `data/ids.txt` không còn (đổi tên mục mà không giữ `id`), file trong `lib/` chưa có trong manifest, hai mục viết cùng một selector CSS khác nội dung, vượt trần dung lượng (llms.txt 4 KB, chỉ mục 32 KB, chi tiết 64 KB, code 256 KB), id trùng, script trong code sai cú pháp, hoặc có lại bản trùng `lib/catalog.json`, `lib/patterns.json`. `node scripts/agent-data.mjs` là tên cũ, vẫn chạy như `build.mjs`.

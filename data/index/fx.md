@@ -2,7 +2,7 @@
 
 > Canvas, WebGL và DOM; 12 nhóm mục đích × 11 phong cách.
 
-Chọn nhóm mục đích, mở file của nhóm đó.
+Chọn nhóm, mở file của nhóm đó.
 
 - [Chữ & tiêu đề](fx/chu-tieu-de.md): 40 mục · dot, soft, graphic, liquid, flow, glass, clay, metal, grain, neon, holo
 - [Nền & hero](fx/nen-hero.md): 81 mục · dot, liquid, flow, graphic, soft, glass, clay, metal, grain, neon, holo
