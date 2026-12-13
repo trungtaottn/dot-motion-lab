@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vùng thao tác nguy hiểm · gõ tên để xác nhận, 10 giây để huỷ, 30 ngày để khôi phục · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Vùng thao tác nguy hiểm · gõ tên để xác nhận, 10 giây để huỷ, 30 ngày để khôi phục — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.ad5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ad5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ad5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.ad5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.ad5-chip:focus-visible,.ad5-f:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}.ad5-chip:disabled{opacity:.45;cursor:not-allowed}
+.ad5-chip.solid{background:#1a1210;color:#fff;border-color:#1a1210}.ad5-danger{border-color:#c62828;color:#c62828}.ad5-danger.solid{background:#c62828;color:#fff}.ad5-card{background:#fff;border:1px solid #e8dfd8;border-radius:14px;padding:14px;container-type:inline-size}
+.ad5-f{min-height:38px;border:1.5px solid #d9cfc8;border-radius:10px;padding:0 10px;font:14px system-ui,sans-serif;background:#fff;box-sizing:border-box}
+.ad5-tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 8px;font:600 11.5px system-ui,sans-serif;background:#eee4dc;color:#3a322e}.ad5-tag.ok{background:#e3f5ea;color:#1f6b40}.ad5-tag.warn{background:#fff1d6;color:#8a5300}.ad5-tag.off{background:#f3e3e3;color:#9b1c1c}
+.ad5-toast{display:flex;gap:10px;align-items:center;background:#1a1210;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;font:13.5px system-ui,sans-serif}.ad5-toast button{border:0;background:#fff;color:#1a1210;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+[data-js^=x5_] [hidden]{display:none!important}.ad5-dz{display:grid;gap:10px;max-width:620px;font:14px/1.5 system-ui,sans-serif}.ad5-dz .zone{border:1.5px solid #e9b4b4;border-radius:14px;overflow:hidden;background:#fff}.ad5-dz .zone>h4{margin:0;padding:10px 14px;background:#fdf0f0;color:#9b1c1c;font-size:14.5px}
+.ad5-dz .it{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid #f3dede}.ad5-dz .it p{margin:2px 0 0;color:#5c524a;font-size:13px}
+.ad5-dz dialog{border:0;border-radius:16px;padding:18px;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 50px #0004}.ad5-dz dialog::backdrop{background:#1a121066}.ad5-dz dialog h4{margin:0 0 6px;font-size:16px}
+.ad5-dz dialog ul{margin:6px 0 10px;padding-left:18px}.ad5-dz dialog label{display:grid;gap:4px;font-weight:600;font-size:13px}.ad5-dz dialog .ad5-f{width:100%}.ad5-dz .hint{font-size:12.5px;color:#8a5300;min-height:1.4em}.ad5-dz .ok{color:#1f6b40}
+.ad5-dz .ck{display:flex!important;flex-direction:row;gap:8px;align-items:flex-start;font-weight:500!important}.ad5-dz .st{border-radius:12px;padding:10px 14px;background:#fff1d6;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ad5-dz .st span{margin-right:auto}</style>
+<div class="px-s ad5-dz" data-js="x5_danger"><div class="st" hidden role="status" aria-live="polite"><span></span><button type="button" class="ad5-chip act">Huỷ xoá</button></div><section class="zone" aria-labelledby="ad5dz-h"><h4 id="ad5dz-h">Vùng thao tác nguy hiểm</h4>
+<div class="it"><div><b>Chuyển quyền chủ xưởng</b><p>Người nhận có toàn quyền, kể cả xoá xưởng. Bạn sẽ thành Quản lý xưởng.</p></div><button type="button" class="ad5-chip ad5-danger op" data-d="tr">Chuyển quyền…</button></div>
+<div class="it"><div><b>Xoá xưởng</b><p>Xoá mọi máy, line, người dùng và số liệu của xưởng này.</p></div><button type="button" class="ad5-chip ad5-danger solid op" data-d="del">Xoá xưởng…</button></div></section>
+<dialog class="d-del" aria-labelledby="ad5dz-dh"><h4 id="ad5dz-dh">Xoá xưởng "SMT Bình Dương 2"?</h4><p>Sau 30 ngày sẽ không khôi phục được:</p><ul><li><b>12 người</b> mất quyền truy cập</li><li><b>38 máy</b> ngừng gửi số liệu</li><li><b>2 năm</b> số liệu sản xuất bị xoá</li></ul>
+<label>Gõ tên xưởng để xác nhận: SMT Bình Dương 2<input class="ad5-f nm" autocomplete="off" spellcheck="false" aria-describedby="ad5dz-hint"></label><p class="hint" id="ad5dz-hint" aria-live="polite"></p><div class="ad5-bar"><button type="button" class="ad5-chip ad5-danger solid go" disabled>Xoá xưởng</button><button type="button" class="ad5-chip cx">Huỷ</button></div></dialog>
+<dialog class="d-tr" aria-labelledby="ad5dz-th"><h4 id="ad5dz-th">Chuyển quyền chủ xưởng</h4><label>Người nhận<select class="ad5-f to"><option value="">Chọn một quản lý xưởng</option><option>Trần Thị Bích</option><option>Võ Thị Hạnh</option></select></label>
+<label class="ck"><input type="checkbox" class="ag"> Tôi hiểu tôi sẽ thành Quản lý xưởng và không tự lấy lại quyền chủ được.</label><div class="ad5-bar"><button type="button" class="ad5-chip ad5-danger solid go" disabled>Chuyển quyền</button><button type="button" class="ad5-chip cx">Huỷ</button></div></dialog></div>
+
+<script>
+(function(r){
+  const NAME='SMT Bình Dương 2',$=s=>r.querySelector(s),st=$('.st'),stx=st.querySelector('span'),sa=st.querySelector('.act'),del=$('.d-del'),tr=$('.d-tr'),nm=del.querySelector('.nm'),hint=del.querySelector('.hint');
+  let opener=null,state='live',left=0,iv=0;
+  const show=d=>{opener=document.activeElement;d.showModal?d.showModal():d.setAttribute('open','');(d.querySelector('input,select')).focus()};
+  const close=d=>{d.close?d.close():d.removeAttribute('open');if(!d.close)d.dispatchEvent(new Event('close'))};
+  [del,tr].forEach(d=>{d.addEventListener('close',()=>{opener&&opener.isConnected&&!opener.disabled?opener.focus():$('.op').focus()});d.querySelector('.cx').addEventListener('click',()=>close(d));
+   d.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.showModal){e.preventDefault();close(d)}})});
+  const norm=s=>s.trim().replace(/\s+/g,' ').toLowerCase(),bare=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+  nm.addEventListener('input',()=>{const v=nm.value,ok=norm(v)===norm(NAME);del.querySelector('.go').disabled=!ok;
+   hint.classList.toggle('ok',ok);hint.textContent=!v.trim()?'':ok?'Đúng tên. Bấm Xoá xưởng để tiếp tục.':bare(v)===bare(NAME)?'Gần đúng, nhưng còn thiếu hoặc sai dấu.':NAME.toLowerCase().startsWith(norm(v))?'':'Chưa khớp tên xưởng.'});
+  const status=(t,btn)=>{st.hidden=false;stx.textContent=t;sa.textContent=btn;sa.hidden=!btn};
+  del.querySelector('.go').addEventListener('click',()=>{close(del);nm.value='';nm.dispatchEvent(new Event('input'));state='pending';left=10;r.querySelectorAll('.op').forEach(b=>b.disabled=true);
+   const step=()=>{if(state!=='pending')return;if(left<=0){clearInterval(iv);state='queued';r.querySelectorAll('.op').forEach(b=>b.disabled=false);$('[data-d=del]').disabled=true;
+     const at=new Date(Date.now()+30*864e5).toLocaleDateString('vi-VN');status('Xưởng đang chờ xoá. Có thể khôi phục tới ngày '+at+'.','Khôi phục xưởng');return}status('Đang xoá xưởng sau '+left+' giây.','Huỷ xoá');left--};
+   step();sa.focus();iv=setInterval(step,1000)});
+  sa.addEventListener('click',()=>{clearInterval(iv);const was=state;state='live';r.querySelectorAll('.op').forEach(b=>b.disabled=false);status(was==='pending'?'Đã huỷ, xưởng không bị xoá.':'Đã khôi phục xưởng. Mọi máy và người dùng hoạt động lại.','');$('[data-d=del]').focus()});
+  const chk=()=>{tr.querySelector('.go').disabled=!(tr.querySelector('.to').value&&tr.querySelector('.ag').checked)};tr.querySelector('.to').addEventListener('change',chk);tr.querySelector('.ag').addEventListener('change',chk);
+  tr.querySelector('.go').addEventListener('click',()=>{const who=tr.querySelector('.to').value;close(tr);status('Đã gửi yêu cầu chuyển quyền chủ cho '+who+'. Quyền chỉ đổi khi '+who+' bấm chấp nhận trong email.','')});
+  r.addEventListener('click',e=>{const b=e.target.closest('.op');if(b)show(b.dataset.d==='del'?del:tr)});
+  r.__state=()=>state;r.__tick=n=>{left=n}})(document.querySelector('[data-js="x5_danger"]'));
+</script>
+</body></html>
