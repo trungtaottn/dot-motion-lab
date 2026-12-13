@@ -10,14 +10,14 @@ Mở `index.html` bằng trình duyệt là chạy.
 |---|---:|---|
 | Hiệu ứng / component | 382 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo |
 | Blocks | 50 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
-| Application UI | 51 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…), AI kit, 5 bố cục theo khung (bento, masonry, breakout, sticky stack, auto-grid có trần cột), 4 mẫu có script (command palette tìm mờ, tree view, splitter, hàng đợi toast) và bộ icon riêng 86 icon |
+| Application UI | 92 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…), AI kit, 5 bố cục theo khung (bento, masonry, breakout, sticky stack, auto-grid có trần cột), 4 mẫu có script (command palette tìm mờ, tree view, splitter, hàng đợi toast), bộ icon riêng 86 icon, và đợt 3: 17 mục tính năng web rất mới & hiệu ứng vui (corner-shape, sibling-index, view transition trong khung, scroll-state, ::scroll-marker, interestfor, base-select, commandfor, kích hoạt theo cuộn, contrast-color; mắt nhìn theo, mascot che mắt, nút than thở, sticker bóc, lịch xé, dây đèn, thanh cảm xúc), 6 biểu đồ SVG, 4 mục chat & cộng đồng, 4 mục game hoá, 3 mục màn hình lớn & kiosk (có andon SMT), 4 mục khả năng tiếp cận, 3 mục chủ đề màu & dark mode |
 | UX patterns | 191 | Section, component, layout, mobile — chung và theo 12 ngành |
 | Flows / Templates | 27 / 27 | Luồng nhiều màn, bố cục cả trang (kể cả landing chiến dịch Tết/dịp lễ) |
 | Foundations | 27 | Chữ, khoảng cách, bo góc, màu, mật độ… nội dung, nhấn mạnh, hình ảnh, nhịp, trang trí, art direction… và căn bảng, căn số, căn chữ, primitive bố cục, canonical layout, trạng thái component, hệ màu, bo góc lồng nhau |
 | Motion | 50 | Chuyển màn, micro-interaction, cuộn, spring system, image showcase, trang trí + ngân sách chuyển động |
 | Video | — | Storyboard mẫu, loại cảnh, quy tắc; dữ liệu khớp skill `ak-motion-video` (arc, hook, shot, camera, 70 style) |
 | Bộ SME & doanh nghiệp | 122 | Mục `biz:*` cho quán, tiệm, xưởng Việt Nam: 12 phần nền (tiền VND và bằng chữ, mã số thuế, địa chỉ 2 cấp, VietQR, Zalo, in nhiệt, A4), 8 bố cục, 10 đặt món, 9 đặt lịch, 12 chứng từ gửi khách, 16 section website quán, 14 section website B2B, 10 màn hình chủ quán trên điện thoại, 12 màn hình nhân viên (bán hàng, bếp, ca, giao hàng, chấm công), 15 màn hình văn phòng (sổ quỹ, công nợ, kho, nhập Excel, quyền, nhật ký, lịch thuế), 4 màn hình sản xuất (lệnh sản xuất, định mức, báo cáo ca có OEE, xếp xe) |
-| Sắp nghiên cứu | 22 | Nhóm đã đặt chỗ, chưa có nội dung |
+| Sắp nghiên cứu | 15 | Nhóm đã đặt chỗ, chưa có nội dung |
 
 ## Agent dùng thế nào
 
@@ -37,6 +37,7 @@ lib/                  mã nguồn từng phần
   blocks2.js          block landing/website
   appx.js             application UI primitives + AI kit
   appx2.js            application UI: bố cục theo khung, mẫu có script, trang bộ icon
+  x3-*.js             application UI đợt 3 (đẩy vào APPX3): x3-fresh tính năng web rất mới & hiệu ứng vui, x3-chart biểu đồ, x3-social chat & cộng đồng, x3-game game hoá & kiosk, x3-a11y khả năng tiếp cận & chủ đề màu
   icons.js            bộ icon tự vẽ: dmIconKit() → DMI.svg(tên, {size, corner, weight})
   patterns.js, industry.js   UX pattern, flow, template
   found.js, found2.js, found3.js   foundations
