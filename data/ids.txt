@@ -76,11 +76,13 @@ appui:hoi-dap-binh-chon-va-chon-cau-tra-loi-dung
 appui:hoi-quyen-thong-bao-day-dung-luc-hoi-mem-truoc-nho-cau-tra-loi
 appui:hop-thoai-mo-bang-commandfor-thong-bao-xep-chong
 appui:hop-thong-bao-trong-app-gom-theo-ngay-gom-viec-giong-nhau-tam-an-hoan-tac
+appui:huong-dan-tung-buoc-co-tien-do-danh-dau-xong-nho-cho-dang-lam-ghi-chu-luu-y-canh-bao-meo
 appui:huong-dan-tung-buoc-soi-sang-dung-cho-di-bang-phim
 appui:icon-doi-trang-thai-menu-thanh-dau-dong-phat-thanh-dung-them-thanh-da-them
 appui:kanban-keo-tha
 appui:keo-day-den-de-bat-giao-dien-toi
 appui:keo-de-xac-nhan
+appui:khoi-code-nhieu-ngon-ngu-chon-mot-lan-doi-ca-trang-chep-mot-cham
 appui:kiosk-tu-goi-mon-hoi-lai-khi-khach-bo-di
 appui:lap-lai-su-kien-cau-tom-tat-de-hieu-va-6-lan-toi
 appui:lich-mo-cua-noel-24-o-chi-mo-duoc-toi-hom-nay
@@ -102,6 +104,7 @@ appui:menu-chuot-phai-shift-f10-nhan-giu-tren-dien-thoai-doi-ten-tai-cho
 appui:menu-tha-xuong-mui-ten-go-chu-dau-menu-con-tu-lat
 appui:minh-hoa-co-chieu-sau-lop-doi-theo-con-tro-nha-xuong-ban-dem
 appui:modal
+appui:muc-luc-bam-theo-cuon-danh-dau-muc-dang-doc-nhay-toi-va-focus-tieu-de
 appui:notification-center
 appui:notification-list
 appui:nut-luu-deo-biet-than-tho
@@ -141,6 +144,7 @@ appui:theo-doi-don-dang-giao-tuyen-duong-moc-gio-du-kien
 appui:thong-bao-cho-trinh-doc-man-hinh-polite-va-assertive
 appui:tim-chi-nhanh-gan-ban-khoang-cach-dang-mo-cua-danh-sach-noi-voi-ban-do
 appui:tim-gio-hop-nhieu-nguoi-nhieu-mui-gio
+appui:tim-tro-giup-go-khong-dau-hay-sai-mot-chu-van-ra-to-chu-khop-di-bang-phim
 appui:tin-nhan-thoai-giu-de-ghi-truot-trai-de-huy-khoa-de-ranh-tay
 appui:toast-queue-hang-doi-thong-bao
 appui:toasts
@@ -150,6 +154,7 @@ appui:trang-bai-viet-thanh-tien-do-muc-luc-tu-sinh-con-bao-lau
 appui:trang-blog-loc-chu-de-tim-khong-dau-xem-them-giu-cho-doc
 appui:trang-dem-nay-pha-trang-theo-ngay-am-cac-ngay-ram-sap-toi
 appui:trang-doi-ngu-loc-phong-ban-gio-dia-phuong-ho-so-trong-hop-thoai
+appui:trang-nay-co-huu-ich-mot-cham-hoi-ly-do-khi-chua-on-cap-nhat-lan-cuoi
 appui:trang-thai-trong-co-minh-hoa-net-ve-dan-mot-viec-de-lam-tiep
 appui:tree-view-cay-thu-muc
 appui:trinh-phat-co-dang-song-tua-bang-bam-hoac-phim-doi-toc-do-chuong

@@ -18,7 +18,8 @@
 .il5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .il5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
 .il5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.il5-chip:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.il5 *,.il5 *::before,.il5 *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}.il5-ld{display:grid;gap:10px}.il5-ld svg{width:100%;height:auto;background:var(--il-soft);border-radius:14px}
+@media (prefers-reduced-motion:reduce){.il5 *,.il5 *::before,.il5 *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+[data-js^=x5_] [hidden]{display:none!important}.il5-ld{display:grid;gap:10px}.il5-ld svg{width:100%;height:auto;background:var(--il-soft);border-radius:14px}
 .il5-ld .belt{stroke:#7a6a64;stroke-width:3;stroke-dasharray:8 6;animation:il5belt .6s linear infinite}@keyframes il5belt{to{stroke-dashoffset:-14}}
 .il5-ld .pcb{animation:il5pcb 3.2s linear infinite}@keyframes il5pcb{from{transform:translateX(0)}to{transform:translateX(330px)}}
 .il5-ld .pcb .c{opacity:0;animation:il5comp 3.2s linear infinite}@keyframes il5comp{0%,44%{opacity:0}46%,100%{opacity:1}}

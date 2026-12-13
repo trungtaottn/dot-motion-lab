@@ -18,7 +18,8 @@
 .il5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .il5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
 .il5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.il5-chip:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.il5 *,.il5 *::before,.il5 *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}.il5-st{display:grid;gap:12px}.il5-st .stage{display:grid;justify-items:center;gap:8px;padding:20px 12px;min-height:220px;align-content:center;text-align:center}
+@media (prefers-reduced-motion:reduce){.il5 *,.il5 *::before,.il5 *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}
+[data-js^=x5_] [hidden]{display:none!important}.il5-st{display:grid;gap:12px}.il5-st .stage{display:grid;justify-items:center;gap:8px;padding:20px 12px;min-height:220px;align-content:center;text-align:center}
 .il5-st svg{width:96px;height:96px}.il5-st .rg{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:252;stroke-dashoffset:252;transform:rotate(-90deg);transform-origin:50% 50%;animation:il5ring .55s cubic-bezier(.65,0,.35,1) forwards}
 .il5-st .mk{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,60);stroke-dashoffset:var(--l,60);animation:il5ring .35s .45s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes il5ring{to{stroke-dashoffset:0}}.il5-st .ok{stroke:var(--il-ok);color:var(--il-ok)}.il5-st .bad{stroke:var(--il-bad);color:var(--il-bad)}.il5-st .warn{stroke:var(--il-warn);color:var(--il-warn)}.il5-st .wait{stroke:#2f5fb3;color:#2f5fb3}

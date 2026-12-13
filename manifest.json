@@ -56,6 +56,7 @@
     "lib/appui/x5-illustration/*.js",
     "lib/appui/x5-audio/*.js",
     "lib/appui/x5-widget/*.js",
+    "lib/appui/x5-docs/*.js",
     "lib/appx.js",
     "lib/blocks2.js",
     "lib/guide.js",
