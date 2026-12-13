@@ -29,8 +29,9 @@ Quy tắc:
 ```js
 (window.APPX3 = window.APPX3 || []).push({
   g: 'forms', full: 1,          // nhóm phải có trong X3SEC (lib/appx.js); full: 1 = chiếm cả hàng
-  n: 'Tên ngắn', d: 'Mô tả', b: ['Hợp với…', 'Tránh khi…'],
-  css: X4F + '.f4-ten{…}',       // tiền tố riêng mỗi file: f4 c4 r4 m4 i4 p4 w4 s4 (x3: n3 g4 k4 a4 t4 ch so cht)
+  n: 'Tên ngắn · điểm chính', d: 'Mô tả: làm gì, khi nào dùng, khi nào tránh.',
+  b: X4F,                        // CSS nền dùng chung của file (ghép trước css khi Copy)
+  css: '.f4-ten{…}',             // tiền tố riêng mỗi file: f4 c4 r4 m4 i4 p4 w4 s4 (x3: n3 g4 k4 a4 t4 ch so cht)
   html: '<div class="f4-ten" data-js="x4_ten">…</div>',
   js(r) { /* r là phần tử data-js (khoá x4_ten); tự đủ, không gọi biến ngoài */ }
 });
