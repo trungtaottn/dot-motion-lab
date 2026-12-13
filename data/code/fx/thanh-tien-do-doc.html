@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thanh tiến độ đọc · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thanh tiến độ đọc — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-rp{position:absolute;inset:0;overflow-y:auto;background:#fff}.v-rp i{position:sticky;top:0;display:block;height:4px;background:var(--bg);transform-origin:left;transform:scaleX(0);z-index:1}.v-rp-in{padding:16px 24px}.v-rp h4{margin:0 0 10px;color:var(--dark)}.v-rp p{height:12px;border-radius:6px;background:#efe6e1;margin:0 0 12px}.v-rp p:nth-child(3n){width:70%}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-rp"><i></i><div class="v-rp-in"><h4>Bài viết</h4><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.v-rp'),i=b.querySelector('i');b.onscroll=()=>i.style.transform='scaleX('+b.scrollTop/(b.scrollHeight-b.clientHeight)+')'})(document.querySelector(".stage"));
+</script>
+</body></html>

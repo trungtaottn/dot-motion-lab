@@ -1,0 +1,85 @@
+# Hiệu ứng & component · Nền & hero (81)
+
+Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
+
+- fx:halftone-glitch-resolve | Halftone glitch resolve | dot · hero-bg · cost vừa | Poster sự kiện, thương hiệu trẻ, Tết/khuyến mãi
+- fx:dot-field-nen | Dot field nền | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:metaball-halftone | Metaball halftone | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:interference-ripple | Interference ripple | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:bayer-dither | Bayer dither | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:dither-wave | Dither wave | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:halftone-wave | Halftone wave | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:halftone-vortex | Halftone vortex | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:dot-orbit | Dot orbit | dot · hero-bg,ai · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:noise-field | Noise field | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:contour-dots | Contour dots | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:sweep-dao-mau | Sweep đảo màu | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:blinking-dots | Blinking dots | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:blinking-squares | Blinking squares | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:cursor-wave | Cursor wave | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:dot-shift | Dot shift | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:dotted-waves | Dotted waves | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:gooey-blobs | Gooey blobs | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:grid-rise | Grid rise | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:hex-field | Hex field | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:mosaic-flip | Mosaic flip | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:pixel-rain | Pixel rain | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:tech-wall | Tech wall | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:thinking-dots | Thinking dots | dot · hero-bg,ai · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:fading-stars | Fading stars | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:dot-tunnel | Dot tunnel | dot · hero-bg · cost vừa | Hero, section chuyển tiếp, màn đăng nhập, poster
+- fx:mesh-gradient | Mesh gradient | liquid · hero-bg · cost cao | SaaS, fintech hiện đại, màn đăng nhập, ra mắt
+- fx:liquid-glass | Liquid glass | liquid · hero-bg · cost cao | Thẻ nổi bật, điều khiển nổi, hero kiểu Apple
+- fx:liquid-chrome | Liquid chrome | liquid · hero-bg · cost cao | Thương hiệu thời trang, âm nhạc, Web3
+- fx:aurora | Aurora | liquid · hero-bg · cost cao | Ứng dụng thiền, du lịch, AI, đêm
+- fx:ink-flow | Ink flow | liquid · hero-bg · cost cao | Hero cao cấp, ra mắt sản phẩm, màn đăng nhập, thẻ nổi bật
+- fx:caustics | Caustics | liquid · hero-bg · cost cao | Du lịch biển, nước uống, spa, bơi lội
+- fx:lava-lamp | Lava lamp | liquid · hero-bg · cost cao | Thương hiệu vui, đồ uống, retro
+- fx:satin | Satin | liquid · hero-bg · cost cao | Hero cao cấp, ra mắt sản phẩm, màn đăng nhập, thẻ nổi bật
+- fx:plasma | Plasma | liquid · hero-bg · cost cao | Hero cao cấp, ra mắt sản phẩm, màn đăng nhập, thẻ nổi bật
+- fx:iridescent | Iridescent | liquid · hero-bg · cost cao | Hero cao cấp, ra mắt sản phẩm, màn đăng nhập, thẻ nổi bật
+- fx:flow-field | Flow field | flow · hero-bg · cost vừa | Dữ liệu, khí hậu, năng lượng, AI
+- fx:streamlines | Streamlines | flow · hero-bg · cost vừa | Hero công nghệ, AI, dữ liệu, mạng lưới
+- fx:constellation | Constellation | flow · hero-bg · cost vừa | AI, mạng lưới, cộng đồng, blockchain
+- fx:particle-swarm | Particle swarm | flow · hero-bg · cost vừa | Hero công nghệ, AI, dữ liệu, mạng lưới
+- fx:silk-lines | Silk lines | flow · hero-bg · cost vừa | Hero công nghệ, AI, dữ liệu, mạng lưới
+- fx:topographic | Topographic | flow · hero-bg · cost vừa | Outdoor, bản đồ, địa chất, thể thao
+- fx:bauhaus-tiles | Bauhaus tiles | graphic · hero-bg · cost vừa | Agency, giáo dục, sự kiện nghệ thuật
+- fx:truchet | Truchet | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:op-art-stripes | Op-art stripes | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:spirograph | Spirograph | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:organic-blobs | Organic blobs | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:rubber-grid | Rubber grid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:gooey-liquid | Gooey liquid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:soft-gradient-blobs | Soft gradient blobs | soft · hero-bg · cost thấp | Hero SaaS, app tiêu dùng, màn đăng nhập
+- fx:aurora-css | Aurora CSS | soft · hero-bg · cost thấp | Hero AI, fintech, sản phẩm đêm
+- fx:grain-gradient | Grain gradient | soft · hero-bg · cost thấp | Thương hiệu cao cấp, editorial, portfolio
+- fx:grid-mo-dan | Grid mờ dần | soft · hero-bg · cost thấp | Dev tool, SaaS kỹ thuật, AI
+- fx:light-beams | Light beams | soft · hero-bg · cost thấp | Hero ra mắt, sự kiện, sản phẩm cao cấp
+- fx:ripple-rings | Ripple rings | soft · hero-bg · cost thấp | Màn chờ AI, voice, kết nối thiết bị
+- fx:mesh-gradient-dong | Mesh gradient động | soft · hero-bg · cost thấp | Hero SaaS, app tài chính, màn chào
+- fx:luoi-cham-theo-con-tro | Lưới chấm theo con trỏ | soft · hero-bg · cost thấp | Hero dev tool, AI, trang tính năng
+- fx:song-lop-svg | Sóng lớp SVG | soft · hero-bg · cost thấp | Chân hero, chia section, app sức khoẻ/biển
+- fx:kinh-long-tren-khoi-mau | Kính lỏng trên khối màu | liquid · hero-bg · cost vừa | Hero cao cấp, thẻ thanh toán, màn khoá
+- fx:soc-cheo-chay | Sọc chéo chạy | graphic · hero-bg · cost thấp | Băng khuyến mãi, cảnh báo thi công, poster
+- fx:halftone-css | Halftone CSS | dot · hero-bg · cost thấp | Poster, editorial, hero retro
+- fx:hinh-khoi-bauhaus | Hình khối Bauhaus | graphic · hero-bg · cost thấp | Giáo dục, sự kiện, portfolio sáng tạo
+- fx:giot-gooey-hop-nhat | Giọt gooey hợp nhất | liquid · hero-bg · cost thấp | Hero sáng tạo, app trẻ, màn chào
+- fx:nen-gon-chat-long | Nền gợn chất lỏng | liquid · hero-bg · cost vừa | Hero mỹ phẩm, đồ uống, du lịch biển
+- fx:anh-nuoc-caustics | Ánh nước caustics | liquid · hero-bg · cost thấp | Hero spa, bể bơi, đồ uống, du lịch
+- fx:cac-tam-kinh-chong-lop | Các tấm kính chồng lớp | liquid · hero-bg · cost vừa | Hero sản phẩm cao cấp, fintech, AI
+- fx:gio-hat | Gió hạt | flow · hero-bg · cost vừa | Hero AI, khí hậu, năng lượng, dữ liệu
+- fx:ruy-bang-cuc-quang | Ruy băng cực quang | flow · hero-bg · cost vừa | Hero fintech, AI, sự kiện đêm
+- fx:khoi-cuon-duong-manh | Khói cuộn đường mảnh | flow · hero-bg · cost vừa | Hero thương hiệu cao cấp, spa, nghệ thuật
+- fx:quy-dao-chay | Quỹ đạo chảy | flow · hero-bg · cost vừa | Hero công nghệ, vũ trụ, logistics
+- fx:memphis-confetti | Memphis confetti | graphic · hero-bg · cost thấp | Sự kiện, giáo dục, thương hiệu trẻ, khuyến mãi
+- fx:o-co-gon-song | Ô cờ gợn sóng | graphic · hero-bg · cost vừa | Poster sự kiện, âm nhạc, thời trang
+- fx:vong-tron-dong-tam | Vòng tròn đồng tâm | graphic · hero-bg · cost thấp | Hero âm nhạc, podcast, sự kiện
+- fx:ruy-bang-zigzag | Ruy băng zigzag | graphic · hero-bg · cost thấp | Băng khuyến mãi, chia section, sự kiện
+- fx:luoi-o-xoay | Lưới ô xoay | graphic · hero-bg · cost vừa | Hero kiến trúc, thiết kế, agency
+- fx:kinh-mo-tren-khoi-mau | Kính mờ trên khối màu | glass · hero-bg · cost vừa | Hero SaaS, trang sản phẩm, màn đăng nhập
+- fx:khoi-dat-set-troi | Khối đất sét trôi | clay · hero-bg · cost thấp | Hero app giáo dục, trẻ em, sức khoẻ, onboarding
+- fx:thep-xuoc-co-dai-sang-theo-chuot | Thép xước có dải sáng theo chuột | metal · hero-bg · cost thấp | Hero sản phẩm công nghiệp, ô tô, đồng hồ, âm thanh
+- fx:giay-in-riso-hai-muc | Giấy in riso hai mực | grain · hero-bg · cost thấp | Poster sự kiện, quán cà phê, sách, thương hiệu thủ công
+- fx:ong-neon-uon | Ống neon uốn | neon · hero-bg · cost thấp | Hero quán bar, sự kiện đêm, game, âm nhạc
+- fx:la-holo-theo-con-tro | Lá holo theo con trỏ | holo · hero-bg · cost thấp | Hero mỹ phẩm, thời trang, vé sự kiện, sản phẩm phiên bản giới hạn

@@ -1,0 +1,1 @@
+{"id":"block:footer","kind":"block","name":"Footer","group":"footer","style":"dot","industries":["mes","saas","devtools"],"use":"Website kỹ thuật nhiều trang","avoid":"Landing một trang","desc":"Điều hướng","code":"data/code/block/footer.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

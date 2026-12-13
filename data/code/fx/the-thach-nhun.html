@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thẻ thạch nhún · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thẻ thạch nhún — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.lq-jl{width:200px;height:130px;border-radius:26px;background:var(--bg);color:#fff;display:grid;place-content:center;text-align:center;gap:4px;cursor:pointer;user-select:none;box-shadow:0 14px 30px rgba(0,0,0,.2);touch-action:manipulation}.lq-jl b{font-size:20px}.lq-jl span{font-size:13px;opacity:.8}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="lq-jl" tabindex="0"><b>Gói Gia đình</b><span>Nhấn giữ thử</span></div></div>
+<script>
+(function(s){const c=s.querySelector('.lq-jl');let a;c.onpointerdown=()=>{a&&a.cancel();a=c.animate([{transform:'scale(1)'},{transform:'scale(1.08,.88)'}],{duration:160,fill:'forwards',easing:'cubic-bezier(.2,0,0,1)'})};const up=()=>{a&&a.cancel();a=c.animate([{transform:'scale(1.08,.88)'},{transform:'scale(.94,1.08)'},{transform:'scale(1.03,.97)'},{transform:'scale(.99,1.01)'},{transform:'scale(1)'}],{duration:650,easing:'ease-out'})};c.onpointerup=up;c.onpointerleave=()=>{if(a&&a.playState==='finished')up()}})(document.querySelector(".stage"));
+</script>
+</body></html>

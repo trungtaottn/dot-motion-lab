@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tilt 3D card · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tilt 3D card — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-tilt{perspective:700px}.u-tilt>div{width:220px;height:136px;border-radius:16px;background:linear-gradient(135deg,var(--bg),var(--dark));color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s;position:relative;overflow:hidden;--gx:50%;--gy:50%}.u-tilt>div::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.35),transparent 50%)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-tilt"><div><b>Thẻ Pro</b><span>•••• 4417</span></div></div></div>
+<script>
+(function(s){const w=s.querySelector('.u-tilt'),c=w.firstChild;s.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+x*18+'deg) rotateX('+(-y*18)+'deg)';c.style.setProperty('--gx',(x+.5)*100+'%');c.style.setProperty('--gy',(y+.5)*100+'%')};s.onpointerleave=()=>c.style.transform='none'})(document.querySelector(".stage"));
+</script>
+</body></html>

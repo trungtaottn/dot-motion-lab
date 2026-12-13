@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bố cục hai chiều · thuộc tính logic, icon nào lật icon nào không · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Bố cục hai chiều · thuộc tính logic, icon nào lật icon nào không — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.i4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i4-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.i4-hd h4{margin:0;font-size:17px}
+.i4-seg{display:inline-flex;border:1.5px solid #e2d8d2;border-radius:10px;overflow:hidden;flex-wrap:wrap}.i4-seg button{border:0;background:#fff;padding:6px 11px;font:600 13px/1 inherit;cursor:pointer;color:#1a1210}.i4-seg button+button{border-inline-start:1.5px solid #e2d8d2}.i4-seg [aria-pressed=true]{background:#1a1210;color:#fff}
+.i4-tb{width:100%;border-collapse:collapse;font-size:13.5px}.i4-tb th,.i4-tb td{padding:7px 8px;border-bottom:1px solid #f1e9e4;text-align:start;vertical-align:top}.i4-tb th{font-size:12px;color:#6b5c56;font-weight:600;width:34%}.i4-rt .pane{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.i4-rt figure{margin:0}.i4-rt figcaption{font:600 12px/1 ui-monospace,monospace;color:#7a6a64;margin-bottom:6px}
+.i4-rt .od{border:1.5px solid #eee3dd;border-radius:14px;border-start-start-radius:4px;padding-block:12px;padding-inline:14px 12px;display:grid;gap:8px;border-inline-start:4px solid #ff5a4f;font-size:13.5px}
+.i4-rt .top{display:flex;align-items:center;gap:8px}.i4-rt .top b{flex:1;font-size:14.5px}.i4-rt .ib{border:0;background:#f4eeea;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer}.i4-rt svg{width:18px;height:18px;fill:none;stroke:#1a1210;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.i4-rt [dir=rtl] .flip{transform:scaleX(-1)}.i4-rt .meta{display:flex;gap:12px;flex-wrap:wrap;color:#6b5c56}.i4-rt .pg{height:6px;border-radius:6px;background:#f4eeea;position:relative;overflow:hidden}.i4-rt .pg i{position:absolute;inset-block:0;inset-inline-start:0;width:65%;background:#2e6b3f;border-radius:6px}
+.i4-rt .badge{position:relative}.i4-rt .badge::after{content:"";position:absolute;inset-block-start:-3px;inset-inline-end:-3px;width:9px;height:9px;border-radius:50%;background:#ff5a4f}.i4-rt .ltr{unicode-bidi:isolate;direction:ltr;font-variant-numeric:tabular-nums}
+.i4-rt.show .flip,.i4-rt.show .pg i,.i4-rt.show .badge::after{outline:2px dashed #3d6b8a;outline-offset:2px}</style>
+<div class="px-s i4-rt" data-js="x4_rtl"><div class="i4-hd"><h4>Một thẻ, hai chiều</h4><label style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" class="x4rt-sh" style="accent-color:#1a1210;width:17px;height:17px;margin:0">Chỉ ra chỗ lật</label></div><div class="pane"></div></div>
+
+<script>
+(function(r){
+  const P=[['ltr','vi','Trái sang phải (tiếng Việt)',{t:'Đơn #DH-2612',st:'Đang giao',ph:'Gọi tài xế',back:'Quay lại',next:'Tiếp',eta:'Dự kiến 15:30'}],['rtl','ar','Phải sang trái (tiếng Ả Rập)',{t:'طلب #DH-2612',st:'قيد التوصيل',ph:'اتصل بالسائق',back:'رجوع',next:'التالي',eta:'المتوقع 15:30'}]];
+  const I={back:'<svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',next:'<svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#1a1210"/></svg>',ok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>',clk:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',bell:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20h4"/></svg>'};
+  r.querySelector('.pane').innerHTML=P.map(([d,l,cap,s])=>'<figure><figcaption>dir="'+d+'" · '+cap+'</figcaption><div class="od" dir="'+d+'" lang="'+l+'"><div class="top"><button type="button" class="ib" aria-label="'+s.back+'">'+I.back+'</button><b>'+s.t+'</b><span class="ib badge" role="img" aria-label="Có thông báo mới">'+I.bell+'</span></div>'+
+   '<div class="meta"><span>'+I.ok+' '+s.st+'</span><span>'+I.clk+' '+s.eta+'</span></div><div class="pg" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="'+s.st+'"><i></i></div>'+
+   '<div class="top"><button type="button" class="px-g" style="display:inline-flex;gap:6px;align-items:center">'+I.play+' '+s.ph+' <span class="ltr">0912 345 678</span></button><button type="button" class="ib" aria-label="'+s.next+'">'+I.next+'</button></div></div></figure>').join('');
+  r.querySelector('.x4rt-sh').addEventListener('change',e=>r.classList.toggle('show',e.target.checked))})(document.querySelector('[data-js="x4_rtl"]'));
+</script>
+</body></html>

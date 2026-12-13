@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toast stack · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Toast stack — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-ts{position:absolute;right:14px;bottom:14px;width:230px;height:70px}.u-ts div{position:absolute;right:0;bottom:0;width:100%;background:#fff;color:var(--dark);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:14px;transition:transform .35s cubic-bezier(.2,0,0,1),opacity .35s}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><button class="u-again">Thêm thông báo</button><div class="u-ts"></div></div>
+<script>
+(function(s){const box=s.querySelector('.u-ts');let n=0;const lay=(open)=>[...box.children].reverse().forEach((t,i)=>{t.style.transform=open?'translateY('+(-i*58)+'px)':'translateY('+(-i*10)+'px) scale('+(1-i*.05)+')';t.style.opacity=i>2?0:1;t.style.zIndex=10-i});
+   s.querySelector('.u-again').onclick=()=>{const t=document.createElement('div');t.textContent='Đã lưu cấu hình #'+(++n);box.appendChild(t);t.animate([{transform:'translateY(30px)',opacity:0},{}],{duration:300});if(box.children.length>4)box.firstChild.remove();lay(false)};box.onpointerenter=()=>lay(true);box.onpointerleave=()=>lay(false)})(document.querySelector(".stage"));
+</script>
+</body></html>

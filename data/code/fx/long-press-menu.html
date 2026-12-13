@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Long-press menu · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Long-press menu — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-lp{display:grid;place-items:center}.u-lp .it{background:#fff;padding:22px;border-radius:16px;font-weight:700;transition:transform .2s;user-select:none;-webkit-user-select:none;position:relative;z-index:2}.u-lp .bd{position:absolute;inset:0;background:rgba(246,241,237,.6);backdrop-filter:blur(8px);z-index:1}.u-lp .mn{position:absolute;z-index:3;top:62%;left:50%;transform:translateX(-50%);background:#fff;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);width:150px;overflow:hidden}.u-lp .mn span{display:block;padding:11px 14px;font-size:14px;border-bottom:1px solid #f0e9e4}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-lp"><div class="it">Nhấn giữ thẻ này</div></div></div>
+<script>
+(function(s){const ph=s.querySelector('.u-lp'),it=s.querySelector('.it');let tm;const close=()=>{ph.querySelectorAll('.bd,.mn').forEach(x=>x.remove());it.style.transform='none'};
+   it.onpointerdown=()=>{it.style.transform='scale(.96)';tm=setTimeout(()=>{it.style.transform='scale(1.05)';const bd=document.createElement('div'),mn=document.createElement('div');bd.className='bd';mn.className='mn';mn.innerHTML='<span>Ghim</span><span>Chia sẻ</span><span style="color:#d6342c">Xoá</span>';ph.append(bd,mn);bd.animate([{opacity:0},{opacity:1}],{duration:200});mn.animate([{opacity:0,transform:'translateX(-50%) scale(.8)'},{opacity:1,transform:'translateX(-50%) scale(1)'}],{duration:250,easing:'cubic-bezier(.34,1.56,.64,1)'});bd.onclick=close},450)};
+   it.onpointerup=it.onpointerleave=()=>{clearTimeout(tm);if(!ph.querySelector('.mn'))it.style.transform='none'}})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hộp thoại mở bằng commandfor · thông báo xếp chồng · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Hộp thoại mở bằng commandfor · thông báo xếp chồng — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.n3-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.n3-top b{font-size:15px}.n3-sup{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef6f0;color:#2e6b3f}.n3-sup[data-ok=false]{background:#fbf1e6;color:#8a4b12}.n3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.n3-ib{border:0;background:none;border-radius:8px;min-width:32px;min-height:32px;color:#6b5c56;font-size:14px}.n3-ib:hover{background:#f1e9e4}.n3-ib:focus-visible{outline:2px solid var(--dark)}.n3-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.n3-dl-d{border:0;border-radius:18px;padding:20px;width:min(360px,calc(100% - 32px));box-shadow:0 30px 60px rgba(26,18,16,.3);color:#1a1210;font:400 15px/1.5 Archivo,system-ui,sans-serif;opacity:0;scale:.94;transition:opacity .22s,scale .22s,display .22s allow-discrete,overlay .22s allow-discrete}.n3-dl-d[open]{opacity:1;scale:1}@starting-style{.n3-dl-d[open]{opacity:0;scale:.94}}.n3-dl-d::backdrop{background:rgba(26,18,16,0);transition:background .22s,display .22s allow-discrete,overlay .22s allow-discrete}.n3-dl-d[open]::backdrop{background:rgba(26,18,16,.45)}@starting-style{.n3-dl-d[open]::backdrop{background:rgba(26,18,16,0)}}.n3-dl-d h4{margin:0 0 6px;font-size:18px}.n3-dl-d p{margin:0 0 16px;color:#5b4c47}.n3-dl-b{display:flex;gap:8px;justify-content:flex-end}.n3-dl-b button{font:inherit;cursor:pointer}.n3-dl-x{background:#C81E16!important}
+.n3-dl-t{list-style:none;margin:16px 0 0;padding:0;min-height:170px;display:grid;align-items:end}.n3-dl-t li{grid-area:1/1;--k:calc(var(--n,1) - 1 - var(--i,0));translate:0 calc(var(--k) * -12px);scale:calc(1 - var(--k) * .06);opacity:calc(1 - var(--k) * .3);transition:translate .3s cubic-bezier(.2,0,0,1),scale .3s,opacity .3s;background:#1a1210;color:#fff;border-radius:12px;padding:8px 8px 8px 14px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:0 10px 24px rgba(26,18,16,.22)}.n3-dl-t li span{flex:1}.n3-dl-t li button{border:0;background:#ffffff26;color:#fff;border-radius:8px;min-height:30px;padding:0 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@supports (z-index:sibling-index()){.n3-dl-t li{--i:calc(sibling-index() - 1);--n:sibling-count()}}
+@starting-style{.n3-dl-t li{opacity:0;translate:0 24px}}.n3-dl-t li.out{opacity:0;translate:0 24px}.n3-dl-t:hover li,.n3-dl-t:focus-within li{translate:0 calc(var(--k) * -54px);scale:1;opacity:1}</style>
+<div class="px-s n3-dl" data-js="x3_dialog"><div class="n3-top"><b>Dọn phiếu nháp</b><span class="n3-sup"></span></div><p class="px-m" style="margin:0 0 12px">Có 3 phiếu nháp cũ hơn 30 ngày.</p><div class="n3-row"><button type="button" class="px-b" commandfor="x3dl" command="show-modal">Xoá 3 phiếu nháp</button><button type="button" class="px-g" data-a="save">Lưu nháp mới</button></div><dialog id="x3dl" class="n3-dl-d" closedby="any" aria-labelledby="x3dl-h"><h4 id="x3dl-h">Xoá 3 phiếu nháp?</h4><p>Phiếu sẽ nằm trong thùng rác 30 ngày, trong thời gian đó khôi phục được.</p><form method="dialog" class="n3-dl-b"><button class="px-g" value="no" autofocus>Huỷ</button><button class="px-b n3-dl-x" value="ok">Xoá</button></form></dialog><ol class="n3-dl-t" aria-live="polite" aria-label="Thông báo"></ol></div>
+
+<script>
+(function(r){
+  const d=r.querySelector('dialog'),t=r.querySelector('.n3-dl-t'),op=r.querySelector('[commandfor]'),B=window.HTMLButtonElement,D=window.HTMLDialogElement,sup=r.querySelector('.n3-sup');
+  const cmd=!!(B&&'command' in B.prototype),cb=!!(D&&'closedBy' in D.prototype),nat=!!(window.CSS&&CSS.supports&&CSS.supports('z-index','sibling-index()'));
+  sup.dataset.ok=cmd;sup.textContent=cmd?'✓ Mở đóng bằng HTML, không JS':'↺ Chưa có commandfor, JS mở thay';
+  const show=()=>{if(d.showModal)d.showModal();else d.setAttribute('open','')},hide=v=>{if(d.close)d.close(v);else{d.removeAttribute('open');d.returnValue=v;d.dispatchEvent(new Event('close'))}};
+  if(!cmd)op.addEventListener('click',show);
+  if(!cb)d.addEventListener('click',e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide('no')}});
+  if(!d.showModal)d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();hide(e.submitter?e.submitter.value:'no')});
+  const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);let paused=false;
+  const idx=()=>{if(nat)return;const a=[...t.children].filter(x=>!x.classList.contains('out'));a.forEach((e,i)=>{e.style.setProperty('--i',i);e.style.setProperty('--n',a.length)})};
+  const drop=li=>{if(li.classList.contains('out'))return;li.classList.add('out');idx();setTimeout(()=>{li.remove();idx()},RM?0:320)};
+  const toast=(txt,undo)=>{const li=document.createElement('li');li.innerHTML='<span></span>'+(undo?'<button type="button">Hoàn tác</button>':'');li.firstChild.textContent=txt;li.left=5000;t.append(li);tk||(tk=setInterval(tick,500));
+   const live=[...t.children].filter(x=>!x.classList.contains('out'));if(live.length>3)drop(live[0]);idx();
+   if(undo)li.querySelector('button').addEventListener('click',()=>{drop(li);toast('Đã khôi phục 3 phiếu nháp')})};
+  /* đồng hồ chỉ chạy khi đang có thông báo, hết thông báo thì tự tắt */
+  let tk=0;const tick=()=>{if(paused||document.hidden)return;const L=[...t.children].filter(li=>!li.classList.contains('out'));L.forEach(li=>{li.left-=500;if(li.left<=0)drop(li)});if(!L.some(li=>li.left>0)){clearInterval(tk);tk=0}};
+  t.addEventListener('pointerenter',()=>paused=true);t.addEventListener('pointerleave',()=>paused=t.contains(document.activeElement));t.addEventListener('focusin',()=>paused=true);t.addEventListener('focusout',e=>{if(!t.contains(e.relatedTarget))paused=false});
+  d.addEventListener('close',()=>{if(d.returnValue==='ok')toast('Đã xoá 3 phiếu nháp',1);d.returnValue='';op.focus()});
+  r.querySelector('[data-a=save]').addEventListener('click',()=>toast('Đã lưu nháp lúc '+new Date().toTimeString().slice(0,5)))})(document.querySelector('[data-js="x3_dialog"]'));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuộn ngang bằng cuộn dọc · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Cuộn ngang bằng cuộn dọc — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-hp{position:absolute;inset:0;overflow-y:auto;background:var(--paper)}.v-hp-in{height:320%}.v-hp-st{position:sticky;top:0;height:260px;overflow:hidden;display:flex;align-items:center}.v-hp-row{display:flex;gap:14px;padding:0 20px}.v-hp-row div{flex:none;width:170px;height:170px;border-radius:16px;background:var(--dark);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between}.v-hp-row b{font-size:30px;color:var(--acc)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-hp"><div class="v-hp-in"><div class="v-hp-st"><div class="v-hp-row"><div><b>2019</b><span>Mốc 1</span></div><div><b>2021</b><span>Mốc 2</span></div><div><b>2023</b><span>Mốc 3</span></div><div><b>2025</b><span>Mốc 4</span></div><div><b>2026</b><span>Mốc 5</span></div></div></div></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.v-hp'),r=s.querySelector('.v-hp-row');b.onscroll=()=>{const p=b.scrollTop/(b.scrollHeight-b.clientHeight);r.style.transform='translateX('+(-p*(r.scrollWidth-b.clientWidth+20))+'px)'}})(document.querySelector(".stage"));
+</script>
+</body></html>

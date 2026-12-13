@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Combobox · chọn nhiều · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Combobox · chọn nhiều — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.cb{width:min(420px,100%)}.cb-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1.5px solid #e2d8d2;border-radius:12px;padding:6px 8px;background:#fff;min-height:46px}.cb-f:focus-within{border-color:var(--dark)}.cb-f input{flex:1;min-width:90px;border:0;outline:0;font:inherit;min-height:32px}.cb-c{display:inline-flex;gap:6px;align-items:center;background:#f1e9e4;border-radius:8px;padding:3px 6px 3px 10px;font-size:14px;animation:cbp .18s ease-out}.cb-c button{border:0;background:none;padding:0 4px;font-size:16px;line-height:1}@keyframes cbp{from{transform:scale(.7);opacity:0}}.cb-l{list-style:none;margin:6px 0 0;padding:6px;border:1.5px solid #e2d8d2;border-radius:12px;background:#fff;max-height:210px;overflow:auto;box-shadow:0 12px 30px rgba(0,0,0,.12)}.cb-l[hidden]{display:none}.cb-l li{padding:9px 10px;border-radius:8px;display:flex;justify-content:space-between;cursor:pointer}.cb-l li[aria-selected=true]{background:#f1e9e4}.cb-l li.on::after{content:"✓";font-weight:700}</style>
+<div class="px-s cb" data-js="px_combobox"><label class="px-m" for="cbi">Kỹ năng cần tuyển</label><div class="cb-f"><input id="cbi" role="combobox" aria-expanded="false" aria-controls="cbl" placeholder="Gõ để tìm…" autocomplete="off"></div><ul class="cb-l" id="cbl" role="listbox" hidden></ul></div>
+
+<script>
+(function(r){const O=['Thiết kế UI','Nghiên cứu UX','React','Vue','Flutter','Swift','Kotlin','Node.js','Python','SQL','Figma','Motion design','Copywriting','Phân tích dữ liệu'];const f=r.querySelector('.cb-f'),i=r.querySelector('input'),l=r.querySelector('.cb-l');let sel=['Figma'],act=0,L=[];
+  const chips=()=>{f.querySelectorAll('.cb-c').forEach(c=>c.remove());sel.forEach(s=>{const c=document.createElement('span');c.className='cb-c';c.textContent=s;const x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Bỏ '+s);x.textContent='×';x.onclick=()=>{sel=sel.filter(v=>v!==s);chips();draw()};c.append(x);f.insertBefore(c,i)})};
+  const draw=()=>{const q=i.value.toLowerCase();L=O.filter(o=>o.toLowerCase().includes(q));act=Math.min(act,L.length-1);l.innerHTML=L.length?L.map((o,k)=>'<li role="option" aria-selected="'+(k===act)+'" class="'+(sel.includes(o)?'on':'')+'">'+o+'</li>').join(''):'<li>Không có kết quả</li>';l.hidden=false;i.setAttribute('aria-expanded','true')};
+  const pick=o=>{if(!o)return;sel=sel.includes(o)?sel.filter(v=>v!==o):[...sel,o];i.value='';chips();draw();i.focus()};
+  i.addEventListener('focus',draw);i.addEventListener('input',()=>{act=0;draw()});l.addEventListener('mousedown',e=>{e.preventDefault();const li=e.target.closest('li');if(li)pick(L[[...l.children].indexOf(li)])});
+  i.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){act=Math.min(L.length-1,act+1);draw();e.preventDefault()}if(e.key==='ArrowUp'){act=Math.max(0,act-1);draw();e.preventDefault()}if(e.key==='Enter'){pick(L[act]);e.preventDefault()}if(e.key==='Escape'){l.hidden=true}if(e.key==='Backspace'&&!i.value&&sel.length){sel.pop();chips()}});
+  i.addEventListener('blur',()=>setTimeout(()=>{l.hidden=true;i.setAttribute('aria-expanded','false')},120));chips()})(document.querySelector('[data-js="px_combobox"]'));
+</script>
+</body></html>

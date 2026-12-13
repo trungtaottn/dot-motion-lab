@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Donut phẳng · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Donut phẳng — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+@property --p{syntax:"<percentage>";inherits:false;initial-value:0%}.gr-dn{display:flex;gap:18px;align-items:center}.gr-dn .d{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--bg) 0 calc(var(--p)*.68),var(--ink) 0 calc(var(--p)*.9),var(--dark) 0 var(--p),#efe6e1 0);animation:grdn 1.2s cubic-bezier(.2,0,0,1) forwards;-webkit-mask:radial-gradient(circle,#0000 38%,#000 39%);mask:radial-gradient(circle,#0000 38%,#000 39%);position:relative}.gr-dn .d b{position:absolute;font:800 22px Archivo,sans-serif;color:var(--dark)}.gr-dn ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--dark)}.gr-dn li::before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--bg);vertical-align:-1px}.gr-dn li:nth-child(2)::before{background:var(--ink)}.gr-dn li:nth-child(3)::before{background:var(--dark)}@keyframes grdn{to{--p:100%}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-dn"><div class="d"><b>68%</b></div><ul><li>Mobile</li><li>Desktop</li><li>Tablet</li></ul></div></div>
+<script>
+(function(s){s.querySelector('.gr-dn').parentNode.style.position='relative'})(document.querySelector(".stage"));
+</script>
+</body></html>

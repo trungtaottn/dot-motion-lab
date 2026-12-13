@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Machine table · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Machine table — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ap-tb{padding:18px;overflow-x:auto}.ap-tb table{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}.ap-tb th{text-align:left;font-size:13px;opacity:.75;font-weight:600;padding:8px 12px}.ap-tb td{padding:12px;border-top:1.5px solid color-mix(in srgb,var(--txt) 14%,transparent)}
+    .ap-tb .num{text-align:right;font-variant-numeric:tabular-nums}.ap-tb .s{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.ap-tb .s i{width:9px;height:9px;border-radius:50%;position:relative}.ap-tb .s i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;animation:aptb 1.6s infinite}
+    @keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}.ap-tb .run{color:var(--ink)}.ap-tb .run i{background:var(--ink)}.ap-tb .idle{color:var(--acc)}.ap-tb .idle i{background:var(--acc)}.ap-tb .idle i::after{animation:none;border:0}.ap-tb .down i{background:var(--txt)}.ap-tb .down i::after{animation-duration:.7s}
+    .ap-tb .bar{width:120px;height:8px;background:radial-gradient(circle,color-mix(in srgb,var(--txt) 25%,transparent) 2.5px,transparent 3px) 0 0/10px 8px;position:relative;display:inline-block;vertical-align:middle;margin-right:8px}.ap-tb .bar b{position:absolute;inset:0 auto 0 0;width:var(--v);background:radial-gradient(circle,var(--ink) 3px,transparent 3.5px) 0 0/10px 8px}</style>
+    <div class="ap-tb"><table><thead><tr><th>Máy</th><th>Trạng thái</th><th>Lệnh</th><th>OEE</th><th class="num">Sản lượng</th></tr></thead><tbody>
+      <tr><td>CNC-01</td><td><span class="s run"><i></i>Đang chạy</span></td><td>LSX-2207</td><td><span class="bar" style="--v:88%"><b></b></span>88%</td><td class="num">1.284</td></tr>
+      <tr><td>CNC-07</td><td><span class="s idle"><i></i>Chờ vật tư</span></td><td>LSX-2210</td><td><span class="bar" style="--v:61%"><b></b></span>61%</td><td class="num">702</td></tr>
+      <tr><td>Ép nhựa-03</td><td><span class="s down"><i></i>Lỗi nhiệt</span></td><td>LSX-2198</td><td><span class="bar" style="--v:34%"><b></b></span>34%</td><td class="num">215</td></tr>
+      <tr><td>Đóng gói-02</td><td><span class="s run"><i></i>Đang chạy</span></td><td>LSX-2205</td><td><span class="bar" style="--v:92%"><b></b></span>92%</td><td class="num">3.940</td></tr>
+    </tbody></table></div>
+
+<script>
+</script>
+</body></html>

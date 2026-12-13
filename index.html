@@ -527,8 +527,8 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <section id="ux" class="view" hidden>
   <div class="sh"><h2>UX Patterns</h2><p id="uxCount"></p></div>
   <div class="agent"><div><h3>Kho cho agent</h3><p>Mỗi mẫu có wireframe, khi nào dùng, quy tắc UX, điều cần tránh, tag và hiệu ứng gợi ý trong thư viện. Flow nối các màn hình theo thứ tự; page template sắp xếp section cho cả trang kèm lý do.</p>
-    <ol><li>Agent đọc <b>lib/patterns.json</b> (hoặc bấm Copy JSON rồi dán vào chat).</li><li>Chọn flow → lấy pattern từng bước → ghép page template.</li><li>Trả về sitemap, bố cục từng trang, component dùng lại và checklist UX.</li></ol></div>
-    <div class="ab"><button data-uxall="json">Copy toàn bộ JSON</button><button data-uxall="prompt">Copy prompt cho agent</button><a href="lib/patterns.json">Mở patterns.json</a></div></div>
+    <ol><li>Agent đọc <b>llms.txt</b> rồi mở chỉ mục và chi tiết từng mục trong <b>data/</b> (hoặc bấm Copy JSON rồi dán vào chat).</li><li>Chọn flow → lấy pattern từng bước → ghép page template.</li><li>Trả về sitemap, bố cục từng trang, component dùng lại và checklist UX.</li></ol></div>
+    <div class="ab"><button data-uxall="json">Copy toàn bộ JSON</button><button data-uxall="prompt">Copy prompt cho agent</button><a href="llms.txt">Mở llms.txt</a> <a href="data/patterns.json">Mở patterns.json</a></div></div>
   <div class="uxbar"><input id="uxQ" class="uxq" placeholder="Tìm: blog, pricing, onboarding, mobile, mes, header…" aria-label="Tìm mẫu UX"><div class="uxf2 scroll" id="uxI"></div><div class="uxf2 scroll" id="uxT"></div><div class="uxf2 scroll" id="uxC"></div></div>
   <div id="uxRes"></div>
 </section>

@@ -1,0 +1,1 @@
+{"id":"block:pricing","kind":"block","name":"Pricing","group":"pricing","style":"dot","industries":["mes","saas","devtools"],"use":"SaaS theo số máy/người","avoid":"Giá theo báo giá","desc":"Bán hàng & giá","code":"data/code/block/pricing.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

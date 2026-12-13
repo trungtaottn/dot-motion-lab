@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đóng dấu khi bấm · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đóng dấu khi bấm — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.gr-sp{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);overflow:hidden;cursor:crosshair}.gr-sp i{position:absolute;width:34px;height:34px;pointer-events:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-sp"><b class="u-lb">Bấm liên tục</b></div></div>
+<script>
+(function(s){const b=s.querySelector('.gr-sp'),SH=['polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)','circle(50%)','polygon(50% 0,100% 100%,0 100%)','inset(0)'],C=['var(--bg)','var(--ink)','var(--dark)'];let k=0;b.onpointerdown=e=>{const r=b.getBoundingClientRect(),d=document.createElement('i');d.style.cssText='left:'+(e.clientX-r.left-17)+'px;top:'+(e.clientY-r.top-17)+'px;clip-path:'+SH[k%4]+';background:'+C[k%3];k++;b.append(d);d.animate([{transform:'scale(2) rotate(-40deg)',opacity:0},{transform:'scale(1) rotate(0)',opacity:1,offset:.2},{transform:'scale(1) rotate(20deg)',opacity:0}],{duration:1600,easing:'cubic-bezier(.2,0,0,1)'}).onfinish=()=>d.remove()}})(document.querySelector(".stage"));
+</script>
+</body></html>

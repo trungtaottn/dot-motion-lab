@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đường neon vẽ theo cuộn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đường neon vẽ theo cuộn — Dot Motion Lab · neon -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xn-sc{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%);color:#fff}.xn-scc{position:absolute;inset:0;overflow-y:auto;padding:20px 16px 60px 62px;touch-action:pan-y}.xn-sc svg{position:absolute;left:14px;top:0;width:28px;height:100%;pointer-events:none}.xn-sc path{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:1000;stroke-dashoffset:1000;filter:drop-shadow(0 0 3px color-mix(in srgb,var(--acc) 40%,#30e6ff)) drop-shadow(0 0 8px color-mix(in srgb,var(--acc) 40%,#30e6ff))}.xn-m{min-height:90px;display:grid;align-content:start;gap:2px;opacity:.55;transition:opacity .3s}.xn-m b{font:800 20px Archivo,sans-serif}.xn-m span{font-size:13px;color:#e4dff0}.xn-m.on{opacity:1}.xn-m.on b{text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 14px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 28px color-mix(in srgb,var(--acc) 40%,#30e6ff)}@media (prefers-reduced-motion:reduce){.xn-m{transition:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xn-sc"><svg viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0 C40 100 0 200 20 300 S40 500 20 600"/></svg><div class="xn-scc"><div class="xn-m"><b>2019</b><span>Mở xưởng đầu tiên</span></div><div class="xn-m"><b>2021</b><span>Đạt chuẩn ISO 9001</span></div><div class="xn-m"><b>2023</b><span>Dây chuyền SMT thứ 2</span></div><div class="xn-m"><b>2025</b><span>Xuất khẩu sang Nhật</span></div><div class="xn-m"><b>2026</b><span>Nhà máy thông minh</span></div></div></div></div>
+<script>
+(function(s){const c=s.querySelector('.xn-scc'),p=s.querySelector('.xn-sc path'),L=p.getTotalLength?p.getTotalLength():1000,M=[...s.querySelectorAll('.xn-m')];p.style.strokeDasharray=L;
+  const up=()=>{const k=c.scrollTop/Math.max(1,c.scrollHeight-c.clientHeight);p.style.strokeDashoffset=L*(1-Math.max(.04,k));M.forEach(m=>m.classList.toggle('on',m.offsetTop-c.scrollTop<c.clientHeight*.6))};c.addEventListener('scroll',up,{passive:true});up()})(document.querySelector(".stage"));
+</script>
+</body></html>

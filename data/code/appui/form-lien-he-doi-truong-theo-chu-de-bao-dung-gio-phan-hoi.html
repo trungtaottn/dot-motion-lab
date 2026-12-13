@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form liên hệ · đổi trường theo chủ đề, báo đúng giờ phản hồi · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Form liên hệ · đổi trường theo chủ đề, báo đúng giờ phản hồi — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.w4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.w4-chips{display:flex;gap:6px;flex-wrap:wrap}.w4-chip{border:1.5px solid #e2d8d2;background:#fff;color:#1a1210;border-radius:999px;padding:6px 12px;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}.w4-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}
+.w4-chip:focus-visible{outline:2px solid #1a1210;outline-offset:2px}.w4-chip small{opacity:.65;margin-inline-start:4px;font-weight:500}.w4 mark{background:#ffe08a;color:inherit;border-radius:3px;padding:0 1px}
+.w4-empty{padding:22px;border:1.5px dashed #e2d8d2;border-radius:14px;text-align:center;color:#4a3d38;font-size:14px}.w4-tag{display:inline-block;font:700 11.5px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#C81E16}.w4-ct{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px}@container (max-width:600px){.w4-ct{grid-template-columns:1fr}}.w4-ct dl{margin:0;display:grid;gap:10px;font-size:14px}.w4-ct dt{font-weight:700}.w4-ct dd{margin:2px 0 0;color:#4a3d38}
+.w4-ct .open{display:inline-flex;gap:6px;align-items:center;font-weight:600}.w4-ct .open i{width:8px;height:8px;border-radius:50%;background:var(--c,#9a8a84)}.w4-ct form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.w4-ct .full{grid-column:1/-1}
+.w4-ct .fd{display:grid;gap:4px}.w4-ct label,.w4-ct legend{font:600 13px/1.3 system-ui,sans-serif}.w4-ct .hint{font-size:12px;color:#7a6a64}.w4-ct .err{font-size:12.5px;color:#b3261e;font-weight:600}.w4-ct .err:empty{display:none}.w4-ct [aria-invalid=true]{border-color:#b3261e}
+.w4-ct fieldset{border:0;padding:0;margin:0}.w4-ct .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}.w4-ct .seg label{display:flex;gap:6px;align-items:center;border:1.5px solid #e2d8d2;border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:600}
+.w4-ct .seg label:has(:checked){border-color:#1a1210;background:#faf6f3}.w4-ct .seg input{accent-color:#1a1210;margin:0}.w4-ct .hp{position:absolute;left:-9999px}.w4-ct .sum{border:2px solid #b3261e;border-radius:12px;padding:10px 14px;font-size:14px}.w4-ct .sum:focus{outline:2px solid #1a1210;outline-offset:2px}
+.w4-ct .sum ul{margin:6px 0 0;padding-inline-start:18px}.w4-ct .sum a{color:#b3261e}.w4-ct .ok{border-radius:14px;background:#eef6ee;padding:18px}.w4-ct .ok h5{margin:0 0 6px;font-size:17px}.w4-ct .ok h5:focus{outline:none}.w4-ct .cnt{font-size:12px;color:#7a6a64;text-align:end}</style>
+<div class="px-s w4" data-js="x4_contact" style="container-type:inline-size"><div class="w4-ct"><dl><div><dt>Giờ làm việc</dt><dd>Thứ 2 đến thứ 6, 8:30 đến 17:30 (giờ Việt Nam)</dd><dd class="open" aria-live="polite"><i aria-hidden="true"></i><span></span></dd></div><div><dt>Văn phòng</dt><dd>Tầng 9, 12 đường Số 3, TP. Thủ Đức</dd></div><div><dt>Hotline</dt><dd>1900 0000 (demo)</dd></div></dl>
+<div class="main"><div class="sum" tabindex="-1" role="alert" hidden></div><form novalidate><div class="fd"><label for="x4ct-n">Họ tên</label><input class="px-in" id="x4ct-n" name="n" autocomplete="name" required aria-describedby="x4ct-n-e"><span class="err" id="x4ct-n-e"></span></div>
+<div class="fd"><label for="x4ct-e">Email</label><input class="px-in" id="x4ct-e" name="e" type="email" autocomplete="email" inputmode="email" required aria-describedby="x4ct-e-e"><span class="err" id="x4ct-e-e"></span></div>
+<fieldset class="full"><legend>Bạn cần gì?</legend><div class="seg"><label><input type="radio" name="t" value="sale" checked>Tư vấn mua</label><label><input type="radio" name="t" value="sup">Hỗ trợ kỹ thuật</label><label><input type="radio" name="t" value="press">Báo chí</label></div></fieldset>
+<div class="fd" data-for="sale"><label for="x4ct-s">Quy mô công ty</label><select class="px-in" id="x4ct-s" name="s"><option>Dưới 50 người</option><option>50 đến 200 người</option><option>Trên 200 người</option></select></div>
+<div class="fd" data-for="sup" hidden><label for="x4ct-o">Mã đơn hàng</label><input class="px-in" id="x4ct-o" name="o" autocomplete="off" spellcheck="false" placeholder="DH-123456" aria-describedby="x4ct-o-h x4ct-o-e"><span class="hint" id="x4ct-o-h">In trên hoá đơn, dạng DH- và 6 chữ số</span><span class="err" id="x4ct-o-e"></span></div>
+<div class="fd" data-for="press" hidden><label for="x4ct-d">Hạn đăng bài</label><input class="px-in" id="x4ct-d" name="d" type="date" aria-describedby="x4ct-d-e"><span class="err" id="x4ct-d-e"></span></div>
+<div class="fd full"><label for="x4ct-m">Nội dung</label><textarea class="px-in" id="x4ct-m" name="m" rows="4" maxlength="600" required aria-describedby="x4ct-m-e x4ct-m-c"></textarea><span class="err" id="x4ct-m-e"></span><span class="cnt" id="x4ct-m-c" aria-live="polite"></span></div>
+<div class="hp" aria-hidden="true"><label for="x4ct-w">Website</label><input id="x4ct-w" name="w" tabindex="-1" autocomplete="off"></div><div class="full"><button class="px-b x4ct-go" type="submit">Gửi yêu cầu</button></div></form></div></div></div>
+
+<script>
+(function(r){
+  const f=r.querySelector('form'),sum=r.querySelector('.sum'),main=r.querySelector('.main'),go=r.querySelector('.x4ct-go'),msg=r.querySelector('#x4ct-m'),cnt=r.querySelector('#x4ct-m-c'),openEl=r.querySelector('.open');
+  const vnNow=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {wd:p.weekday,m:+p.hour*60+ +p.minute}};
+  const isOpen=(n=vnNow())=>!['Sat','Sun'].includes(n.wd)&&n.m>=510&&n.m<1050;
+  const tick=()=>{const o=isOpen();openEl.style.setProperty('--c',o?'#2e7d4f':'#9a8a84');openEl.querySelector('span').textContent=o?'Đang trong giờ làm việc':'Ngoài giờ làm việc'};tick();document.addEventListener('visibilitychange',()=>document.hidden||tick());r.addEventListener('focusin',tick);r.addEventListener('pointerenter',tick);
+  const topic=()=>f.querySelector('[name=t]:checked').value;
+  const rules={n:v=>v.trim()?'':'Nhập họ tên để chúng tôi biết gọi bạn thế nào',e:v=>!v.trim()?'Nhập email để nhận trả lời':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':'Email chưa đúng dạng, ví dụ ten@congty.vn',
+   o:v=>topic()!=='sup'?'':!v.trim()?'Nhập mã đơn để tra nhanh hơn':/^DH-?\d{6}$/i.test(v.trim())?'':'Mã đơn gồm DH- và 6 chữ số, ví dụ DH-123456',
+   d:v=>{if(topic()!=='press'||!v)return '';const t=new Date(v+'T23:59');return t<new Date()?'Hạn đăng đã qua, chọn ngày từ hôm nay':''},m:v=>v.trim().length<10?'Viết thêm một chút, ít nhất 10 ký tự':''};
+  const touched=new Set();const check=name=>{const el=f.elements[name],m=rules[name](el.value),er=r.querySelector('#'+el.id+'-e');el.setAttribute('aria-invalid',String(!!m));er.textContent=m;return m};
+  Object.keys(rules).forEach(k=>{const el=f.elements[k];el.addEventListener('blur',()=>{if(el.value||touched.has(k)){touched.add(k);check(k)}});el.addEventListener('input',()=>{if(touched.has(k))check(k)})});
+  f.addEventListener('change',e=>{if(e.target.name!=='t')return;const t=topic();f.querySelectorAll('[data-for]').forEach(d=>{d.hidden=d.dataset.for!==t;d.querySelectorAll('input,select').forEach(i=>{i.disabled=d.hidden;if(d.hidden){i.removeAttribute('aria-invalid');const er=r.querySelector('#'+i.id+'-e');er&&(er.textContent='')}})})});
+  f.querySelector('[name=t]').dispatchEvent(new Event('change',{bubbles:true}));
+  const max=+msg.maxLength;let lastBand=0;msg.addEventListener('input',()=>{const left=max-msg.value.length,band=left<=0?3:left<=20?2:left<=100?1:0;cnt.textContent=left<=100?'Còn '+left+' ký tự':'';cnt.setAttribute('aria-live',band>lastBand?'polite':'off');lastBand=band});
+  let busy=false;
+  f.addEventListener('submit',e=>{e.preventDefault();if(busy)return;const bad=Object.keys(rules).filter(k=>!f.elements[k].disabled).map(k=>{touched.add(k);return [k,check(k)]}).filter(x=>x[1]);
+   if(bad.length){sum.hidden=false;sum.innerHTML='<b>Còn '+bad.length+' chỗ cần sửa</b><ul>'+bad.map(([k,m])=>'<li><a href="#'+f.elements[k].id+'">'+m+'</a></li>').join('')+'</ul>';sum.focus();return}
+   sum.hidden=true;if(f.elements.w.value){return}busy=true;go.setAttribute('aria-disabled','true');go.textContent='Đang gửi…';
+   setTimeout(()=>{const t=topic(),id='LH-'+String(Date.now()).slice(-6),o=isOpen(),when=t==='press'?'trong 4 giờ làm việc':t==='sup'?(o?'trong 2 giờ':'trước 10:00 ngày làm việc tới'):(o?'trong hôm nay':'trong ngày làm việc tới');
+    main.innerHTML='<div class="ok"><h5 tabindex="-1">Đã nhận yêu cầu '+id+'</h5><p>Chúng tôi sẽ trả lời qua email '+when+'. Bản sao đã gửi tới hộp thư của bạn; nếu không thấy, xem trong thư rác.</p><button type="button" class="px-g x4ct-again">Gửi yêu cầu khác</button></div>';
+    main.querySelector('h5').focus();main.querySelector('.x4ct-again').addEventListener('click',()=>{main.replaceChildren(sum,f);f.reset();touched.clear();busy=false;go.removeAttribute('aria-disabled');go.textContent='Gửi yêu cầu';f.querySelector('[name=t]').dispatchEvent(new Event('change',{bubbles:true}));cnt.textContent='';f.elements.n.focus()})},700)});
+  sum.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=f.querySelector(a.getAttribute('href'));el&&el.focus()});r.__isOpen=isOpen})(document.querySelector('[data-js="x4_contact"]'));
+</script>
+</body></html>

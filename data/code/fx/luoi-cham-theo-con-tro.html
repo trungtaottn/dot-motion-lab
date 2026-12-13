@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lưới chấm theo con trỏ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Lưới chấm theo con trỏ — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-dg{position:absolute;inset:0;background:var(--dark);display:grid;place-items:center;--x:50%;--y:50%}.v-dg::before,.v-dg i{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px);background-size:18px 18px;opacity:.15}.v-dg i{opacity:1;background-image:radial-gradient(circle,var(--acc) 1.6px,transparent 2px);-webkit-mask:radial-gradient(160px at var(--x) var(--y),#000,transparent);mask:radial-gradient(160px at var(--x) var(--y),#000,transparent)}.v-dg b{position:relative;color:#fff;font-size:15px;opacity:.8}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-dg"><i></i><b>Di chuột vào đây</b></div></div>
+<script>
+(function(s){const d=s.querySelector('.v-dg');d.onpointermove=e=>{const r=d.getBoundingClientRect();d.style.setProperty('--x',e.clientX-r.left+'px');d.style.setProperty('--y',e.clientY-r.top+'px')}})(document.querySelector(".stage"));
+</script>
+</body></html>

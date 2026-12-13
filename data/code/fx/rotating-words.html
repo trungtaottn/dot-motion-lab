@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rotating words · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Rotating words — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-rw{font-size:28px;color:var(--dark);display:flex;gap:10px;align-items:baseline}.u-rw span{display:inline-block;overflow:hidden;height:1.2em;vertical-align:bottom}.u-rw b{display:block;color:var(--bg)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><h3 class="u-rw">Dành cho <span><b>nhà máy</b></span></h3></div>
+<script>
+(function(s){const W=['nhà máy','kho vận','bán lẻ','bệnh viện'];let i=0;const b=s.querySelector('.u-rw b');if('IntersectionObserver' in window)new IntersectionObserver(e=>{s.__off=!e[0].isIntersecting}).observe(s);setInterval(()=>{if(!s.isConnected||s.__off||document.hidden)return;b.animate([{transform:'none',opacity:1},{transform:'translateY(-100%)',opacity:0}],{duration:250,easing:'cubic-bezier(.3,0,1,1)',fill:'both'}).onfinish=()=>{i=(i+1)%W.length;b.textContent=W[i];b.animate([{transform:'translateY(100%)',opacity:0},{transform:'none',opacity:1}],{duration:350,easing:'cubic-bezier(.2,0,0,1)',fill:'both'})}},2200)})(document.querySelector(".stage"));
+</script>
+</body></html>

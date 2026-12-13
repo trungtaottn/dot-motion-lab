@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dải holo đổi màu theo cuộn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Dải holo đổi màu theo cuộn — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-sc{position:absolute;inset:0;background:var(--paper);color:var(--dark)}.xh-sc header{position:absolute;left:0;right:0;top:0;height:52px;display:flex;align-items:center;padding:0 16px;background:conic-gradient(from var(--h,0deg),#ff9ad5,#ffd28a,#b6ff9e,#8ae9ff,#b49cff,#ff9ad5);z-index:1}.xh-sc header b{padding:6px 12px;font:800 16px Archivo,sans-serif;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px}.xh-scc{position:absolute;inset:52px 0 0;overflow-y:auto;padding:6px 16px 20px;touch-action:pan-y}.xh-scc p{display:flex;align-items:center;gap:10px;margin:0;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--dark) 12%,transparent);font:600 14px Archivo,sans-serif}.xh-scc span{margin-left:auto;font-weight:800}.xh-scc i{width:6px;height:22px;border-radius:3px;background:conic-gradient(from var(--h,0deg),#ff9ad5,#ffd28a,#b6ff9e,#8ae9ff,#b49cff,#ff9ad5)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-sc"><header><b>Quà Tết 2027</b></header><div class="xh-scc"><p><i aria-hidden="true"></i>Hộp trà Shan tuyết<span>180k</span></p><p><i aria-hidden="true"></i>Bánh pía sầu riêng<span>225k</span></p><p><i aria-hidden="true"></i>Rượu vang Đà Lạt<span>270k</span></p><p><i aria-hidden="true"></i>Hạt điều rang muối<span>315k</span></p><p><i aria-hidden="true"></i>Mứt gừng Huế<span>360k</span></p><p><i aria-hidden="true"></i>Cà phê Cầu Đất<span>405k</span></p><p><i aria-hidden="true"></i>Nước mắm Phú Quốc<span>450k</span></p><p><i aria-hidden="true"></i>Bánh cốm Hà Nội<span>495k</span></p></div></div></div>
+<script>
+(function(s){const w=s.querySelector('.xh-sc'),c=s.querySelector('.xh-scc');const up=()=>w.style.setProperty('--h',(c.scrollTop*.9%360).toFixed(0)+'deg');c.addEventListener('scroll',up,{passive:true});up()})(document.querySelector(".stage"));
+</script>
+</body></html>

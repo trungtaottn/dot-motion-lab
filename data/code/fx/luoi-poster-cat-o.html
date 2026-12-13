@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lưới poster cắt ô · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Lưới poster cắt ô — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.gr-pg{display:grid;grid-template-columns:repeat(4,55px);grid-template-rows:repeat(3,50px);gap:3px}.gr-pg i{background:radial-gradient(circle at 40% 45%,var(--ink) 0 28%,transparent 29%),linear-gradient(135deg,var(--bg),var(--dark));background-size:220px 150px;background-position:calc(var(--x)*-55px) calc(var(--y)*-50px)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-pg"><i style="--x:0;--y:0"></i><i style="--x:1;--y:0"></i><i style="--x:2;--y:0"></i><i style="--x:3;--y:0"></i><i style="--x:0;--y:1"></i><i style="--x:1;--y:1"></i><i style="--x:2;--y:1"></i><i style="--x:3;--y:1"></i><i style="--x:0;--y:2"></i><i style="--x:1;--y:2"></i><i style="--x:2;--y:2"></i><i style="--x:3;--y:2"></i></div><button class="u-again" style="margin-top:10px">Ghép lại</button></div>
+<script>
+(function(s){const go=()=>s.querySelectorAll('.gr-pg i').forEach((t,k)=>t.animate([{transform:'translate('+((k*37)%60-30)+'px,'+((k*53)%60-30)+'px) rotate('+((k*29)%40-20)+'deg)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:k*40,easing:'cubic-bezier(.2,0,0,1)',fill:'both'}));s.querySelector('.u-again').onclick=go;go()})(document.querySelector(".stage"));
+</script>
+</body></html>

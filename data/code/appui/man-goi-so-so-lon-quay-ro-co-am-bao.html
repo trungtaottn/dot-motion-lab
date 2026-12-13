@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Màn gọi số · số lớn, quầy rõ, có âm báo · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Màn gọi số · số lớn, quầy rõ, có âm báo — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.g4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.g4-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.g4-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}.g4-h b{font-size:17px}.g4-h small{color:#7a6a64;font-size:12.5px}.k4-q{container-type:inline-size;max-width:560px}.k4-q-b{background:#1a1210;color:#fff;border-radius:16px;padding:16px;display:grid;grid-template-columns:1.4fr 1fr;gap:12px}@container (max-width:420px){.k4-q-b{grid-template-columns:1fr}}.k4-q-c{display:grid;align-content:center;justify-items:center;text-align:center;gap:4px;padding:10px;border-radius:12px;background:#2a1f1c}.k4-q-c small{font-size:clamp(12px,2.6cqi,16px);letter-spacing:.14em;color:#cdbdb6}
+.k4-q-n{height:1.05em;overflow:hidden;font:900 clamp(44px,13cqi,96px)/1.05 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;position:relative}.k4-q-n span{display:block}.k4-q-n.go span{animation:k4qn .5s cubic-bezier(.2,.8,.2,1)}@keyframes k4qn{from{translate:0 100%;opacity:0}}.k4-q-to{font:800 clamp(18px,4.6cqi,30px) Archivo,system-ui,sans-serif;color:#f2c14e}
+.k4-q-h{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}.k4-q-h li{display:flex;justify-content:space-between;background:#2a1f1c;border-radius:10px;padding:8px 12px;font-size:clamp(14px,3.4cqi,20px);font-variant-numeric:tabular-nums}.k4-q-h li:first-child{outline:2px solid #4b3a35}.k4-q-h span{color:#cdbdb6}.k4-q-ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}.k4-q-ctl label{display:flex;gap:6px;align-items:center;font-size:13px}.k4-q-ctl input{accent-color:#1a1210;width:17px;height:17px;margin:0}</style>
+<div class="px-s k4-q" data-js="x3_queue"><div class="k4-q-b"><div class="k4-q-c"><small>MỜI SỐ</small><div class="k4-q-n"><span>A041</span></div><div class="k4-q-to">→ Quầy 2</div></div><ol class="k4-q-h" aria-label="Số vừa gọi"></ol></div><div class="k4-q-ctl"><button type="button" class="px-b" data-a="next">Gọi số tiếp</button><button type="button" class="px-g" data-a="again">Gọi lại</button><label><input type="checkbox"> Âm báo</label></div><p class="g4-sr" aria-live="assertive"></p></div>
+
+<script>
+(function(r){
+  const n=r.querySelector('.k4-q-n'),to=r.querySelector('.k4-q-to'),h=r.querySelector('.k4-q-h'),live=r.querySelector('[aria-live]'),snd=r.querySelector('input');
+  let no=41,ct=2,hist=[[38,1],[39,3],[40,1]],ac=null;const lab=x=>'A'+String(x).padStart(3,'0');
+  const chime=()=>{if(!snd.checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;[[880,0],[660,.28]].forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='sine';g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.001,t+d+.5);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.55)})}catch(e){}};
+  const say=()=>{live.textContent='';setTimeout(()=>live.textContent='Mời số '+lab(no).split('').join(' ')+' đến quầy '+ct,60)};
+  const draw=anim=>{n.innerHTML='<span>'+lab(no)+'</span>';to.textContent='→ Quầy '+ct;if(anim){n.classList.remove('go');void n.offsetWidth;n.classList.add('go')}h.innerHTML=hist.slice(-4).reverse().map(([x,c])=>'<li><b>'+lab(x)+'</b><span>Quầy '+c+'</span></li>').join('')};
+  r.querySelector('[data-a=next]').addEventListener('click',()=>{hist.push([no,ct]);no++;ct=ct%4+1;draw(1);say();chime()});
+  r.querySelector('[data-a=again]').addEventListener('click',()=>{draw(1);say();chime()});
+  draw()})(document.querySelector('[data-js="x3_queue"]'));
+</script>
+</body></html>

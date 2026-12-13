@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Con trỏ hình khối · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Con trỏ hình khối — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.gr-cu{position:absolute;inset:0;display:grid;place-content:center;gap:18px;justify-items:center;background:var(--paper);cursor:none}.gr-cu button{border:2px solid var(--dark);background:none;padding:10px 20px;font:700 15px Archivo,sans-serif;cursor:none}.gr-cu p{margin:0;font-size:16px;color:var(--dark)}.gr-cu .c{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;background:var(--bg);mix-blend-mode:multiply;pointer-events:none;transition:width .2s,height .2s,border-radius .2s,transform .08s linear}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-cu"><i class="c"></i><button>Nút bấm</button><p>Rê vào đoạn chữ này</p></div></div>
+<script>
+(function(s){const b=s.querySelector('.gr-cu'),c=b.querySelector('.c');b.onpointermove=e=>{const r=b.getBoundingClientRect(),t=e.target,R=t.getBoundingClientRect();if(t.tagName==='BUTTON'){c.style.width=R.width+12+'px';c.style.height=R.height+12+'px';c.style.borderRadius='4px';c.style.transform='translate('+(R.left-r.left-6)+'px,'+(R.top-r.top-6)+'px)'}else if(t.tagName==='P'){c.style.width='3px';c.style.height='24px';c.style.borderRadius='2px';c.style.transform='translate('+(e.clientX-r.left)+'px,'+(e.clientY-r.top-12)+'px)'}else{c.style.width=c.style.height='18px';c.style.borderRadius='50%';c.style.transform='translate('+(e.clientX-r.left-9)+'px,'+(e.clientY-r.top-9)+'px)'}}})(document.querySelector(".stage"));
+</script>
+</body></html>

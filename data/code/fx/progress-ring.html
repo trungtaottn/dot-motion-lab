@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Progress ring · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Progress ring — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-ring{width:130px}.u-ring circle{fill:none;stroke:#e6ddd7;stroke-width:10}.u-ring .v{stroke:var(--bg);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transform:rotate(-90deg);transform-origin:center}.u-ring text{font:800 24px Archivo,sans-serif;text-anchor:middle;fill:var(--dark)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><svg class="u-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"/><circle class="v" cx="60" cy="60" r="50"/><text x="60" y="68">0%</text></svg></div>
+<script>
+(function(s){const v=s.querySelector('.v'),t=s.querySelector('text');let p=0;const f=()=>{if(!s.isConnected)return;p=(p+.6)%118;const k=Math.min(100,p);v.style.strokeDashoffset=314-314*k/100;t.textContent=Math.round(k)+'%';requestAnimationFrame(f)};f()})(document.querySelector(".stage"));
+</script>
+</body></html>

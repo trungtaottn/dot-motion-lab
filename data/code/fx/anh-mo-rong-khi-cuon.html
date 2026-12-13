@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ảnh mở rộng khi cuộn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Ảnh mở rộng khi cuộn — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-se{position:absolute;inset:0;overflow-y:auto;background:var(--paper)}.v-se-in{height:280%}.v-se p{text-align:center;padding-top:20px;color:#7a6a64;font-size:13px}.v-se-m{position:sticky;top:20px;margin:30px auto 0;width:50%;height:120px;border-radius:24px;background:linear-gradient(135deg,var(--bg),var(--ink));display:grid;place-items:center;color:#fff}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-se"><div class="v-se-in"><p>Cuộn xuống</p><div class="v-se-m"><b>Showreel 2026</b></div></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.v-se'),m=s.querySelector('.v-se-m');b.onscroll=()=>{const p=Math.min(1,b.scrollTop/(b.clientHeight*.9));m.style.width=50+p*50+'%';m.style.height=120+p*(b.clientHeight-160)+'px';m.style.borderRadius=24*(1-p)+'px';m.style.top=20*(1-p)+'px'}})(document.querySelector(".stage"));
+</script>
+</body></html>

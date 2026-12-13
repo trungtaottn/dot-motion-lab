@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thẻ KPI so kỳ · tốt hay xấu tuỳ chỉ số · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thẻ KPI so kỳ · tốt hay xấu tuỳ chỉ số — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.r4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.r4-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.r4-hd h4{margin:0;font-size:17px}
+.r4-seg{display:inline-flex;border:1.5px solid #e2d8d2;border-radius:10px;overflow:hidden}.r4-seg button{border:0;background:#fff;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer;color:#1a1210}.r4-seg button+button{border-left:1.5px solid #e2d8d2}.r4-seg [aria-pressed=true]{background:#1a1210;color:#fff}
+.r4-up{color:#2e6b3f}.r4-dn{color:#b3261e}.r4-num{font-variant-numeric:tabular-nums}.r4-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.r4-kp article{border:1.5px solid #eee3dd;border-radius:14px;padding:12px;display:grid;gap:4px}
+.r4-kp h5{margin:0;font-size:12.5px;color:#6b5c56;font-weight:600}.r4-kp .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}.r4-kp .v small{font-size:13px;font-weight:600;color:#7a6a64}
+.r4-kp .dl{font-size:13px;font-weight:700;display:flex;gap:4px;align-items:center}.r4-kp .dl span{font-weight:500;color:#7a6a64}.r4-kp svg{width:100%;height:40px;overflow:visible}.r4-kp .tg{font-size:12px;color:#7a6a64}</style>
+<div class="px-s" data-js="x4_kpi"><div class="r4-hd"><h4>Tháng 12 · nhà máy Bắc Ninh</h4><div class="r4-seg" role="group" aria-label="So sánh với"><button type="button" data-c="m" aria-pressed="true">Tháng trước</button><button type="button" data-c="y" aria-pressed="false">Cùng kỳ năm trước</button></div></div><div class="r4-kp"></div></div>
+
+<script>
+(function(r){
+  const K=[{n:'OEE',u:'%',t:85,up:1,s:[71,73,72,75,76,74,78,79,80,79,82,83.4],ly:76.1},{n:'Sản lượng',u:' bo mạch',t:240000,up:1,s:[198,205,201,214,220,218,226,231,229,236,233,241].map(x=>x*1000),ly:212000},{n:'Tỷ lệ lỗi',u:'%',t:.8,up:0,s:[1.4,1.3,1.35,1.2,1.1,1.15,1.05,.98,.95,.92,.88,.91],ly:1.22},{n:'Giao đúng hạn',u:'%',t:98,up:1,s:[94,95,93,96,96,95,97,97,96,98,97,96.5],ly:95.2}];
+  let c='m';const f=(v,u)=>(u==='%'?String(+v.toFixed(2)).replace('.',','):String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'));
+  const draw=()=>{r.querySelector('.r4-kp').innerHTML=K.map(k=>{const v=k.s[11],b=c==='m'?k.s[10]:k.ly,dlt=v-b,rel=dlt/b*100,good=k.up?dlt>=0:dlt<=0,lo=Math.min(...k.s,k.t),hi=Math.max(...k.s,k.t),y=x=>(36-(x-lo)/(hi-lo||1)*32).toFixed(1);
+    const pts=k.s.map((x,i)=>(i*100/11).toFixed(1)+','+y(x)).join(' '),word=(dlt>=0?'tăng ':'giảm ')+f(Math.abs(dlt),k.u)+(k.u==='%'?' điểm':'')+' ('+(rel>=0?'+':'−')+Math.abs(rel).toFixed(1).replace('.',',')+'%)';
+    const hit=k.up?v>=k.t:v<=k.t;
+    return '<article aria-label="'+k.n+' '+f(v,k.u)+k.u+', '+word+' so với '+(c==='m'?'tháng trước':'cùng kỳ năm trước')+', '+(good?'tốt lên':'xấu đi')+'. Mục tiêu '+f(k.t,k.u)+k.u+', '+(hit?'đã đạt':'chưa đạt')+'."><h5>'+k.n+'</h5><div class="v" aria-hidden="true">'+f(v,k.u)+'<small>'+k.u+'</small></div>'+
+     '<div class="dl '+(good?'r4-up':'r4-dn')+'" aria-hidden="true">'+(dlt>=0?'▲':'▼')+' '+(rel>=0?'+':'−')+Math.abs(rel).toFixed(1).replace('.',',')+'% <span>'+(good?'tốt lên':'xấu đi')+'</span></div>'+
+     '<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="'+y(k.t)+'" y2="'+y(k.t)+'" stroke="#7a6a64" stroke-dasharray="2 2" stroke-width="1" vector-effect="non-scaling-stroke"/><polyline points="'+pts+'" fill="none" stroke="'+(good?'#2e6b3f':'#C81E16')+'" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="100" cy="'+y(v)+'" r="2.5" fill="'+(good?'#2e6b3f':'#C81E16')+'"/></svg>'+
+     '<div class="tg" aria-hidden="true">Mục tiêu '+f(k.t,k.u)+k.u+' · '+(hit?'✓ đã đạt':'chưa đạt')+'</div></article>'}).join('')};
+  r.querySelector('.r4-seg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;c=b.dataset.c;r.querySelectorAll('[data-c]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});draw()})(document.querySelector('[data-js="x4_kpi"]'));
+</script>
+</body></html>

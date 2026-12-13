@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chữ chrome đổi ánh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chữ chrome đổi ánh — Dot Motion Lab · metal -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xm-tx{--y:50%;position:absolute;inset:0;display:grid;place-items:center;background:var(--dark)}.xm-txh{margin:0;font:800 clamp(40px,9vw,64px)/1 Archivo,sans-serif;letter-spacing:.02em;color:#c9ccd2}@supports ((-webkit-background-clip:text) or (background-clip:text)){.xm-txh{color:transparent;background:linear-gradient(180deg,#ffffff 0%,#dfe2e6 calc(var(--y) - 22%),#6b7078 calc(var(--y) - 2%),#f2f3f5 var(--y),#9aa0a8 calc(var(--y) + 18%),#4f545b 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 2px 0 rgba(0,0,0,.4))}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xm-tx"><h4 class="xm-txh">CHROME</h4></div></div>
+<script>
+(function(s){const w=s.querySelector('.xm-tx');s.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect();w.style.setProperty('--y',(30+(e.clientY-r.top)/r.height*40).toFixed(1)+'%')})})(document.querySelector(".stage"));
+</script>
+</body></html>

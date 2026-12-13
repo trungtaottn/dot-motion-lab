@@ -1,0 +1,5 @@
+# File sinh tự động cho agent: thu gọn trong diff của PR. Sinh lại bằng: node scripts/agent-data.mjs
+llms.txt linguist-generated=true
+data/index/** linguist-generated=true
+data/items/** linguist-generated=true
+data/code/** linguist-generated=true

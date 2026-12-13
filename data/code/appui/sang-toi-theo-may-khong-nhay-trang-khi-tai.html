@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sáng · Tối · Theo máy, không nháy trắng khi tải · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Sáng · Tối · Theo máy, không nháy trắng khi tải — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.a4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.a4-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.a4-seg{display:inline-flex;border:1.5px solid #e2d8d2;border-radius:12px;padding:3px;gap:2px;margin:0;min-inline-size:0}.a4-seg legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.a4-seg label{position:relative;display:grid;place-items:center;min-height:36px;padding:0 12px;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer}.a4-seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.a4-seg label:has(input:checked){background:#1a1210;color:#fff}.a4-seg label:has(input:focus-visible){outline:2px solid #C81E16;outline-offset:2px}.a4-seg label.on{background:#1a1210;color:#fff}.t4-tm{max-width:520px}.t4-tm-p{--b:#fffaf6;--s:#fff;--t:#1a1210;--m:#7a6a64;--l:#eee3dd;background:var(--b);color:var(--t);border:1.5px solid var(--l);border-radius:16px;padding:16px;margin:12px 0;transition:background .3s,color .3s,border-color .3s}.t4-tm-p[data-th=dark]{--b:#15110f;--s:#211a17;--t:#f3ebe7;--m:#b5a7a1;--l:#3a302c;color-scheme:dark}.t4-tm-p[data-th=light]{color-scheme:light}
+@media (prefers-color-scheme:dark){.t4-tm-p[data-th=system]{--b:#15110f;--s:#211a17;--t:#f3ebe7;--m:#b5a7a1;--l:#3a302c;color-scheme:dark}}
+@supports (color:light-dark(#000,#fff)){.t4-tm-p{--b:light-dark(#fffaf6,#15110f);--s:light-dark(#fff,#211a17);--t:light-dark(#1a1210,#f3ebe7);--m:light-dark(#7a6a64,#b5a7a1);--l:light-dark(#eee3dd,#3a302c)}.t4-tm-p[data-th=system]{color-scheme:light dark}}
+.t4-tm-p h5{margin:0 0 4px;font-size:16px}.t4-tm-p p{margin:0 0 10px;color:var(--m);font-size:13.5px}.t4-tm-c{display:flex;gap:8px;flex-wrap:wrap}.t4-tm-c span{background:var(--s);border:1.5px solid var(--l);border-radius:10px;padding:8px 12px;font-size:13px}.t4-tm-p input{margin-top:10px;width:100%;box-sizing:border-box;min-height:40px;border-radius:10px;border:1.5px solid var(--l);padding:0 10px;font:inherit;background:var(--s);color:var(--t)}
+.t4-tm pre{margin:0;background:#1a1210;color:#f3ebe7;border-radius:12px;padding:12px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.t4-tm-n{font-size:13px;color:#7a6a64;margin:6px 0}</style>
+<div class="px-s t4-tm" data-js="x3_themeswitch"><fieldset class="a4-seg"><legend>Giao diện</legend><label><input type="radio" name="x3tm" value="light">Sáng</label><label><input type="radio" name="x3tm" value="dark">Tối</label><label><input type="radio" name="x3tm" value="system" checked>Theo máy</label></fieldset><p class="t4-tm-n" aria-live="polite"></p><div class="t4-tm-p" data-th="system"><h5>Báo cáo kho tuần 50</h5><p>Tồn kho giảm 8%, đơn trả giảm 2%.</p><div class="t4-tm-c"><span>1.240 đơn</span><span>98,2% đúng hạn</span><span>3 kho</span></div><input aria-label="Ghi chú" placeholder="Ô nhập cũng đổi theo giao diện"></div><p class="t4-tm-n">Đặt trong &lt;head&gt;, trước CSS:</p><pre><code></code></pre><button type="button" class="px-g" data-a="copy">Chép đoạn script</button></div>
+
+<script>
+(function(r){
+  const pv=r.querySelector('.t4-tm-p'),note=r.querySelector('[aria-live]'),code=r.querySelector('code'),KEY='dml-demo-theme',mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
+  const SNIP="<script>\n  try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'system'}catch(e){}\n<\/script>";code.textContent=SNIP;
+  const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}},put=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+  const NM={light:'Sáng',dark:'Tối'};
+  const apply=v=>{pv.dataset.th=v;r.querySelectorAll('.a4-seg label').forEach(l=>l.classList.toggle('on',l.querySelector('input').value===v));note.textContent='Đang hiển thị: '+(v==='system'?NM[mq.matches?'dark':'light']+' (theo máy)':NM[v])};
+  const saved=get();if(saved&&/^(light|dark|system)$/.test(saved)){r.querySelector('input[value='+saved+']').checked=true}
+  r.querySelector('fieldset').addEventListener('change',e=>{put(e.target.value);apply(e.target.value)});
+  mq.addEventListener&&mq.addEventListener('change',()=>{if(pv.dataset.th==='system')apply('system')});
+  r.querySelector('[data-a=copy]').addEventListener('click',e=>{const b=e.currentTarget,done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Chép đoạn script',1600)};navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(SNIP).then(()=>done('Đã chép ✓'),()=>done('Không chép được')):done('Không chép được')});
+  apply(r.querySelector('fieldset input:checked').value)})(document.querySelector('[data-js="x3_themeswitch"]'));
+</script>
+</body></html>

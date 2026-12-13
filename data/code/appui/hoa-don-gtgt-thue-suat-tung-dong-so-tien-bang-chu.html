@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hoá đơn GTGT · thuế suất từng dòng, số tiền bằng chữ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Hoá đơn GTGT · thuế suất từng dòng, số tiền bằng chữ — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.r4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.r4-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.r4-hd h4{margin:0;font-size:17px}
+.r4-seg{display:inline-flex;border:1.5px solid #e2d8d2;border-radius:10px;overflow:hidden}.r4-seg button{border:0;background:#fff;padding:6px 12px;font:600 13px/1 inherit;cursor:pointer;color:#1a1210}.r4-seg button+button{border-left:1.5px solid #e2d8d2}.r4-seg [aria-pressed=true]{background:#1a1210;color:#fff}
+.r4-up{color:#2e6b3f}.r4-dn{color:#b3261e}.r4-num{font-variant-numeric:tabular-nums}.r4-iv-doc{border:1.5px solid #e2d8d2;border-radius:12px;padding:18px;font-size:13px;background:#fff}.r4-iv-doc h1{text-align:center;font-size:18px;margin:0;letter-spacing:.02em}.r4-iv-doc .sub{text-align:center;margin:2px 0 12px;color:#6b5c56;font-size:12px}
+.r4-iv-doc .pt{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.r4-iv-doc .pt p{margin:2px 0}.r4-iv-doc .pt b{display:block;font-size:12px;color:#6b5c56;margin-bottom:2px;text-transform:uppercase;letter-spacing:.03em}
+.r4-iv-doc table{width:100%;border-collapse:collapse;font-size:12.5px}.r4-iv-doc th,.r4-iv-doc td{border:1px solid #e2d8d2;padding:5px 6px}.r4-iv-doc th{background:#f4eeea;font-size:11.5px}.r4-iv-doc td.n{text-align:right;font-variant-numeric:tabular-nums}
+.r4-iv-doc input{width:56px;text-align:right;border:1px solid #e2d8d2;border-radius:6px;padding:3px 4px;font:inherit}.r4-iv-doc .sum td{font-weight:700}.r4-iv-doc .wd{margin:10px 0 0;padding:8px 10px;background:#faf6f3;border-radius:8px}.r4-iv-doc .wd i{font-style:italic}
+@container (max-width:520px){.r4-iv-doc .pt{grid-template-columns:1fr}}.r4-iv-try{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.r4-iv-try output{font-style:italic;font-size:13.5px;flex-basis:100%}</style>
+<div class="px-s r4-iv" data-js="x4_invoice"><div class="r4-hd"><h4>Hoá đơn giá trị gia tăng</h4><button type="button" class="px-b r4-iv-go">In hoặc lưu PDF</button></div><div class="r4-iv-doc"></div>
+<div class="r4-iv-try"><label for="x4iv-n" style="font-weight:700;font-size:13px">Thử đọc số</label><input class="px-in" id="x4iv-n" inputmode="numeric" value="1005021" style="width:160px"><output for="x4iv-n" aria-live="polite"></output></div><p class="r4-sr" role="status"></p></div>
+
+<script>
+(function(r){
+  const U=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'],G=['','nghìn','triệu','tỷ','nghìn tỷ','triệu tỷ'];
+  const three=(n,full)=>{const h=Math.floor(n/100),t=Math.floor(n%100/10),o=n%10,w=[];if(h||full)w.push(U[h],'trăm');
+   if(t===0){if(o&&(h||full))w.push('linh')}else if(t===1)w.push('mười');else w.push(U[t],'mươi');
+   if(o){if(o===1&&t>1)w.push('mốt');else if(o===5&&t>0)w.push('lăm');else if(o===4&&t>1)w.push('tư');else w.push(U[o])}return w.join(' ')};
+  const words=n=>{n=Math.floor(Math.abs(n));if(!n)return 'Không đồng';const g=[];while(n>0){g.push(n%1000);n=Math.floor(n/1000)}const out=[];
+   for(let i=g.length-1;i>=0;i--){if(!g[i])continue;out.push(three(g[i],i<g.length-1)+(G[i]?' '+G[i]:''))}const s=out.join(' ').replace(/\s+/g,' ').trim();return s[0].toUpperCase()+s.slice(1)+' đồng'};
+  r.__words=words;
+  const IT=[{n:'Bo mạch điều khiển PCB-A12',u:'Cái',q:120,p:185000,v:8},{n:'Dịch vụ lắp ráp SMT theo lô',u:'Lô',q:2,p:4500000,v:10},{n:'Kem hàn không chì 500g',u:'Hộp',q:15,p:1260000,v:8},{n:'Phí vận chuyển',u:'Chuyến',q:1,p:350000,v:10}];
+  const vnf=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),doc=r.querySelector('.r4-iv-doc'),live=r.querySelector('[role=status]');
+  const body=(print)=>{const by={};IT.forEach(x=>{const a=x.q*x.p;by[x.v]=by[x.v]||{a:0,t:0};by[x.v].a+=a;by[x.v].t+=Math.round(a*x.v/100)});const sub=Object.values(by).reduce((s,x)=>s+x.a,0),tax=Object.values(by).reduce((s,x)=>s+x.t,0),tot=sub+tax;
+   return '<h1>HOÁ ĐƠN GIÁ TRỊ GIA TĂNG</h1><p class="sub">Bản minh hoạ · Ngày '+new Date().getDate()+' tháng '+(new Date().getMonth()+1)+' năm '+new Date().getFullYear()+' · Ký hiệu 1C26TDM · Số 0000128</p>'+
+    '<div class="pt"><div><b>Đơn vị bán</b><p><strong>Công ty TNHH Dot Motion Lab</strong></p><p>Mã số thuế: 0109 999 999</p><p>KCN Quế Võ, Bắc Ninh</p></div><div><b>Người mua</b><p><strong>Công ty CP Điện tử Mẫu</strong></p><p>Mã số thuế: 0312 345 678</p><p>Hình thức thanh toán: Chuyển khoản</p></div></div>'+
+    '<table><thead><tr><th>STT</th><th>Tên hàng hoá, dịch vụ</th><th>ĐVT</th><th>Số lượng</th><th>Đơn giá</th><th>Thuế suất</th><th>Thành tiền</th></tr></thead><tbody>'+
+    IT.map((x,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+x.n+'</td><td>'+x.u+'</td><td class="n">'+(print?vnf(x.q):'<input type="number" min="0" max="99999" value="'+x.q+'" data-i="'+i+'" aria-label="Số lượng '+x.n+'">')+'</td><td class="n">'+vnf(x.p)+'</td><td class="n">'+x.v+'%</td><td class="n">'+vnf(x.q*x.p)+'</td></tr>').join('')+'</tbody><tbody class="sum">'+
+    Object.keys(by).sort((a,b)=>a-b).map(v=>'<tr><td colspan="6">Cộng tiền hàng chịu thuế '+v+'% · Tiền thuế GTGT '+v+'%: '+vnf(by[v].t)+'</td><td class="n">'+vnf(by[v].a)+'</td></tr>').join('')+
+    '<tr><td colspan="6">Tổng tiền thuế GTGT</td><td class="n">'+vnf(tax)+'</td></tr><tr><td colspan="6">Tổng tiền thanh toán</td><td class="n">'+vnf(tot)+'</td></tr></tbody></table><p class="wd">Số tiền viết bằng chữ: <i>'+words(tot)+'.</i></p>'};
+  const draw=()=>{doc.innerHTML=body(false)};
+  doc.addEventListener('change',e=>{const i=e.target.closest('[data-i]');if(!i)return;IT[+i.dataset.i].q=Math.max(0,Math.min(99999,parseInt(i.value,10)||0));draw();doc.querySelector('[data-i="'+i.dataset.i+'"]').focus();live.textContent='Tổng mới: '+doc.querySelector('.wd i').textContent});
+  const ti=r.querySelector('#x4iv-n'),to=r.querySelector('output');const tr=()=>{const d=ti.value.replace(/\D/g,'').slice(0,18);to.textContent=d?words(+d):''};ti.addEventListener('input',tr);
+  r.querySelector('.r4-iv-go').addEventListener('click',()=>{const css=([...document.querySelectorAll('style')].map(s=>s.textContent).join('\n').match(/\.r4-iv-doc[^{}]*\{[^}]*\}/g)||[]).join('');
+   const f=document.createElement('iframe');f.title='Bản in';f.setAttribute('aria-hidden','true');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.append(f);const d=f.contentDocument;
+   d.open();d.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Hoá đơn 0000128</title><style>@page{size:A4;margin:14mm}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{margin:0;font:10.5pt/1.45 system-ui,sans-serif}tr{break-inside:avoid}'+css+'.r4-iv-doc{border:0;padding:0}</style></head><body><div class="r4-iv-doc">'+body(true)+'</div></body></html>');d.close();
+   r.__printDoc=d.documentElement.outerHTML;live.textContent='Đang mở hộp thoại in.';setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(_){}setTimeout(()=>f.remove(),1500)},50)});
+  draw();tr()})(document.querySelector('[data-js="x4_invoice"]'));
+</script>
+</body></html>

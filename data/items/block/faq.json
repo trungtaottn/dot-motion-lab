@@ -1,0 +1,1 @@
+{"id":"block:faq","kind":"block","name":"FAQ","group":"faq","style":"dot","industries":["mes","saas","devtools"],"use":"FAQ ngắn","avoid":"Hơn 10 câu","desc":"Accordion với dấu chấm biến thành gạch khi mở.","code":"data/code/block/faq.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

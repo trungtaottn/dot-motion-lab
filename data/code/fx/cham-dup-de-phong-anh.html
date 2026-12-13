@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chạm đúp để phóng ảnh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chạm đúp để phóng ảnh — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-dz{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#111}.v-dz-i{width:100%;aspect-ratio:1;background:radial-gradient(circle at 30% 30%,var(--acc) 0 12%,transparent 13%),radial-gradient(circle at 70% 60%,var(--ink) 0 18%,transparent 19%),repeating-linear-gradient(45deg,var(--bg) 0 10px,#c44 10px 20px);transition:transform .35s cubic-bezier(.2,0,0,1);touch-action:none}.v-dz small{position:absolute;bottom:14px;color:#fff;opacity:.7;font-size:12px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph"><div class="v-dz"><div class="v-dz-i"></div><small>Chạm đúp vào ảnh</small></div></div></div>
+<script>
+(function(s){const im=s.querySelector('.v-dz-i');let z=false,last=0,ox=50,oy=50,drag=null,tx=0,ty=0;const set=()=>{im.style.transformOrigin=ox+'% '+oy+'%';im.style.transform=z?'translate('+tx+'px,'+ty+'px) scale(2.4)':'none'};im.onpointerdown=e=>{const now=Date.now();if(now-last<300){const r=im.getBoundingClientRect();z=!z;ox=(e.clientX-r.left)/r.width*100;oy=(e.clientY-r.top)/r.height*100;tx=ty=0;im.style.transition='transform .35s cubic-bezier(.2,0,0,1)';set()}else if(z){drag=[e.clientX-tx,e.clientY-ty];im.style.transition='none';im.setPointerCapture(e.pointerId)}last=now};im.onpointermove=e=>{if(drag){tx=e.clientX-drag[0];ty=e.clientY-drag[1];set()}};im.onpointerup=()=>drag=null})(document.querySelector(".stage"));
+</script>
+</body></html>

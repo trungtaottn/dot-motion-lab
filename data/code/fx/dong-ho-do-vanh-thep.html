@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đồng hồ đo vành thép · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đồng hồ đo vành thép — Dot Motion Lab · metal -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xm-dt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:16px;background:var(--bg)}.xm-g{position:relative;width:150px;height:150px;border-radius:50%;padding:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#f4f5f7 0%,#c9ccd2 18%,#7c818a 40%,#e9ebee 52%,#9aa0a8 70%,#5c6169 86%,#d6d9de 100%);box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 1px 0 #fff}.xm-g svg{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,#2b2e33,#121315);box-shadow:inset 0 3px 8px rgba(0,0,0,.8)}.xm-ga{stroke:var(--ink)}.xm-g b{position:absolute;left:0;right:0;bottom:30px;text-align:center;font:700 13px Archivo,sans-serif;color:#e9ebee;font-variant-numeric:tabular-nums}.xm-dtb{min-height:44px;padding:0 14px;border:0;border-radius:10px;background:var(--dark);color:#fff;font:600 13px Archivo,sans-serif;cursor:pointer}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xm-dt"><div class="xm-g" role="meter" aria-label="Áp suất" aria-valuemin="0" aria-valuemax="10" aria-valuenow="6.2"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" fill="none" stroke="#2b2e33" stroke-width="8" stroke-dasharray="216.8 72.3" transform="rotate(135 60 60)"/><circle class="xm-ga" cx="60" cy="60" r="46" fill="none" stroke-width="8" stroke-linecap="round" stroke-dasharray="0 289" transform="rotate(135 60 60)"/><line class="xm-gn" x1="60" y1="60" x2="60" y2="22" stroke="#e9ebee" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="60" r="7" fill="#c9ccd2"/></svg><b>6,2 bar</b></div><button class="xm-dtb">Đổi số đo</button></div></div>
+<script>
+(function(s){const g=s.querySelector('.xm-g'),n=g.querySelector('.xm-gn'),a=g.querySelector('.xm-ga'),o=g.querySelector('b'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let v=0,vel=0,tgt=6.2,raf=0;
+  const draw=()=>{const ang=-135+v/10*270;n.setAttribute('transform','rotate('+ang+' 60 60)');a.setAttribute('stroke-dasharray',(Math.max(0,v)/10*216.8)+' 289')};
+  const step=()=>{const k=180,c=16,dt=1/60;vel+=(-k*(v-tgt)-c*vel)*dt;v+=vel*dt;draw();if(Math.abs(v-tgt)>.002||Math.abs(vel)>.01)raf=requestAnimationFrame(step);else{v=tgt;draw();raf=0}};
+  const set=t=>{tgt=t;g.setAttribute('aria-valuenow',t);o.textContent=t.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:1})+' bar';if(rm){v=t;draw();return}if(!raf)raf=requestAnimationFrame(step)};
+  set(6.2);s.querySelector('.xm-dtb').onclick=()=>set(Math.round((1+Math.random()*8.5)*10)/10)})(document.querySelector(".stage"));
+</script>
+</body></html>

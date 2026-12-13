@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tab bar chấm halftone · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tab bar chấm halftone — Dot Motion Lab · dot -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4tb-c{padding:18px 16px}.u4tb-c b{font-size:1.125rem}.u4tb-c p{margin:6px 0 0;color:#6b5c57}.u4tb{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-top:1px solid #e6dcd7;padding:6px 4px 10px}.u4tb button{position:relative;z-index:1;min-height:44px;border:0;background:transparent;font:600 .6875rem Archivo,sans-serif;color:#6b5c57;padding:18px 0 0;border-radius:10px;cursor:pointer}.u4tb button[aria-selected=true]{color:var(--dark)}.u4tb button:focus-visible{outline:2px solid var(--dark);outline-offset:-2px}.u4tb-i{position:absolute;top:8px;left:4px;width:calc((100% - 8px)/4);height:22px;background:radial-gradient(circle,var(--bg) 0 2.2px,transparent 2.6px) 0 0/7px 7px;-webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}@media (prefers-reduced-motion:reduce){.u4tb-i{transition:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u4ph"><div class="u4tb-c"><b>Trang chủ</b><p>Nội dung của tab đang chọn.</p></div><div class="u4tb" role="tablist" aria-label="Điều hướng chính"><span class="u4tb-i" aria-hidden="true"></span><button role="tab" aria-selected="true" tabindex="0">Trang chủ</button><button role="tab" aria-selected="false" tabindex="-1">Lệnh</button><button role="tab" aria-selected="false" tabindex="-1">Máy</button><button role="tab" aria-selected="false" tabindex="-1">Tôi</button></div></div></div>
+<script>
+(function(s){const bs=[...s.querySelectorAll('[role=tab]')],ind=s.querySelector('.u4tb-i'),c=s.querySelector('.u4tb-c b');
+  const go=(i,f)=>{bs.forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});ind.style.transform='translateX('+(i*100)+'%)';c.textContent=bs[i].textContent;if(f)bs[i].focus()};
+  bs.forEach((b,i)=>{b.onclick=()=>go(i);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();go((i+k+bs.length)%bs.length,1)}else if(e.key==='Home'){go(0,1)}else if(e.key==='End'){go(bs.length-1,1)}}})})(document.querySelector(".stage"));
+</script>
+</body></html>

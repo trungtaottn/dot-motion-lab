@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fade through mềm · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Fade through mềm — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.sf-ft{position:absolute;inset:0}.sf-ft .u3p{position:absolute;inset:14px 14px 64px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:22px;color:var(--dark);opacity:0;transform:scale(.98);transition:opacity .2s,transform .2s;box-shadow:0 6px 18px rgba(0,0,0,.08)}.sf-ft .u3p.on{opacity:1;transform:none;transition:opacity .25s .09s,transform .25s .09s cubic-bezier(.2,0,0,1)}.sf-ft nav{position:absolute;left:14px;right:14px;bottom:10px;display:flex;gap:6px}.sf-ft nav button{flex:1;min-height:42px;border:0;border-radius:12px;background:#efe6e1;font:700 13px Archivo,sans-serif;color:var(--dark)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-ft"><div class="u3p on"><b>Trang chủ</b></div><div class="u3p"><b>Khám phá</b></div><div class="u3p"><b>Hồ sơ</b></div><nav><button>Trang chủ</button><button>Khám phá</button><button>Hồ sơ</button></nav></div></div>
+<script>
+(function(s){const P=[...s.querySelectorAll('.u3p')];s.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>P.forEach((p,j)=>p.classList.toggle('on',i===j)))})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lớp kính lơ lửng · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Lớp kính lơ lửng — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u4gl{position:absolute;inset:0;overflow:hidden;background:color-mix(in oklab,var(--bg),black 20%);perspective:600px}.u4gl span{position:absolute;border-radius:50%;filter:blur(18px)}.u4gl .b1{width:55%;aspect-ratio:1;left:-8%;top:-10%;background:var(--ink)}.u4gl .b2{width:45%;aspect-ratio:1;right:-6%;bottom:-12%;background:var(--acc)}.u4gl .p{position:absolute;border-radius:14px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);color:#fff;padding:10px 12px;display:flex;flex-direction:column;gap:2px;transform:translate3d(calc(var(--x,0) * var(--d)),calc(var(--y,0) * var(--d)),0);transition:transform .6s cubic-bezier(.2,.8,.2,1)}.u4gl small{font-size:.6875rem;opacity:.85}.u4gl b{font-size:1.25rem;font-variant-numeric:tabular-nums}.u4gl .p3{--d:6px;width:62%;height:56%;left:19%;top:18%}.u4gl .p2{--d:14px;width:44%;left:10%;top:30%}.u4gl .p1{--d:24px;width:44%;right:10%;bottom:20%}@media (prefers-reduced-motion:reduce){.u4gl .p{transform:none;transition:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u4gl" aria-hidden="true"><span class="b1"></span><span class="b2"></span><div class="p p3"></div><div class="p p2"><small>Hiệu suất OEE</small><b>86,4%</b></div><div class="p p1"><small>Máy đang chạy</small><b>23/25</b></div></div></div>
+<script>
+(function(s){const g=s.querySelector('.u4gl');s.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--x',((e.clientX-r.left)/r.width-.5)*2);g.style.setProperty('--y',((e.clientY-r.top)/r.height-.5)*2)});s.addEventListener('pointerleave',()=>{g.style.setProperty('--x',0);g.style.setProperty('--y',0)})})(document.querySelector(".stage"));
+</script>
+</body></html>

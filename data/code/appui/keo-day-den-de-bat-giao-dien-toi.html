@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kéo dây đèn để bật giao diện tối · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Kéo dây đèn để bật giao diện tối — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.n3-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.n3-top b{font-size:15px}.n3-sup{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef6f0;color:#2e6b3f}.n3-sup[data-ok=false]{background:#fbf1e6;color:#8a4b12}.n3-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.n3-ib{border:0;background:none;border-radius:8px;min-width:32px;min-height:32px;color:#6b5c56;font-size:14px}.n3-ib:hover{background:#f1e9e4}.n3-ib:focus-visible{outline:2px solid var(--dark)}.n3-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}@property --n3d{syntax:'<number>';inherits:true;initial-value:0}
+.n3-lp{--bgc:#fffaf3;--fgc:#1a1210;--sub:#7a6a64;--card:#fff;position:relative;background:var(--bgc);color:var(--fgc);transition:background .45s,color .45s;overflow:hidden;min-height:300px;padding:22px 96px 22px 22px}.n3-lp.dark{--bgc:#16110f;--fgc:#f3ebe7;--sub:#b5a7a1;--card:#241c19}.n3-lp h4{margin:0 0 6px;font-size:20px}.n3-lp p{margin:0 0 14px;color:var(--sub);font-size:14px;max-width:34ch;transition:color .45s}
+.n3-lp-k{display:flex;gap:8px;flex-wrap:wrap}.n3-lp-k span{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;transition:background .45s}.n3-lp-k b{display:block;font-size:18px}
+.n3-lp-l{position:absolute;top:0;right:30px;width:60px;height:56px;pointer-events:none}.n3-lp-g{transition:opacity .45s}.n3-lp.dark .n3-lp-g{opacity:0}
+.n3-lp-c{position:absolute;top:44px;right:54px;width:14px;padding:0;border:0;background:none;display:grid;justify-items:center;cursor:grab;touch-action:none;--n3d:0;transition:--n3d .75s linear(0,1.25 12%,.8 28%,1.08 46%,.97 66%,1)}.n3-lp-c.drag{transition:none;cursor:grabbing}.n3-lp-c i{display:block;width:2px;height:70px;background:var(--fgc);transform-origin:50% 0;scale:1 calc(1 + var(--n3d) / 70);transition:background .45s}.n3-lp-c b{display:block;width:14px;height:20px;border-radius:7px;background:#C81E16;translate:0 calc(var(--n3d) * 1px - 1px)}.n3-lp-c:focus-visible{outline:none}.n3-lp-c:focus-visible b{outline:3px solid #f2c14e;outline-offset:3px}.n3-lp-c.tug{animation:n3lpt .55s}@keyframes n3lpt{35%{--n3d:34}}
+::view-transition-new(*.n3lpx){animation:n3lpr .55s ease-out}::view-transition-old(*.n3lpx){animation:none}@keyframes n3lpr{from{clip-path:circle(0 at calc(100% - 60px) 50px)}to{clip-path:circle(160% at calc(100% - 60px) 50px)}}</style>
+<div class="px-s n3-lp" data-js="x3_lamp"><svg class="n3-lp-l" viewBox="0 0 60 56" aria-hidden="true"><circle class="n3-lp-g" cx="30" cy="46" r="20" fill="#f2c14e" fill-opacity=".35"/><path d="M8 36 Q30 0 52 36 Z" fill="#1a1210"/><circle cx="30" cy="40" r="8" fill="#f2c14e"/></svg><h4>Ca đêm kho Q7</h4><p>Kéo sợi dây đèn bên phải xuống rồi thả để tắt đèn. Giao diện tối dịu mắt hơn khi trực khuya.</p><div class="n3-lp-k"><span><b>42</b>đơn chờ soạn</span><span><b>3</b>xe đang tới</span><span><b>18°C</b>kho lạnh</span></div><button type="button" class="n3-lp-c" role="switch" aria-checked="false" aria-label="Dây đèn, tắt đèn để dùng giao diện tối"><i></i><b></b></button></div>
+
+<script>
+(function(r){
+  const c=r.querySelector('.n3-lp-c'),RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),uid=Math.random().toString(36).slice(2,7);let y0=null,d=0,moved=0;
+  const flip=()=>{const go=()=>{const on=r.classList.toggle('dark');c.setAttribute('aria-checked',String(on))};
+   if(RM||!document.startViewTransition){go();return}r.style.viewTransitionName='n3lp'+uid;r.style.setProperty('view-transition-class','n3lpx');
+   const t=document.startViewTransition(go),clr=()=>{r.style.viewTransitionName='';r.style.removeProperty('view-transition-class')};t.finished.then(clr,clr)};
+  const tug=()=>{c.classList.remove('tug');void c.offsetWidth;c.classList.add('tug');setTimeout(flip,RM?0:200)};
+  c.addEventListener('pointerdown',e=>{y0=e.clientY;d=0;moved=0;c.setPointerCapture&&c.setPointerCapture(e.pointerId);c.classList.add('drag')});
+  c.addEventListener('pointermove',e=>{if(y0===null)return;d=Math.max(0,Math.min(60,(e.clientY-y0)*.8));if(d>3)moved=1;c.style.setProperty('--n3d',d.toFixed(1))});
+  const up=()=>{if(y0===null)return;y0=null;c.classList.remove('drag');c.style.removeProperty('--n3d');if(!moved)tug();else if(d>26)flip()};
+  c.addEventListener('pointerup',up);c.addEventListener('pointercancel',()=>{y0=null;c.classList.remove('drag');c.style.removeProperty('--n3d')});
+  c.addEventListener('click',e=>{if(e.detail===0)tug()})})(document.querySelector('[data-js="x3_lamp"]'));
+</script>
+</body></html>

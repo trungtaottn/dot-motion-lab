@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Checkbox vẽ dấu · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Checkbox vẽ dấu — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-cb{display:flex;gap:10px;align-items:center;font-size:17px;color:var(--dark);cursor:pointer}.u-cb input{position:absolute;opacity:0}.u-cb svg{width:28px;height:28px}.u-cb rect{fill:#fff;stroke:#cfc5bf;stroke-width:2;transition:fill .2s,stroke .2s}.u-cb path{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .3s .1s cubic-bezier(.2,0,0,1)}.u-cb input:checked+svg rect{fill:var(--bg);stroke:var(--bg)}.u-cb input:checked+svg path{stroke-dashoffset:0}.u-cb input:focus-visible+svg{outline:3px solid var(--ink)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><label class="u-cb"><input type="checkbox"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M6 12.5l4 4 8-9"/></svg>Kiểm tra dây chuyền 2</label></div>
+</body></html>

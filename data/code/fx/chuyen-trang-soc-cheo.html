@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chuyển trang sọc chéo · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chuyển trang sọc chéo — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.gr-tp{position:absolute;inset:0;overflow:hidden;cursor:pointer}.gr-tp .u3p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:26px;background:var(--paper);color:var(--dark)}.gr-tp .u3p.b{background:var(--dark);color:#fff}.gr-tp small{font-size:13px;opacity:.7}.gr-tp .ov{position:absolute;inset:-60%;display:flex;transform:rotate(-30deg);pointer-events:none}.gr-tp .ov i{flex:1;background:var(--bg);transform:scaleY(0);transform-origin:top}.gr-tp .ov i:nth-child(even){background:var(--ink)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-tp"><div class="u3p"><b>Trang A</b><small>Bấm để chuyển</small></div><div class="ov"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.gr-tp'),I=[...b.querySelectorAll('.ov i')],pg=b.querySelector('.u3p');let busy=0;b.onclick=()=>{if(busy)return;busy=1;I.forEach((x,k)=>x.animate([{transform:'scaleY(0)',transformOrigin:'top'},{transform:'scaleY(1)',transformOrigin:'top',offset:.45},{transform:'scaleY(1)',transformOrigin:'bottom',offset:.55},{transform:'scaleY(0)',transformOrigin:'bottom'}],{duration:1100,delay:k*45,easing:'cubic-bezier(.7,0,.3,1)'}));setTimeout(()=>{const v=pg.classList.toggle('b');pg.querySelector('b').textContent=v?'Trang B':'Trang A'},620);setTimeout(()=>busy=0,1500)}})(document.querySelector(".stage"));
+</script>
+</body></html>

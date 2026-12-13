@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Grid mờ dần · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Grid mờ dần — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-grid{position:absolute;inset:0;background:var(--paper);background-image:linear-gradient(rgba(0,0,0,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.07) 1px,transparent 1px);background-size:28px 28px;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%);mask:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}.u-grid i{position:absolute;width:180px;height:180px;border-radius:50%;background:radial-gradient(var(--bg),transparent 70%);opacity:.35;transform:translate(-50%,-50%);left:50%;top:40%;pointer-events:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-grid"><i></i></div></div>
+<script>
+(function(s){const g=s.querySelector('.u-grid'),i=g.firstChild;g.onpointermove=e=>{const r=g.getBoundingClientRect();i.style.left=e.clientX-r.left+'px';i.style.top=e.clientY-r.top+'px'}})(document.querySelector(".stage"));
+</script>
+</body></html>

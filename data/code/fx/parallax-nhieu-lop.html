@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parallax nhiều lớp · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Parallax nhiều lớp — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-px{position:absolute;inset:0;overflow-y:auto}.v-px-in{height:250%}.v-px-st{position:sticky;top:0;height:260px;overflow:hidden;background:linear-gradient(var(--acc),var(--paper))}.v-px i,.v-px b{position:absolute;left:0;right:0}.v-px .l1{bottom:-40px;height:160px;background:var(--ink);clip-path:polygon(0 60%,25% 20%,45% 55%,70% 10%,100% 50%,100% 100%,0 100%);opacity:.6}.v-px .l2{bottom:-60px;height:140px;background:var(--bg);clip-path:polygon(0 50%,30% 30%,55% 60%,80% 25%,100% 45%,100% 100%,0 100%)}.v-px .l3{top:70px;text-align:center;font:800 34px Archivo,sans-serif;color:var(--dark)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-px"><div class="v-px-in"><div class="v-px-st"><i class="l1"></i><i class="l2"></i><b class="l3">Đi xa hơn</b></div></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.v-px'),[a,c,t]=s.querySelectorAll('.l1,.l2,.l3');b.onscroll=()=>{const y=b.scrollTop;a.style.transform='translateY('+(-y*.3)+'px)';c.style.transform='translateY('+(-y*.6)+'px)';t.style.transform='translateY('+(y*.5)+'px)'}})(document.querySelector(".stage"));
+</script>
+</body></html>

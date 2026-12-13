@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Date picker · chọn khoảng · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Date picker · chọn khoảng — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.dp{width:min(340px,100%)}.dp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.dp-h b{font-size:16px}.dp-h button{width:36px;height:36px;border-radius:10px;border:1.5px solid #e2d8d2;background:#fff}.dp-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}.dp-g span{font-size:12px;color:#9a8a84;padding:4px 0}.dp-g button{aspect-ratio:1;border:0;background:none;border-radius:10px;font-size:14px;color:var(--dark)}.dp-g button:hover{background:#f1e9e4}.dp-g button.mu{color:#c9bcb6}.dp-g button.in{background:#f6e3df;border-radius:0}.dp-g button.ed{background:var(--dark);color:#fff}.dp-g button.td{box-shadow:inset 0 0 0 1.5px var(--bg)}.dp-o{margin-top:10px;display:flex;justify-content:space-between;align-items:center}</style>
+<div class="px-s dp" data-js="px_date"><div class="dp-h"><button aria-label="Tháng trước" data-m="-1">‹</button><b></b><button aria-label="Tháng sau" data-m="1">›</button></div><div class="dp-g" role="grid"></div><div class="dp-o"><span class="px-m">Chọn ngày đi và về</span><button class="px-b">Áp dụng</button></div></div>
+
+<script>
+(function(r){const now=new Date();let y=now.getFullYear(),m=now.getMonth(),a=null,b=null,hv=null;const g=r.querySelector('.dp-g'),h=r.querySelector('.dp-h b'),o=r.querySelector('.dp-o span'),key=d=>d.getFullYear()*1e4+d.getMonth()*100+d.getDate(),fmt=d=>d.getDate()+'/'+(d.getMonth()+1);
+  const draw=()=>{h.textContent='Tháng '+(m+1)+', '+y;const f=new Date(y,m,1),st=(f.getDay()+6)%7,days=[];for(let i=0;i<42;i++)days.push(new Date(y,m,1-st+i));const hi=b||hv;
+   g.innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(x=>'<span>'+x+'</span>').join('')+days.map((d,i)=>{const k=key(d),c=[d.getMonth()!==m?'mu':'',k===key(now)?'td':'',a&&(k===key(a)||(b&&k===key(b)))?'ed':'',a&&hi&&k>Math.min(key(a),key(hi))&&k<Math.max(key(a),key(hi))?'in':''].join(' ');return '<button data-i="'+i+'" class="'+c+'" aria-label="'+d.toLocaleDateString('vi-VN')+'">'+d.getDate()+'</button>'}).join('');g._d=days;
+   o.textContent=a&&b?fmt(a)+' → '+fmt(b)+' · '+(Math.round(Math.abs(b-a)/864e5))+' đêm':a?'Chọn ngày về':'Chọn ngày đi và về'};
+  g.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=g._d[+t.dataset.i];if(!a||b){a=d;b=null}else{b=d;if(b<a)[a,b]=[b,a]}draw()});g.addEventListener('mouseover',e=>{const t=e.target.closest('button');if(t&&a&&!b){hv=g._d[+t.dataset.i];draw()}});
+  r.querySelectorAll('[data-m]').forEach(x=>x.addEventListener('click',()=>{m+=+x.dataset.m;if(m<0){m=11;y--}if(m>11){m=0;y++}draw()}));draw()})(document.querySelector('[data-js="px_date"]'));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chuyển trang giọt lan · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chuyển trang giọt lan — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.lq-tr{position:absolute;inset:0;overflow:hidden;cursor:pointer}.lq-tr .u3p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:4px;background:var(--paper);color:var(--dark)}.lq-tr .u3p.b{background:var(--dark);color:#fff;visibility:hidden}.lq-tr .u3p b{font-size:26px}.lq-tr .gg{visibility:hidden;position:absolute;inset:0;filter:blur(10px) contrast(20);pointer-events:none;mix-blend-mode:multiply;background:#fff}.lq-tr .gg i{position:absolute;border-radius:50%;background:var(--bg);transform:scale(0)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="lq-tr"><div class="u3p a"><b>Trang chủ</b><small>Bấm vào đâu đó</small></div><div class="u3p b"><b>Dự án</b><small>Bấm để quay lại</small></div><div class="gg"></div></div></div>
+<script>
+(function(s){const box=s.querySelector('.lq-tr'),gg=box.querySelector('.gg'),A=box.querySelector('.a'),B=box.querySelector('.b');let busy=0;box.onclick=e=>{if(busy)return;busy=1;gg.innerHTML='';gg.style.visibility='visible';const r=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;for(let k=0;k<7;k++){const d=document.createElement('i'),sz=180+k*30,ox=x+(Math.cos(k)*60)-sz/2,oy=y+(Math.sin(k*1.7)*50)-sz/2;d.style.cssText='width:'+sz+'px;height:'+sz+'px;left:'+ox+'px;top:'+oy+'px';gg.append(d);d.animate([{transform:'scale(0)'},{transform:'scale(3.2)'},{transform:'scale(3.2)'},{transform:'scale(0)'}],{duration:1300,delay:k*40,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'})}setTimeout(()=>{const v=A.style.visibility!=='hidden';A.style.visibility=v?'hidden':'visible';B.style.visibility=v?'visible':'hidden'},620);setTimeout(()=>{busy=0;gg.style.visibility='hidden'},1400)}})(document.querySelector(".stage"));
+</script>
+</body></html>

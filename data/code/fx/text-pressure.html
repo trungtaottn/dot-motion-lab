@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Text pressure · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Text pressure — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-tp{margin:0;font:400 64px/1 Archivo,sans-serif;color:var(--dark);display:flex}.v-tp span{display:inline-block;transition:transform .15s,font-weight .15s;transform-origin:bottom}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><h2 class="v-tp"><span>M</span><span>O</span><span>T</span><span>I</span><span>O</span><span>N</span></h2></div>
+<script>
+(function(s){const L=[...s.querySelectorAll('.v-tp span')];s.onpointermove=e=>{L.forEach(l=>{const r=l.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),k=Math.max(0,1-d/160);l.style.fontWeight=Math.round(300+k*600);l.style.transform='scaleY('+(1+k*.35)+')'})};s.onpointerleave=()=>L.forEach(l=>{l.style.fontWeight='';l.style.transform=''})})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -54,4 +54,4 @@ Wireframe DSL: hàng cách nhau bằng `/`, `kind:span` trên lưới 12 cột, 
 
 ## Sau khi thêm
 
-Chạy `python scripts/export-data.py` để cập nhật `data/catalog.json` và `data/patterns.json`, kiểm tra không có id trùng.
+Chạy `python scripts/export-data.py` để cập nhật `data/catalog.json`, `data/patterns.json` và dữ liệu cho agent (`llms.txt`, `data/index`, `data/items`, `data/code`), rồi `node scripts/agent-data.mjs --check` (id không trùng, file không vượt trần, code đúng cú pháp).

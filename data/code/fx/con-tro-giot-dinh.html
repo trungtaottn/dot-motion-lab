@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Con trỏ giọt dính · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Con trỏ giọt dính — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.lq-cr{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:var(--paper);cursor:none}.lq-cr .g{position:absolute;inset:0;filter:blur(8px) contrast(20);background:var(--paper)}.lq-cr .g i{position:absolute;left:0;top:0;border-radius:50%;background:var(--bg)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="lq-cr"><div class="g"></div><b class="u-lb">Di chuột</b></div></div>
+<script>
+(function(s){const g=s.querySelector('.g'),N=10,P=[];for(let i=0;i<N;i++){const d=document.createElement('i'),z=34-i*2.4;d.style.width=d.style.height=z+'px';g.append(d);P.push({x:-99,y:-99,d,z})}let mx=-99,my=-99;s.onpointermove=e=>{const r=g.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};const go=()=>{if(!s.isConnected)return;let x=mx,y=my;P.forEach((p,i)=>{p.x+=(x-p.x)*(i?.45:.6);p.y+=(y-p.y)*(i?.45:.6);p.d.style.transform='translate('+(p.x-p.z/2)+'px,'+(p.y-p.z/2)+'px)';x=p.x;y=p.y});requestAnimationFrame(go)};go()})(document.querySelector(".stage"));
+</script>
+</body></html>

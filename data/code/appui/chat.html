@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chat · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chat — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ap-ch{padding:18px;display:flex;flex-direction:column;gap:10px;height:330px}.ap-ch .ch-log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px}.ap-ch p{margin:0;max-width:80%;padding:10px 14px;background:color-mix(in srgb,var(--txt) 10%,var(--bg));align-self:flex-start}.ap-ch p.me{align-self:flex-end;background:var(--ink);color:var(--bg)}
+    .ap-ch .ch-typing{display:flex;gap:5px;padding:14px;background:color-mix(in srgb,var(--txt) 10%,var(--bg));align-self:flex-start}.ap-ch .ch-typing[hidden]{display:none}.ap-ch .ch-typing i{width:7px;height:7px;border-radius:50%;background:var(--txt);animation:apcm 1s infinite}.ap-ch .ch-typing i:nth-child(2){animation-delay:.15s}.ap-ch .ch-typing i:nth-child(3){animation-delay:.3s}
+    .ap-ch form{display:flex;gap:8px}.ap-ch form .b1{min-height:48px}</style>
+    <div class="ap-ch" data-js="chat"><div class="ch-log"><p>Dây chuyền 2 báo nhiệt cao ở máy ép.</p><p class="me">Đã thấy, đang gọi bảo trì.</p><span class="ch-typing" hidden><i></i><i></i><i></i></span></div><form><input class="kin" placeholder="Nhắn cho tổ trưởng…" aria-label="Tin nhắn"><button class="b1">Gửi</button></form></div>
+
+<script>
+(function chat(root){const f=root.querySelector('form'),inp=f.querySelector('input'),log=root.querySelector('.ch-log'),ty=root.querySelector('.ch-typing');
+    f.addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim())return;const m=document.createElement('p');m.className='me';m.textContent=inp.value;log.insertBefore(m,ty);inp.value='';ty.hidden=false;log.scrollTop=log.scrollHeight;
+      setTimeout(()=>{ty.hidden=true;const r=document.createElement('p');r.textContent='Đã ghi nhận. Mình sẽ kiểm tra dây chuyền 2 ngay.';log.insertBefore(r,ty);log.scrollTop=log.scrollHeight},1600)})})(document.querySelector('[data-js="chat"]'));
+</script>
+</body></html>

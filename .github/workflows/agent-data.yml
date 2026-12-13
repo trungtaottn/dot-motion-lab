@@ -1,0 +1,24 @@
+# Kiểm dữ liệu cho agent ở mỗi PR và mỗi lần đẩy lên main.
+# Chỉ dùng git và node có sẵn trên máy chạy GitHub, không dùng action của bên ngoài.
+name: agent-data
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lấy mã nguồn
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          git init -q .
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" fetch -q --depth 1 "https://github.com/$REPO" "$SHA"
+          git checkout -q FETCH_HEAD
+      - name: Kiểm llms.txt, chỉ mục, chi tiết, code chạy độc lập
+        run: node scripts/agent-data.mjs --check

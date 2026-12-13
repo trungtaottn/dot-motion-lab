@@ -1,0 +1,56 @@
+# Hiệu ứng & component · Loading (52)
+
+Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
+
+- fx:dot-field-builder | Dot field builder | dot · loading · cost thấp | Loader, nền nhỏ, biểu tượng trạng thái
+- fx:ripple-ra | Ripple ra | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:ripple-vao | Ripple vào | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:quet-trai-phai | Quét trái → phải | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:quet-xuong | Quét xuống | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:lap-day-ngang | Lấp đầy ngang | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:lap-day-tu-duoi | Lấp đầy từ dưới | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:lap-day-tu-tam | Lấp đầy từ tâm | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:thu-vao-tam | Thu vào tâm | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:radar-loader | Radar · loader | dot · loading,dashboard · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:xoan-oc | Xoắn ốc | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:ran | Rắn | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:qua-lai | Qua lại | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:song-cheo | Sóng chéo | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:nhip-tu-tam | Nhịp từ tâm | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:lap-lanh | Lấp lánh | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:vong-lan | Vòng lan | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:dau-cong | Dấu cộng | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:chong-cot | Chồng cột | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:nhieu-mem | Nhiễu mềm | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:vet-xoay | Vệt xoay | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:matrix-equalizer | Matrix · equalizer | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:matrix-heartbeat | Matrix · heartbeat | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:matrix-checker | Matrix · checker | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:matrix-cross | Matrix · cross | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:matrix-breathe | Matrix · breathe | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:typing | Typing | dot · loading,ai · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:spinner | Spinner | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:orbit | Orbit | dot · loading,ai · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:wave | Wave | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:pulse | Pulse | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:progress | Progress | dot · loading · cost thấp | Chờ 0.3–3s, nút đang gửi, thẻ đang tải
+- fx:progress-ring | Progress ring | soft · loading · cost thấp | Upload, đồng bộ, mục tiêu ngày
+- fx:shimmer-skeleton | Shimmer skeleton | soft · loading · cost thấp | Danh sách, feed, thẻ đang tải
+- fx:button-loading-morph | Button loading morph | soft · loading,cta · cost thấp | Gửi form, thanh toán, lưu
+- fx:bouncing-dots | Bouncing dots | soft · loading,ai · cost thấp | Đang gõ, chờ phản hồi AI, nút nhỏ
+- fx:skeleton-noi-dung | Skeleton → nội dung | soft · loading · cost thấp | Feed, danh sách, thẻ hồ sơ
+- fx:thanh-chay-khong-xac-dinh | Thanh chạy không xác định | soft · loading · cost thấp | Tải trang trong app, đồng bộ nền
+- fx:upload-co-phan-tram | Upload có phần trăm | soft · loading · cost thấp | Tải tệp, xuất báo cáo, đồng bộ
+- fx:loader-giot-nhap | Loader giọt nhập | liquid · loading · cost thấp | Loading ngắn trong app trẻ, AI đang nghĩ
+- fx:vong-nuoc-dang | Vòng nước dâng | liquid · loading · cost thấp | Tải tệp, tiến độ cài đặt, pin, mục tiêu uống nước
+- fx:sao-choi-xoay | Sao chổi xoay | flow · loading · cost thấp | Loading chờ AI, đồng bộ, tìm kiếm
+- fx:song-hat | Sóng hạt | flow · loading · cost thấp | Loading trang, đang ghi âm, đang phân tích
+- fx:hinh-khoi-bien-hinh | Hình khối biến hình | graphic · loading · cost thấp | Loading app sáng tạo, giáo dục, game
+- fx:cot-chong-nhip | Cột chồng nhịp | graphic · loading · cost thấp | Loading media, âm nhạc, đang phát
+- fx:banh-xoay-mui | Bánh xoay múi | graphic · loading · cost thấp | Loading thương hiệu vui, đồ ăn, trò chơi
+- fx:ong-kinh-tien-do | Ống kính tiến độ | glass · loading · cost vừa | Tải tệp, tiến độ cài đặt, bước onboarding
+- fx:ba-vien-dat-set-nay | Ba viên đất sét nảy | clay · loading · cost thấp | Chờ ngắn 1–3 giây trong app vui, game, giáo dục
+- fx:vong-chrome-xoay | Vòng chrome xoay | metal · loading · cost thấp | Chờ ngắn trong app phần cứng, âm thanh, ô tô
+- fx:muc-loang-tren-giay | Mực loang trên giấy | grain · loading · cost thấp | Chờ ngắn trong app viết, đọc sách, thư pháp, thủ công
+- fx:vong-neon | Vòng neon | neon · loading · cost thấp | Chờ ngắn trong app tối, game, nhạc
+- fx:thanh-tien-do-ong-anh | Thanh tiến độ óng ánh | holo · loading · cost thấp | Tải lên ảnh, tạo thiết kế, đổi điểm thưởng

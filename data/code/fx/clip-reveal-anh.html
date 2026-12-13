@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clip reveal ảnh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Clip reveal ảnh — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-scr{position:absolute;inset:0;overflow-y:auto;padding:16px;background:var(--paper)}.u-scr p{height:150px;margin:0;color:#7a6c66}.u-clip{height:180px;border-radius:16px;background:linear-gradient(135deg,var(--bg),var(--ink));clip-path:inset(40% 40% 40% 40% round 16px)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-scr"><p>Cuộn xuống ↓</p><div class="u-clip"></div><p>Hết</p></div></div>
+<script>
+(function(s){const sc=s.querySelector('.u-scr'),c=s.querySelector('.u-clip');new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)c.animate([{clipPath:'inset(40% 40% 40% 40% round 16px)'},{clipPath:'inset(0% 0% 0% 0% round 16px)'}],{duration:800,easing:'cubic-bezier(.2,0,0,1)',fill:'both'})}),{root:sc,threshold:.5}).observe(c)})(document.querySelector(".stage"));
+</script>
+</body></html>
