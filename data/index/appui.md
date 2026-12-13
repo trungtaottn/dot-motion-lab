@@ -1,4 +1,4 @@
-# Application UI (139)
+# Application UI (144)
 
 > Primitives, AI kit, bố cục theo khung, mẫu có script, dashboard.
 
@@ -26,4 +26,5 @@ Chọn nhóm, mở file của nhóm đó.
 - [Tooltip, menu & hộp thoại thế hệ mới (overlay)](appui/overlay.md): 6 mục
 - [Khối web chạy được: blog, liên hệ, đội ngũ, FAQ, bảng giá (webkit)](appui/webkit.md): 6 mục
 - [Chủ đề mùa vụ & dịp lễ (seasonal)](appui/seasonal.md): 5 mục
+- [Bản đồ & vị trí (map)](appui/map.md): 5 mục
 - [Dashboard dot (dashboard)](appui/dashboard.md): 19 mục

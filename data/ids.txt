@@ -7,6 +7,7 @@ appui:ai-tool-call-xin-phep
 appui:ai-voice-pill
 appui:auto-grid-co-tran-so-cot
 appui:ban-dich-gia-tim-cho-vo-chu-truoc-khi-dich-that
+appui:ban-do-nhiet-loi-tren-bo-mach-gom-theo-o-loc-loai-loi-linh-kien-loi-nhieu-nhat
 appui:bang-andon-chuyen-smt-tv-xuong
 appui:bang-chuyen-thuan-css-scroll-marker
 appui:bang-gia-co-may-tinh-so-nguoi-tra-theo-nam-tu-goi-y-goi
@@ -29,6 +30,7 @@ appui:breakout-cot-chu-va-anh-tran
 appui:bullet-chart-oee-theo-chuyen
 appui:carousel-pager
 appui:cat-doan-am-thanh-dang-song-hai-dau-keo-nghe-thu-vong-lap
+appui:cham-cong-theo-vung-chi-lay-vi-tri-khi-bam-ngoai-vung-thi-ghi-ly-do
 appui:chat
 appui:chat-nhom-tra-loi-cam-xuc-dang-nhap
 appui:checklist-bat-dau
@@ -103,6 +105,7 @@ appui:sap-xep-va-tim-tieng-viet-collator-bo-dau-dung-ca-chu-d
 appui:segmented-tabs
 appui:select-tu-trang-tri-appearance-base-select
 appui:skeleton-list
+appui:so-do-xuong-smt-trang-thai-may-phong-to-di-bang-phim
 appui:splitter-chia-khung-keo-duoc
 appui:spotlight-tour
 appui:stepper
@@ -120,7 +123,9 @@ appui:the-black-friday-minh-bach-gia-30-ngay-han-that-ton-kho-that
 appui:the-ho-so-khi-re-interestfor
 appui:the-kpi-so-ky-tot-hay-xau-tuy-chi-so
 appui:them-mot-muc-nua-danh-sach-nguoi-tham-du
+appui:theo-doi-don-dang-giao-tuyen-duong-moc-gio-du-kien
 appui:thong-bao-cho-trinh-doc-man-hinh-polite-va-assertive
+appui:tim-chi-nhanh-gan-ban-khoang-cach-dang-mo-cua-danh-sach-noi-voi-ban-do
 appui:tim-gio-hop-nhieu-nguoi-nhieu-mui-gio
 appui:toast-queue-hang-doi-thong-bao
 appui:toasts
