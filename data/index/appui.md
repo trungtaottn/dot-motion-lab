@@ -1,4 +1,4 @@
-# Application UI (154)
+# Application UI (159)
 
 > Primitives, AI kit, bố cục theo khung, mẫu có script, dashboard.
 
@@ -29,4 +29,5 @@ Chọn nhóm, mở file của nhóm đó.
 - [Bản đồ & vị trí (map)](appui/map.md): 5 mục
 - [Email & thông báo đẩy (email)](appui/email.md): 5 mục
 - [Minh hoạ & icon động (illustration)](appui/illustration.md): 5 mục
+- [Âm thanh & nhạc (audio)](appui/audio.md): 5 mục
 - [Dashboard dot (dashboard)](appui/dashboard.md): 19 mục

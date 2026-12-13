@@ -23,6 +23,7 @@ appui:bieu-do-di-sau-nha-may-day-chuyen-may
 appui:bieu-do-duong-vung-do-diem
 appui:binh-chon-ket-qua-hien-sau-khi-chon
 appui:binh-luan-long-nhau-nhac-ten
+appui:bo-am-bao-cho-giao-dien-bam-thanh-cong-loi-thong-bao-quet-ma
 appui:bo-cuc-hai-chieu-thuoc-tinh-logic-icon-nao-lat-icon-nao-khong
 appui:bo-icon-dot-motion-86-icon-tu-ve
 appui:bo-mau-thuong-hieu-tu-mot-mau-tu-kiem-tuong-phan
@@ -38,6 +39,7 @@ appui:chu-de-tu-doi-theo-dip-tet-theo-lich-am-dem-nguoc-can-chi
 appui:chu-tu-chon-den-hay-trang-contrast-color
 appui:chuoi-dich-co-so-nhieu-tu-viet-bo-doc-kieu-icu
 appui:chuoi-ngay-co-ngay-nghi-khong-doa-mat-chuoi
+appui:chuong-canh-bao-andon-ba-muc-am-lap-toi-khi-xac-nhan-tam-im-co-hen-gio
 appui:chuyen-khoan-bang-ma-qr-dem-nguoc-chep-tung-dong
 appui:combobox-chon-nhieu
 appui:command-palette
@@ -103,6 +105,7 @@ appui:o-nhap-tu-dinh-dang-tien-so-dien-thoai-the-ngay
 appui:oee-gauge-card
 appui:pareto-loi-san-xuat-cot-cong-don
 appui:pheu-chuyen-doi-so-tuan-truoc
+appui:pho-am-theo-nhac-cot-vong-tron-dang-song-ve-bang-canvas
 appui:podcast-chep-loi-chay-theo-bam-cau-de-nghe-nghe-tiep-cho-cu
 appui:popover-tooltip-hover-card
 appui:rating
@@ -134,6 +137,7 @@ appui:theo-doi-don-dang-giao-tuyen-duong-moc-gio-du-kien
 appui:thong-bao-cho-trinh-doc-man-hinh-polite-va-assertive
 appui:tim-chi-nhanh-gan-ban-khoang-cach-dang-mo-cua-danh-sach-noi-voi-ban-do
 appui:tim-gio-hop-nhieu-nguoi-nhieu-mui-gio
+appui:tin-nhan-thoai-giu-de-ghi-truot-trai-de-huy-khoa-de-ranh-tay
 appui:toast-queue-hang-doi-thong-bao
 appui:toasts
 appui:toggles
@@ -144,6 +148,7 @@ appui:trang-dem-nay-pha-trang-theo-ngay-am-cac-ngay-ram-sap-toi
 appui:trang-doi-ngu-loc-phong-ban-gio-dia-phuong-ho-so-trong-hop-thoai
 appui:trang-thai-trong-co-minh-hoa-net-ve-dan-mot-viec-de-lam-tiep
 appui:tree-view-cay-thu-muc
+appui:trinh-phat-co-dang-song-tua-bang-bam-hoac-phim-doi-toc-do-chuong
 appui:trinh-phat-video-phim-tat-chuong-phu-de-toc-do
 appui:tro-giup-faq-tim-trong-ca-cau-tra-loi-lien-ket-thang-toi-cau-hoi
 appui:tu-huy-hieu-tien-do-hien-ro-tren-huy-hieu-khoa

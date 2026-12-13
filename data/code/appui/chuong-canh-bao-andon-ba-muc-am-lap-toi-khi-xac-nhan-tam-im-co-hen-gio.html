@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chuông cảnh báo andon · ba mức âm, lặp tới khi xác nhận, tạm im có hẹn giờ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chuông cảnh báo andon · ba mức âm, lặp tới khi xác nhận, tạm im có hẹn giờ — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.au5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.au5-n{font-variant-numeric:tabular-nums}.au5-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.au5-ib{width:44px;height:44px;border-radius:50%;border:0;background:#1a1210;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.au5-ib:focus-visible,.au5-chip:focus-visible,.au5-rng:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
+.au5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.au5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}
+.au5-rng{accent-color:#e0662f;width:100%}.au5-note{font-size:12px;color:#7a6a64;margin:0}.au5-an{display:grid;gap:12px}.au5-an .en{display:flex;gap:8px;align-items:center;background:#fdf3dc;border-radius:12px;padding:8px 10px;font-size:13px}
+.au5-an .trig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@container (max-width:460px){.au5-an .trig{grid-template-columns:1fr}}
+.au5-an .trig button{border:0;border-radius:12px;min-height:56px;font:700 14px system-ui,sans-serif;color:#fff;cursor:pointer;display:grid;gap:2px;place-items:center}.au5-an .trig small{font-weight:400;font-size:11.5px;opacity:.9}
+.au5-an .trig button:focus-visible{outline:3px solid #1a1210;outline-offset:2px}.au5-an .l1{background:#2f5fb3}.au5-an .l2{background:#b7791f}.au5-an .l3{background:#c62828}
+.au5-an .card{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;border-radius:14px;padding:12px;border:2px solid var(--c);background:#fff}
+.au5-an .lamp{width:46px;height:46px;border-radius:50%;background:var(--c);box-shadow:0 0 0 0 var(--c)}.au5-an .card.live .lamp{animation:au5lamp var(--sp,1s) steps(1) infinite}
+@keyframes au5lamp{50%{background:#e9e4de;box-shadow:0 0 18px 4px var(--c)}}.au5-an .card h5{margin:0;font-size:15px}.au5-an .card p{margin:2px 0 0;font-size:12.5px;color:#5c524a}
+.au5-an .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.au5-an .empty{font-size:13px;color:#7a6a64;text-align:center;padding:16px;border:1.5px dashed #e2d8d2;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.au5-an .card.live .lamp{animation:none;box-shadow:0 0 0 4px var(--c)}}</style>
+<div class="px-s au5-an" data-js="x5_andon" style="container-type:inline-size"><div class="en"><span style="flex:1" class="x5an-e">Âm thanh đang tắt. Trình duyệt chỉ cho phát âm sau khi bạn bấm.</span><button type="button" class="px-g x5an-on">Cho phép âm thanh</button></div>
+<div class="trig" role="group" aria-label="Thử gọi andon"><button type="button" class="l1" data-l="1">Thông tin<small>1 tiếng, mỗi 6 giây</small></button><button type="button" class="l2" data-l="2">Cần hỗ trợ<small>2 tiếng, mỗi 3 giây</small></button><button type="button" class="l3" data-l="3">Dừng chuyền<small>còi lên xuống liên tục</small></button></div>
+<div class="list"><p class="empty">Chưa có cảnh báo nào.</p></div><p class="au5-sr" role="alert"></p></div>
+
+<script>
+(function(r){
+  const LV={1:['Thông tin','#2f5fb3',6000,'1.6s'],2:['Cần hỗ trợ','#b7791f',3000,'1s'],3:['Dừng chuyền','#c62828',1600,'.7s']};
+  const list=r.querySelector('.list'),alert=r.querySelector('[role=alert]');let ac=null,master=null,on=false,A=[],seq=0;
+  const enable=()=>{const AC=window.AudioContext||window.webkitAudioContext;if(!AC){r.querySelector('.x5an-e').textContent='Trình duyệt này không phát được âm tổng hợp. Đèn và chữ vẫn báo đầy đủ.';return}ac=ac||new AC();ac.resume&&ac.resume();master=master||ac.createGain();master.gain.value=1;master.connect(ac.destination);on=true;
+   r.querySelector('.en').hidden=true};
+  const beep=(f,t,len,g)=>{const o=ac.createOscillator(),v=ac.createGain();o.type='square';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.setValueAtTime(g,t+len-.03);v.gain.linearRampToValueAtTime(0,t+len);o.connect(v).connect(master);o.start(t);o.stop(t+len)};
+  const sound=a=>{if(!on||!ac||a.mute>Date.now())return;const t=ac.currentTime+.02,g=Math.min(.32,.12+a.round*.04);a.round++;
+   if(a.l===1)beep(880,t,.18,g);else if(a.l===2){beep(740,t,.15,g);beep(740,t+.25,.15,g)}
+   else{const o=ac.createOscillator(),v=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(600,t);o.frequency.linearRampToValueAtTime(1100,t+.7);o.frequency.linearRampToValueAtTime(600,t+1.4);v.gain.setValueAtTime(g*.7,t);v.gain.setValueAtTime(g*.7,t+1.35);v.gain.linearRampToValueAtTime(0,t+1.45);o.connect(v).connect(master);o.start(t);o.stop(t+1.5)}};
+  const fmt=t=>new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(t);
+  const draw=()=>{if(!A.length){list.innerHTML='<p class="empty">Chưa có cảnh báo nào.</p>';return}
+   list.innerHTML=A.slice().sort((a,b)=>b.l-a.l||a.at-b.at).map(a=>{const m=a.mute>Date.now();return '<div class="card live" data-id="'+a.id+'" style="--c:'+LV[a.l][1]+';--sp:'+LV[a.l][3]+'"><span class="lamp" aria-hidden="true"></span><div><h5>'+LV[a.l][0]+' · '+a.where+'</h5><p>Gọi lúc '+fmt(a.at)+(m?' · đang tạm im đến '+fmt(a.mute):'')+'</p></div>'
+    +'<div class="acts"><button type="button" class="px-b" data-a="ack">Xác nhận, đang tới</button><button type="button" class="px-g" data-a="mute"'+(m?' disabled':'')+'>Tạm im 5 phút</button></div></div>'}).join('')};
+  const WH=['SMT-1 · Gắp 2','SMT-2 · AOI','SMT-3 · Lò hàn','Đóng gói · Bàn 4'];
+  r.querySelector('.trig').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const l=+b.dataset.l,a={id:++seq,l,at:Date.now(),where:WH[seq%WH.length],round:0,mute:0};
+   sound(a);a.iv=setInterval(()=>{sound(a);if(a.mute&&a.mute<=Date.now()){a.mute=0;draw()}},LV[l][2]);A.push(a);draw();alert.textContent=LV[l][0]+' tại '+a.where+(on?'':'. Âm thanh đang tắt.')});
+  list.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=+b.closest('.card').dataset.id,a=A.find(x=>x.id===id);if(!a)return;
+   if(b.dataset.a==='ack'){clearInterval(a.iv);A=A.filter(x=>x!==a);alert.textContent='Đã xác nhận '+LV[a.l][0]+' tại '+a.where+'.';draw();(list.querySelector('[data-a=ack]')||r.querySelector('[data-l="'+a.l+'"]')).focus()}
+   else{a.mute=Date.now()+300000;draw();const q=list.querySelector('[data-id="'+id+'"] [data-a=ack]');q&&q.focus()}});
+  r.querySelector('.x5an-on').addEventListener('click',enable);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{if(master&&ac)master.gain.value=es[0].isIntersecting?1:0}).observe(r);
+  r.__A=()=>A})(document.querySelector('[data-js="x5_andon"]'));
+</script>
+</body></html>
