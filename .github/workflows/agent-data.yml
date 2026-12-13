@@ -22,3 +22,5 @@ jobs:
           git checkout -q FETCH_HEAD
       - name: Kiểm phần sinh ra khớp mã nguồn, id cũ còn đủ, CSS không đè nhau, trong trần dung lượng
         run: node scripts/build.mjs --check
+      - name: Chạy thử code độc lập của mọi mục, kiểm hình dạng mục và quy tắc viết
+        run: node scripts/test.mjs

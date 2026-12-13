@@ -1,0 +1,117 @@
+#!/usr/bin/env node
+/* Kiểm nhanh, tự viết, chỉ dùng Node 18 trở lên (không jsdom, không trình duyệt, không thư viện ngoài).
+   Chạy sau node scripts/build.mjs (đọc data/code/ do build sinh ra).
+
+   node scripts/test.mjs
+
+   1. Hình dạng mục Application UI: có tên, mô tả, html, css; khoá data-js khớp và không trùng; nhóm có trong X3SEC.
+   2. Code chạy độc lập (data/code/**.html), đúng thứ nút Copy dán ra: chạy từng <script> trong trình duyệt giả,
+      gọi thử mọi hàm xử lý sự kiện và hẹn giờ một lần. Lỗi "X is not defined" nghĩa là code chưa tự đủ: lỗi.
+      Lỗi khác (do DOM giả không có thật) bỏ qua, vì phần đó cần trình duyệt thật.
+   3. Quy tắc viết: không transition all, keyframes không đổi kích thước/vị trí bố cục, nút phải có chữ hoặc aria-label,
+      ảnh phải có alt. */
+import vm from 'node:vm';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadLib } from './lib/vm-lib.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const errors = [];
+const t0 = Date.now();
+
+/* ---------- 1. Hình dạng mục ---------- */
+const MAN = JSON.parse(rd('manifest.json'));
+const L = loadLib({ html: rd('index.html'), scripts: MAN.scripts, read: rd });
+for (const e of L.errors) errors.push('nạp lib: ' + e);
+const APPX = L.V('APPX') || [];
+const SEC = new Set(['primitive', 'ai', 'layout', 'script', 'icon', ...(L.V('typeof X3SEC!=="undefined"?X3SEC:[]') || []).map(x => x[0])]);
+const keys = {};
+for (const x of APPX) {
+  const who = 'Application UI "' + (x.n || '?') + '"';
+  for (const f of ['n', 'd', 'html']) if (!x[f] || typeof x[f] !== 'string') errors.push(`${who}: thiếu ${f}`);
+  if (x.g && !SEC.has(x.g)) errors.push(`${who}: nhóm "${x.g}" chưa có trong X3SEC (lib/appx.js)`);
+  if (x.js) {
+    const k = (String(x.html).match(/data-js="(\w+)"/) || [])[1];
+    if (!k) errors.push(`${who}: có js nhưng html không có data-js="…"`);
+    else if (keys[k]) errors.push(`${who}: khoá data-js "${k}" trùng với "${keys[k]}"`);
+    else keys[k] = x.n;
+  }
+}
+
+/* ---------- 2. Code chạy độc lập trong trình duyệt giả ---------- */
+/* Tên có sẵn trong trình duyệt. Code dùng tên ngoài danh sách này mà không tự khai báo là chưa tự đủ. */
+const BROWSER = `IntersectionObserver ResizeObserver MutationObserver PerformanceObserver requestAnimationFrame cancelAnimationFrame
+setTimeout clearTimeout setInterval clearInterval queueMicrotask matchMedia navigator localStorage sessionStorage getComputedStyle CSS
+performance crypto URL URLSearchParams Blob File FileReader FormData fetch Response Headers Request AbortController alert confirm prompt
+Audio AudioContext webkitAudioContext OffscreenCanvas Image ImageData Path2D DOMParser DOMMatrix Event CustomEvent KeyboardEvent
+PointerEvent MouseEvent EventTarget HTMLElement Element Node NodeFilter Text Comment DocumentFragment Range Selection getSelection
+SVGElement HTMLCanvasElement CanvasRenderingContext2D HTMLInputElement HTMLDialogElement HTMLButtonElement HTMLSelectElement
+HTMLMediaElement HTMLVideoElement HTMLAudioElement Option customElements history location screen scrollTo scrollBy innerWidth innerHeight
+devicePixelRatio visualViewport structuredClone TextEncoder TextDecoder atob btoa Notification speechSynthesis SpeechSynthesisUtterance
+BroadcastChannel Worker WebGLRenderingContext print open close Intl addEventListener removeEventListener dispatchEvent top parent frames
+self name origin isSecureContext caches indexedDB reportError ViewTransition CSSStyleSheet FontFace EyeDropper showOpenFilePicker ClipboardItem`.split(/\s+/);
+let H = [];
+/* Đối tượng giả ghi lại mọi hàm được truyền vào (addEventListener, onclick = …, new IntersectionObserver(cb) …) để gọi thử sau. */
+function fake() {
+  const grab = a => { for (const x of a) if (typeof x === 'function') H.push(x); return fake(); };
+  const f = function (...a) { return grab(a); };
+  return new Proxy(f, {
+    get(t, k) {
+      if (k === Symbol.iterator) return function* () {};
+      if (k === Symbol.toPrimitive) return () => '';
+      if (k === 'length') return 0;
+      if (k === 'then') return undefined;
+      if (k === 'textContent' || k === 'innerHTML' || k === 'value' || k === 'className') return '';
+      return fake();
+    },
+    set(t, k, v) { if (typeof v === 'function' && /^on/.test(String(k))) H.push(v); return true; },
+    apply(t, th, a) { return grab(a); }, construct(t, a) { return grab(a); }, has() { return true; },
+  });
+}
+const notDefined = e => e && (e.name === 'ReferenceError' || /is not defined/.test(e.message || ''));
+const walk = d => { const p = path.join(ROOT, d); return fs.existsSync(p) ? fs.readdirSync(p, { withFileTypes: true }).flatMap(x => x.isDirectory() ? walk(d + '/' + x.name) : [d + '/' + x.name]) : []; };
+const files = walk('data/code').filter(f => f.endsWith('.html'));
+if (!files.length) errors.push('data/code/ trống: chạy node scripts/build.mjs trước');
+let scripts = 0, handlers = 0;
+for (const f of files) {
+  const s = rd(f);
+  for (const m of s.matchAll(/<script(?![^>]*application\/json)[^>]*>([\s\S]*?)<\/script>/g)) {
+    scripts++; H = [];
+    const ctx = {};
+    for (const k of BROWSER) ctx[k] = fake();
+    ctx.document = fake(); ctx.window = ctx; ctx.globalThis = ctx;
+    ctx.setTimeout = ctx.setInterval = ctx.requestAnimationFrame = ctx.queueMicrotask = cb => { if (typeof cb === 'function') H.push(cb); return 1; };
+    vm.createContext(ctx);
+    try { vm.runInContext(m[1], ctx, { timeout: 2000, filename: f }); }
+    catch (e) { if (notDefined(e)) { errors.push(`${f}: ${e.message} (code chưa tự đủ)`); continue; } }
+    const seen = new Set();
+    for (let i = 0; i < H.length && i < 300; i++) {
+      const h = H[i]; if (seen.has(h)) continue; seen.add(h);
+      ctx.__h = h; ctx.__e = fake(); handlers++;
+      try { vm.runInContext('__h(__e)', ctx, { timeout: 500 }); }
+      catch (e) { if (notDefined(e)) { errors.push(`${f}: ${e.message} trong hàm xử lý sự kiện (code chưa tự đủ)`); break; } }
+    }
+  }
+}
+
+/* ---------- 3. Quy tắc viết ---------- */
+const LAYOUT = /[{;]\s*(width|height|top|left|right|bottom|inset|margin[\w-]*|padding[\w-]*)\s*:/;
+for (const f of files) {
+  const s = rd(f);
+  const css = [...s.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+  if (/transition\s*:\s*all\b/.test(css)) errors.push(`${f}: transition: all (liệt kê thuộc tính cần chuyển)`);
+  for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g))
+    if (LAYOUT.test(m[2])) errors.push(`${f}: @keyframes ${m[1]} đổi kích thước/vị trí bố cục (dùng transform, opacity)`);
+  const html = s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
+    if (/aria-label(ledby)?=|title=|\bhidden\b/.test(m[1]) || /<selectedcontent|aria-label=/.test(m[2])) continue;
+    if (!m[2].replace(/<[^>]*>/g, '').trim()) errors.push(`${f}: nút không có chữ, cần aria-label (${m[0].slice(0, 80)})`);
+  }
+  for (const m of html.matchAll(/<img\b([^>]*)>/g)) if (!/\balt=/.test(m[1])) errors.push(`${f}: ảnh thiếu alt`);
+}
+
+console.log(`${APPX.length} mục Application UI · ${files.length} file code, ${scripts} script, gọi thử ${handlers} hàm xử lý · ${((Date.now() - t0) / 1000).toFixed(1)} giây`);
+if (errors.length) { console.error('LỖI:\n- ' + errors.slice(0, 60).join('\n- ') + (errors.length > 60 ? `\n… và ${errors.length - 60} lỗi khác` : '')); process.exit(1); }
+console.log('OK: mục đúng hình dạng, code chạy độc lập tự đủ, đúng quy tắc viết');
