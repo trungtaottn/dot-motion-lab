@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xem trước email · máy tính, điện thoại, chế độ tối, khi tắt ảnh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Xem trước email · máy tính, điện thoại, chế độ tối, khi tắt ảnh — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.em5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.em5-n{font-variant-numeric:tabular-nums}.em5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.em5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.em5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}
+.em5-chip:focus-visible,.em5-x:focus-visible,.em5-sw input:focus-visible+i{outline:3px solid #1a1210;outline-offset:2px}
+.em5-x{border:0;background:none;color:#5c524a;font:600 12.5px system-ui,sans-serif;min-height:32px;padding:0 8px;border-radius:8px;cursor:pointer}.em5-x:hover{background:#f1ece6;color:#1a1210}
+.em5-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c62828;color:#fff;font:700 11.5px system-ui,sans-serif}
+.em5-sw{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}.em5-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.em5-sw i{width:36px;height:22px;border-radius:999px;background:#cfc6bc;position:relative;flex:none;transition:background .2s}.em5-sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.em5-sw input:checked+i{background:#1f8a4c}.em5-sw input:checked+i::after{transform:translateX(14px)}.em5-sw input:disabled+i{opacity:.5}
+.em5-toast{position:absolute;left:50%;bottom:12px;transform:translate(-50%,8px);opacity:0;background:#1a1210;color:#fff;border-radius:10px;padding:8px 10px 8px 14px;display:flex;gap:10px;align-items:center;font-size:13px;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 24px)}
+.em5-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.em5-toast button{border:0;background:#fff;color:#1a1210;border-radius:8px;min-height:30px;padding:0 10px;font:700 12.5px system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.em5-toast,.em5-sw i,.em5-sw i::after{transition:none}}.em5-pv{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;container-type:inline-size}@container (max-width:620px){.em5-pv{grid-template-columns:1fr}}
+.em5-pv .ed{display:grid;gap:8px;font-size:13px}.em5-pv label{display:grid;gap:3px;font-weight:600}.em5-pv .cnt{font-weight:400;color:#7a6a64;font-size:12px}.em5-pv .cnt.bad{color:#b42318}
+.em5-pv .row{border:1.5px solid #e2d8d2;border-radius:10px;padding:8px 10px;background:#fff;font-size:13px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:baseline}
+.em5-pv .row b{white-space:nowrap}.em5-pv .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.em5-pv .row i{font-style:normal;color:#7a6a64}
+.em5-pv .stage{background:#e9e4de;border-radius:14px;padding:14px;display:grid;justify-items:center;overflow:auto;transition:background .25s}
+.em5-pv .mail{width:100%;max-width:600px;background:#fff;color:#1a1210;border-radius:6px;font:15px/1.5 system-ui,sans-serif;transition:max-width .3s,background .25s,color .25s}
+.em5-pv[data-w=m] .mail{max-width:360px}.em5-pv .mail header{padding:18px 22px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:10px}
+.em5-pv .logo{width:34px;height:34px;border-radius:8px;background:#b45309;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.em5-pv .mail section{padding:18px 22px;display:grid;gap:12px}.em5-pv .mail h4{margin:0;font-size:20px;line-height:1.3}.em5-pv[data-w=m] .mail h4{font-size:18px}
+.em5-pv .hero{height:120px;border-radius:8px;background:linear-gradient(120deg,#fde68a,#f59e0b);display:grid;place-items:center;font-weight:700;color:#5b3a06}
+.em5-pv table{border-collapse:collapse;width:100%;font-size:14px}.em5-pv td{padding:6px 0;border-bottom:1px solid #eee}.em5-pv td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.em5-pv .cta{display:block;text-align:center;background:#1a1210;color:#fff;border-radius:10px;padding:13px;font-weight:700;text-decoration:none}
+.em5-pv .mail footer{padding:14px 22px;font-size:12px;color:#6b6460;border-top:1px solid #eee}.em5-pv .mail footer a{color:inherit}
+.em5-pv[data-dark] .stage{background:#111}.em5-pv[data-dark] .mail{background:#1e1e1e;color:#e8e6e3}.em5-pv[data-dark] .mail header,.em5-pv[data-dark] td,.em5-pv[data-dark] .mail footer{border-color:#333}
+.em5-pv[data-dark] .cta{background:#f5f0e8;color:#111}.em5-pv[data-dark] .mail footer{color:#a8a29e}
+.em5-pv[data-noimg] .hero{background:#f3f3f3;color:#555;border:1px dashed #bbb;font-weight:400;font-size:13px}.em5-pv[data-noimg] .logo{background:#f3f3f3;color:#555;border:1px dashed #bbb;font-size:9px}
+.em5-pv[data-dark][data-noimg] .hero,.em5-pv[data-dark][data-noimg] .logo{background:#2a2a2a;color:#bbb;border-color:#555}
+.em5-pv ul.ck{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}.em5-pv ul.ck li{display:flex;gap:8px;align-items:start}
+.em5-pv ul.ck li::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1f8a4c;color:#fff;font-size:11px;font-weight:700}
+.em5-pv ul.ck li.no::before{content:"!";background:#b42318}
+@media (prefers-reduced-motion:reduce){.em5-pv .mail,.em5-pv .stage{transition:none}}</style>
+<div class="px-s em5-pv" data-js="x5_preview" data-w="d"><div class="ed">
+<div class="em5-bar" role="group" aria-label="Khung xem"><button type="button" class="em5-chip" data-w="d" aria-pressed="true">Máy tính</button><button type="button" class="em5-chip" data-w="m" aria-pressed="false">Điện thoại</button><span style="flex:1"></span>
+<label class="em5-sw"><input type="checkbox" class="x5pv-dk"><i></i>Chế độ tối</label><label class="em5-sw"><input type="checkbox" class="x5pv-ni"><i></i>Tắt ảnh</label></div>
+<div class="row" aria-label="Dòng hiện trong hộp thư"><b>Xưởng Gốm Lam</b><span class="x5pv-rs"></span><i class="em5-n">09:41</i></div>
+<div class="stage"><article class="mail" aria-label="Bản xem trước email"><header><span class="logo" role="img" aria-label="Logo Xưởng Gốm Lam">GL</span><b>Xưởng Gốm Lam</b></header>
+<section><h4 class="x5pv-h"></h4><div class="hero" role="img" aria-label="Ảnh bộ chén men lam 6 món">Bộ chén men lam 6 món</div>
+<table><tr><td>Bộ chén men lam × 1</td><td>420.000 ₫</td></tr><tr><td>Đĩa lá sen × 2</td><td>260.000 ₫</td></tr><tr><td>Phí giao</td><td>Miễn phí</td></tr><tr><td><b>Tổng</b></td><td><b>680.000 ₫</b></td></tr></table>
+<a class="cta" href="#">Theo dõi đơn hàng</a><p style="margin:0;font-size:14px">Dự kiến giao thứ Ba, 16/12. Cần đổi địa chỉ? Trả lời email này là được.</p></section>
+<footer>Bạn nhận email này vì đã đặt hàng tại Xưởng Gốm Lam. <a href="#" class="x5pv-un">Huỷ nhận email khuyến mãi</a></footer></article></div></div>
+<div class="ed"><label>Tiêu đề <input class="px-in x5pv-s" value="Đơn GL-2419 đã xác nhận, giao thứ Ba"><span class="cnt em5-n x5pv-sc"></span></label>
+<label>Dòng xem trước <input class="px-in x5pv-p" value="Tổng 680.000 ₫, miễn phí giao. Bấm để theo dõi đơn."><span class="cnt em5-n x5pv-pc"></span></label>
+<ul class="ck" aria-label="Bảng kiểm" aria-live="polite"></ul></div></div>
+
+<script>
+(function(r){
+  const s=r.querySelector('.x5pv-s'),p=r.querySelector('.x5pv-p'),rs=r.querySelector('.x5pv-rs'),h=r.querySelector('.x5pv-h'),ck=r.querySelector('ul.ck'),sc=r.querySelector('.x5pv-sc'),pc=r.querySelector('.x5pv-pc');
+  const len=v=>[...v].length;
+  const draw=()=>{const S=s.value.trim(),P=p.value.trim(),mob=r.dataset.w==='m',cut=mob?33:60;
+   rs.textContent=(S||'(không có tiêu đề)')+' – '+(P||'');h.textContent=S||'(không có tiêu đề)';
+   sc.textContent=len(S)+' ký tự · điện thoại hiện khoảng '+cut;sc.classList.toggle('bad',len(S)>50);pc.textContent=len(P)+' ký tự · nên 40–90';pc.classList.toggle('bad',len(P)<40||len(P)>90);
+   const C=[[len(S)>0&&len(S)<=50,'Tiêu đề dưới 50 ký tự, đọc trọn trên điện thoại'],[len(P)>=40&&len(P)<=90,'Dòng xem trước 40–90 ký tự, không lặp tiêu đề'],[P&&!P.toLowerCase().startsWith(S.toLowerCase().slice(0,12)),'Dòng xem trước nói thêm điều mới'],
+    [true,'Nút cao từ 44 px, bấm được bằng ngón tay'],[true,'Ảnh có chữ thay ảnh, tắt ảnh vẫn hiểu'],[true,'Có link huỷ nhận email khuyến mãi']];
+   ck.innerHTML=C.map(([ok,t])=>'<li class="'+(ok?'':'no')+'">'+(ok?'':'<span class="em5-sr">Chưa đạt: </span>')+t+'</li>').join('')};
+  r.querySelector('.em5-bar').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b||b===r)return;r.dataset.w=b.dataset.w;r.querySelectorAll('.em5-chip[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  const tg=(c,a)=>r.querySelector(c).addEventListener('change',e=>{e.target.checked?r.setAttribute(a,''):r.removeAttribute(a)});tg('.x5pv-dk','data-dark');tg('.x5pv-ni','data-noimg');
+  r.querySelectorAll('.mail a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));s.addEventListener('input',draw);p.addEventListener('input',draw);draw();r.__draw=draw})(document.querySelector('[data-js="x5_preview"]'));
+</script>
+</body></html>

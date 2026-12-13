@@ -52,6 +52,7 @@
     "lib/appui/x4-web/*.js",
     "lib/appui/x4-season/*.js",
     "lib/appui/x5-map/*.js",
+    "lib/appui/x5-email/*.js",
     "lib/appx.js",
     "lib/blocks2.js",
     "lib/guide.js",

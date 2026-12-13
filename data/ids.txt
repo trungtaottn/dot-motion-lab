@@ -68,7 +68,9 @@ appui:goc-kieu-moi-corner-shape
 appui:hien-khi-cuon-toi-khong-can-js
 appui:hoa-don-gtgt-thue-suat-tung-dong-so-tien-bang-chu
 appui:hoi-dap-binh-chon-va-chon-cau-tra-loi-dung
+appui:hoi-quyen-thong-bao-day-dung-luc-hoi-mem-truoc-nho-cau-tra-loi
 appui:hop-thoai-mo-bang-commandfor-thong-bao-xep-chong
+appui:hop-thong-bao-trong-app-gom-theo-ngay-gom-viec-giong-nhau-tam-an-hoan-tac
 appui:huong-dan-tung-buoc-soi-sang-dung-cho-di-bang-phim
 appui:kanban-keo-tha
 appui:keo-day-den-de-bat-giao-dien-toi
@@ -106,6 +108,7 @@ appui:segmented-tabs
 appui:select-tu-trang-tri-appearance-base-select
 appui:skeleton-list
 appui:so-do-xuong-smt-trang-thai-may-phong-to-di-bang-phim
+appui:soan-thong-bao-day-xem-truoc-man-khoa-cho-bi-cat-gui-theo-gio-nguoi-nhan
 appui:splitter-chia-khung-keo-duoc
 appui:spotlight-tour
 appui:stepper
@@ -139,8 +142,10 @@ appui:tree-view-cay-thu-muc
 appui:trinh-phat-video-phim-tat-chuong-phu-de-toc-do
 appui:tro-giup-faq-tim-trong-ca-cau-tra-loi-lien-ket-thang-toi-cau-hoi
 appui:tu-huy-hieu-tien-do-hien-ro-tren-huy-hieu-khoa
+appui:tuy-chon-thong-bao-loai-kenh-gio-yen-lang-gom-thanh-ban-tom-tat
 appui:view-transition-trong-mot-khung
 appui:xac-nhan-xoa-go-ten-de-xoa-hoan-tac-8-giay
+appui:xem-truoc-email-may-tinh-dien-thoai-che-do-toi-khi-tat-anh
 appui:xoe-quat-va-so-le-bang-sibling-index
 biz:a4-doc
 biz:address-2level
