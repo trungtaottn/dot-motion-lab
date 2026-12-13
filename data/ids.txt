@@ -1006,13 +1006,6 @@ pattern:tr-explore
 pattern:tr-results
 pattern:tr-search
 pattern:tr-trip-mobile
-planned:admin
-planned:audio
-planned:docs
-planned:email
-planned:illustration
-planned:map
-planned:widget
 template:page-about
 template:page-agency
 template:page-app

@@ -87,8 +87,9 @@ const TXT = (html.match(/--txt:([^;}]+)/) || [, '#FFF1C9'])[1].trim();
 
 /* ---------- 3. id đã công bố: data/ids.txt chỉ thêm, không tự bớt ---------- */
 {
-  const now = new Set(CAT.items.map(r => r.id));
-  const lock = has('data/ids.txt') ? rd('data/ids.txt').split('\n').map(x => x.trim()).filter(Boolean) : [];
+  /* Mục "sắp nghiên cứu" (planned:) là chỗ giữ tạm, sẽ biến mất khi nhóm có nội dung, nên không khoá. */
+  const now = new Set(CAT.items.map(r => r.id).filter(x => !x.startsWith('planned:')));
+  const lock = has('data/ids.txt') ? rd('data/ids.txt').split('\n').map(x => x.trim()).filter(x => x && !x.startsWith('planned:')) : [];
   const gone = lock.filter(x => !now.has(x));
   if (gone.length) errors.push(`${gone.length} id đã công bố không còn (${gone.slice(0, 5).join(', ')}${gone.length > 5 ? '…' : ''}). ` +
     'Đổi tên mục thì giữ id cũ bằng trường id, vd id:\'' + (gone[0] || '').split(':')[1] + '\'. Xoá hẳn thì xoá dòng đó trong data/ids.txt.');

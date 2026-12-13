@@ -62,6 +62,8 @@ data/                 catalog.json, patterns.json (bản đầy đủ)
 manifest.json         thứ tự nạp file lib/ và các hàm dựng trang; khối script trong index.html sinh từ đây
 data/ids.txt          id đã công bố, chỉ thêm, không tự bớt
 scripts/build.mjs     dựng lại mọi phần sinh ra (khối script, catalog, patterns, file cho agent) chỉ bằng Node; --check để kiểm
+scripts/test.mjs      chạy thử code độc lập của mọi mục trong trình duyệt giả tự viết, kiểm hình dạng mục và quy tắc viết
+scripts/new-item.mjs  tạo khung mục Application UI mới (và nhóm mới): sửa file nhóm, manifest, X3SEC, PLANNED
 scripts/lib/vm-lib.mjs  nạp lib/ trong node:vm với DOM giả tự viết
 docs/                 AGENT.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
 ```
@@ -73,6 +75,7 @@ Sau khi thêm/sửa mục trong `lib/` hoặc `manifest.json`, chỉ cần Node 
 ```bash
 node scripts/build.mjs           # viết lại khối script trong index.html, data/catalog.json, data/patterns.json, data/ids.txt, llms.txt, data/index, data/items, data/code
 node scripts/build.mjs --check   # chỉ kiểm, GitHub Actions chạy lệnh này ở mỗi PR
+node scripts/test.mjs            # chạy thử code độc lập, CI cũng chạy
 ```
 
 `--check` báo lỗi khi: file sinh ra chưa khớp mã nguồn (quên chạy build), một id trong `data/ids.txt` không còn (đổi tên mục mà không giữ `id`), file trong `lib/` chưa có trong manifest, hai mục viết cùng một selector CSS khác nội dung, vượt trần dung lượng (llms.txt 4 KB, chỉ mục 32 KB, chi tiết 64 KB, code 256 KB), id trùng, script trong code sai cú pháp, hoặc có lại bản trùng `lib/catalog.json`, `lib/patterns.json`. `node scripts/agent-data.mjs` là tên cũ, vẫn chạy như `build.mjs`.

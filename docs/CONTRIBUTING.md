@@ -24,7 +24,18 @@ Quy tắc:
 - Có bản dùng được bằng chạm; con trỏ chỉ dành cho desktop thì để nhóm `g-cursor`.
 - Ghi rõ "Tránh" — đây là phần agent cần nhất.
 
-## Application UI đợt 3–4 (lib/x3-*.js, lib/x4-*.js)
+## Application UI đợt 3–5 (lib/x3-*.js, lib/x4-*.js, lib/x5-*.js)
+
+Cách nhanh nhất là để lệnh tạo khung:
+
+```bash
+node scripts/new-item.mjs map heatzone                     # thêm mục vào nhóm đã có (file lib/x5-map.js)
+node scripts/new-item.mjs email digest --title "Email & thông báo đẩy" --desc "…" --name "Thư tổng hợp tuần"   # nhóm mới
+```
+
+Lệnh thêm mục mẫu vào cuối file của nhóm; với nhóm mới, nó tạo file, thêm vào `manifest.json`, thêm section vào `X3SEC` và gỡ nhóm khỏi `PLANNED`. Tuỳ chọn: `--prefix` (tiền tố CSS, mặc định 2 chữ đầu của nhóm + 5), `--file`. Viết nội dung thật rồi chạy `node scripts/build.mjs && node scripts/test.mjs`.
+
+Hình dạng một mục:
 
 ```js
 (window.APPX3 = window.APPX3 || []).push({
@@ -64,4 +75,6 @@ Trường `id` dùng được cho Application UI (`APPX`, `APPX3`), block (`BLOC
 
 ## Sau khi thêm
 
-Chạy `node scripts/build.mjs` (chỉ cần Node, không trình duyệt, không cài gì). Lệnh này viết lại khối script trong `index.html`, `data/catalog.json`, `data/patterns.json`, `data/ids.txt` và dữ liệu cho agent (`llms.txt`, `data/index`, `data/items`, `data/code`). Commit cả các file đó. `node scripts/build.mjs --check` là phép kiểm GitHub Actions chạy ở mỗi PR.
+Chạy `node scripts/build.mjs`, rồi `node scripts/test.mjs` (chỉ cần Node, không trình duyệt, không cài gì). Lệnh này viết lại khối script trong `index.html`, `data/catalog.json`, `data/patterns.json`, `data/ids.txt` và dữ liệu cho agent (`llms.txt`, `data/index`, `data/items`, `data/code`). Commit cả các file đó. `node scripts/build.mjs --check` là phép kiểm GitHub Actions chạy ở mỗi PR.
+
+`scripts/test.mjs` chạy từng file trong `data/code/` (đúng thứ nút Copy dán ra) trong trình duyệt giả tự viết, gọi thử mọi hàm xử lý sự kiện và hẹn giờ một lần. Báo lỗi khi code dùng tên không tự khai báo (vd quên chép hằng dùng chung vào trong `js`), khi có `transition: all`, keyframes đổi kích thước hay vị trí bố cục, nút không có chữ mà thiếu `aria-label`, ảnh thiếu `alt`. Phần cần trình duyệt thật (vẽ, đo, cuộn) vẫn phải xem trên trang.
