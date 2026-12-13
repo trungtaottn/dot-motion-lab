@@ -42,6 +42,7 @@ appui:chuoi-dich-co-so-nhieu-tu-viet-bo-doc-kieu-icu
 appui:chuoi-ngay-co-ngay-nghi-khong-doa-mat-chuoi
 appui:chuong-canh-bao-andon-ba-muc-am-lap-toi-khi-xac-nhan-tam-im-co-hen-gio
 appui:chuyen-khoan-bang-ma-qr-dem-nguoc-chep-tung-dong
+appui:clip-path-shape-co-gian-theo-khung-vien-song-va-tab-bo-cong-dung-calc-bien
 appui:combobox-chon-nhieu
 appui:command-palette
 appui:command-palette-day-du-tim-mo-ctrl-k
@@ -71,6 +72,7 @@ appui:giam-chuyen-dong-theo-tung-khoi
 appui:gio-hang-tang-giam-so-luong-xoa-co-hoan-tac-tien-do-mien-phi-giao
 appui:giu-de-xac-nhan
 appui:goc-kieu-moi-corner-shape
+appui:ham-if-trong-css-mot-bien-quyet-dinh-nhieu-thuoc-tinh-khoi-them-class
 appui:hien-khi-cuon-toi-khong-can-js
 appui:hoa-don-gtgt-thue-suat-tung-dong-so-tien-bang-chu
 appui:hoat-anh-ket-qua-thanh-cong-loi-canh-bao-cho-duyet
@@ -107,7 +109,9 @@ appui:menu-tha-xuong-mui-ten-go-chu-dau-menu-con-tu-lat
 appui:minh-hoa-co-chieu-sau-lop-doi-theo-con-tro-nha-xuong-ban-dem
 appui:modal
 appui:moi-thanh-vien-dan-nhieu-email-bao-sai-hay-trung-tung-dia-chi-dem-cho-con-lai
+appui:movebefore-doi-phan-tu-giu-nguyen-trang-thai-hoat-anh-chay-tiep-o-dang-go-giu-focus
 appui:muc-luc-bam-theo-cuon-danh-dau-muc-dang-doc-nhay-toi-va-focus-tieu-de
+appui:muc-luc-chi-bang-css-scroll-target-group-tu-danh-dau-muc-dang-xem
 appui:nhat-ky-thao-tac-ai-lam-gi-luc-nao-xem-truoc-va-sau-xuat-csv
 appui:notification-center
 appui:notification-list
@@ -135,6 +139,7 @@ appui:sticky-stack-the-chong-khi-cuon
 appui:switch-segmented-co-lo-xo
 appui:team-presence
 appui:ten-nguoi-la-trong-cau-bdi-chong-dao-dau-cau
+appui:text-box-cat-khoang-thua-cua-chu-nut-va-nhan-can-dung-giua-tieu-de-sat-le
 appui:thanh-kinh-nghiem-len-cap
 appui:thanh-loc-bao-cao-khoang-ngay-nhanh-so-ky-luu-bo-loc
 appui:thanh-tieu-de-biet-huong-cuon-scroll-state

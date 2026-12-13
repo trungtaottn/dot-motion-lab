@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>moveBefore() dời phần tử giữ nguyên trạng thái · hoạt ảnh chạy tiếp, ô đang gõ giữ focus · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- moveBefore() dời phần tử giữ nguyên trạng thái · hoạt ảnh chạy tiếp, ô đang gõ giữ focus — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.nw5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.nw5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.nw5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.nw5-chip:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}
+.nw5-mode{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font:600 12px system-ui,sans-serif;background:#eee4dc;color:#3a322e}.nw5-mode::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.nw5-mode[data-m=native]{background:#e3f5ea;color:#1f6b40}.nw5-mode[data-m=fallback]{background:#fff1d6;color:#8a5300}.nw5-code{font:12px/1.5 ui-monospace,monospace;background:#17120f;color:#ede6df;border-radius:10px;padding:8px 10px;white-space:pre-wrap;margin:0}
+[data-js^=x5_] [hidden]{display:none!important}.nw5-mv{display:grid;gap:10px}.nw5-mv .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@container (max-width:520px){.nw5-mv .cols{grid-template-columns:1fr}}
+.nw5-mv section{background:#faf7f4;border:1px solid #e8dfd8;border-radius:14px;padding:8px;display:grid;gap:8px;align-content:start;min-height:120px}.nw5-mv h4{margin:2px 4px;font:700 13px system-ui,sans-serif;color:#5c524a}
+.nw5-mv article{background:#fff;border:1px solid #e8dfd8;border-radius:12px;padding:10px;display:grid;gap:6px;font:13.5px system-ui,sans-serif}.nw5-mv article:focus-within{border-color:#2f6fe0}
+.nw5-mv .hd{display:flex;gap:8px;align-items:center}.nw5-mv .hd b{flex:1}.nw5-mv .spin{width:22px;height:22px;border-radius:50%;border:3px solid #eee4dc;border-top-color:#e0662f;animation:nw5spin 6s linear infinite}
+@keyframes nw5spin{to{transform:rotate(1turn)}}.nw5-mv input{min-height:32px;border:1.5px solid #d9cfc8;border-radius:8px;padding:0 8px;font:inherit}.nw5-mv .mvb{display:flex;gap:4px}.nw5-mv .mvb button{flex:1;min-height:30px;border:1px solid #d9cfc8;background:#fff;border-radius:8px;cursor:pointer;font:600 12px system-ui,sans-serif}
+.nw5-mv .mvb button:disabled{opacity:.35}.nw5-mv .mvb button:focus-visible{outline:2px solid #2f6fe0}.nw5-mv .rs{font:600 12.5px system-ui,sans-serif;color:#8a5300}
+@media (prefers-reduced-motion:reduce){.nw5-mv .spin{animation-duration:30s}}</style>
+<div class="px-s nw5-mv" data-js="x5_movebefore"><div class="nw5-bar"><span class="nw5-mode"></span><button type="button" class="nw5-chip fbk" aria-pressed="false">Ép cách cũ (insertBefore)</button><span class="rs" aria-live="polite"></span></div><div class="cols"></div><p class="nw5-sr" role="status" aria-live="polite"></p></div>
+
+<script>
+(function(r){
+  const C=['Chờ','Đang làm','Xong'],J=[['Thay cuộn linh kiện máy 2',0],['Hiệu chỉnh nhiệt lò vùng 5',1],['Kiểm mẫu đầu ca line 3',1],['Vệ sinh dao gạt máy in',2]];
+  const cols=r.querySelector('.cols'),mode=r.querySelector('.nw5-mode'),fb=r.querySelector('.fbk'),rs=r.querySelector('.rs'),live=r.querySelector('[role=status]'),ok=typeof Element!=='undefined'&&'moveBefore'in Element.prototype;
+  let restarts=0;
+  cols.innerHTML=C.map((c,i)=>'<section aria-labelledby="nw5mv-c'+i+'" data-c="'+i+'"><h4 id="nw5mv-c'+i+'">'+c+'</h4></section>').join('');
+  J.forEach(([t,c],i)=>{const a=document.createElement('article');a.dataset.c=c;a.innerHTML='<div class="hd"><span class="spin" aria-hidden="true"></span><b>'+t+'</b></div><label class="nw5-sr" for="nw5mv-n'+i+'">Ghi chú cho '+t+'</label><input id="nw5mv-n'+i+'" placeholder="Ghi chú…"><details><summary>Chi tiết</summary>Người làm: tổ bảo trì. Hạn: hết ca.</details><div class="mvb"><button type="button" data-d="-1">◀ Trước</button><button type="button" data-d="1">Sau ▶</button></div>';
+   a.querySelector('.spin').addEventListener('animationstart',()=>{if(a.isConnected&&a.dataset.ready){restarts++;rs.textContent='Hoạt ảnh bị chạy lại từ đầu: '+restarts+' lần'}});cols.children[c].append(a);requestAnimationFrame(()=>a.dataset.ready=1)});
+  const btns=a=>{const c=+a.dataset.c;a.querySelector('[data-d="-1"]').disabled=c===0;a.querySelector('[data-d="1"]').disabled=c===C.length-1};
+  const move=(a,d)=>{const c=+a.dataset.c+d;if(c<0||c>=C.length)return;const was=document.activeElement,sec=cols.children[c],useNew=ok&&!r.classList.contains('fb');
+   useNew?sec.moveBefore(a,null):sec.insertBefore(a,null);a.dataset.c=c;btns(a);
+   /* Cách cũ làm rơi focus; trả lại đúng phần tử, hoặc sang nút cùng chiều nếu nút cũ bị tắt */
+   if(a.contains(was)&&document.activeElement!==was){const t=was.disabled?a.querySelector('[data-d="'+(-d)+'"]'):was;t.focus()}
+   live.textContent='Đã dời "'+a.querySelector('b').textContent+'" sang cột '+C[c]+(useNew?'':' (cách cũ)')};
+  cols.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)move(b.closest('article'),+b.dataset.d)});
+  cols.addEventListener('keydown',e=>{if(!e.altKey||(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'))return;const a=e.target.closest('article');if(!a)return;e.preventDefault();move(a,e.key==='ArrowLeft'?-1:1)});
+  cols.querySelectorAll('article').forEach(btns);
+  const sync=()=>{const f=!ok||r.classList.contains('fb');mode.dataset.m=f?'fallback':'native';mode.textContent=f?(ok?'Đang ép cách cũ: gỡ ra rồi gắn lại':'Trình duyệt chưa có moveBefore(), đang dùng insertBefore và tự trả focus'):'Đang dùng moveBefore() gốc của trình duyệt'};
+  fb.disabled=!ok;fb.addEventListener('click',()=>{const on=fb.getAttribute('aria-pressed')!=='true';fb.setAttribute('aria-pressed',on);r.classList.toggle('fb',on);sync()});
+  sync();r.__restarts=()=>restarts;r.__move=(i,d)=>move(cols.querySelectorAll('article')[i],d)})(document.querySelector('[data-js="x5_movebefore"]'));
+</script>
+</body></html>
