@@ -39,8 +39,8 @@ lib/                  mã nguồn từng phần
   blocks2.js          block landing/website
   appx.js             application UI primitives + AI kit
   appx2.js            application UI: bố cục theo khung, mẫu có script, trang bộ icon
-  x3-*.js             application UI đợt 3 (đẩy vào APPX3): x3-fresh tính năng web rất mới & hiệu ứng vui, x3-chart biểu đồ, x3-social chat & cộng đồng, x3-game game hoá & kiosk, x3-a11y khả năng tiếp cận & chủ đề màu
-  x4-*.js             application UI đợt 4 (đẩy vào APPX3): x4-forms biểu mẫu & thanh toán, x4-cal lịch, x4-report báo cáo & in, x4-media trình phát, x4-i18n đa ngôn ngữ & RTL, x4-pop tooltip/menu/hộp thoại, x4-web khối trang web, x4-season Tết & theo mùa
+  appui/<đợt-nhóm>/    application UI đợt 3–5 (đẩy vào APPX3), mỗi mục một file NN-<khoá>.js, 00-chung.js giữ CSS dùng chung
+                      x3: fresh tính năng web rất mới & hiệu ứng vui, chart biểu đồ, social chat & cộng đồng, game game hoá & kiosk, a11y khả năng tiếp cận & chủ đề màu; x4: forms biểu mẫu & thanh toán, cal lịch, report báo cáo & in, media trình phát, i18n đa ngôn ngữ & RTL, pop tooltip/menu/hộp thoại, web khối trang web, season Tết & theo mùa
   icons.js            bộ icon tự vẽ: dmIconKit() → DMI.svg(tên, {size, corner, weight})
   patterns.js, industry.js   UX pattern, flow, template
   found.js, found2.js, found3.js   foundations

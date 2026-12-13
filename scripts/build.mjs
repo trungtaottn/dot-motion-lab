@@ -12,7 +12,7 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadLib, staticBlocks } from './lib/vm-lib.mjs';
+import { loadLib, expandScripts } from './lib/vm-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CHECK = process.argv.includes('--check');
@@ -45,28 +45,30 @@ const KINDS = {
 /* ---------- 1. manifest.json → khối script trong index.html ---------- */
 const MAN = JSON.parse(rd('manifest.json'));
 const BEGIN = '<!-- build:scripts', END = '<!-- /build:scripts -->';
+const SCRIPTS = expandScripts(ROOT, MAN.scripts);
 {
+  for (const x of MAN.scripts) if (x.endsWith('/*.js') && !expandScripts(ROOT, [x]).length) errors.push('manifest.json: ' + x + ' không có file nào');
   const seen = new Set();
-  for (const f of MAN.scripts) {
+  for (const f of SCRIPTS) {
     if (seen.has(f)) errors.push('manifest.json: ' + f + ' bị lặp');
     seen.add(f);
     if (!has(f)) errors.push('manifest.json: không có file ' + f);
   }
-  for (const f of fs.readdirSync(path.join(ROOT, 'lib')).filter(f => f.endsWith('.js')))
-    if (!seen.has('lib/' + f)) errors.push('lib/' + f + ' chưa có trong manifest.json (thêm vào "scripts" đúng thứ tự nạp)');
-  if (MAN.scripts[MAN.scripts.length - 1] !== 'lib/boot.js') errors.push('manifest.json: lib/boot.js phải nạp cuối cùng');
+  const libFiles = d => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap(x => x.isDirectory() ? libFiles(d + '/' + x.name) : x.name.endsWith('.js') ? [d + '/' + x.name] : []);
+  for (const f of libFiles('lib')) if (!seen.has(f)) errors.push(f + ' chưa có trong manifest.json (thêm vào "scripts" đúng thứ tự nạp, hoặc thêm "thư-mục/*.js")');
+  if (SCRIPTS[SCRIPTS.length - 1] !== 'lib/boot.js') errors.push('manifest.json: lib/boot.js phải nạp cuối cùng');
 }
 const html0 = rd('index.html');
 const bi = html0.indexOf(BEGIN), ei = html0.indexOf(END);
 if (bi < 0 || ei < bi) { console.error('LỖI: index.html thiếu cặp dấu ' + BEGIN + ' … ' + END); process.exit(1); }
 const block = BEGIN + ' · sinh từ manifest.json bằng node scripts/build.mjs, đừng sửa tay -->\n'
-  + MAN.scripts.map(f => `<script src="${f}"></script>\n`).join('')
+  + SCRIPTS.map(f => `<script src="${f}"></script>\n`).join('')
   + `<script>bootPage(${JSON.stringify(MAN.init)})</script>\n` + END;
 const html = html0.slice(0, bi) + block + html0.slice(ei + END.length);
 out.set('index.html', html);
 
 /* ---------- 2. Nạp lib/, chạy hàm dựng trang, xuất catalog và patterns ---------- */
-const L = loadLib({ html, scripts: MAN.scripts, read: rd });
+const L = loadLib({ html, scripts: SCRIPTS, read: rd });
 const ctx = L.ctx, V = L.V;
 const loadErr = L.errors;
 for (const n of MAN.init) {

@@ -1,6 +1,8 @@
 /* Nạp lib/ trong node:vm với DOM giả tự viết, để xuất dữ liệu và code không cần trình duyệt.
    Chỉ dùng module có sẵn của Node 18 trở lên. */
 import vm from 'node:vm';
+import fs from 'node:fs';
+import path from 'node:path';
 
 /* Đối tượng "gì cũng được": gọi, đọc, gán đều không lỗi; lặp ra rỗng. Đủ để các file lib chạy phần khai báo và hàm dựng trang. */
 export function any() {
@@ -96,4 +98,13 @@ export function loadLib({ html, scripts, read }) {
   }
   const run = (code, name) => vm.runInContext(code, ctx, { filename: name || 'build' });
   return { ctx, run, V, errors, byId };
+}
+
+/* Mục trong "scripts" của manifest.json: một file, hoặc "thư-mục/*.js" = mọi file .js trong thư mục đó, theo thứ tự tên. */
+export function expandScripts(root, list) {
+  return list.flatMap(x => {
+    if (!x.endsWith('/*.js')) return [x];
+    const dir = x.slice(0, -5), p = path.join(root, dir);
+    return fs.existsSync(p) ? fs.readdirSync(p).filter(f => f.endsWith('.js')).sort().map(f => dir + '/' + f) : [];
+  });
 }
