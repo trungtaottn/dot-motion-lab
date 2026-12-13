@@ -79,3 +79,60 @@ Ghi ở đầu `lib/x3-fresh.js`, áp dụng cho cả đợt:
 - Bản nháp CSS: https://drafts.csswg.org/
 
 Chỉ tham khảo ý tưởng và thông số; toàn bộ mã, hình SVG, câu chữ trong mục là tự viết.
+
+## 6. Tối ưu sau khi rà lại (13/12/2026)
+
+Đo bằng jsdom trên trang Application UI, trước và sau:
+
+| Chỉ số | Trước | Sau | Giảm |
+|---|---|---|---|
+| CSS của khu Application UI | 337.832 ký tự | 117.752 ký tự | 65% |
+| CSS toàn trang | 679.694 ký tự | 459.614 ký tự | 32% |
+| Số thẻ `<style>` | 163 | 90 | 45% |
+| Số luật CSS | 7.714 | 5.061 | 34% |
+| HTML của trang sau khi dựng | 2,82 MB | 2,60 MB | 8% |
+| Mẫu khởi động lúc mở trang | 73 / 73 | chỉ mẫu gần màn hình | |
+
+Đã làm:
+
+- **Bỏ CSS chép hai lần.** Trước đây mỗi mẫu có CSS ở bảng chung và chép thêm một lần trong khung xem, kèm PXBASE và phần CSS chung của nhóm. Giờ CSS nằm một chỗ; phần chung của nhóm khai bằng trường `b` (ví dụ `b:X3FR`) và chỉ ghi một lần. Nút Copy và bản xuất dữ liệu tự ghép lại PXBASE + `b` + `css`, nên đoạn chép ra vẫn chạy độc lập.
+- **Khởi động lười.** Script của từng mẫu chỉ chạy khi mẫu cách màn hình dưới 600px (IntersectionObserver). Timer, listener, vòng rAF của mẫu ở xa không chạy. Trình duyệt không có IntersectionObserver thì chạy hết như cũ.
+- **`content-visibility:auto`** cho khung xem của Application UI, kèm `contain-intrinsic-size:auto 360px`, để trình duyệt bỏ qua dựng hình các mẫu ngoài màn hình. Khung xem vốn đã `overflow:hidden` nên không cắt thêm gì.
+- **Từng mẫu:** mắt 404 chỉ gắn listener `pointermove` lên document khi đang nhìn thấy; chồng thông báo chỉ chạy đồng hồ khi đang có thông báo; bỏ `will-change` thừa ở bảng xếp hạng.
+
+Chưa đo được trên trình duyệt thật (máy này không có trình duyệt), nên chưa có số về thời gian vẽ thật.
+
+## 7. Rà toàn kho: còn thiếu gì
+
+Kho có 1008 mục. Nhóm mỏng nhất:
+
+- **Khối trang web:** blog 1, liên hệ 1, đội ngũ 1, FAQ 2, thương mại điện tử 2, header 3, bảng giá 3.
+- **Pattern:** onboarding 1, trust 1, form 3, đăng nhập 4.
+- **Application UI đợt 3:** kiosk 3, theme 3, a11y 4, game 4, chat 4, biểu đồ 6.
+- **15 nhóm đang chờ:** bản đồ, form nhiều bước, đặt chỗ, checkout, email, minh hoạ động, media, âm thanh, mùa vụ & lễ, báo cáo, in ấn, widget, đa ngôn ngữ, tài liệu, quản trị.
+
+Tính năng web mới nên đưa vào (Interop 2026 và Chrome bản mới):
+
+- `popover="hint"`, `closedby`, `:open` cho tooltip và hộp thoại.
+- Container style queries, `attr()` có kiểu, `contrast-color()`.
+- Custom Highlight API để tô chữ tìm kiếm, lỗi chính tả mà không thêm thẻ.
+- Pseudo-class cho media (`:playing`, `:paused`, `:buffering`, `:muted`) cho trình phát video tự viết.
+- `shape()` cho clip-path cong mềm, `corner-shape` theo từng góc.
+- View transition giữa hai trang (cross-document).
+- `margin-trim`, `symbols()`, `text-decoration-skip-spaces`.
+
+Xu hướng giao diện 2026: kính lỏng có khúc xạ, chuyển động làm ngôn ngữ chính, điều hướng hiện dần theo ngữ cảnh, chiều sâu không gian trên màn phẳng, giao diện tự cá nhân hoá, nhiều cách nhập (chạm, giọng nói, cử chỉ).
+
+### Thứ tự đề xuất
+
+1. **Form nhiều bước & checkout:** SME nào cũng cần, đã có nền form và báo lỗi từ đợt 3.
+2. **Đặt chỗ & lịch:** ghép với nhóm booking đã có 9 mẫu.
+3. **Báo cáo nâng cao & in ấn/PDF:** nối tiếp biểu đồ, phục vụ MES (báo cáo ca, phiếu in).
+4. **Media player tự viết:** dùng pseudo-class media mới của Interop 2026.
+5. **Đa ngôn ngữ & RTL:** kiểm cả kho bằng thuộc tính logic, có công tắc vi/en/ar.
+6. **Tooltip & hộp thoại thế hệ mới:** `popover=hint`, `closedby`, `:open`, `contrast-color()`.
+7. **Bổ sung khối trang web mỏng:** blog, liên hệ, đội ngũ, FAQ, bảng giá.
+8. **Mùa vụ & lễ:** Tết, Trung thu, Noel, Black Friday, làm trước Tết 2027.
+9. **Quản trị & phân quyền, tài liệu & trợ giúp, widget, email, bản đồ, minh hoạ, âm thanh.**
+
+Nguồn thêm: Interop 2026 https://web.dev/blog/interop-2026 · Chrome 155 beta https://developer.chrome.com/blog/chrome-155-beta · CSS Wrapped 2026 https://developer.chrome.com/blog/css-wrapped-2026 · Xu hướng UI 2026 https://www.pixelmatters.com/insights/7-UI-design-trends-to-watch-in-2026
