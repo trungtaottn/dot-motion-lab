@@ -67,11 +67,13 @@ appui:giu-de-xac-nhan
 appui:goc-kieu-moi-corner-shape
 appui:hien-khi-cuon-toi-khong-can-js
 appui:hoa-don-gtgt-thue-suat-tung-dong-so-tien-bang-chu
+appui:hoat-anh-ket-qua-thanh-cong-loi-canh-bao-cho-duyet
 appui:hoi-dap-binh-chon-va-chon-cau-tra-loi-dung
 appui:hoi-quyen-thong-bao-day-dung-luc-hoi-mem-truoc-nho-cau-tra-loi
 appui:hop-thoai-mo-bang-commandfor-thong-bao-xep-chong
 appui:hop-thong-bao-trong-app-gom-theo-ngay-gom-viec-giong-nhau-tam-an-hoan-tac
 appui:huong-dan-tung-buoc-soi-sang-dung-cho-di-bang-phim
+appui:icon-doi-trang-thai-menu-thanh-dau-dong-phat-thanh-dung-them-thanh-da-them
 appui:kanban-keo-tha
 appui:keo-day-den-de-bat-giao-dien-toi
 appui:keo-de-xac-nhan
@@ -86,11 +88,13 @@ appui:link-bo-qua-cac-vung-moc-cua-trang
 appui:login-form
 appui:ma-otp
 appui:machine-table
+appui:man-cho-hinh-chuyen-smt-bo-mach-chay-qua-may-tien-do-that-cau-chu-theo-buoc
 appui:man-goi-so-so-lon-quay-ro-co-am-bao
 appui:mascot-che-mat-khi-nhap-mat-khau
 appui:masonry-giu-thu-tu-tab
 appui:menu-chuot-phai-shift-f10-nhan-giu-tren-dien-thoai-doi-ten-tai-cho
 appui:menu-tha-xuong-mui-ten-go-chu-dau-menu-con-tu-lat
+appui:minh-hoa-co-chieu-sau-lop-doi-theo-con-tro-nha-xuong-ban-dem
 appui:modal
 appui:notification-center
 appui:notification-list
@@ -138,6 +142,7 @@ appui:trang-bai-viet-thanh-tien-do-muc-luc-tu-sinh-con-bao-lau
 appui:trang-blog-loc-chu-de-tim-khong-dau-xem-them-giu-cho-doc
 appui:trang-dem-nay-pha-trang-theo-ngay-am-cac-ngay-ram-sap-toi
 appui:trang-doi-ngu-loc-phong-ban-gio-dia-phuong-ho-so-trong-hop-thoai
+appui:trang-thai-trong-co-minh-hoa-net-ve-dan-mot-viec-de-lam-tiep
 appui:tree-view-cay-thu-muc
 appui:trinh-phat-video-phim-tat-chuong-phu-de-toc-do
 appui:tro-giup-faq-tim-trong-ca-cau-tra-loi-lien-ket-thang-toi-cau-hoi
