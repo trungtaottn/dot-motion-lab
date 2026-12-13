@@ -1,1 +1,1 @@
-{"id":"appui:chat","kind":"app-ui","name":"Chat","group":"dashboard","desc":"AI & chat","code":"data/code/appui/chat.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}
+{"id":"appui:chat","kind":"app-ui","name":"Chat","group":"dashboard","desc":"Khung chat với chỉ báo đang gõ ba chấm.","code":"data/code/appui/chat.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

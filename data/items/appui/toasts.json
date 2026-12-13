@@ -1,1 +1,1 @@
-{"id":"appui:toasts","kind":"app-ui","name":"Toasts","group":"dashboard","desc":"Dữ liệu & sốPhản hồi & trạng thái","code":"data/code/appui/toasts.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}
+{"id":"appui:toasts","kind":"app-ui","name":"Toasts","group":"dashboard","desc":"Ba mức thông báo, thanh chấm đếm ngược thời gian.","code":"data/code/appui/toasts.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

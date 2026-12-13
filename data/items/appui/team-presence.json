@@ -1,1 +1,1 @@
-{"id":"appui:team-presence","kind":"app-ui","name":"Team presence","group":"dashboard","desc":"Phản hồi & trạng thái","code":"data/code/appui/team-presence.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}
+{"id":"appui:team-presence","kind":"app-ui","name":"Team presence","group":"dashboard","desc":"Chấm trạng thái online, chuông có badge nhịp.","code":"data/code/appui/team-presence.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}
