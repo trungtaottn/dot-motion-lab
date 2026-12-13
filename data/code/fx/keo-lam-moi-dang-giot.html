@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kéo làm mới dạng giọt · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Kéo làm mới dạng giọt — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4dr{position:absolute;top:0;left:0;width:100%;height:90px}.u4dr circle{opacity:0;transform-origin:100px 50px}.u4dl{position:absolute;inset:0;padding:12px;background:#f6f1ed;touch-action:pan-x;user-select:none}.u4dl p{background:#fff;margin:0 0 8px;padding:11px 12px;border-radius:12px}.u4db{min-height:32px;margin:0 0 8px auto;display:block;border:0;border-radius:99px;background:color-mix(in oklab,var(--bg),white 82%);color:#1a1210;font:600 .75rem Archivo,sans-serif;padding:0 12px;cursor:pointer}.u4db:focus-visible{outline:2px solid var(--dark);outline-offset:2px}.u4ds{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u4ph"><svg class="u4dr" viewBox="0 0 200 90" aria-hidden="true"><path fill="var(--bg)"></path><circle cx="100" r="9" fill="none" stroke="var(--bg)" stroke-width="3" stroke-dasharray="40 20"></circle></svg><div class="u4dl"><button class="u4db">Làm mới</button><p>Đơn #2207 · đã giao</p><p>Đơn #2210 · đang đóng gói</p><p>Đơn #2198 · chờ duyệt</p><p>Đơn #2205 · đã giao</p><p>Đơn #2211 · mới</p></div><span class="u4ds" role="status"></span></div></div>
+<script>
+(function(s){const l=s.querySelector('.u4dl'),p=s.querySelector('.u4dr path'),ci=s.querySelector('.u4dr circle'),st=s.querySelector('.u4ds');const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let y0=null,d=0,busy=false;
+  const shape=k=>{const h=Math.min(70,k),w=22-h*.12,cy=Math.max(14,h);p.setAttribute('d','M'+(100-w*2)+' 0 Q100 '+(h*.25)+' '+(100+w*2)+' 0 L'+(100+w*.6)+' 0 C'+(100+w)+' '+(cy*.6)+' '+(100+w*.9)+' '+cy+' 100 '+(cy+w*.5)+' C'+(100-w*.9)+' '+cy+' '+(100-w)+' '+(cy*.6)+' '+(100-w*.6)+' 0Z');ci.setAttribute('cy',Math.max(20,cy))};shape(0);
+  const refresh=()=>{if(busy)return;busy=true;st.textContent='Đang làm mới';p.style.opacity=0;ci.style.opacity=1;l.style.transition='transform .3s';l.style.transform='translateY(56px)';
+   const a=RM?null:ci.animate([{transform:'rotate(0)'},{transform:'rotate(1turn)'}],{duration:800,iterations:Infinity});
+   setTimeout(()=>{a&&a.cancel();ci.style.opacity=0;l.style.transform='none';p.style.opacity=1;shape(0);busy=false;st.textContent='Đã cập nhật';setTimeout(()=>l.style.transition='',300)},1400)};
+  s.querySelector('.u4db').onclick=refresh;
+  l.onpointerdown=e=>{if(busy||e.target.closest('button')||l.scrollTop>0)return;y0=e.clientY;d=0;l.setPointerCapture(e.pointerId);l.style.transition=''};
+  l.onpointermove=e=>{if(y0===null)return;d=Math.max(0,e.clientY-y0)*.55;l.style.transform='translateY('+Math.min(80,d)+'px)';shape(RM?0:d)};
+  l.onpointerup=l.onpointercancel=()=>{if(y0===null)return;y0=null;if(d>60)refresh();else{l.style.transition='transform .3s';l.style.transform='none';shape(0)}}})(document.querySelector(".stage"));
+</script>
+</body></html>

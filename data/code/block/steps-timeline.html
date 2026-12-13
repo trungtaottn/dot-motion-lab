@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Steps timeline · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Steps timeline — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.bk-sp{padding:40px clamp(20px,4vw,56px)}.bk-sp h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--ink);margin-bottom:28px}.bk-sp ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
+    .bk-sp ol::before{content:"";position:absolute;left:24px;right:24px;top:23px;height:6px;background:radial-gradient(circle,var(--ink) 2.5px,transparent 3px) 0 0/14px 6px;animation:bkf 1s linear infinite}@keyframes bkf{to{background-position:14px 0}}
+    .bk-sp li{position:relative}.bk-sp .n{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:20px;margin-bottom:12px}.bk-sp h3{font-size:18px;font-weight:800}.bk-sp p{margin:4px 0 0;font-size:15px}
+    @media(max-width:760px){.bk-sp ol{grid-template-columns:1fr}.bk-sp ol::before{left:23px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background-size:6px 14px;animation-name:bkfv}@keyframes bkfv{to{background-position:0 14px}}.bk-sp li{padding-left:70px}.bk-sp .n{position:absolute;left:0;top:0}}</style>
+    <section class="bk-sp"><h2>Chạy được trong một tuần</h2><ol><li><span class="n">1</span><h3>Khảo sát</h3><p>Liệt kê máy, PLC và chỉ số cần theo dõi.</p></li><li><span class="n">2</span><h3>Kết nối</h3><p>Lắp gateway, đọc dữ liệu từ PLC.</p></li><li><span class="n">3</span><h3>Cấu hình</h3><p>Dựng dashboard, ngưỡng cảnh báo, ca làm.</p></li><li><span class="n">4</span><h3>Vận hành</h3><p>Đào tạo tổ trưởng và đi vào sản xuất.</p></li></ol></section>
+
+<script>
+</script>
+</body></html>

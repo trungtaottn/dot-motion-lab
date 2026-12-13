@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ống kính tiến độ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Ống kính tiến độ — Dot Motion Lab · glass -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xg-ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(120deg,var(--bg),var(--ink))}.xg-ldt{position:relative;width:62%;height:22px;border-radius:99px;background:color-mix(in srgb,var(--paper,#fff) 22%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid color-mix(in srgb,var(--paper,#fff) 55%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 28px rgba(0,0,0,.18);padding:4px;overflow:hidden}.xg-ldt i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 70%,#fff),var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}.xg-ld b{font:800 15px Archivo,sans-serif;color:var(--paper,#fff);font-variant-numeric:tabular-nums;min-width:3.2em;text-shadow:0 1px 2px rgba(0,0,0,.3)}@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.xg-s{background:color-mix(in srgb,var(--paper,#fff) 88%,transparent)!important}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xg-ld"><div class="xg-s xg-ldt" role="progressbar" aria-label="Đang tải tệp" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><b>0%</b></div></div>
+<script>
+(function(s){const t=s.querySelector('.xg-ldt'),f=t.querySelector('i'),o=s.querySelector('b');const set=p=>{f.style.width=p+'%';t.setAttribute('aria-valuenow',Math.round(p));o.textContent=Math.round(p)+'%'};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(64);return}let p=0,last=performance.now();const tick=now=>{if(!s.isConnected)return;p+=(now-last)/45;last=now;if(p>100+40)p=0;set(Math.min(100,p));requestAnimationFrame(tick)};requestAnimationFrame(tick)})(document.querySelector(".stage"));
+</script>
+</body></html>

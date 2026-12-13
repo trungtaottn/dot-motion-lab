@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Điểm sáng phản chiếu trên thép · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Điểm sáng phản chiếu trên thép — Dot Motion Lab · metal -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xm-cu{--x:-200px;--y:-200px;position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(90px 26px at var(--x) var(--y),rgba(255,255,255,.85),transparent),radial-gradient(220px 60px at var(--x) var(--y),rgba(255,255,255,.3),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#8d929a,color-mix(in srgb,var(--ink) 18%,#c9ccd2) 50%,#6f747c)}.xm-cu b{font:800 18px Archivo,sans-serif;color:#2a2d31;text-shadow:0 1px 0 rgba(255,255,255,.6)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xm-cu"><b>Rê chuột trên mặt thép</b></div></div>
+<script>
+(function(s){const w=s.querySelector('.xm-cu');w.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=w.getBoundingClientRect();w.style.setProperty('--x',e.clientX-r.left+'px');w.style.setProperty('--y',e.clientY-r.top+'px')});w.addEventListener('pointerleave',()=>{w.style.setProperty('--x','-200px')})})(document.querySelector(".stage"));
+</script>
+</body></html>

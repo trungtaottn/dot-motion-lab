@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kính sọc trước ảnh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Kính sọc trước ảnh — Dot Motion Lab · glass -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xg-im{--p:55%;position:absolute;inset:0;overflow:hidden}.xg-ims{position:absolute;inset:0;background:linear-gradient(var(--acc),color-mix(in srgb,var(--ink) 60%,var(--acc)) 60%,var(--dark) 61%)}.xg-ims i{position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:var(--bg);left:18%;top:14%}.xg-ims u{position:absolute;left:-10%;right:-10%;bottom:0;height:46%;background:var(--dark);clip-path:polygon(0 40%,30% 5%,55% 45%,80% 0,100% 30%,100% 100%,0 100%)}.xg-imr{position:absolute;top:0;bottom:0;left:var(--p);width:46%;transform:translateX(-50%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);background:repeating-linear-gradient(90deg,rgba(255,255,255,.28) 0 2px,rgba(255,255,255,0) 2px 9px,rgba(0,0,0,.12) 9px 11px,rgba(255,255,255,.06) 11px 14px);box-shadow:inset 1px 0 0 rgba(255,255,255,.6),inset -1px 0 0 rgba(255,255,255,.4)}.xg-iml{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--paper,#fff) 80%,transparent);border-radius:10px;padding:0 10px;font:600 12px Archivo,sans-serif;color:#1a1210}.xg-iml input{flex:1;height:44px;accent-color:var(--dark)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xg-im"><div class="xg-ims" aria-hidden="true"><i></i><u></u></div><div class="xg-imr" aria-hidden="true"></div><label class="xg-iml">Vị trí kính<input type="range" min="0" max="100" value="55"></label></div></div>
+<script>
+(function(s){const w=s.querySelector('.xg-im'),r=s.querySelector('input');r.oninput=()=>w.style.setProperty('--p',r.value+'%')})(document.querySelector(".stage"));
+</script>
+</body></html>

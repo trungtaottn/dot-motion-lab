@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vệt sáng neon theo chuột · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Vệt sáng neon theo chuột — Dot Motion Lab · neon -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xn-cu{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%)}.xn-cu canvas{position:absolute;inset:0;width:100%;height:100%}.xn-cu p{position:absolute;left:0;right:0;top:44%;margin:0;text-align:center;font:700 15px Archivo,sans-serif;color:#d9d3e6;pointer-events:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xn-cu"><canvas aria-hidden="true"></canvas><p>Rê chuột trong khung tối</p></div></div>
+<script>
+(function(s){const cv=s.querySelector('canvas'),c=cv.getContext('2d'),P=[],rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let run=0;const fit=()=>{const r=cv.getBoundingClientRect();cv.width=r.width;cv.height=r.height};fit();new ResizeObserver(fit).observe(cv);if(rm)return;
+  const col=getComputedStyle(s).getPropertyValue('--ink').trim()||'#ff3df0';
+  const tick=()=>{if(!cv.isConnected)return;c.clearRect(0,0,cv.width,cv.height);const now=performance.now();while(P.length&&now-P[0][2]>450)P.shift();
+   for(let i=1;i<P.length;i++){const k=1-(now-P[i][2])/450;c.lineCap='round';c.strokeStyle=col;c.globalAlpha=k*.5;c.lineWidth=10*k;c.beginPath();c.moveTo(P[i-1][0],P[i-1][1]);c.lineTo(P[i][0],P[i][1]);c.stroke();c.strokeStyle='#fff';c.globalAlpha=k;c.lineWidth=2.5*k;c.stroke()}c.globalAlpha=1;if(P.length)requestAnimationFrame(tick);else run=0};
+  s.querySelector('.xn-cu').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=cv.getBoundingClientRect();P.push([e.clientX-r.left,e.clientY-r.top,performance.now()]);if(!run){run=1;requestAnimationFrame(tick)}})})(document.querySelector(".stage"));
+</script>
+</body></html>

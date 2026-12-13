@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giữ để xác nhận · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Giữ để xác nhận — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.hc{display:grid;place-items:center;gap:12px}.hc-b{position:relative;border:0;border-radius:999px;min-height:52px;padding:0 26px 0 54px;background:#fde4e1;color:#8c1d18;font-weight:800;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}.hc-b::before{content:"";position:absolute;inset:0;background:#b3261e;transform:scaleX(var(--p,0));transform-origin:left}.hc-b span,.hc-b svg{position:relative}.hc-b svg{position:absolute;left:16px;top:50%;margin-top:-13px}.hc-b.go{color:#fff}.hc-b.done{background:#2e7d4f;color:#fff}.hc-b.done::before{display:none}</style>
+<div class="px-s hc" data-js="px_hold"><p class="px-m" style="margin:0">Xoá dự án "Ra mắt mùa thu" và 48 tệp</p><button class="hc-b"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><circle class="hc-r" cx="13" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="62.8" stroke-dashoffset="62.8" transform="rotate(-90 13 13)" stroke-linecap="round"/></svg><span>Giữ để xoá</span></button><p class="px-m hc-s" role="status"></p></div>
+
+<script>
+(function(r){const b=r.querySelector('.hc-b'),c=r.querySelector('.hc-r'),l=b.querySelector('span'),s=r.querySelector('.hc-s'),D=1200;let t0=0,raf,done=false;
+  const set=p=>{b.style.setProperty('--p',p);c.style.strokeDashoffset=62.8*(1-p);b.classList.toggle('go',p>.5)};
+  const tick=now=>{const p=Math.min(1,(now-t0)/D);set(p);if(p>=1){done=true;b.classList.add('done');l.textContent='Đã xoá';s.textContent='Có thể khôi phục trong 30 ngày';setTimeout(reset,2200);return}raf=requestAnimationFrame(tick)};
+  const start=()=>{if(done)return;t0=performance.now();raf=requestAnimationFrame(tick)},stop=()=>{if(done)return;cancelAnimationFrame(raf);const p=+b.style.getPropertyValue('--p')||0;if(p>0&&p<1)s.textContent='Giữ đủ lâu để xác nhận';const t1=performance.now(),back=n=>{const q=Math.max(0,p-(n-t1)/250);set(q);if(q>0)requestAnimationFrame(back)};requestAnimationFrame(back)},reset=()=>{done=false;b.classList.remove('done');l.textContent='Giữ để xoá';s.textContent='';set(0)};
+  b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);start()});['pointerup','pointercancel'].forEach(v=>b.addEventListener(v,stop));b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();start()}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')stop()});b.addEventListener('click',e=>e.preventDefault())})(document.querySelector('[data-js="px_hold"]'));
+</script>
+</body></html>

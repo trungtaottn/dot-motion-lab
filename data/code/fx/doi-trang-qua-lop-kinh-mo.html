@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đổi trang qua lớp kính mờ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đổi trang qua lớp kính mờ — Dot Motion Lab · glass -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xg-tr{position:absolute;inset:0;background:linear-gradient(135deg,var(--bg),var(--ink));overflow:hidden}.xg-trp{position:absolute;inset:16px 16px 70px;border-radius:14px;background:var(--paper,#fff);padding:16px;display:grid;align-content:start;gap:10px;color:#1a1210}.xg-trp b{font:800 20px Archivo,sans-serif}.xg-trp i{height:12px;width:var(--w);border-radius:6px;background:color-mix(in srgb,var(--bg) 30%,#eee)}.xg-tro{position:absolute;inset:0;background:color-mix(in srgb,var(--paper,#fff) 20%,transparent);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);opacity:0;pointer-events:none}.xg-trb{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--dark);color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xg-tr"><div class="xg-trp"><b>Tổng quan</b><i style="--w:72%"></i><i style="--w:48%"></i></div><div class="xg-tro" aria-hidden="true"></div><button class="xg-trb">Sang trang Báo cáo</button></div></div>
+<script>
+(function(s){const o=s.querySelector('.xg-tro'),p=s.querySelector('.xg-trp'),b=s.querySelector('.xg-trb'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const P=[['Tổng quan','72%','48%','Sang trang Báo cáo'],['Báo cáo','55%','86%','Về trang Tổng quan']];let k=0,busy=0;
+  b.onclick=()=>{if(busy)return;busy=1;const d=rm?120:260;const blur=rm?'blur(6px)':'blur(18px)';o.animate([{opacity:0,backdropFilter:'blur(0px)'},{opacity:1,backdropFilter:blur}],{duration:d,fill:'forwards',easing:'ease-out'}).onfinish=()=>{k^=1;const q=P[k];p.querySelector('b').textContent=q[0];p.querySelectorAll('i')[0].style.setProperty('--w',q[1]);p.querySelectorAll('i')[1].style.setProperty('--w',q[2]);b.textContent=q[3];
+   o.animate([{opacity:1,backdropFilter:blur},{opacity:0,backdropFilter:'blur(0px)'}],{duration:d,fill:'forwards',easing:'ease-in'}).onfinish=()=>busy=0}}})(document.querySelector(".stage"));
+</script>
+</body></html>

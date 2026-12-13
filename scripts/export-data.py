@@ -1,9 +1,9 @@
-"""Regenerate data/catalog.json and data/patterns.json (and the copies in lib/) from the library.
+"""Regenerate data/catalog.json and data/patterns.json from the library, then the agent files (scripts/agent-data.mjs).
 
 Usage:  pip install playwright && playwright install chromium
         python scripts/export-data.py
 """
-import asyncio, json, os, shutil
+import asyncio, json, os, subprocess
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -17,12 +17,12 @@ async def main():
         patterns = await pg.evaluate("JSON.stringify(uxExport(),null,1)")
         catalog = await pg.evaluate("JSON.stringify(buildCatalog())")
         await b.close()
-    for d in ('data', 'lib'):
-        open(os.path.join(ROOT, d, 'patterns.json'), 'w', encoding='utf-8').write(patterns)
-        open(os.path.join(ROOT, d, 'catalog.json'), 'w', encoding='utf-8').write(catalog)
+    open(os.path.join(ROOT, 'data', 'patterns.json'), 'w', encoding='utf-8').write(patterns)
+    open(os.path.join(ROOT, 'data', 'catalog.json'), 'w', encoding='utf-8').write(catalog)
     c = json.loads(catalog)
     ids = [i['id'] for i in c['items']]
     dup = sorted({x for x in ids if ids.count(x) > 1})
     print('counts', c['counts'], 'total', len(ids), 'duplicate ids', dup)
+    subprocess.run(['node', os.path.join(ROOT, 'scripts', 'agent-data.mjs')], check=True)
 
 asyncio.run(main())

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chữ sáng dần theo cuộn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chữ sáng dần theo cuộn — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-ss{position:absolute;inset:0;overflow-y:auto;background:var(--paper)}.v-ss-in{height:260%;padding:30px 26px}.v-ss p{position:sticky;top:40px;margin:0;font:800 24px/1.35 Archivo,sans-serif;color:var(--dark)}.v-ss span{opacity:.15;transition:opacity .2s}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-ss"><div class="v-ss-in"><p><span>Chúng</span> <span>tôi</span> <span>tin</span> <span>phần</span> <span>mềm</span> <span>tốt</span> <span>là</span> <span>phần</span> <span>mềm</span> <span>biến</span> <span>mất,</span> <span>để</span> <span>mọi</span> <span>người</span> <span>tập</span> <span>trung</span> <span>vào</span> <span>công</span> <span>việc</span> <span>thật</span> <span>sự</span> <span>quan</span> <span>trọng.</span></p></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.v-ss'),W=[...b.querySelectorAll('span')];b.onscroll=()=>{const p=b.scrollTop/(b.scrollHeight-b.clientHeight);W.forEach((w,i)=>w.style.opacity=i/W.length<p*1.1?1:.15)}})(document.querySelector(".stage"));
+</script>
+</body></html>

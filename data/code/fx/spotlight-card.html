@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Spotlight card · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Spotlight card — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-sp{position:relative;width:80%;padding:28px;border-radius:16px;background:#fff;color:var(--dark);display:flex;flex-direction:column;gap:6px;overflow:hidden;--x:50%;--y:50%}.u-sp::before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--x) var(--y),color-mix(in srgb,var(--bg) 22%,transparent),transparent 70%);pointer-events:none}.u-sp span{color:#7a6c66;font-size:14px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-sp"><b>Theo dõi máy</b><span>Rê chuột trên thẻ</span></div></div>
+<script>
+(function(s){const c=s.querySelector('.u-sp');c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}})(document.querySelector(".stage"));
+</script>
+</body></html>

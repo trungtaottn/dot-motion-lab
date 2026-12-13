@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marquee theo tốc độ cuộn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Marquee theo tốc độ cuộn — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-vm{position:absolute;inset:0;overflow-y:auto;background:var(--paper)}.v-vm-in{height:300%;padding-top:90px}.v-vm-row{position:sticky;top:90px;display:flex;width:max-content;white-space:nowrap;font:800 34px Archivo,sans-serif;color:var(--dark)}.v-vm-row span{flex:none;padding-right:.3em}.v-vm p{position:sticky;top:150px;text-align:center;color:#7a6a64;font-size:13px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-vm"><div class="v-vm-in"><div class="v-vm-row"><span>THIẾT KẾ • CHUYỂN ĐỘNG • TRẢI NGHIỆM • </span><span>THIẾT KẾ • CHUYỂN ĐỘNG • TRẢI NGHIỆM • </span></div><p class="px-m">Cuộn lên xuống trong khung này</p></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.v-vm'),r=s.querySelector('.v-vm-row');let x=0,v=0,last=b.scrollTop,dir=1,w=0;const loop=()=>{if(!s.isConnected)return;const d=b.scrollTop-last;last=b.scrollTop;if(d)dir=d>0?1:-1;v+=(Math.abs(d)*.6-v)*.1;x-=dir*(1+v);w=w||r.firstChild.offsetWidth;if(x<-w)x+=w;if(x>0)x-=w;r.style.transform='translateX('+x+'px)';requestAnimationFrame(loop)};loop()})(document.querySelector(".stage"));
+</script>
+</body></html>

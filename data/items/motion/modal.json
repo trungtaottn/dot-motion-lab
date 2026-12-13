@@ -1,0 +1,1 @@
+{"id":"motion:modal","kind":"motion","name":"Modal zoom + fade","group":"Chuyển màn hình","spec":"250ms vào · 200ms ra","use":"Xác nhận, form ngắn.","avoid":"Nội dung dài, nhiều bước.","code":null,"detail":{"id":"modal","name":"Modal zoom + fade","group":"Chuyển màn hình","spec":"250ms vào · 200ms ra","use":"Xác nhận, form ngắn.","avoid":"Nội dung dài, nhiều bước."}}

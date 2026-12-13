@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tắt đèn đổi cảnh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tắt đèn đổi cảnh — Dot Motion Lab · neon -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xn-tr{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,color-mix(in srgb,var(--bg) 35%,#0b0712),#07050b 70%);color:#fff}.xn-trp{position:absolute;inset:0;padding:22px}.xn-trp b{font:800 26px Archivo,sans-serif;text-shadow:0 0 2px #fff,0 0 6px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 14px color-mix(in srgb,var(--ink) 60%,#ff3df0),0 0 28px color-mix(in srgb,var(--ink) 60%,#ff3df0)}.xn-trp p{margin:6px 0 0;color:#e4dff0}.xn-tr>i{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#fff;box-shadow:0 0 10px color-mix(in srgb,var(--acc) 40%,#30e6ff),0 0 24px color-mix(in srgb,var(--acc) 40%,#30e6ff);transform:scaleX(0);pointer-events:none}.xn-trb{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:#0f0b16;color:#fff;font:600 14px Archivo,sans-serif;cursor:pointer}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xn-tr"><div class="xn-trp"><b>Sân khấu A</b><p>DJ Linh · 21:00</p></div><i aria-hidden="true"></i><button class="xn-trb">Sang sân khấu B</button></div></div>
+<script>
+(function(s){const p=s.querySelector('.xn-trp'),l=s.querySelector('.xn-tr>i'),b=s.querySelector('.xn-trb'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const P=[['Sân khấu A','DJ Linh · 21:00','Sang sân khấu B'],['Sân khấu B','Ban nhạc Mây · 22:30','Về sân khấu A']];let k=0,busy=0;
+  b.onclick=()=>{if(busy)return;busy=1;const sw=()=>{k^=1;p.querySelector('b').textContent=P[k][0];p.querySelector('p').textContent=P[k][1];b.textContent=P[k][2]};
+   if(rm){p.animate([{opacity:1},{opacity:0}],{duration:120}).onfinish=()=>{sw();p.animate([{opacity:0},{opacity:1}],{duration:120}).onfinish=()=>busy=0};return}
+   p.animate([{transform:'scaleY(1)',filter:'brightness(1)'},{transform:'scaleY(.01)',filter:'brightness(3)'}],{duration:200,easing:'cubic-bezier(.5,0,.9,.5)',fill:'forwards'}).onfinish=()=>{l.animate([{transform:'scaleX(1)',opacity:1},{transform:'scaleX(0)',opacity:0}],{duration:240,easing:'ease-in'});sw();
+    p.animate([{transform:'scaleY(.01)',opacity:0},{transform:'scaleY(1)',opacity:1}],{duration:260,delay:180,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>busy=0}}})(document.querySelector(".stage"));
+</script>
+</body></html>

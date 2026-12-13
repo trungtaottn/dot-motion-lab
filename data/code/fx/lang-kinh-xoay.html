@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lăng kính xoay · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Lăng kính xoay — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-3d{position:absolute;inset:0;display:grid;place-items:center;perspective:600px;background:color-mix(in srgb,var(--dark) 85%,#1a1530)}.xh-pr{position:relative;width:90px;height:130px;border:0;padding:0;background:transparent;transform-style:preserve-3d;animation:xhp 9s linear infinite;cursor:pointer}.xh-pr[aria-pressed=true]{animation-play-state:paused}.xh-pr:focus-visible{outline:3px solid #fff;outline-offset:12px}.xh-pr .f{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,300% 100%;opacity:.92;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}.xh-pr .a{transform:rotateY(0deg) translateZ(26px);background-position:0 0,0% 0}.xh-pr .b{transform:rotateY(120deg) translateZ(26px);background-position:0 0,50% 0}.xh-pr .c{transform:rotateY(240deg) translateZ(26px);background-position:0 0,100% 0}@keyframes xhp{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(1turn)}}@media (prefers-reduced-motion:reduce){.xh-pr{animation:none;transform:rotateX(-12deg) rotateY(30deg)}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-3d"><button class="xh-pr" aria-pressed="false" aria-label="Dừng lăng kính xoay"><span class="f a"></span><span class="f b"></span><span class="f c"></span></button></div></div>
+<script>
+(function(s){const b=s.querySelector('.xh-pr');b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Cho lăng kính xoay tiếp':'Dừng lăng kính xoay')}})(document.querySelector(".stage"));
+</script>
+</body></html>

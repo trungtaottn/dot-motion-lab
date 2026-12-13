@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stepper · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Stepper — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ap-sp{padding:26px 22px}.ap-sp .tr{display:flex;justify-content:space-between;position:relative;margin-bottom:20px}.ap-sp .tr::before,.ap-sp .tr::after{content:"";position:absolute;left:14px;right:14px;top:13px;height:4px;background:radial-gradient(circle,color-mix(in srgb,var(--txt) 30%,transparent) 2px,transparent 2.4px) 0 0/10px 4px}
+    .ap-sp .tr::after{right:auto;width:calc((100% - 28px) * var(--sp,0%) / 100%);background-image:radial-gradient(circle,var(--ink) 2px,transparent 2.4px);transition:width .4s}.ap-sp .sp-s{position:relative;z-index:1;display:grid;justify-items:center;gap:6px;font-size:13px;font-weight:600;width:70px;text-align:center}
+    .ap-sp .sp-s i{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;background:var(--bg);display:grid;place-items:center;font-style:normal;font-size:13px}.ap-sp [data-st=done] i{background:var(--ink);border-color:var(--ink);color:var(--bg)}.ap-sp [data-st=now] i{border-color:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 30%,transparent)}.ap-sp [data-st=todo]{opacity:.6}</style>
+    <div class="ap-sp" data-js="stepper"><div class="tr"><div class="sp-s"><i>1</i>Chọn máy</div><div class="sp-s"><i>2</i>Ngưỡng</div><div class="sp-s"><i>3</i>Người nhận</div><div class="sp-s"><i>4</i>Xác nhận</div></div><button class="b1 sp-next">Tiếp</button></div>
+
+<script>
+(function stepper(root){const s=[...root.querySelectorAll('.sp-s')],nx=root.querySelector('.sp-next');let i=1;const set=()=>{s.forEach((x,j)=>{x.dataset.st=j<i?'done':j===i?'now':'todo'});root.style.setProperty('--sp',(i/(s.length-1)*100)+'%')};
+    nx.addEventListener('click',()=>{i=(i+1)%s.length;set()});set()})(document.querySelector('[data-js="stepper"]'));
+</script>
+</body></html>

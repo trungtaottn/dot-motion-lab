@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto-grid · có trần số cột · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Auto-grid · có trần số cột — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.ly-w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:#7a6a64}.ly-w label{display:flex;gap:8px;align-items:center}.ly-w input[type=range]{width:min(260px,52vw);accent-color:var(--dark)}.ly-w output{font-variant-numeric:tabular-nums;color:var(--dark);font-weight:600}.ly-w select{font:inherit;border:1.5px solid #e2d8d2;border-radius:8px;padding:4px 6px;background:#fff;color:var(--dark)}.ly-fr{container-type:inline-size;width:100%;max-width:100%;margin:14px auto 0;outline:1.5px dashed #d8ccc5;outline-offset:6px;border-radius:12px}@media (prefers-reduced-motion:no-preference){.ly-fr{transition:width .18s ease-out}}.lya{--min:140px;--cols:4;--gap:10px;display:grid;gap:var(--gap);grid-template-columns:repeat(auto-fill,minmax(max(var(--min),(100% - (var(--cols) - 1)*var(--gap))/var(--cols)),1fr))}.lya>div{background:#f6f0ec;border-radius:12px;min-height:74px;display:grid;place-items:center;font:600 15px/1 ui-monospace,monospace;color:#7a6a64}.lya-code{margin:10px 0 0;font:12px/1.5 ui-monospace,monospace;background:#f6f0ec;border-radius:10px;padding:10px 12px;white-space:pre-wrap;color:#4a3d38}</style>
+<div class="px-s" data-js="px_lyauto"><div class="ly-w"><label>Bề rộng khung <input type="range" class="lya-w" min="280" max="820" value="820" step="10"></label><label>Tối thiểu <input type="range" class="lya-m" min="90" max="260" value="140" step="10"></label><label>Trần cột <select class="lya-c"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label><output aria-live="polite">4 cột</output></div>
+<div class="ly-fr"><div class="lya"><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div><div>7</div><div>8</div></div></div>
+<pre class="lya-code">grid-template-columns: repeat(auto-fill, minmax(max(var(--min), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols)), 1fr));</pre></div>
+
+<script>
+(function(r){const W=r.querySelector('.lya-w'),M=r.querySelector('.lya-m'),Cc=r.querySelector('.lya-c'),o=r.querySelector('.ly-w output'),fr=r.querySelector('.ly-fr'),g=r.querySelector('.lya');
+  const set=()=>{fr.style.width=W.value+'px';g.style.setProperty('--min',M.value+'px');g.style.setProperty('--cols',Cc.value);
+   const real=fr.getBoundingClientRect().width||+W.value,gap=10,cols=Math.max(1,Math.min(+Cc.value,Math.floor((real+gap)/(+M.value+gap))));o.textContent=cols+' cột · tối thiểu '+M.value+' px · khung '+Math.round(real)+' px'};
+  [W,M].forEach(x=>x.addEventListener('input',set));Cc.addEventListener('change',set);set()})(document.querySelector('[data-js="px_lyauto"]'));
+</script>
+</body></html>

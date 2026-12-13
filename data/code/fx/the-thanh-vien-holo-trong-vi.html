@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thẻ thành viên holo trong ví · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thẻ thành viên holo trong ví — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-ph{width:200px;height:240px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:var(--paper);display:grid;align-content:start;gap:10px;padding:16px 14px;color:var(--dark);perspective:600px;font-size:12px}.xh-ph p{margin:0;font:800 16px Archivo,sans-serif}.xh-mc{position:relative;height:104px;border-radius:12px;overflow:hidden;touch-action:pan-y;background:color-mix(in srgb,var(--dark) 75%,#3a2f10);box-shadow:0 10px 18px rgba(0,0,0,.25);transform:rotateY(var(--ry,0deg));cursor:grab}.xh-mc i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,260% 100%;background-position:0 0,var(--gx,50%) 0;mix-blend-mode:screen;opacity:.8}.xh-mc .txt{position:absolute;left:8px;right:8px;bottom:8px;display:grid;padding:6px 10px;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px}.xh-mc .txt b{font:800 13px Archivo,sans-serif}.xh-mc .txt span{font:700 14px ui-monospace,monospace;letter-spacing:.08em}.xh-mc:focus-visible{outline:3px solid var(--acc);outline-offset:3px}.xh-ph small{color:color-mix(in srgb,var(--dark) 75%,transparent)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-ph"><p>Ví của tôi</p><div class="xh-mc" tabindex="0" role="img" aria-label="Thẻ thành viên Vàng, mã 0482 1937"><i aria-hidden="true"></i><div class="txt"><b>Thành viên Vàng</b><span>0482 1937</span></div></div><small>Kéo ngang trên thẻ để kiểm tra lớp holo</small></div></div>
+<script>
+(function(s){const c=s.querySelector('.xh-mc');let v=0,x0=null,v0=0;const set=n=>{v=Math.max(-1,Math.min(1,n));c.style.setProperty('--ry',(v*22).toFixed(1)+'deg');c.style.setProperty('--gx',(50+v*50).toFixed(1)+'%')};
+  c.addEventListener('pointerdown',e=>{x0=e.clientX;v0=v;c.setPointerCapture&&c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(x0!==null)set(v0+(e.clientX-x0)/90)});
+  const up=()=>{if(x0===null)return;x0=null;const a=v;c.animate([{transform:'rotateY('+a*22+'deg)'},{transform:'rotateY(0deg)'}],{duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:420,easing:'cubic-bezier(.3,1.4,.5,1)'});set(0)};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up);
+  c.onkeydown=e=>{const k={ArrowRight:.25,ArrowLeft:-.25}[e.key];if(k){e.preventDefault();set(v+k)}}})(document.querySelector(".stage"));
+</script>
+</body></html>

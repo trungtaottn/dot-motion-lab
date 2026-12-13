@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Story có thanh tiến trình · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Story có thanh tiến trình — Dot Motion Lab · flow -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4st{background:var(--dark);color:#fff}.u4sb{position:absolute;top:10px;left:10px;right:44px;display:flex;gap:4px;z-index:2}.u4sb i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.u4sb b{display:block;height:100%;width:100%;background:#fff;transform:scaleX(0);transform-origin:left}.u4sp{position:absolute;top:2px;right:6px;z-index:3;min-width:32px;min-height:32px;border:0;border-radius:99px;background:transparent;color:#fff;font-size:.625rem;cursor:pointer}.u4sv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 16px 26px;background:linear-gradient(transparent 40%,rgba(0,0,0,.55)),var(--sg,var(--bg))}.u4sv b{font-size:1.25rem;line-height:1.25;text-wrap:balance}.u4sv p{margin:6px 0 0;font-size:.8125rem;opacity:.9}.u4sz{position:absolute;top:44px;bottom:0;width:40%;border:0;background:transparent;cursor:pointer;z-index:1}.u4sz.l{left:0}.u4sz.r{right:0;width:60%}.u4sz:focus-visible,.u4sp:focus-visible{outline:2px solid #fff;outline-offset:-4px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u4ph u4st"><div class="u4sb" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><button class="u4sp" aria-label="Tạm dừng">❚❚</button><div class="u4sv" aria-live="polite"></div><button class="u4sz l" aria-label="Trang trước"></button><button class="u4sz r" aria-label="Trang sau"></button></div></div>
+<script>
+(function(s){const P=[['Lệnh mới tự về máy','Không còn in phiếu giấy ở đầu ca.','var(--bg)'],['Cảnh báo trước khi dừng máy','Nhiệt độ lò reflow vượt ngưỡng sẽ báo ngay.','color-mix(in oklab,var(--bg),black 35%)'],['Truy vết từng bo mạch','Quét mã để xem lô linh kiện đã dùng.','color-mix(in oklab,var(--ink),black 45%)'],['Báo cáo ca trong 1 phút','Số liệu tự tổng hợp khi ca kết thúc.','color-mix(in oklab,var(--bg),var(--ink) 40%)']];
+  const bars=[...s.querySelectorAll('.u4sb b')],v=s.querySelector('.u4sv'),pb=s.querySelector('.u4sp');const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;const D=4200;let i=0,t=0,paused=RM,hold=false,last=0,raf=0,vis=true;
+  const show=()=>{v.style.setProperty('--sg',P[i][2]);v.innerHTML='<b>'+P[i][0]+'</b><p>'+P[i][1]+' ('+(i+1)+'/'+P.length+')</p>';bars.forEach((b,j)=>b.style.transform='scaleX('+(j<i?1:0)+')')};
+  const go=k=>{i=(i+k+P.length)%P.length;t=0;show()};
+  const setP=p=>{paused=p;pb.textContent=p?'▶':'❚❚';pb.setAttribute('aria-label',p?'Chạy tiếp':'Tạm dừng');if(!p)loop()};
+  const loop=()=>{cancelAnimationFrame(raf);last=performance.now();const f=now=>{if(!s.isConnected)return;const dt=Math.max(0,Math.min(100,now-last));last=now;if(!paused&&!hold&&vis&&!document.hidden){t+=dt;if(t>=D)go(1);bars[i].style.transform='scaleX('+Math.min(1,t/D)+')'}if(!paused)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(s);
+  s.querySelector('.u4sz.l').onclick=()=>go(-1);s.querySelector('.u4sz.r').onclick=()=>go(1);pb.onclick=()=>setP(!paused);
+  s.addEventListener('pointerdown',e=>{if(!e.target.closest('.u4sp'))hold=true});s.addEventListener('pointerup',()=>hold=false);s.addEventListener('pointerleave',()=>hold=false);
+  show();setP(paused)})(document.querySelector(".stage"));
+</script>
+</body></html>

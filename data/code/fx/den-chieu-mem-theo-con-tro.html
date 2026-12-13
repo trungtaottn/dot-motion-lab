@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đèn chiếu mềm theo con trỏ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đèn chiếu mềm theo con trỏ — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.sf-sp{position:absolute;inset:0;display:grid;place-items:center;background:var(--dark);overflow:hidden}.sf-sp i{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ink) 55%,transparent),transparent 70%);filter:blur(10px);pointer-events:none}.sf-sp b{position:relative;color:#fff;font-size:20px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-sp"><i></i><b>Di chuột để khám phá</b></div></div>
+<script>
+(function(s){const b=s.querySelector('.sf-sp'),l=b.querySelector('i');let x=b.clientWidth/2,y=b.clientHeight/2,tx=x,ty=y;b.onpointermove=e=>{const r=b.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top};const go=()=>{if(!s.isConnected)return;x+=(tx-x)*.08;y+=(ty-y)*.08;l.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(go)};go()})(document.querySelector(".stage"));
+</script>
+</body></html>

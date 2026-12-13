@@ -1,0 +1,1 @@
+{"id":"block:cta-band","kind":"block","name":"CTA band","group":"cta","style":"dot","industries":["mes","saas","devtools"],"use":"Cuối trang kỹ thuật","avoid":"Trang đã có nhiều CTA","desc":"Nút & công tắc","code":"data/code/block/cta-band.html","detail":null,"note":"Chi tiết dạng dữ liệu chưa có; xem code trong trường code hoặc trên trang thư viện."}

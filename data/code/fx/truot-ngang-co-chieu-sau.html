@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trượt ngang có chiều sâu · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Trượt ngang có chiều sâu — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.sf-sl{position:absolute;inset:0;overflow:hidden}.sf-sl .u3p{position:absolute;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;background:var(--paper);color:var(--dark);font-size:22px;transition:transform .35s cubic-bezier(.2,0,0,1),filter .35s}.sf-sl .b{background:#fff;transform:translateX(100%);box-shadow:-10px 0 30px rgba(0,0,0,.12)}.sf-sl.on .a{transform:translateX(-30%);filter:brightness(.85)}.sf-sl.on .b{transform:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-sl"><div class="u3p a"><b>Danh sách</b><button class="u-again">Mở chi tiết →</button></div><div class="u3p b"><button class="u-again">← Quay lại</button><b>Chi tiết</b></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.sf-sl');b.querySelectorAll('button').forEach(x=>x.onclick=()=>b.classList.toggle('on'))})(document.querySelector(".stage"));
+</script>
+</body></html>

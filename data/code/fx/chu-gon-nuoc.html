@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chữ gợn nước · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chữ gợn nước — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.lq-wt{width:min(360px,100%)}.lq-wt text{font:800 72px Archivo,sans-serif;fill:var(--bg)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><svg class="lq-wt" viewBox="0 0 400 120"><filter id="lqwtf"><feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="1"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter><text x="200" y="80" text-anchor="middle" filter="url(#lqwtf)">Tươi mát</text></svg></div>
+<script>
+(function(s){const t=s.querySelector('feTurbulence'),d=s.querySelector('feDisplacementMap');let f=0,k=6,tk=6;s.onpointerenter=()=>tk=22;s.onpointerleave=()=>tk=6;const go=()=>{if(!s.isConnected)return;f+=.02;k+=(tk-k)*.08;t.setAttribute('baseFrequency','0.02 '+(0.06+Math.sin(f)*.02));d.setAttribute('scale',k);requestAnimationFrame(go)};go()})(document.querySelector(".stage"));
+</script>
+</body></html>

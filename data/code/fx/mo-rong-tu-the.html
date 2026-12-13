@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mở rộng từ thẻ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Mở rộng từ thẻ — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.sf-ct{position:absolute;inset:0;padding:14px}.sf-ct .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:100%}.sf-ct .g i{border-radius:14px;background:linear-gradient(135deg,var(--bg),var(--ink));cursor:pointer}.sf-ct .d{position:absolute;border-radius:14px;background:#fff;padding:18px;display:grid;align-content:start;gap:8px;color:var(--dark);visibility:hidden;box-shadow:0 20px 40px rgba(0,0,0,.2)}.sf-ct .d b{font-size:22px}.sf-ct .d p{margin:0}.sf-ct .d .u-again{justify-self:end}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-ct"><div class="g"><i></i><i></i><i></i><i></i></div><div class="d"><button class="u-again">Đóng</button><b>Chi tiết</b><p>Nội dung đầy đủ của thẻ.</p></div></div></div>
+<script>
+(function(s){const box=s.querySelector('.sf-ct'),d=box.querySelector('.d');let from;const rect=el=>{const a=el.getBoundingClientRect(),b=box.getBoundingClientRect();return {left:a.left-b.left,top:a.top-b.top,width:a.width,height:a.height}};box.querySelectorAll('.g i').forEach(t=>t.onclick=()=>{from=rect(t);const to={left:14,top:14,width:box.clientWidth-28,height:box.clientHeight-28};d.style.visibility='visible';d.animate([Object.fromEntries(Object.entries(from).map(([k,v])=>[k,v+'px'])),Object.fromEntries(Object.entries(to).map(([k,v])=>[k,v+'px']))],{duration:380,easing:'cubic-bezier(.2,0,0,1)',fill:'forwards'})});d.querySelector('button').onclick=()=>{const to=rect(d);d.animate([Object.fromEntries(Object.entries(to).map(([k,v])=>[k,v+'px'])),Object.fromEntries(Object.entries(from).map(([k,v])=>[k,v+'px']))],{duration:300,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}).onfinish=()=>d.style.visibility='hidden'}})(document.querySelector(".stage"));
+</script>
+</body></html>

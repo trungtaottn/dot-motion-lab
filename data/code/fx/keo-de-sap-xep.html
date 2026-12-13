@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kéo để sắp xếp · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Kéo để sắp xếp — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-ro{list-style:none;margin:0;padding:14px;position:relative}.v-ro li{display:flex;justify-content:space-between;align-items:center;height:48px;margin-bottom:8px;padding:0 12px;border-radius:12px;background:#fff;font-size:14px;color:var(--dark);transition:transform .2s cubic-bezier(.2,0,0,1)}.v-ro li.drag{transition:none;box-shadow:0 10px 24px rgba(0,0,0,.18);z-index:2;position:relative;scale:1.03}.v-ro i{font-style:normal;font-size:20px;color:#9a8a84;padding:8px;touch-action:none;cursor:grab}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph"><ul class="v-ro"><li><span>Họp nhóm</span><i aria-label="Kéo để sắp xếp">≡</i></li><li><span>Gửi báo giá</span><i aria-label="Kéo để sắp xếp">≡</i></li><li><span>Duyệt thiết kế</span><i aria-label="Kéo để sắp xếp">≡</i></li><li><span>Gọi khách hàng</span><i aria-label="Kéo để sắp xếp">≡</i></li><li><span>Viết báo cáo</span><i aria-label="Kéo để sắp xếp">≡</i></li></ul></div></div>
+<script>
+(function(s){const ul=s.querySelector('.v-ro');let li,y0,idx,L,H=56;ul.onpointerdown=e=>{const h=e.target.closest('i');if(!h)return;li=h.closest('li');L=[...ul.children];idx=L.indexOf(li);y0=e.clientY;li.classList.add('drag');h.setPointerCapture(e.pointerId)};ul.onpointermove=e=>{if(!li)return;const dy=e.clientY-y0;li.style.transform='translateY('+dy+'px)';const t=Math.max(0,Math.min(L.length-1,idx+Math.round(dy/H)));L.forEach((x,k)=>{if(x===li)return;x.style.transform=k>idx&&k<=t?'translateY(-'+H+'px)':k<idx&&k>=t?'translateY('+H+'px)':''});li._t=t};ul.onpointerup=()=>{if(!li)return;const t=li._t??idx;L.forEach(x=>{x.style.transition='none';x.style.transform=''});li.classList.remove('drag');L.splice(idx,1);L.splice(t,0,li);L.forEach(x=>ul.append(x));requestAnimationFrame(()=>L.forEach(x=>x.style.transition=''));li=null}})(document.querySelector(".stage"));
+</script>
+</body></html>

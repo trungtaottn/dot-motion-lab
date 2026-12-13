@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vòng tròn chồng lớp · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Vòng tròn chồng lớp — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.gr-cs{position:absolute;inset:0;overflow:hidden;cursor:pointer;background:var(--paper)}.gr-cs .u3p{position:absolute;inset:0;display:grid;place-items:center;font:800 22px Archivo,sans-serif;color:var(--dark);z-index:1;pointer-events:none}.gr-cs i{position:absolute;width:40px;height:40px;border-radius:50%;transform:scale(0)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-cs"><div class="u3p"><b>Bấm vào đâu đó</b></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.gr-cs'),pg=b.querySelector('.u3p'),C=['var(--ink)','var(--bg)','var(--dark)','var(--paper)'];let k=0;b.onclick=e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-20,y=e.clientY-r.top-20;[0,1,2].forEach(j=>{const d=document.createElement('i');d.style.cssText='left:'+x+'px;top:'+y+'px;background:'+C[(k+j)%4];b.insertBefore(d,pg);d.animate([{transform:'scale(0)'},{transform:'scale(30)'}],{duration:700,delay:j*120,easing:'cubic-bezier(.6,0,.3,1)',fill:'forwards'}).onfinish=()=>{if(j===2){b.style.background=C[(k+2)%4];b.querySelectorAll('i').forEach(z=>z.remove());pg.style.color=(k+2)%4===2?'#fff':'var(--dark)';k++}}})}})(document.querySelector(".stage"));
+</script>
+</body></html>

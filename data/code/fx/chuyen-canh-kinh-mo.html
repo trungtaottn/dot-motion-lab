@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chuyển cảnh kính mờ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chuyển cảnh kính mờ — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.lq-fb{position:absolute;inset:0;display:grid;place-items:center}.lq-fb .u3p{position:absolute;inset:16px 16px 60px;border-radius:18px;display:grid;place-items:center;font:800 22px Archivo,sans-serif;transition:filter .5s cubic-bezier(.2,0,0,1),opacity .5s,transform .5s}.lq-fb .a{background:var(--bg);color:#fff}.lq-fb .b{background:var(--ink);color:var(--dark);opacity:0;filter:blur(18px);transform:scale(1.04)}.lq-fb.on .a{opacity:0;filter:blur(18px);transform:scale(.96)}.lq-fb.on .b{opacity:1;filter:none;transform:none}.lq-fb .u-again{position:absolute;bottom:14px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="lq-fb"><div class="u3p a">Bước 1 · Chọn gói</div><div class="u3p b">Bước 2 · Thanh toán</div><button class="u-again">Đổi bước</button></div></div>
+<script>
+(function(s){const b=s.querySelector('.lq-fb');b.querySelector('button').onclick=()=>b.classList.toggle('on')})(document.querySelector(".stage"));
+</script>
+</body></html>

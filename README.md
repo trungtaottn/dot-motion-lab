@@ -21,9 +21,11 @@ Mở `index.html` bằng trình duyệt là chạy.
 
 ## Agent dùng thế nào
 
-1. Đọc `data/catalog.json` — mỗi mục một dòng: `id`, `kind`, `purposes`, `platforms`, `industry`, `use`, `avoid`, `cost`.
-2. Lọc theo việc cần làm, rồi mở chi tiết (html/css/js, quy tắc UX, layout) trong `data/patterns.json`.
-3. Làm theo `docs/AGENT.md`: đọc foundations nội dung/hình ảnh/nhịp/trang trí/art direction và ngân sách chuyển động **trước khi dựng**, tự kiểm tra theo checklist **trước khi giao**.
+1. Đọc `llms.txt` (dưới 3 KB): cách đọc kho và danh sách chỉ mục theo loại.
+2. Mở chỉ mục của loại cần dùng trong `data/index/` — mỗi mục một dòng `id | tên | nhãn | dùng khi`. Hiệu ứng chia theo 12 nhóm mục đích trong `data/index/fx/`.
+3. Mở chi tiết đúng mục cần dùng: `data/items/<tiền tố id>/<phần sau dấu :>.json`; code chạy độc lập (một file HTML) ở trường `code`, nằm trong `data/code/`.
+4. Bản đầy đủ `data/catalog.json` (một dòng mỗi mục) và `data/patterns.json` (mọi chi tiết) vẫn còn, nhưng quá lớn để nạp cả hai một lần.
+5. Làm theo `docs/AGENT.md`: đọc foundations nội dung/hình ảnh/nhịp/trang trí/art direction và ngân sách chuyển động **trước khi dựng**, tự kiểm tra theo checklist **trước khi giao**.
 
 ## Cấu trúc
 
@@ -50,8 +52,13 @@ lib/                  mã nguồn từng phần
   biz-ui.js, biz-order.js, biz-docs.js, biz-blocks.js   bộ SME: phần nền, bố cục, đặt món, đặt lịch, chứng từ, section website
   biz-owner.js, biz-staff.js, biz-office.js, biz-ops.js   bộ SME: màn hình chủ quán, nhân viên, văn phòng, sản xuất
   biz-gallery.js      bộ SME: thẻ xem trước, đổi trạng thái/vị/chế độ, Copy chạy độc lập, đưa vào catalog
-data/                 catalog.json, patterns.json (bản cho agent)
-scripts/export-data.py  tạo lại data từ thư viện
+llms.txt              cửa vào cho agent: cách đọc + chỉ mục theo loại
+data/                 catalog.json, patterns.json (bản đầy đủ)
+  index/              chỉ mục ngắn theo loại (fx/ chia theo nhóm mục đích)
+  items/              chi tiết từng mục, một file JSON mỗi id
+  code/               code chạy độc lập, một file HTML mỗi mục hiệu ứng, block, app UI, SME
+scripts/export-data.py  tạo lại catalog.json, patterns.json từ thư viện (cần Chromium), rồi gọi agent-data.mjs
+scripts/agent-data.mjs  tạo lại llms.txt, data/index, data/items, data/code (chỉ cần Node, không trình duyệt); --check để kiểm
 docs/                 AGENT.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
 ```
 
@@ -61,5 +68,7 @@ Sau khi thêm/sửa mục trong `lib/`:
 
 ```bash
 pip install playwright && playwright install chromium
-python scripts/export-data.py
+python scripts/export-data.py        # gọi luôn node scripts/agent-data.mjs ở cuối
 ```
+
+Chỉ sửa code mà chưa xuất lại được (máy không có Chromium): vẫn chạy được `node scripts/agent-data.mjs` để làm mới code chạy độc lập. GitHub Actions chạy `node scripts/agent-data.mjs --check` ở mỗi PR: báo lỗi nếu file cho agent cũ so với dữ liệu, vượt trần dung lượng (llms.txt 4 KB, chỉ mục 32 KB, chi tiết 64 KB, code 256 KB), id trùng, script trong code sai cú pháp, hoặc có lại bản trùng `lib/catalog.json`, `lib/patterns.json`.

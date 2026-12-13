@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lá holo theo con trỏ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Lá holo theo con trỏ — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-bg{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:color-mix(in srgb,var(--dark) 85%,#1a1530)}.xh-bgf{position:absolute;inset:-20%;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,200% 200%;background-position:0 0,var(--px,50%) var(--py,50%);filter:saturate(1.1);transition:background-position .4s cubic-bezier(.2,.7,.3,1)}.xh-bg p{position:relative;margin:0;padding:12px 18px;font:800 20px Archivo,sans-serif;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px}@media (prefers-reduced-motion:reduce){.xh-bgf{transition:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-bg"><div class="xh-bgf" aria-hidden="true"></div><p>Bộ sưu tập Xuân 2027</p></div></div>
+<script>
+(function(s){const w=s.querySelector('.xh-bg'),f=s.querySelector('.xh-bgf');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect();f.style.setProperty('--px',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');f.style.setProperty('--py',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')})})(document.querySelector(".stage"));
+</script>
+</body></html>

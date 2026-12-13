@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Con trỏ viên đất sét · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Con trỏ viên đất sét — Dot Motion Lab · clay -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xc-cu{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-cu p{font:800 18px Archivo,sans-serif;color:#1a1210}.xc-cu i{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));pointer-events:none;opacity:0;transition:opacity .2s}.xc-cu.on i{opacity:1}@media (hover:none){.xc-cu i{display:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xc-cu"><p>Rê chuột thật nhanh trong khung</p><i aria-hidden="true"></i></div></div>
+<script>
+(function(s){const w=s.querySelector('.xc-cu'),b=w.querySelector('i'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let x=0,y=0,tx=0,ty=0,vx=0,vy=0,run=0;
+  const tick=()=>{if(!w.isConnected)return;const k=rm?1:.22;const nx=x+(tx-x)*k,ny=y+(ty-y)*k;vx=nx-x;vy=ny-y;x=nx;y=ny;const sp=Math.min(1,Math.hypot(vx,vy)/30),a=Math.atan2(vy,vx);b.style.transform='translate('+x+'px,'+y+'px) rotate('+a+'rad) scale('+(1+sp*.7)+','+(1-sp*.35)+')';if(Math.hypot(tx-x,ty-y)>.3)requestAnimationFrame(tick);else run=0};
+  w.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=w.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!w.classList.contains('on')){x=tx;y=ty;w.classList.add('on')}if(!run){run=1;requestAnimationFrame(tick)}});w.addEventListener('pointerleave',()=>w.classList.remove('on'))})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Card stack swipe · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Card stack swipe — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-cs{display:grid;place-items:center}.u-cs div{position:absolute;width:150px;height:210px;border-radius:18px;color:#fff;display:flex;align-items:flex-end;padding:14px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.18);touch-action:none;transition:transform .3s cubic-bezier(.2,0,0,1)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-cs"></div></div>
+<script>
+(function(s){const box=s.querySelector('.u-cs'),C=['var(--bg)','var(--dark)','#6b5c57','var(--bg)','var(--dark)'];let n=0;const add=()=>{const c=document.createElement('div');c.textContent='Thẻ '+(++n);c.style.background=C[n%C.length];box.prepend(c);lay()};
+   const lay=()=>[...box.children].reverse().forEach((c,i)=>{c.style.transform='translateY('+i*10+'px) scale('+(1-i*.05)+')';c.style.zIndex=10-i});for(let i=0;i<3;i++)add();
+   box.onpointerdown=e=>{const c=box.lastElementChild;if(!c||e.target!==c)return;let x0=e.clientX,dx=0;c.style.transition='none';c.setPointerCapture(e.pointerId);
+     c.onpointermove=ev=>{dx=ev.clientX-x0;c.style.transform='translateX('+dx+'px) rotate('+dx/12+'deg)'};c.onpointerup=()=>{c.onpointermove=null;c.style.transition='transform .35s cubic-bezier(.2,0,0,1)';if(Math.abs(dx)>70){c.style.transform='translateX('+Math.sign(dx)*320+'px) rotate('+Math.sign(dx)*30+'deg)';setTimeout(()=>{c.remove();add()},300)}else c.style.transform='none'}}})(document.querySelector(".stage"));
+</script>
+</body></html>

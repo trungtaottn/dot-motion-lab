@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Typing cursor · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Typing cursor — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-ty{font-size:22px;color:var(--dark);background:#fff;padding:14px 18px;border-radius:12px;min-width:80%;box-shadow:0 6px 20px rgba(0,0,0,.08)}.u-ty i{display:inline-block;width:2px;height:1.1em;background:var(--bg);vertical-align:-3px;margin-left:2px;animation:uc 1s steps(1) infinite}@keyframes uc{50%{opacity:0}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ty"><span></span><i></i></div></div>
+<script>
+(function(s){const sp=s.querySelector('span'),P=['Tóm tắt ca 2 cho tôi','Máy nào sắp hỏng?','So sánh OEE tuần này'];let p=0,i=0,del=false;const tick=()=>{if(!s.isConnected)return;const t=P[p];if(!del){i++;if(i>t.length){del=true;setTimeout(tick,1200);return}}else{i--;if(i<0){del=false;p=(p+1)%P.length;i=0}}sp.textContent=t.slice(0,i);setTimeout(tick,del?30:60)};tick()})(document.querySelector(".stage"));
+</script>
+</body></html>

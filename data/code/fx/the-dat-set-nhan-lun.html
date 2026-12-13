@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thẻ đất sét nhấn lún · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thẻ đất sét nhấn lún — Dot Motion Lab · clay -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xc-cd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:12px;background:color-mix(in srgb,var(--acc) 35%,#fff)}.xc-cdc{display:grid;justify-items:center;gap:4px;width:84px;padding:14px 6px;border:0;border-radius:26px;cursor:pointer;font:800 13px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--c) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.25));transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}.xc-cdc span{font-size:28px}.xc-cdc small{font-size:11px;font-weight:600}.xc-cdc:active{transform:scale(.94,.9)}.xc-cdc[aria-pressed=true]{box-shadow:inset 8px 8px 14px color-mix(in srgb,var(--c) 45%,#000 20%),inset -4px -4px 10px rgba(255,255,255,.5),2px 3px 6px color-mix(in srgb,var(--c) 30%,rgba(0,0,0,.2));transform:translateY(2px)}.xc-cdc:focus-visible{outline:3px solid var(--dark);outline-offset:3px}@media (prefers-reduced-motion:reduce){.xc-cdc{transition:none}.xc-cdc:active{transform:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xc-cd"><button class="xc-cdc" aria-pressed="true" style="--c:var(--bg)"><span aria-hidden="true">🍓</span>Trái cây<small>Đã chọn</small></button><button class="xc-cdc" aria-pressed="false" style="--c:var(--ink)"><span aria-hidden="true">🥦</span>Rau củ<small>Chọn</small></button><button class="xc-cdc" aria-pressed="false" style="--c:var(--acc)"><span aria-hidden="true">🧀</span>Sữa<small>Chọn</small></button></div></div>
+<script>
+(function(s){s.querySelectorAll('.xc-cdc').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.querySelector('small').textContent=on?'Đã chọn':'Chọn'})})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login form · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Login form — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ap-lg{padding:24px 22px;display:grid;gap:14px;max-width:420px}.ap-lg h3{font-size:22px;font-weight:800;color:var(--ink)}.ap-lg label{display:grid;gap:6px;font-size:14px;font-weight:600}.ap-lg .f{position:relative}.ap-lg input{width:100%;border:0;border-bottom:2px solid color-mix(in srgb,var(--txt) 30%,transparent);background:transparent;color:inherit;font:500 16px Archivo,sans-serif;min-height:46px;outline:none}
+    .ap-lg .f::after{content:"";position:absolute;left:0;bottom:-2px;height:4px;width:0;background:radial-gradient(circle,var(--ink) 2px,transparent 2.4px) 0 0/8px 4px;transition:width .4s;animation:bkf .6s linear infinite}.ap-lg .f:focus-within::after{width:100%}.ap-lg .b1{margin-top:6px}</style>
+    <form class="ap-lg" onsubmit="event.preventDefault()"><h3>Đăng nhập xưởng</h3><label>Mã nhân viên<span class="f"><input autocomplete="username" placeholder="NV-0042"></span></label><label>Mật khẩu<span class="f"><input type="password" autocomplete="current-password"></span></label><button class="b1">Vào ca</button></form>
+
+<script>
+</script>
+</body></html>

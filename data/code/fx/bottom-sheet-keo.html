@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bottom sheet kéo · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Bottom sheet kéo — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-bs .map{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#dfe8da 0 14px,#d6e2d0 14px 28px)}.u-bs .sh{position:absolute;left:0;right:0;top:0;height:100%;background:#fff;border-radius:20px 20px 0 0;padding:8px 14px;box-shadow:0 -6px 20px rgba(0,0,0,.12);transform:translateY(240px);touch-action:none}.u-bs .sh i{display:block;width:40px;height:5px;border-radius:3px;background:#d6ccc6;margin:0 auto 10px}.u-bs p{margin:8px 0;font-size:13px;color:#6b5c57}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-bs"><div class="map"></div><div class="sh"><i></i><b>Cửa hàng gần bạn</b><p>Kéo tay cầm lên/xuống</p><p>Quận 1 · 0,8 km</p><p>Quận 3 · 1,4 km</p></div></div></div>
+<script>
+(function(s){const sh=s.querySelector('.sh'),H=334,snaps=[40,150,240];let y=240,y0=null,s0=0;sh.onpointerdown=e=>{y0=e.clientY;s0=y;sh.setPointerCapture(e.pointerId);sh.style.transition='none'};sh.onpointermove=e=>{if(y0===null)return;y=Math.max(20,Math.min(280,s0+e.clientY-y0));sh.style.transform='translateY('+y+'px)'};
+   sh.onpointerup=()=>{y0=null;y=snaps.reduce((a,b)=>Math.abs(b-y)<Math.abs(a-y)?b:a);sh.style.transition='transform .35s cubic-bezier(.2,0,0,1)';sh.style.transform='translateY('+y+'px)'}})(document.querySelector(".stage"));
+</script>
+</body></html>

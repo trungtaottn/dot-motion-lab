@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carousel snap · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Carousel snap — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-car .tr{position:absolute;top:30px;left:0;right:0;height:230px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:0 20px;scrollbar-width:none}.u-car .tr div{flex:0 0 150px;scroll-snap-align:center;border-radius:18px;background:linear-gradient(160deg,var(--bg),var(--dark));color:#fff;display:flex;align-items:flex-end;padding:14px}.u-car .dots{position:absolute;bottom:40px;left:0;right:0;display:flex;justify-content:center;gap:6px}.u-car .dots i{height:8px;width:8px;border-radius:4px;background:#cfc5bf}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-car"><div class="tr"><div><b>Slide 1</b></div><div><b>Slide 2</b></div><div><b>Slide 3</b></div><div><b>Slide 4</b></div></div><div class="dots"><i></i><i></i><i></i><i></i></div></div></div>
+<script>
+(function(s){const tr=s.querySelector('.tr'),ds=[...s.querySelectorAll('.dots i')];const up=()=>{const k=tr.scrollLeft/160;ds.forEach((d,i)=>{const a=Math.max(0,1-Math.abs(k-i));d.style.width=8+a*18+'px';d.style.background=a>.5?'var(--bg)':'#cfc5bf'})};tr.onscroll=up;up()})(document.querySelector(".stage"));
+</script>
+</body></html>

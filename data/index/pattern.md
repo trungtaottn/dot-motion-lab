@@ -1,0 +1,197 @@
+# UX patterns (191)
+
+> Section, component, layout, mobile; chung và theo 12 ngành.
+
+Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/pattern/<phần sau dấu :>.json`.
+
+- pattern:header-simple | Header cơ bản | Header · section | Website marketing có ≤ 6 mục điều hướng.
+- pattern:header-centered | Logo giữa | Header · section | Thương hiệu thời trang, editorial, nhà hàng — logo là trọng tâm.
+- pattern:header-mega | Mega menu | Header · section | Nhiều sản phẩm hoặc nhiều nhóm giải pháp.
+- pattern:header-announce | Header + thanh thông báo | Header · section | Ra mắt tính năng, khuyến mãi có thời hạn.
+- pattern:header-app | Top bar ứng dụng | Header · section | Ứng dụng web có tìm kiếm toàn cục.
+- pattern:nav-sidebar | Sidebar điều hướng | Header · layout | Ứng dụng có 5–12 mục chính, dùng hằng ngày.
+- pattern:nav-breadcrumb | Breadcrumb + tiêu đề trang | Header · component | Trang chi tiết nằm sâu trong cấu trúc.
+- pattern:nav-tabs | Tabs trong trang | Header · component | Một đối tượng có nhiều mặt thông tin.
+- pattern:hero-centered | Hero căn giữa | Hero · section | Thông điệp ngắn, một hành động chính.
+- pattern:hero-split | Hero chia đôi + ảnh | Hero · section | Sản phẩm cần cho thấy giao diện hoặc ảnh thật.
+- pattern:hero-form | Hero + form đăng ký | Hero · section | Thu lead B2B, đặt lịch demo.
+- pattern:hero-media | Hero video nền | Hero · section | Thương hiệu cảm xúc: du lịch, sự kiện, thời trang.
+- pattern:hero-screenshot | Hero + ảnh sản phẩm bên dưới | Hero · section | SaaS muốn khoe dashboard.
+- pattern:hero-stats | Hero + số liệu | Hero · section | Có số liệu ấn tượng, kiểm chứng được.
+- pattern:hero-search | Hero tìm kiếm | Hero · section | Marketplace, help center, tra cứu.
+- pattern:hero-app | Hero tải ứng dụng | Hero · section | Ra mắt app di động.
+- pattern:hero-type | Hero chữ lớn editorial | Hero · section | Agency, portfolio, tạp chí.
+- pattern:proof-logos | Dải logo khách hàng | Social proof · section | Ngay dưới hero để tạo niềm tin.
+- pattern:proof-testimonials | Lưới testimonial | Social proof · section | Có nhiều nhận xét ngắn.
+- pattern:proof-quote | Trích dẫn đơn lớn | Social proof · section | Một case study mạnh.
+- pattern:proof-stats | Dải số liệu | Social proof · section | Chứng minh quy mô.
+- pattern:proof-rating | Đánh giá sao | Social proof · component | Cạnh nút mua, trong hero app.
+- pattern:feat-grid3 | Lưới 3 cột icon | Features · section | Liệt kê 3–9 lợi ích ngang hàng.
+- pattern:feat-zigzag | Zigzag ảnh–chữ | Features · section | Giải thích 2–4 tính năng sâu.
+- pattern:feat-bento | Bento grid | Features · section | Nhiều tính năng có trọng số khác nhau.
+- pattern:feat-tabs | Tính năng dạng tab | Features · section | Một sản phẩm phục vụ nhiều vai trò.
+- pattern:feat-sticky | Danh sách + ảnh dính | Features · section | Kể câu chuyện theo bước khi cuộn.
+- pattern:feat-compare | Bảng so sánh | Features · section | So với đối thủ hoặc so các gói.
+- pattern:feat-steps | How it works · các bước | Features · section | Quy trình 3–5 bước.
+- pattern:feat-integrations | Lưới tích hợp | Features · section | Sản phẩm kết nối nhiều công cụ.
+- pattern:price-3tier | Ba gói | Pricing · section | SaaS theo cấp độ.
+- pattern:price-table | Bảng giá chi tiết | Pricing · section | Khách doanh nghiệp so kỹ tính năng.
+- pattern:price-single | Một gói + FAQ | Pricing · section | Sản phẩm đơn giản, một mức giá.
+- pattern:cta-band | Dải CTA | CTA · section | Cuối trang hoặc giữa các khối dài.
+- pattern:cta-split | CTA + ảnh | CTA · section | CTA cần bối cảnh thị giác.
+- pattern:cta-newsletter | Đăng ký bản tin | CTA · section | Blog, cộng đồng.
+- pattern:faq-accordion | FAQ accordion | FAQ · section | Trả lời lo ngại trước khi mua.
+- pattern:faq-2col | FAQ hai cột | FAQ · section | Có link liên hệ hỗ trợ bên cạnh.
+- pattern:blog-grid | Danh sách bài dạng lưới | Blog · section | Blog nhiều chủ đề, ảnh bìa đẹp.
+- pattern:blog-featured | Bài nổi bật + danh sách | Blog · section | Trang chủ blog.
+- pattern:blog-magazine | Bố cục tạp chí | Blog · section | Trang tin tức, nhiều chuyên mục.
+- pattern:blog-list | Danh sách dọc | Blog · section | Blog cá nhân, kỹ thuật.
+- pattern:blog-post | Trang bài viết | Blog · layout | Bài dài, hướng dẫn.
+- pattern:blog-author | Hộp tác giả | Blog · component | Cuối bài viết.
+- pattern:blog-related | Bài liên quan | Blog · section | Cuối bài.
+- pattern:docs-3col | Trang tài liệu 3 cột | Docs · layout | Tài liệu kỹ thuật, API.
+- pattern:docs-changelog | Changelog timeline | Docs · section | Cập nhật sản phẩm.
+- pattern:docs-help | Help center | Docs · section | Trung tâm hỗ trợ.
+- pattern:about-team | Lưới đội ngũ | About · section | Trang giới thiệu.
+- pattern:about-timeline | Câu chuyện theo mốc | About · section | Lịch sử công ty.
+- pattern:about-values | Giá trị cốt lõi | About · section | Văn hoá, tuyển dụng.
+- pattern:contact-form | Form liên hệ + bản đồ | Contact · section | Doanh nghiệp có văn phòng.
+- pattern:contact-cards | Thẻ kênh liên hệ | Contact · section | Nhiều kênh: sales, hỗ trợ, báo chí.
+- pattern:footer-simple | Footer đơn giản | Footer · section | Site nhỏ.
+- pattern:footer-columns | Footer nhiều cột | Footer · section | Site nhiều trang.
+- pattern:footer-cta | Footer kèm CTA lớn | Footer · section | Landing page muốn chốt chuyển đổi.
+- pattern:footer-newsletter | Footer + bản tin | Footer · section | Blog, media.
+- pattern:footer-mega | Footer sitemap lớn | Footer · section | Tập đoàn, e-commerce lớn.
+- pattern:footer-minimal | Footer một dòng | Footer · section | Ứng dụng, trang đăng nhập.
+- pattern:shop-grid | Danh mục + bộ lọc | E-commerce · layout | Danh sách sản phẩm.
+- pattern:shop-pdp | Chi tiết sản phẩm | E-commerce · layout | Trang mua hàng.
+- pattern:shop-cart | Giỏ hàng trượt | E-commerce · component | Thêm vào giỏ không rời trang.
+- pattern:shop-checkout | Thanh toán một trang | E-commerce · layout | Checkout.
+- pattern:shop-success | Đặt hàng thành công | E-commerce · section | Sau thanh toán.
+- pattern:auth-split | Đăng nhập chia đôi | Auth · layout | Sản phẩm có thương hiệu mạnh.
+- pattern:auth-center | Đăng nhập căn giữa | Auth · layout | Ứng dụng nội bộ, công cụ.
+- pattern:auth-signup | Đăng ký + social | Auth · layout | Tự đăng ký.
+- pattern:auth-otp | Nhập mã 2FA | Auth · component | Xác thực hai lớp.
+- pattern:app-dashboard | Dashboard KPI + biểu đồ | App · layout | Tổng quan vận hành.
+- pattern:app-table | Bảng dữ liệu + bộ lọc | App · layout | Quản lý danh sách lớn.
+- pattern:app-detail | Trang chi tiết + tab | App · layout | Hồ sơ khách hàng, đơn hàng, thiết bị.
+- pattern:app-settings | Cài đặt có sidebar | App · layout | Trang cài đặt.
+- pattern:app-kanban | Kanban board | App · layout | Quản lý công việc theo trạng thái.
+- pattern:app-calendar | Lịch | App · layout | Lịch họp, lịch hẹn, ca làm việc.
+- pattern:app-inbox | Inbox 3 cột | App · layout | Email, ticket hỗ trợ.
+- pattern:app-chat | Chat | App · layout | Nhắn tin nội bộ.
+- pattern:app-files | Quản lý file | App · layout | Tài liệu, ảnh.
+- pattern:app-notif | Bảng thông báo | App · component | Trung tâm thông báo.
+- pattern:app-cmdk | Command palette | App · component | Người dùng thành thạo.
+- pattern:app-empty | Empty state | App · component | Chưa có dữ liệu.
+- pattern:app-checklist | Checklist bắt đầu | App · component | Kích hoạt người dùng mới.
+- pattern:app-report | Báo cáo phân tích | App · layout | Phân tích định kỳ.
+- pattern:app-profile | Hồ sơ người dùng | App · layout | Hồ sơ, trang cá nhân.
+- pattern:fb-toast | Toast | Feedback · component | Xác nhận hành động nhẹ.
+- pattern:fb-modal | Modal xác nhận | Feedback · component | Hành động khó hoàn tác.
+- pattern:fb-inline | Validation trong form | Feedback · component | Form có ràng buộc.
+- pattern:fb-skeleton | Skeleton loading | Feedback · component | Tải nội dung > 300ms.
+- pattern:fb-banner | Banner cảnh báo | Feedback · component | Trạng thái hệ thống, gói sắp hết hạn.
+- pattern:fb-progress | Tiến trình nhiều bước | Feedback · component | Quy trình dài.
+- pattern:form-multistep | Form nhiều bước | Forms · layout | Đăng ký phức tạp, hồ sơ.
+- pattern:form-long | Form dài chia nhóm | Forms · layout | Cài đặt, hồ sơ chi tiết.
+- pattern:form-filter | Bảng bộ lọc | Forms · component | Lọc danh sách.
+- pattern:m-feed | Feed trang chủ | Mobile · mobile | App nội dung.
+- pattern:m-list-detail | Danh sách → chi tiết | Mobile · mobile | Danh bạ, sản phẩm, đơn hàng.
+- pattern:m-sheet | Bottom sheet | Mobile · mobile | Bộ lọc, chi tiết trên bản đồ.
+- pattern:m-onboarding | Onboarding carousel | Mobile · mobile | Giới thiệu app lần đầu.
+- pattern:m-settings | Danh sách cài đặt | Mobile · mobile | Cài đặt app.
+- pattern:m-search | Tìm kiếm + gần đây | Mobile · mobile | Tìm kiếm trên mobile.
+- pattern:m-profile | Hồ sơ | Mobile · mobile | Trang cá nhân.
+- pattern:m-checkout | Thanh toán mobile | Mobile · mobile | Mua trên mobile.
+- pattern:saas-hero-product | Hero SaaS + ảnh sản phẩm nổi | Hero · section · saas | Ra mắt/giới thiệu SaaS B2B.
+- pattern:saas-usecase | Use case theo vai trò | Features · section · saas | Một sản phẩm, nhiều bộ phận dùng.
+- pattern:saas-security | Bảo mật & tuân thủ | Trust · section · saas | Khách doanh nghiệp, IT duyệt mua.
+- pattern:saas-roi | Máy tính ROI | Conversion · section · saas | Bán theo giá trị tiết kiệm.
+- pattern:saas-admin-users | Quản lý người dùng & vai trò | App · layout · saas | Admin quản trị tổ chức.
+- pattern:saas-billing | Billing & gói | App · layout · saas | Trang thanh toán trong app.
+- pattern:saas-integrations | Thư viện tích hợp | App · layout · saas | Kết nối công cụ ngoài.
+- pattern:saas-audit | Nhật ký hoạt động | App · component · saas | Truy vết thay đổi.
+- pattern:ai-home-prompt | Trang chủ AI · ô nhập giữa | App · layout · ai | Trợ lý AI, agent.
+- pattern:ai-chat | Hội thoại AI | App · layout · ai | Chat với mô hình.
+- pattern:ai-artifact | Chat + panel kết quả | App · layout · ai | Tạo tài liệu, code, thiết kế.
+- pattern:ai-agent-steps | Tiến trình agent | App · component · ai | Agent làm nhiều bước.
+- pattern:ai-model-picker | Chọn mô hình | App · component · ai | Nhiều model/chế độ.
+- pattern:ai-pricing-credits | Bảng giá theo credit | Pricing · section · ai | AI tính theo lượt/credit.
+- pattern:ai-mobile-voice | Trợ lý giọng nói mobile | Mobile · mobile · ai | Ra lệnh bằng giọng.
+- pattern:ai-empty-skills | Landing AI + demo trực tiếp | Hero · section · ai | Cho thử ngay không cần đăng ký.
+- pattern:fin-home | Trang chủ ngân hàng | Mobile · mobile · fintech | App ngân hàng/ví.
+- pattern:fin-transfer | Chuyển tiền | Mobile · mobile · fintech | Gửi tiền cho người khác.
+- pattern:fin-kyc | eKYC chụp giấy tờ | Mobile · mobile · fintech | Xác minh danh tính.
+- pattern:fin-portfolio | Danh mục đầu tư | App · layout · fintech | Theo dõi tài sản.
+- pattern:fin-cards | Quản lý thẻ | Mobile · mobile · fintech | Khoá thẻ, hạn mức.
+- pattern:fin-insights | Phân tích chi tiêu | App · section · fintech | Hiểu tiền đi đâu.
+- pattern:fin-landing | Landing fintech + app | Hero · section · fintech | Thu hút mở tài khoản.
+- pattern:fin-pin | Nhập PIN / sinh trắc | Mobile · mobile · fintech | Xác thực giao dịch.
+- pattern:shop-home-mobile | Trang chủ shop mobile | Mobile · mobile · ecommerce | Mua sắm trên app.
+- pattern:shop-pdp-mobile | Chi tiết sản phẩm mobile | Mobile · mobile · ecommerce | Mua trên mobile.
+- pattern:shop-filters-sheet | Bộ lọc dạng sheet | Mobile · mobile · ecommerce | Lọc trên mobile.
+- pattern:shop-collection | Hero bộ sưu tập | Hero · section · ecommerce | Ra mắt mùa/bộ sưu tập.
+- pattern:shop-reviews | Đánh giá sản phẩm | Social proof · section · ecommerce | Trong trang sản phẩm.
+- pattern:shop-order-track | Theo dõi đơn hàng | Mobile · mobile · ecommerce | Sau khi mua.
+- pattern:shop-wishlist | Danh sách yêu thích | App · layout · ecommerce | Lưu để mua sau.
+- pattern:shop-bundle | Mua kèm / combo | Conversion · section · ecommerce | Tăng giá trị đơn.
+- pattern:hl-today | Hôm nay · vòng mục tiêu | Mobile · mobile · health | Fitness, sức khoẻ hằng ngày.
+- pattern:hl-workout | Bài tập đang chạy | Mobile · mobile · health | Theo dõi buổi tập.
+- pattern:hl-booking | Đặt lịch khám | Mobile · mobile · health | Bệnh viện, phòng khám.
+- pattern:hl-log | Ghi nhanh (nước, bữa ăn, tâm trạng) | Mobile · mobile · health | Theo dõi thói quen.
+- pattern:hl-landing | Landing app sức khoẻ | Hero · section · health | Ra mắt app.
+- pattern:hl-meditate | Thiền / hít thở | Mobile · mobile · health | Thư giãn.
+- pattern:hl-records | Hồ sơ sức khoẻ | App · layout · health | Kết quả xét nghiệm, đơn thuốc.
+- pattern:edu-course | Trang khoá học | App · layout · edu | Bán/giới thiệu khoá học.
+- pattern:edu-lesson | Bài học (video + ghi chú) | App · layout · edu | Học trực tuyến.
+- pattern:edu-quiz | Câu hỏi trắc nghiệm | Mobile · mobile · edu | Ôn tập, kiểm tra.
+- pattern:edu-streak | Chuỗi ngày học | Mobile · mobile · edu | Giữ thói quen.
+- pattern:edu-dashboard | Bảng học viên | App · layout · edu | Học viên xem tiến độ.
+- pattern:edu-landing | Landing nền tảng học | Hero · section · edu | Marketplace khoá học.
+- pattern:tr-search | Tìm kiếm đặt chỗ | Hero · section · travel | Vé máy bay, khách sạn.
+- pattern:tr-results | Kết quả + bản đồ | App · layout · travel | Tìm khách sạn.
+- pattern:tr-detail | Chi tiết chỗ ở | App · layout · travel | Xem và đặt phòng.
+- pattern:tr-trip-mobile | Chuyến đi của tôi | Mobile · mobile · travel | Quản lý hành trình.
+- pattern:tr-explore | Khám phá điểm đến | Mobile · mobile · travel | Lên ý tưởng chuyến đi.
+- pattern:tr-boarding | Thẻ lên máy bay | Mobile · mobile · travel | Ngày bay.
+- pattern:md-home | Trang chủ streaming | App · layout · media | Phim, nhạc, podcast.
+- pattern:md-player | Trình phát nhạc | Mobile · mobile · media | Nghe nhạc.
+- pattern:md-article | Bài báo | App · layout · media | Tin tức, tạp chí.
+- pattern:md-podcast | Trang podcast | App · section · media | Danh sách tập.
+- pattern:md-shorts | Video dọc (shorts) | Mobile · mobile · media | Video ngắn.
+- pattern:md-paywall | Paywall đăng ký | Mobile · mobile · media | Chuyển đổi gói trả phí.
+- pattern:so-feed | Feed | Mobile · mobile · social | Mạng xã hội.
+- pattern:so-profile | Trang cá nhân | Mobile · mobile · social | Hồ sơ người dùng.
+- pattern:so-stories | Story | Mobile · mobile · social | Nội dung 24h.
+- pattern:so-community | Cộng đồng / diễn đàn | App · layout · social | Thảo luận nhóm.
+- pattern:so-dm | Tin nhắn riêng | Mobile · mobile · social | Nhắn tin.
+- pattern:so-onboard-interests | Chọn sở thích | Mobile · mobile · social | Cá nhân hoá feed lần đầu.
+- pattern:pr-doc | Trình soạn tài liệu | App · layout · productivity | Notion, Docs.
+- pattern:pr-board | Bảng dự án | App · layout · productivity | Quản lý dự án.
+- pattern:pr-calendar | Lịch tuần | App · layout · productivity | Lịch họp, lịch hẹn.
+- pattern:pr-inbox-zero | Hộp thư xử lý nhanh | App · layout · productivity | Email, ticket.
+- pattern:pr-tasks-mobile | Danh sách việc | Mobile · mobile · productivity | To-do.
+- pattern:pr-search | Tìm kiếm toàn cục | App · component · productivity | Mọi thứ trong workspace.
+- pattern:dev-hero | Hero dev tool + code | Hero · section · devtools | Bán cho lập trình viên.
+- pattern:dev-docs | Tài liệu API | Docs · layout · devtools | Tài liệu kỹ thuật.
+- pattern:dev-dashboard | Dashboard deploy | App · layout · devtools | Hosting, CI.
+- pattern:dev-logs | Log viewer | App · layout · devtools | Debug.
+- pattern:dev-onboard | Bắt đầu nhanh 3 bước | Onboarding · section · devtools | Người mới.
+- pattern:dev-api-keys | Quản lý API key | App · component · devtools | Bảo mật key.
+- pattern:mes-shopfloor | Màn hình xưởng (TV) | App · layout · mes | Hiển thị trên TV tại xưởng.
+- pattern:mes-andon | Andon gọi hỗ trợ | Mobile · mobile · mes | Công nhân báo sự cố.
+- pattern:mes-oee | Báo cáo OEE | App · layout · mes | Quản lý sản xuất.
+- pattern:mes-maintenance | Lịch bảo trì | App · layout · mes | Bảo trì định kỳ.
+- pattern:mes-trace | Truy vết lô | App · layout · mes | Truy xuất nguồn gốc.
+- pattern:mes-mobile-check | Checklist ca (mobile) | Mobile · mobile · mes | Tổ trưởng kiểm tra đầu ca.
+- pattern:camp-hero | Hero chiến dịch theo dịp | Hero · section · ecommerce | Landing Tết, Trung thu, Black Friday, ra mắt mùa.
+- pattern:camp-offer | Thẻ ưu đãi / quà | Conversion · section · ecommerce | Ưu đãi theo dịp, combo quà, voucher.
+- pattern:camp-story | Chương kể chuyện có hình | Content · section · ecommerce | Kể câu chuyện thương hiệu/văn hoá theo chương.
+- pattern:camp-moments | Thư viện khoảnh khắc | Content · section · ecommerce | Ảnh không khí dịp lễ, sự kiện, cộng đồng.
+- pattern:camp-timeline | Lịch mốc của dịp | Content · section · ecommerce | Các mốc trước/trong dịp (ví dụ 23 tháng Chạp → mùng 3).
+- pattern:camp-greeting | Tạo thiệp / lời chúc | Conversion · section · ecommerce | Tương tác chia sẻ: thiệp chúc, avatar khung, lời chúc.
+- pattern:camp-countdown | Dải đếm ngược | Hero · component · ecommerce | Hạn ưu đãi, giờ mở bán, giao thừa.
+- pattern:evt-agenda | Lịch trình sự kiện | Content · section · media | Hội thảo, workshop, lễ hội.
+- pattern:evt-speakers | Diễn giả | Social proof · section · media | Giới thiệu khách mời.
+- pattern:evt-tickets | Vé & đăng ký | Pricing · section · media | Bán vé hoặc đăng ký tham dự.

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tab bar nảy · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tab bar nảy — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-tb .pg{position:absolute;inset:0 0 60px;display:grid;place-items:center;font-weight:800;font-size:20px}.u-tb nav{position:absolute;left:0;right:0;bottom:0;height:60px;background:#fff;display:flex;border-top:1px solid #eee5df}.u-tb button{flex:1;border:0;background:none;font-size:22px;color:#9a8c86}.u-tb button.on{color:var(--bg)}.u-tb .ind{position:absolute;bottom:8px;width:6px;height:6px;border-radius:3px;background:var(--bg);transition:left .35s cubic-bezier(.34,1.56,.64,1)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-tb"><div class="pg">Trang chủ</div><nav><i class="ind"></i><button data-i="0">⌂</button><button data-i="1">⌕</button><button data-i="2">♡</button><button data-i="3">☺</button></nav></div></div>
+<script>
+(function(s){const bs=[...s.querySelectorAll('.u-tb button')],ind=s.querySelector('.ind'),pg=s.querySelector('.pg'),N=['Trang chủ','Tìm kiếm','Đã lưu','Hồ sơ'];const set=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));ind.style.left=(b.offsetLeft+b.offsetWidth/2-3)+'px';pg.textContent=N[+b.dataset.i];b.animate([{transform:'scale(1)'},{transform:'scale(1.3) translateY(-3px)'},{transform:'scale(1)'}],{duration:350,easing:'cubic-bezier(.34,1.56,.64,1)'});pg.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:220})};bs.forEach(b=>b.onclick=()=>set(b));setTimeout(()=>set(bs[0]),60)})(document.querySelector(".stage"));
+</script>
+</body></html>

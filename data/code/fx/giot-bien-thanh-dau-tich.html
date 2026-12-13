@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giọt biến thành dấu tích · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Giọt biến thành dấu tích — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.lq-ok{position:relative;width:96px;height:96px;display:grid;place-items:center}.lq-ok i{position:absolute;inset:0;background:#2e7d4f;border-radius:50%;animation:lqok .9s cubic-bezier(.3,1.4,.5,1) both}.lq-ok svg{position:relative;width:56px}.lq-ok path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:lqokp .35s .55s ease-out forwards}@keyframes lqok{0%{transform:scale(.2);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}40%{transform:scale(1.15,.85)}70%{transform:scale(.95,1.05)}100%{transform:scale(1)}}@keyframes lqokp{to{stroke-dashoffset:0}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="lq-ok"><i></i><svg viewBox="0 0 52 52"><path d="M14 27l8 8 16-17"/></svg></div><button class="u-again">Chạy lại</button></div>
+<script>
+(function(s){s.querySelector('.u-again').onclick=()=>{const o=s.querySelector('.lq-ok'),n=o.cloneNode(true);o.replaceWith(n)}})(document.querySelector(".stage"));
+</script>
+</body></html>

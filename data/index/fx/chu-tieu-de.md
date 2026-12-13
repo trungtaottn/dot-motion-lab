@@ -1,0 +1,44 @@
+# Hiệu ứng & component · Chữ & tiêu đề (40)
+
+Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
+
+- fx:dot-morph | Dot morph | dot · hero-title · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:dot-scramble | Dot scramble | dot · hero-title,ai · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:cipher-decode | Cipher decode | dot · hero-title,ai · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:stipple-type | Stipple type | dot · hero-title · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:wave-lettering | Wave lettering | dot · hero-title · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:glitch-text | Glitch text | dot · hero-title,empty · cost thấp | Gaming, âm nhạc, công nghệ ngầu, 404
+- fx:gravity-letters | Gravity letters | dot · hero-title · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:typewriter | Typewriter | dot · hero-title · cost thấp | Hero AI/chatbot, giới thiệu nhiều đối tượng
+- fx:halftone-reveal | Halftone reveal | dot · hero-title · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
+- fx:led-marquee | LED marquee | dot · hero-title · cost thấp | Dải logo đối tác, thông báo, bảng giờ
+- fx:dot-clock | Dot clock | dot · hero-title · cost thấp | Màn hình xưởng, kiosk, đếm ngược sự kiện
+- fx:word-blur-in | Word blur-in | soft · hero-title · cost thấp | Tiêu đề hero, câu tuyên ngôn
+- fx:rotating-words | Rotating words | soft · hero-title · cost thấp | Hero nói tới nhiều đối tượng/use case
+- fx:gradient-shimmer | Gradient shimmer | soft · hero-title,loading · cost thấp | Nhãn "Mới", tiêu đề ngắn, tên sản phẩm
+- fx:highlight-ve-tay | Highlight vẽ tay | soft · hero-title · cost thấp | Nhấn một ý trong tiêu đề hoặc trích dẫn
+- fx:number-ticker | Number ticker | soft · hero-title,number · cost thấp | KPI, giá, bộ đếm người dùng
+- fx:typing-cursor | Typing cursor | soft · hero-title,ai · cost thấp | Hero AI, ô tìm kiếm mẫu
+- fx:text-pressure | Text pressure | soft · hero-title · cost thấp | Tiêu đề hero 1–3 từ, portfolio
+- fx:bang-lat-split-flap | Bảng lật split-flap | graphic · hero-title · cost thấp | Đếm ngược, giờ khởi hành, số liệu sự kiện
+- fx:chu-chay-vong-tron | Chữ chạy vòng tròn | soft · hero-title · cost thấp | Badge "mới", nút cuộn, sticker landing
+- fx:ve-net-roi-to-chu | Vẽ nét rồi tô chữ | soft · hero-title · cost thấp | Logo, tiêu đề mở đầu, màn chào
+- fx:chu-sang-dan-theo-cuon | Chữ sáng dần theo cuộn | soft · hero-title · cost thấp | Tuyên bố sứ mệnh, đoạn kể chuyện landing
+- fx:gradient-chay-trong-chu | Gradient chạy trong chữ | liquid · hero-title · cost thấp | Tiêu đề AI, ra mắt sản phẩm
+- fx:chu-giai-ma | Chữ giải mã | dot · hero-title · cost thấp | Tiêu đề AI/bảo mật, nhãn trạng thái
+- fx:gach-chan-truot | Gạch chân trượt | soft · hero-title · cost thấp | Menu header, link trong bài, footer
+- fx:chu-gon-nuoc | Chữ gợn nước | liquid · hero-title · cost vừa | Tiêu đề đồ uống, mỹ phẩm, du lịch
+- fx:chu-dinh-gooey | Chữ dính gooey | liquid · hero-title · cost thấp | Logo động, tiêu đề vui, thương hiệu trẻ
+- fx:chu-kinh-mo | Chữ kính mờ | liquid · hero-title · cost vừa | Hero AI, sự kiện, màn khoá
+- fx:hat-chay-thanh-chu | Hạt chảy thành chữ | flow · hero-title · cost thấp | Logo mở đầu, tiêu đề hero ngắn, sự kiện
+- fx:chu-troi-theo-song | Chữ trôi theo sóng | flow · hero-title · cost thấp | Tiêu đề vui, biển, du lịch, sự kiện mùa hè
+- fx:bang-ron-chu-khong-lo | Băng rôn chữ khổng lồ | graphic · hero-title · cost thấp | Thương hiệu thời trang, thể thao, sự kiện
+- fx:chu-lap-vien | Chữ lặp viền | graphic · hero-title · cost thấp | Poster, sự kiện, thumbnail, hero nghệ thuật
+- fx:khoi-chu-lat-mau | Khối chữ lật màu | graphic · hero-title · cost thấp | Logo động, tiêu đề sự kiện, trang giáo dục
+- fx:huy-hieu-sticker | Huy hiệu sticker | graphic · hero-title,number · cost thấp | "Mới", "-50%", "Bán chạy", góc hero
+- fx:tieu-de-tren-dai-kinh-co-vet-sang | Tiêu đề trên dải kính có vệt sáng | glass · hero-title · cost vừa | Tiêu đề hero, banner ra mắt, thẻ giới thiệu
+- fx:chu-phong-dat-set | Chữ phồng đất sét | clay · hero-title · cost thấp | Tiêu đề onboarding, game, sản phẩm cho trẻ em
+- fx:chu-chrome-doi-anh | Chữ chrome đổi ánh | metal · hero-title · cost thấp | Logo chữ, tiêu đề ra mắt sản phẩm, nhạc, thời trang
+- fx:chu-in-lech-khuon | Chữ in lệch khuôn | grain · hero-title · cost thấp | Tiêu đề poster, menu quán, bìa zine, thương hiệu trẻ
+- fx:bien-chu-neon-bat-tat | Biển chữ neon bật tắt | neon · hero-title · cost thấp | Biển hiệu quán, tiêu đề sự kiện, màn hình game
+- fx:chu-ong-anh-cau-vong | Chữ óng ánh cầu vồng | holo · hero-title · cost thấp | Tiêu đề ngắn của sản phẩm cao cấp, sự kiện, quà tặng

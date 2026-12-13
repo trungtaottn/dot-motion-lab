@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tab vuốt ngang · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tab vuốt ngang — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-tb nav{position:relative;display:flex;border-bottom:1px solid #e6dcd6}.v-tb nav button{flex:1;border:0;background:none;min-height:44px;font:700 13px Archivo,sans-serif;color:var(--dark)}.v-tb nav i{position:absolute;bottom:-1px;left:0;width:33.33%;height:3px;background:var(--bg);border-radius:2px}.v-tb-p{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x}.v-tb-p::-webkit-scrollbar{display:none}.v-tb-p section{flex:0 0 100%;scroll-snap-align:start;padding:14px}.v-tb-p b{font-size:15px;color:var(--dark)}.v-tb-p p{height:46px;border-radius:10px;background:#fff;margin:10px 0 0}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph"><div class="v-tb"><nav><button>Bài viết</button><button>Ảnh</button><button>Đã lưu</button><i></i></nav><div class="v-tb-p"><section><b>Bài viết</b><p></p><p></p><p></p><p></p></section><section><b>Ảnh</b><p></p><p></p><p></p><p></p></section><section><b>Đã lưu</b><p></p><p></p><p></p><p></p></section></div></div></div></div>
+<script>
+(function(s){const p=s.querySelector('.v-tb-p'),i=s.querySelector('.v-tb nav i'),B=[...s.querySelectorAll('.v-tb nav button')];p.onscroll=()=>{i.style.transform='translateX('+(p.scrollLeft/p.clientWidth*100)+'%)'};B.forEach((b,k)=>b.onclick=()=>p.scrollTo({left:k*p.clientWidth,behavior:'smooth'}))})(document.querySelector(".stage"));
+</script>
+</body></html>

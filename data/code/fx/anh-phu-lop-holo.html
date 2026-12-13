@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ảnh phủ lớp holo · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Ảnh phủ lớp holo — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-im{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:var(--paper);color:var(--dark);font:600 12px Archivo,sans-serif}.xh-imf{position:relative;width:150px;height:150px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--acc) 70%,#fff) 0 22%,transparent 23%),linear-gradient(160deg,color-mix(in srgb,var(--bg) 80%,#fff),color-mix(in srgb,var(--bg) 70%,#000))}.xh-imf i{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,260% 260%;background-position:0 0,var(--gx,40%) var(--gx,40%);mix-blend-mode:color-dodge;opacity:.55;-webkit-mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 75%);mask:radial-gradient(circle at 50% 50%,transparent 30%,#000 75%)}.xh-im label{display:flex;align-items:center;gap:8px}.xh-im input{width:130px;min-height:44px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-im"><div class="xh-imf" role="img" aria-label="Ảnh hộp quà phủ lớp holo"><i></i></div><label>Góc lá <input type="range" min="0" max="100" value="40"></label></div></div>
+<script>
+(function(s){const f=s.querySelector('.xh-imf i'),r=s.querySelector('.xh-im input');const set=v=>f.style.setProperty('--gx',v+'%');r.oninput=()=>set(r.value);set(r.value);
+  s.querySelector('.xh-imf').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=e.currentTarget.getBoundingClientRect(),v=Math.round((e.clientX-b.left)/b.width*100);r.value=v;set(v)})})(document.querySelector(".stage"));
+</script>
+</body></html>

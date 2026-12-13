@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thấu kính kính theo con trỏ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thấu kính kính theo con trỏ — Dot Motion Lab · glass -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xg-cu{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(45deg,var(--bg) 0 14px,color-mix(in srgb,var(--bg),var(--ink) 35%) 14px 28px);display:grid;place-items:center;cursor:none}.xg-cu p{max-width:70%;margin:0;font:800 20px/1.25 Archivo,sans-serif;color:var(--paper,#fff);text-align:center}.xg-cu i{position:absolute;left:0;top:0;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;-webkit-backdrop-filter:saturate(1.8) brightness(1.15) contrast(1.1);backdrop-filter:saturate(1.8) brightness(1.15) contrast(1.1);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -6px 12px rgba(0,0,0,.15),0 8px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .2s;pointer-events:none}.xg-cu.on i{opacity:1}@media (hover:none){.xg-cu{cursor:auto}.xg-cu i{display:none}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xg-cu"><p>Rê chuột trên vùng này để thấy thấu kính kính đi theo con trỏ.</p><i aria-hidden="true"></i></div></div>
+<script>
+(function(s){const w=s.querySelector('.xg-cu'),l=w.querySelector('i');w.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=w.getBoundingClientRect();w.classList.add('on');l.style.transform='translate('+(e.clientX-r.left)+'px,'+(e.clientY-r.top)+'px)'});w.addEventListener('pointerleave',()=>w.classList.remove('on'))})(document.querySelector(".stage"));
+</script>
+</body></html>

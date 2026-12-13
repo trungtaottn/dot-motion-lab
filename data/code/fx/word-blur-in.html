@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Word blur-in · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Word blur-in — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-wb{font-size:26px;line-height:1.15;text-align:center;color:var(--dark);max-width:90%}.u-wb span{display:inline-block;white-space:pre}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><h3 class="u-wb">Nhà máy của bạn, rõ ràng trong từng giây</h3><button class="u-again">Chạy lại</button></div>
+<script>
+(function(s){const h=s.querySelector('.u-wb'),t=h.textContent;const go=()=>{h.innerHTML=t.split(' ').map(w=>'<span>'+w+' </span>').join('');[...h.children].forEach((c,i)=>c.animate([{opacity:0,filter:'blur(8px)',transform:'translateY(10px)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:600,delay:i*70,easing:'cubic-bezier(.2,0,0,1)',fill:'both'}))};s.querySelector('.u-again').onclick=go;go()})(document.querySelector(".stage"));
+</script>
+</body></html>

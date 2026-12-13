@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>File upload · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- File upload — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ap-up{padding:22px}.ap-up .up-z{display:grid;place-items:center;gap:8px;text-align:center;padding:30px 16px;background:radial-gradient(circle,color-mix(in srgb,var(--txt) 40%,transparent) 1.6px,transparent 2px) 0 0/10px 10px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;-webkit-mask-composite:xor;padding:4px;position:relative}
+    .ap-up .in{background:var(--bg);width:100%;padding:28px 16px;display:grid;gap:8px;justify-items:center}.ap-up .up-z.ov .in{background:color-mix(in srgb,var(--ink) 15%,var(--bg))}.ap-up label{cursor:pointer;color:var(--ink);font-weight:800;text-decoration:underline}.ap-up input{position:absolute;width:1px;height:1px;opacity:0}
+    .ap-up .up-bar{height:10px;margin-top:16px;background:radial-gradient(circle,color-mix(in srgb,var(--txt) 25%,transparent) 3px,transparent 3.5px) 0 0/12px 10px;position:relative}.ap-up .up-bar::after{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*1%);background:radial-gradient(circle,var(--ink) 4px,transparent 4.5px) 0 0/12px 10px;transition:width .12s}.ap-up .up-l{font-size:14px;margin-top:8px}.ap-up .up-demo{margin-top:12px}</style>
+    <div class="ap-up" data-js="upload"><div class="up-z"><div class="in"><b>Thả file báo cáo vào đây</b><span class="kmuted">hoặc <label for="apup">chọn từ máy</label> · .xlsx, .csv tối đa 20 MB</span><input id="apup" type="file"></div></div><div class="up-bar"></div><div class="up-l kmuted" role="status">Chưa có file</div><button class="b2 up-demo">Thử tải file mẫu</button></div>
+
+<script>
+(function upload(root){const z=root.querySelector('.up-z'),inp=root.querySelector('input'),bar=root.querySelector('.up-bar'),lab=root.querySelector('.up-l');
+    const go=name=>{lab.textContent='Đang tải '+name;bar.style.setProperty('--p','0');let p=0;const iv=setInterval(()=>{p=Math.min(100,p+4+Math.random()*9);bar.style.setProperty('--p',p);if(p>=100){clearInterval(iv);lab.textContent='Đã tải xong '+name}},120)};
+    inp.addEventListener('change',()=>inp.files[0]&&go(inp.files[0].name));z.addEventListener('dragover',e=>{e.preventDefault();z.classList.add('ov')});z.addEventListener('dragleave',()=>z.classList.remove('ov'));
+    z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('ov');const f=e.dataTransfer.files[0];if(f)go(f.name)});root.querySelector('.up-demo').addEventListener('click',()=>go('bao-cao-ca-3.xlsx'))})(document.querySelector('[data-js="upload"]'));
+</script>
+</body></html>

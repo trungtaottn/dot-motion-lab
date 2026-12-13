@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tính năng · tab chuyển nội dung · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tính năng · tab chuyển nội dung — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ft4{display:grid;grid-template-columns:280px 1fr;gap:24px}.ft4 .tb{display:grid;gap:6px;align-content:start}.ft4 .tb button{text-align:left;background:none;border:1.5px solid transparent;border-radius:12px;padding:14px;color:inherit;font:inherit;cursor:pointer}.ft4 .tb button b{display:block;font-size:16px}.ft4 .tb button span{font-size:14px;opacity:.75}.ft4 .tb button[aria-selected=true]{border-color:color-mix(in srgb,var(--txt) 30%,transparent);background:color-mix(in srgb,var(--txt) 8%,transparent)}.ft4 .s-img{min-height:300px;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--paper)}@media(max-width:760px){.ft4{grid-template-columns:1fr}}</style>
+<section class="s-w"><h2 class="s-h2">Dành cho từng đội</h2><div class="ft4" data-js="tabsx" style="margin-top:18px"><div class="tb" role="tablist"><button role="tab" aria-selected="true" data-v="Sales"><b>Sales</b><span>Pipeline rõ ràng, nhắc chăm sóc tự động.</span></button><button role="tab" aria-selected="false" data-v="Marketing"><b>Marketing</b><span>Chiến dịch, ngân sách, kết quả một chỗ.</span></button><button role="tab" aria-selected="false" data-v="Vận hành"><b>Vận hành</b><span>Quy trình chuẩn, theo dõi SLA.</span></button></div><div class="s-img">Sales</div></div></section>
+
+<script>
+(function(root){const B=[...root.querySelectorAll('[role=tab]')],v=root.querySelector('.s-img');B.forEach(b=>b.addEventListener('click',()=>{B.forEach(x=>x.setAttribute('aria-selected',x===b));v.textContent=b.dataset.v;v.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:250,easing:'cubic-bezier(.2,0,0,1)'})}))})(document.querySelector('[data-js="tabsx"]'));
+</script>
+</body></html>

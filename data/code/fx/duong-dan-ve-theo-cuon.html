@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đường dẫn vẽ theo cuộn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đường dẫn vẽ theo cuộn — Dot Motion Lab · flow -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.fl-sc{position:absolute;inset:0;overflow-y:auto;background:var(--paper)}.fl-sc .in{position:relative;height:300%}.fl-sc svg{position:absolute;inset:0;width:100%;height:100%}.fl-sc path{fill:none;stroke:var(--bg);stroke-width:4;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}.fl-sc b{position:absolute;background:var(--dark);color:#fff;padding:6px 12px;border-radius:999px;font-size:13px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="fl-sc"><div class="in"><svg viewBox="0 0 200 600" preserveAspectRatio="none"><path pathLength="1" d="M100 0 C 20 80, 180 160, 100 240 S 20 400, 100 480 S 180 560, 100 600"/></svg><b style="top:8%;left:12%">Bắt đầu</b><b style="top:36%;right:12%">Mốc 1</b><b style="top:64%;left:12%">Mốc 2</b><b style="top:92%;right:12%">Đích</b></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.fl-sc'),p=b.querySelector('path');b.onscroll=()=>{p.style.strokeDashoffset=1-Math.min(1,b.scrollTop/(b.scrollHeight-b.clientHeight)*1.05)}})(document.querySelector(".stage"));
+</script>
+</body></html>

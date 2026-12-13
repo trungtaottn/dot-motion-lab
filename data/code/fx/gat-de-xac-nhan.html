@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gạt để xác nhận · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Gạt để xác nhận — Dot Motion Lab · metal -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xm-fb{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;background:var(--bg)}.xm-fbt{position:relative;width:min(260px,86%);height:56px;border-radius:99px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#3a3e44,#1c1e21);box-shadow:inset 0 2px 6px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.25);display:grid;place-items:center;touch-action:none}.xm-fbt span{font:700 14px Archivo,sans-serif;color:#c9ccd2;padding-left:40px}.xm-fbk{position:absolute;left:4px;top:4px;width:48px;height:48px;border:0;border-radius:50%;cursor:grab;font:800 24px Archivo,sans-serif;color:#25282c;background:repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),radial-gradient(circle at 35% 30%,#fff,#c3c7cd 45%,#6b7078);box-shadow:0 3px 5px rgba(0,0,0,.6),inset 0 -1px 0 rgba(0,0,0,.3)}.xm-fbk:focus-visible{outline:3px solid #fff;outline-offset:2px}.xm-fbs{margin:0;min-height:1.4em;font:700 14px Archivo,sans-serif;color:var(--paper,#fff)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xm-fb"><div class="xm-fbt"><span>Gạt để chạy máy</span><button class="xm-fbk" aria-label="Gạt để chạy máy, hoặc nhấn Enter">›</button></div><p class="xm-fbs" role="status" aria-live="polite"></p></div></div>
+<script>
+(function(s){const t=s.querySelector('.xm-fbt'),k=t.querySelector('.xm-fbk'),o=s.querySelector('.xm-fbs'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let x=0,st=null,done=0;const max=()=>t.clientWidth-56;
+  const set=v=>{x=Math.max(0,Math.min(max(),v));k.style.transform='translateX('+x+'px)'};const ok=()=>{done=1;set(max());o.textContent='Đã chạy máy lúc '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});setTimeout(()=>{done=0;o.textContent='';back()},2400)};
+  const back=()=>{if(rm){set(0);return}const a=x;k.animate([{transform:'translateX('+a+'px)'},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.3,1.3,.6,1)'});set(0)};
+  k.onpointerdown=e=>{if(done)return;st=e.clientX-x;k.setPointerCapture(e.pointerId)};k.onpointermove=e=>{if(st!==null)set(e.clientX-st)};k.onpointerup=()=>{if(st===null)return;st=null;if(x>max()*.9)ok();else back()};k.onkeydown=e=>{if(e.key==='Enter'&&!done){e.preventDefault();ok()}};k.onclick=e=>{if(e.detail===0&&!done)ok()}})(document.querySelector(".stage"));
+</script>
+</body></html>

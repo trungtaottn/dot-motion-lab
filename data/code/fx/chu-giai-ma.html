@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Chữ giải mã · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Chữ giải mã — Dot Motion Lab · dot -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-dc{margin:0;font:700 30px ui-monospace,Menlo,monospace;color:var(--dark)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><h2 class="v-dc">Đang mã hoá dữ liệu</h2><button class="u-again">Chạy lại</button></div>
+<script>
+(function(s){const h=s.querySelector('.v-dc'),T=h.textContent,C='!<>-_\\/[]{}=+*^?#01';const go=()=>{let f=0;const iv=setInterval(()=>{h.textContent=[...T].map((c,i)=>c===' '?' ':i<f/2?c:C[Math.floor(Math.random()*C.length)]).join('');if(f++>T.length*2)clearInterval(iv)},40)};s.querySelector('.u-again').onclick=go;go()})(document.querySelector(".stage"));
+</script>
+</body></html>

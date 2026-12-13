@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thẻ vuốt poster · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thẻ vuốt poster — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u4ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;color:#1a1210;font-size:.875rem}.u4sw{background:var(--paper,#fff)}.u4sk{position:absolute;inset:16px 16px 70px}.u4sk article{position:absolute;inset:0;border:3px solid var(--dark);border-radius:16px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;color:var(--dark);touch-action:pan-y;user-select:none;box-shadow:5px 5px 0 var(--dark);cursor:grab}.u4sk article b{font-size:1.375rem;line-height:1.1;text-wrap:balance}.u4sk article small{font-size:.75rem;font-weight:600}.u4sk article i{position:absolute;top:14px;left:14px;width:46px;height:46px;border-radius:50%;background:var(--dark)}.u4sk article i.sq{border-radius:4px;transform:rotate(12deg)}.u4sk article i.tr{width:0;height:0;border-radius:0;background:none;border-left:26px solid transparent;border-right:26px solid transparent;border-bottom:44px solid var(--dark)}.u4sa{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:18px}.u4sa button{width:46px;height:46px;border-radius:50%;border:3px solid var(--dark);background:var(--paper,#fff);color:var(--dark);font-size:1.125rem;cursor:pointer;box-shadow:3px 3px 0 var(--dark)}.u4sa button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--dark)}.u4sa button:focus-visible{outline:3px solid var(--bg);outline-offset:2px}.u4ss{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u4ph u4sw"><div class="u4sk"></div><div class="u4sa"><button data-a="-1" aria-label="Bỏ qua">✕</button><button data-a="1" aria-label="Chọn">♥</button></div><span class="u4ss" role="status"></span></div></div>
+<script>
+(function(s){const D=[['Ghế công thái học','2.450.000 ₫','var(--ink)','sq'],['Đèn bàn LED','690.000 ₫','var(--acc)',''],['Bàn nâng hạ','5.900.000 ₫','color-mix(in oklab,var(--bg),white 35%)','tr'],['Kệ màn hình','420.000 ₫','var(--ink)','']];
+  const k=s.querySelector('.u4sk'),st=s.querySelector('.u4ss');const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;let n=0;
+  const add=()=>{const d=D[n%D.length];n++;const a=document.createElement('article');a.style.background=d[2];a.innerHTML='<i class="'+d[3]+'"></i><small>'+d[1]+'</small><b>'+d[0]+'</b>';a.setAttribute('aria-label',d[0]+', '+d[1]);k.prepend(a);[...k.children].forEach((c,j,arr)=>{const r=arr.length-1-j;c.style.transform='translateY('+(r*-6)+'px) rotate('+(r?(r%2?-3:3):0)+'deg)';c.style.zIndex=j})};
+  add();add();add();
+  const top=()=>k.lastElementChild;
+  const fly=dir=>{const c=top();if(!c)return;st.textContent=(dir>0?'Đã chọn ':'Đã bỏ qua ')+c.getAttribute('aria-label');
+   if(RM){c.remove();add();return}
+   c.style.transition='transform .35s cubic-bezier(.3,0,.8,.2),opacity .35s';c.style.transform='translateX('+(dir*260)+'px) rotate('+(dir*24)+'deg)';c.style.opacity=0;setTimeout(()=>{c.remove();add()},340)};
+  s.querySelectorAll('.u4sa button').forEach(b=>b.onclick=()=>fly(+b.dataset.a));
+  let x0=null,dx=0;k.addEventListener('pointerdown',e=>{const c=top();if(!c||e.target.closest('article')!==c)return;x0=e.clientX;dx=0;c.setPointerCapture(e.pointerId);c.style.transition=''});
+  k.addEventListener('pointermove',e=>{if(x0===null)return;dx=e.clientX-x0;top().style.transform='translateX('+dx+'px) rotate('+(RM?0:dx/12)+'deg)'});
+  const end=()=>{if(x0===null)return;x0=null;if(Math.abs(dx)>70)fly(Math.sign(dx));else{const c=top();c.style.transition='transform .3s';c.style.transform='none'}};k.addEventListener('pointerup',end);k.addEventListener('pointercancel',end)})(document.querySelector(".stage"));
+</script>
+</body></html>

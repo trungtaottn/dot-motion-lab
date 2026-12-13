@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thép xước có dải sáng theo chuột · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thép xước có dải sáng theo chuột — Dot Motion Lab · metal -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xm-bg{--x:50%;position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(105deg,transparent calc(var(--x) - 18%),rgba(255,255,255,.55) var(--x),transparent calc(var(--x) + 18%)),repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 1px,rgba(0,0,0,.06) 1px 2px,rgba(255,255,255,0) 2px 4px),linear-gradient(180deg,#8d929a,color-mix(in srgb,var(--ink) 18%,#c9ccd2) 50%,#6f747c)}.xm-bg b{font:800 30px Archivo,sans-serif;color:#2a2d31;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(0,0,0,.35)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xm-bg"><b>Thép xước</b></div></div>
+<script>
+(function(s){const w=s.querySelector('.xm-bg');s.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect();w.style.setProperty('--x',((e.clientX-r.left)/r.width*100).toFixed(1)+'%')})})(document.querySelector(".stage"));
+</script>
+</body></html>

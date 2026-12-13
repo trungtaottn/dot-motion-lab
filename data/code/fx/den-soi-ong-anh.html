@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đèn soi óng ánh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đèn soi óng ánh — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-cu{position:absolute;inset:0;overflow:hidden;background:var(--paper);display:grid;place-items:center}.xh-cuf{position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:100% 100%,200% 200%;-webkit-mask:radial-gradient(circle 70px at var(--x,-200px) var(--y,-200px),#000 30%,transparent 100%);mask:radial-gradient(circle 70px at var(--x,-200px) var(--y,-200px),#000 30%,transparent 100%)}.xh-cu p{position:relative;margin:0;padding:10px 16px;font:800 17px Archivo,sans-serif;color:var(--dark);background:rgba(255,255,255,.88);border-radius:10px;pointer-events:none}@media (hover:none){.xh-cuf{-webkit-mask:linear-gradient(transparent 40%,#000 40% 60%,transparent 60%);mask:linear-gradient(transparent 40%,#000 40% 60%,transparent 60%)}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-cu"><div class="xh-cuf" aria-hidden="true"></div><p>Soi tem bằng con trỏ</p></div></div>
+<script>
+(function(s){const w=s.querySelector('.xh-cu'),f=s.querySelector('.xh-cuf');w.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=w.getBoundingClientRect();f.style.setProperty('--x',(e.clientX-r.left)+'px');f.style.setProperty('--y',(e.clientY-r.top)+'px')});w.addEventListener('pointerleave',()=>{f.style.setProperty('--x','-200px')})})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Donut mềm có tooltip · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Donut mềm có tooltip — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.sf-dn{display:grid;justify-items:center;gap:8px}.sf-dn svg{width:150px;height:150px;transform:rotate(-90deg)}.sf-dn circle{fill:none;stroke-width:5;stroke-linecap:round;transition:stroke-width .2s;cursor:pointer}.sf-dn circle.bg{stroke:#efe6e1}.sf-dn circle:not(.bg):hover{stroke-width:7}.sf-dn .tt{font-size:13px;color:var(--dark);min-height:18px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-dn"><svg viewBox="0 0 42 42"><circle class="bg" cx="21" cy="21" r="15.9"/></svg><div class="tt">Rê vào biểu đồ</div></div></div>
+<script>
+(function(s){const svg=s.querySelector('svg'),tt=s.querySelector('.tt'),D=[['Nhà ở',40,'var(--bg)'],['Ăn uống',25,'var(--ink)'],['Đi lại',15,'var(--dark)'],['Khác',20,'var(--acc)']];let off=0;D.forEach(d=>{const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',21);c.setAttribute('cy',21);c.setAttribute('r',15.9);c.style.stroke=d[2];c.setAttribute('stroke-dasharray',(d[1]-2)+' '+(102-d[1]));c.setAttribute('stroke-dashoffset',-off);off+=d[1];svg.append(c);c.onmouseenter=()=>tt.textContent=d[0]+': '+d[1]+'%';c.animate([{strokeDasharray:'0 100'},{strokeDasharray:(d[1]-2)+' '+(102-d[1])}],{duration:800,easing:'cubic-bezier(.2,0,0,1)'})})})(document.querySelector(".stage"));
+</script>
+</body></html>

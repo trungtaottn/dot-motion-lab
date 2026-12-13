@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quét cầu vồng sang trang · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Quét cầu vồng sang trang — Dot Motion Lab · holo -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xh-tr{position:absolute;inset:0;overflow:hidden;background:var(--paper);color:var(--dark)}.xh-trp{position:absolute;inset:0;padding:22px;display:grid;align-content:start;gap:4px}.xh-trp small{font:600 12px Archivo,sans-serif}.xh-trp b{font:800 24px Archivo,sans-serif}.xh-tr>i{position:absolute;top:-20%;bottom:-20%;left:0;width:70%;background:repeating-linear-gradient(115deg,rgba(255,255,255,0) 0 6px,rgba(255,255,255,.35) 7px,rgba(255,255,255,0) 8px),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);transform:translateX(-130%) skewX(-18deg);pointer-events:none}.xh-tr button{position:absolute;left:16px;bottom:14px;min-height:44px;padding:0 18px;border:0;border-radius:10px;background:var(--dark);color:var(--paper);font:700 14px Archivo,sans-serif;cursor:pointer}.xh-tr button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xh-tr"><div class="xh-trp"><small>Bước 1/2</small><b>Chọn hộp quà</b></div><i aria-hidden="true"></i><button>Mở hộp</button></div></div>
+<script>
+(function(s){const p=s.querySelector('.xh-trp'),l=s.querySelector('.xh-tr>i'),b=s.querySelector('.xh-tr button'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const P=[['Bước 1/2','Chọn hộp quà','Mở hộp'],['Bước 2/2','Bạn nhận voucher 200k','Làm lại']];let k=0,busy=0;
+  b.onclick=()=>{if(busy)return;busy=1;const sw=()=>{k^=1;p.children[0].textContent=P[k][0];p.children[1].textContent=P[k][1];b.textContent=P[k][2]};
+   if(rm){p.animate([{opacity:1},{opacity:0}],{duration:120}).onfinish=()=>{sw();p.animate([{opacity:0},{opacity:1}],{duration:120}).onfinish=()=>busy=0};return}
+   const a=l.animate([{transform:'translateX(-130%) skewX(-18deg)'},{transform:'translateX(190%) skewX(-18deg)'}],{duration:700,easing:'cubic-bezier(.5,0,.3,1)'});setTimeout(sw,330);a.onfinish=()=>busy=0}})(document.querySelector(".stage"));
+</script>
+</body></html>

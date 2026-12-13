@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toggles · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Toggles — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{outline:none;border-color:var(--ink)}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.ap-tg{padding:22px;display:grid;gap:4px}.ap-tg .r{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px}.ap-tg .r small{display:block;opacity:.7;font-size:13px}
+    .ap-tg .tg{width:64px;height:34px;border:2px solid currentColor;background:transparent;padding:0;position:relative;flex:none;color:inherit;border-radius:20px}.ap-tg .tg::after{content:"";position:absolute;top:5px;left:6px;width:20px;height:20px;background:radial-gradient(circle,currentColor 2.4px,transparent 2.8px) 0 0/6.67px 6.67px;transition:left .3s cubic-bezier(.3,1.4,.5,1)}
+    .ap-tg .tg[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.ap-tg .tg[aria-checked=true]::after{left:34px}</style>
+    <div class="ap-tg" data-js="toggle"><div class="r"><span>Cảnh báo dừng máy<small>Gửi khi máy dừng quá 5 phút</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Cảnh báo dừng máy"></button></div><div class="r"><span>Báo cáo cuối ca<small>Email tự động lúc đổi ca</small></span><button class="tg" role="switch" aria-checked="false" aria-label="Báo cáo cuối ca"></button></div><div class="r"><span>Chế độ màn hình xưởng<small>Chữ lớn, tương phản cao</small></span><button class="tg" role="switch" aria-checked="true" aria-label="Chế độ màn hình xưởng"></button></div></div>
+
+<script>
+(function toggle(root){root.querySelectorAll('.tg').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-checked',b.getAttribute('aria-checked')!=='true')))})(document.querySelector('[data-js="toggle"]'));
+</script>
+</body></html>

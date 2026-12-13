@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xé giấy sang trang · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Xé giấy sang trang — Dot Motion Lab · grain -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xr-tr{position:absolute;inset:0;overflow:hidden;background:#d9ccb6;color:#1d1a2a}.xr-trn,.xr-tro{position:absolute;inset:14px 14px 66px;padding:18px;background-color:#f3ecdf;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27160%27 height=%27160%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3CfeColorMatrix values=%270 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E");box-shadow:0 4px 10px rgba(0,0,0,.12)}.xr-trn b,.xr-tro b{font:800 26px Archivo,sans-serif}.xr-trn p,.xr-tro p{margin:6px 0 0;font:500 15px Georgia,serif}.xr-tro{background-color:color-mix(in srgb,var(--acc) 35%,#f3ecdf)}.xr-tro i{position:absolute;inset:0}.xr-trb{position:absolute;left:14px;bottom:12px;min-height:44px;padding:0 16px;border:2px solid #1d1a2a;border-radius:10px;background:#f3ecdf;color:#1d1a2a;font:700 14px Archivo,sans-serif;cursor:pointer}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xr-tr"><div class="xr-trn"><b>Tháng 2</b><p>Tết · gói bánh chưng</p></div><div class="xr-tro"><b>Tháng 1</b><p>Dọn nhà · sắm đồ</p></div><button class="xr-trb">Lật sang tháng sau</button></div></div>
+<script>
+(function(s){const top=s.querySelector('.xr-tro'),und=s.querySelector('.xr-trn'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const M=['Tháng 1','Tháng 2','Tháng 3','Tháng 4'],N=['Dọn nhà · sắm đồ','Tết · gói bánh chưng','Trồng cây · đi chơi','Giỗ tổ · nghỉ lễ'];let m=0,busy=0;
+  const fill=(el,k)=>{el.querySelector('b').textContent=M[k%4];el.querySelector('p').textContent=N[k%4]};
+  s.querySelector('.xr-trb').onclick=()=>{if(busy)return;busy=1;fill(und,m+1);const done=()=>{m++;fill(top,m);top.style.clipPath='';top.style.transform='';top.style.opacity='';busy=0};
+   if(rm){top.animate([{opacity:1},{opacity:0}],{duration:160}).onfinish=done;return}
+   let pts=[];const n=12;for(let i=0;i<=n;i++)pts.push((i/n*100).toFixed(1)+'% '+(38+Math.random()*24).toFixed(1)+'%');const cut='polygon(0 0,100% 0,'+pts.slice().reverse().join(',')+')';const low='polygon('+pts.join(',')+',100% 100%,0 100%)';
+   const up=top.cloneNode(true);top.parentNode.insertBefore(up,top.nextSibling);up.style.clipPath=cut;top.style.clipPath=low;
+   const a=up.animate([{transform:'none'},{transform:'translate(-30px,-160px) rotate(-14deg)',opacity:0}],{duration:520,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
+   top.animate([{transform:'none'},{transform:'translate(20px,180px) rotate(10deg)',opacity:0}],{duration:560,delay:60,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}).onfinish=()=>{up.remove();top.getAnimations().forEach(x=>x.cancel());done()}}})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nút gợn sóng · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Nút gợn sóng — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.v-rip{position:relative;overflow:hidden;border:0;border-radius:12px;min-height:50px;padding:0 26px;background:var(--bg);color:#fff;font:700 16px Archivo,sans-serif}.v-rip i{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);pointer-events:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><button class="v-rip">Lưu thay đổi</button></div>
+<script>
+(function(s){const b=s.querySelector('.v-rip');b.onpointerdown=e=>{const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,i=document.createElement('i');i.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';b.append(i);i.animate([{transform:'scale(0)',opacity:1},{transform:'scale(1)',opacity:0}],{duration:550,easing:'cubic-bezier(.2,0,0,1)'}).onfinish=()=>i.remove()}})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,0 +1,35 @@
+# Dot Motion Lab
+
+> Thư viện UI/UX để agent tra cứu khi làm app, website, landing page và video motion: 974 mục, toàn bộ HTML, CSS, JS thuần, không dependency.
+
+Cách đọc, từ nhẹ tới nặng:
+1. Đọc file này, rồi mở chỉ mục của loại cần dùng (mỗi mục một dòng, có id).
+2. Mở chi tiết một mục: `data/items/<tiền tố id>/<phần sau dấu :>.json` (ví dụ `fx:dot-morph` → `data/items/fx/dot-morph.json`).
+3. Lấy code chạy độc lập: đường dẫn trong trường `code` của file chi tiết (hiệu ứng, block, application UI, bộ SME).
+4. Trước khi dựng: làm theo `docs/AGENT.md` (foundations, ngân sách chuyển động, checklist trước khi giao).
+Không nạp cả `data/catalog.json` và `data/patterns.json` cùng lúc: hai file đó là bản đầy đủ, quá lớn cho một lần đọc.
+
+## Chỉ mục theo loại
+
+- [Hiệu ứng & component](data/index/fx.md): 382 mục. Canvas, WebGL và DOM; 12 nhóm mục đích × 11 phong cách.
+- [Blocks](data/index/block.md): 50 mục. Section landing/website: header, hero, giá, CTA, FAQ, footer…
+- [Application UI](data/index/appui.md): 51 mục. Primitives, AI kit, bố cục theo khung, mẫu có script, dashboard.
+- [Bộ SME & doanh nghiệp](data/index/biz.md): 122 mục. Component tự chạy cho quán, tiệm, xưởng Việt Nam (tiền VND, VietQR, chứng từ…).
+- [UX patterns](data/index/pattern.md): 191 mục. Section, component, layout, mobile; chung và theo 12 ngành.
+- [Flows](data/index/flow.md): 27 mục. Luồng nhiều màn, mỗi bước trỏ tới pattern.
+- [Page templates](data/index/template.md): 27 mục. Bố cục cả trang, thứ tự section và lý do.
+- [Motion](data/index/motion.md): 50 mục. Chuyển màn, micro-interaction, cuộn, spring.
+- [Foundations](data/index/foundation.md): 27 mục. Quy tắc nền: chữ, màu, khoảng cách, bố cục, nội dung, art direction.
+- [Chọn nhanh theo mục đích](data/index/guide.md): 20 mục. Mỗi mục đích nên dùng hiệu ứng, chuyển động, bố cục nào.
+- [Storyboard video](data/index/video.md): 5 mục. Kịch bản mẫu theo tỉ lệ khung và mục đích.
+- [Sắp nghiên cứu](data/index/planned.md): 22 mục. Nhóm đã đặt chỗ, chưa có nội dung.
+
+## Hướng dẫn
+
+- [Hướng dẫn cho agent](docs/AGENT.md): quy trình chọn, dựng và tự kiểm tra
+- [Cách đóng góp](docs/CONTRIBUTING.md): thêm mục mới và xuất lại dữ liệu
+
+## Bản đầy đủ
+
+- [catalog.json](data/catalog.json): mọi mục, một dòng JSON mỗi mục
+- [patterns.json](data/patterns.json): toàn bộ chi tiết trong một file

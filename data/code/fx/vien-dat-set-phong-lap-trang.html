@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viên đất sét phồng lấp trang · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Viên đất sét phồng lấp trang — Dot Motion Lab · clay -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.xc-tr{position:absolute;inset:0;overflow:hidden;background:color-mix(in srgb,var(--acc) 35%,#fff);color:#1a1210}.xc-trp{padding:22px}.xc-trp b{font:800 24px Archivo,sans-serif}.xc-trp p{margin:6px 0 0}.xc-tr>i{position:absolute;right:30px;bottom:30px;width:40px;height:40px;margin:-20px -20px 0 0;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--bg) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--bg) 30%,rgba(0,0,0,.25));transform:scale(0);pointer-events:none}.xc-trb{position:absolute;right:16px;bottom:14px;min-height:48px;padding:0 20px;border:0;border-radius:26px;cursor:pointer;font:800 14px Archivo,sans-serif;color:#1a1210;background:color-mix(in srgb,var(--ink) 55%,#fff);box-shadow:inset 6px 6px 12px rgba(255,255,255,.55),inset -8px -8px 14px color-mix(in srgb,var(--ink) 45%,#000 20%),8px 12px 22px color-mix(in srgb,var(--ink) 30%,rgba(0,0,0,.25))}.xc-trb:focus-visible{outline:3px solid var(--dark);outline-offset:3px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="xc-tr"><div class="xc-trp"><b>Bước 1</b><p>Chọn món bạn thích</p></div><i aria-hidden="true"></i><button class="xc-trb">Tiếp tục</button></div></div>
+<script>
+(function(s){const o=s.querySelector('.xc-tr>i'),p=s.querySelector('.xc-trp'),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let k=1,busy=0;const T=[['Bước 1','Chọn món bạn thích'],['Bước 2','Chọn giờ giao'],['Bước 3','Xác nhận đơn']];
+  s.querySelector('.xc-trb').onclick=()=>{if(busy)return;busy=1;const sw=()=>{k=k%3+1;p.querySelector('b').textContent=T[k-1][0];p.querySelector('p').textContent=T[k-1][1]};
+   if(rm){p.animate([{opacity:1},{opacity:0}],{duration:120}).onfinish=()=>{sw();p.animate([{opacity:0},{opacity:1}],{duration:120}).onfinish=()=>busy=0};return}
+   o.animate([{transform:'scale(0)'},{transform:'scale(16,15)',offset:.8},{transform:'scale(15)'}],{duration:420,easing:'cubic-bezier(.3,0,.2,1)',fill:'forwards'}).onfinish=()=>{sw();o.animate([{transform:'scale(15)'},{transform:'scale(.8,1.2)',offset:.85},{transform:'scale(0)'}],{duration:420,easing:'cubic-bezier(.5,0,.6,1)',fill:'forwards'}).onfinish=()=>busy=0}}})(document.querySelector(".stage"));
+</script>
+</body></html>

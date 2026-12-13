@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Số chương khổng lồ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Số chương khổng lồ — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.gr-ch{position:absolute;inset:0;overflow-y:auto;background:var(--paper)}.gr-ch .in{position:relative;padding:0 18px 0 120px}.gr-ch .n{position:sticky;top:10px;float:left;margin-left:-110px;font:800 88px/1 Archivo,sans-serif;color:var(--bg);font-variant-numeric:tabular-nums}.gr-ch section{min-height:220px;padding-top:24px}.gr-ch h4{margin:0 0 10px;font:800 20px Archivo,sans-serif;color:var(--dark)}.gr-ch p{height:10px;background:#efe6e1;margin:0 0 10px}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-ch"><div class="in"><b class="n">01</b><section><h4>Bối cảnh</h4><p></p><p></p></section><section><h4>Vấn đề</h4><p></p><p></p></section><section><h4>Giải pháp</h4><p></p><p></p></section><section><h4>Kết quả</h4><p></p><p></p></section></div></div></div>
+<script>
+(function(s){const b=s.querySelector('.gr-ch'),n=b.querySelector('.n'),S=[...b.querySelectorAll('section')];b.onscroll=()=>{let k=0;S.forEach((x,i)=>{if(x.offsetTop-80<=b.scrollTop)k=i});const v='0'+(k+1);if(n.textContent!==v){n.textContent=v;n.animate([{transform:'translateY(20px)',opacity:0},{transform:'none',opacity:1}],{duration:280,easing:'cubic-bezier(.2,0,0,1)'})}}})(document.querySelector(".stage"));
+</script>
+</body></html>
