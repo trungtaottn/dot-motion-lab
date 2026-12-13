@@ -8,11 +8,11 @@
 .kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
 .kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
 .kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
-.kin:focus{outline:none;border-color:var(--ink)}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .kmuted{opacity:.75}
 @keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
 </style>
-<style>.ap-cm{padding:22px}.ap-cm .bx{background:var(--paper);color:var(--dark)}.ap-cm .s{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1.5px solid #e6dcd7}.ap-cm input{flex:1;border:0;font:500 16px Archivo,sans-serif;min-height:52px;background:transparent;color:inherit;outline:none}
+<style>.ap-cm{padding:22px}.ap-cm .bx{background:var(--paper);color:var(--dark)}.ap-cm .s{display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1.5px solid #e6dcd7}.ap-cm .s:focus-within{box-shadow:inset 0 -2px 0 var(--ink)}.ap-cm input{flex:1;border:0;font:500 16px Archivo,sans-serif;min-height:52px;background:transparent;color:inherit;outline:none}
     .ap-cm .cm-load{display:flex;gap:4px}.ap-cm .cm-load i{width:6px;height:6px;border-radius:50%;background:var(--bg);animation:apcm .9s infinite}.ap-cm .cm-load i:nth-child(2){animation-delay:.15s}.ap-cm .cm-load i:nth-child(3){animation-delay:.3s}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
     .ap-cm ul{list-style:none;margin:0;padding:6px}.ap-cm li{display:flex;justify-content:space-between;gap:12px;padding:10px;font-size:15px}.ap-cm li:hover{background:#f6efe9}.ap-cm kbd{font:600 12px Archivo,sans-serif;border:1.5px solid #d9cfc9;padding:2px 6px}</style>
     <div class="ap-cm" data-js="cmd"><div class="bx"><div class="s"><span aria-hidden="true">⌘</span><input placeholder="Tìm máy, lệnh, báo cáo…" aria-label="Lệnh"><span class="cm-load" hidden><i></i><i></i><i></i></span></div><ul><li>Mở dashboard Ca 2<kbd>G D</kbd></li><li>Tạo lệnh sản xuất<kbd>N</kbd></li><li>Máy CNC-07<kbd>↵</kbd></li><li>Báo cáo OEE tuần<kbd>R</kbd></li><li>Cài đặt cảnh báo<kbd>,</kbd></li></ul></div></div>

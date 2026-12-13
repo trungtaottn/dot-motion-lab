@@ -14,15 +14,15 @@ Trước đây agent được dặn nạp `data/catalog.json` (314 KB) và `data
 | | Trước | Sau |
 |---|---|---|
 | Cửa vào | catalog.json 314 KB | `llms.txt` ~2,7 KB |
-| Chọn mục | đọc cả catalog | `data/index/<loại>.md`, lớn nhất ~19 KB; hiệu ứng chia 12 nhóm, mỗi nhóm 2–10 KB |
+| Chọn mục | đọc cả catalog | `data/index/<loại>.md`, lớn nhất ~27 KB; hiệu ứng chia 12 nhóm, mỗi nhóm 2–10 KB |
 | Chi tiết | patterns.json 1,2 MB | `data/items/<tiền tố>/<id>.json`, lớn nhất ~20 KB |
-| Code chạy được | chỉ qua nút Copy | `data/code/…html`: 605 file cho mọi hiệu ứng, block, app UI, mục SME |
+| Code chạy được | chỉ qua nút Copy | `data/code/…html`: 693 file cho mọi hiệu ứng, block, app UI, mục SME |
 
 `scripts/agent-data.mjs` sinh tất cả từ dữ liệu đã xuất và mã nguồn `lib/` (nạp bằng `node:vm` với DOM giả tự viết), không cần Chromium. `--check` chạy trong GitHub Actions.
 
 ## Lỗi tìm thấy khi làm
 
-Nút Copy của các block có script (`UIJS` trong `lib/app.js`) ghép hàm viết kiểu method rút gọn `rating(root){…}` vào `(…)(el)`, ra JS sai cú pháp: 14 mục viết thẳng trong `index.html` (12 app UI như Rating, Modal, Toasts, Chat; 2 block Hero · split globe, Newsletter). Bộ sinh trong `agent-data.mjs` đã thêm `function`; nút Copy trên trang vẫn còn lỗi này, sửa sau khi PR #11 gộp để tránh xung đột.
+Nút Copy của các block có script (`UIJS` trong `lib/app.js`) ghép hàm viết kiểu method rút gọn `rating(root){…}` vào `(…)(el)`, ra JS sai cú pháp: 14 mục viết thẳng trong `index.html` (12 app UI như Rating, Modal, Toasts, Chat; 2 block Hero · split globe, Newsletter). Bộ sinh trong `agent-data.mjs` đã thêm `function`; PR #13 đã sửa cùng lỗi này ở nút Copy trên trang.
 
 ## Giới hạn
 

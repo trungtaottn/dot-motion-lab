@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bình chọn · kết quả hiện sau khi chọn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Bình chọn · kết quả hiện sau khi chọn — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.so-av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;font-size:13px;flex:none}.so-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.so-ib{border:0;background:none;border-radius:8px;min-width:32px;min-height:32px;color:#6b5c56;font-size:15px}.so-ib:hover{background:#f1e9e4}.so-ib:focus-visible{outline:2px solid var(--dark)}.pl{max-width:440px}.pl fieldset{border:0;margin:0;padding:0}.pl legend{font-weight:800;font-size:16px;padding:0;margin-bottom:2px}.pl-m{font-size:13px;color:#7a6a64;margin:0 0 12px}.pl-o{display:grid;gap:8px}.pl-o label{position:relative;display:flex;gap:10px;align-items:center;border:1.5px solid #e2d8d2;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:46px;overflow:hidden}.pl-o label:has(input:checked){border-color:var(--dark)}.pl-o input{accent-color:var(--dark);width:18px;height:18px;margin:0;flex:none}.pl-o input:focus-visible{outline:2px solid var(--dark);outline-offset:2px}.pl-o .t{flex:1;position:relative;z-index:1}.pl-o .v{position:relative;z-index:1;font-variant-numeric:tabular-nums;font-weight:700;display:none}.pl-o i{position:absolute;inset:0 auto 0 0;width:0;background:#f1e9e4;transition:width .6s cubic-bezier(.2,0,0,1)}.pl.done .pl-o .v{display:inline}.pl.done .pl-o label.mine i{background:#ead8cf}.pl-o .mi{display:none;font-size:12px;font-weight:700;color:#9c2f1a;margin-left:6px}.pl.done label.mine .mi{display:inline}.pl-f{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}.pl-f span{font-size:13px;color:#7a6a64}</style>
+<div class="px-s pl" data-js="x3_poll"><form><fieldset><legend>Chọn ngày liên hoan cuối năm</legend><p class="pl-m">Đóng lúc 17:00 thứ Sáu 20/12 · chọn một ngày</p><div class="pl-o"></div></fieldset><div class="pl-f"><button class="px-b pl-go">Bình chọn</button><span class="pl-tot"></span><button type="button" class="px-g pl-ch" hidden>Đổi lựa chọn</button></div></form><p class="so-sr" aria-live="polite"></p></div>
+
+<script>
+(function(r){
+  const O=[['Thứ Sáu 27/12, tối',11],['Thứ Bảy 28/12, trưa',7],['Chủ nhật 29/12, trưa',4],['Thứ Hai 30/12, tối',2]];
+  const pl=r,box=r.querySelector('.pl-o'),fm=r.querySelector('form'),go=r.querySelector('.pl-go'),ch=r.querySelector('.pl-ch'),tot=r.querySelector('.pl-tot'),live=r.querySelector('[aria-live]');
+  const nm='x3pl'+Math.random().toString(36).slice(2,7);let mine=-1;
+  box.innerHTML=O.map((o,i)=>'<label><i aria-hidden="true"></i><input type="radio" name="'+nm+'" value="'+i+'"><span class="t">'+o[0]+'<span class="mi">✓ Bạn chọn</span></span><span class="v"></span></label>').join('');
+  const lab=[...box.children],inp=lab.map(l=>l.querySelector('input'));
+  const sum=()=>O.reduce((a,o)=>a+o[1],0)+(mine>=0?1:0);
+  function show(){const n=sum();pl.classList.add('done');lab.forEach((l,i)=>{const v=O[i][1]+(i===mine?1:0),p=Math.round(v/n*100);l.classList.toggle('mine',i===mine);l.querySelector('i').style.width=p+'%';l.querySelector('.v').textContent=p+'%';l.setAttribute('title',v+' phiếu')});
+   tot.textContent=n+' phiếu';go.hidden=true;ch.hidden=false;inp.forEach(x=>x.disabled=true);
+   const top=lab.map((l,i)=>[O[i][1]+(i===mine?1:0),i]).sort((a,b)=>b[0]-a[0])[0];live.textContent='Đã ghi nhận. Bạn chọn '+O[mine][0]+'. Đang dẫn đầu: '+O[top[1]][0]+' với '+Math.round(top[0]/n*100)+' phần trăm.'}
+  fm.addEventListener('submit',e=>{e.preventDefault();const c=inp.findIndex(x=>x.checked);if(c<0){live.textContent='Chọn một ngày trước khi bình chọn';inp[0].focus();return}mine=c;show();ch.focus()});
+  ch.addEventListener('click',()=>{pl.classList.remove('done');mine=-1;lab.forEach(l=>{l.classList.remove('mine');l.querySelector('i').style.width='0'});inp.forEach(x=>x.disabled=false);go.hidden=false;ch.hidden=true;tot.textContent='';(inp.find(x=>x.checked)||inp[0]).focus();live.textContent='Chọn lại rồi bấm Bình chọn'})})(document.querySelector('[data-js="x3_poll"]'));
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ô nhập tự định dạng · tiền, số điện thoại, thẻ, ngày · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Ô nhập tự định dạng · tiền, số điện thoại, thẻ, ngày — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.f4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.f4-f{display:grid;gap:5px;margin:0 0 12px}.f4-f>span,.f4-lab{font-size:13.5px;font-weight:700}.f4-f small,.f4-hint{color:#7a6a64;font-size:12.5px;font-weight:400}.f4-opt{font-weight:500;color:#7a6a64}
+.f4-er{color:#b3261e;font-size:13px;margin:0}.f4-er:empty{display:none}.f4-er::before{content:"! ";font-weight:800}
+.px-in[aria-invalid=true]{border-color:#C81E16;background:#fff8f7}
+.f4-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.f4-btns{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:8px;flex-wrap:wrap}
+.f4-link{background:none;border:0;padding:0;color:#1a1210;text-decoration:underline;text-underline-offset:3px;font-weight:600;cursor:pointer;min-height:32px}
+.f4-card{border:1.5px solid #eee3dd;border-radius:12px;padding:12px}.f4-num{font-variant-numeric:tabular-nums}
+.f4-rad{display:grid;gap:8px;border:0;padding:0;margin:0 0 12px;min-inline-size:0}.f4-rad legend{font-size:13.5px;font-weight:700;margin-bottom:6px;padding:0}
+.f4-rad label{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1.5px solid #e2d8d2;border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.f4-rad label:has(input:checked){border-color:#1a1210;box-shadow:inset 0 0 0 1px #1a1210}
+.f4-rad input{accent-color:#1a1210;width:18px;height:18px;margin:0}.f4-rad small{display:block;color:#7a6a64;font-size:12.5px}
+.f4-ok{color:#2e6b3f}.f4-live{min-height:18px;margin:6px 0 0;font-size:13px;color:#6b5c56}.f4-sm{max-width:420px;margin:auto}.f4-sm-w{position:relative}.f4-sm-w .px-in{font-variant-numeric:tabular-nums;letter-spacing:.02em}.f4-sm-u{position:absolute;right:12px;top:50%;translate:0 -50%;color:#7a6a64;font-weight:700;pointer-events:none}
+.f4-sm-br{position:absolute;right:8px;top:50%;translate:0 -50%;font:800 11px/1 Archivo,sans-serif;letter-spacing:.04em;padding:5px 7px;border-radius:6px;background:#1a1210;color:#fff;opacity:0;transition:opacity .2s}.f4-sm-br.on{opacity:1}
+.f4-sm .f4-hint.f4-ok::before{content:"✓ "}</style>
+<form class="px-s f4-sm" data-js="x4_smart" novalidate>
+<label class="f4-f"><span>Số tiền chuyển</span><span class="f4-sm-w"><input class="px-in" data-t="money" inputmode="numeric" autocomplete="off" aria-describedby="x4sm-h0" style="padding-right:34px"><span class="f4-sm-u" aria-hidden="true">đ</span></span><small class="f4-hint" id="x4sm-h0">Tối đa 500.000.000đ mỗi lần.</small></label>
+<label class="f4-f"><span>Số điện thoại</span><input class="px-in" data-t="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="x4sm-h1"><small class="f4-hint" id="x4sm-h1">10 chữ số, bắt đầu bằng 0.</small></label>
+<label class="f4-f"><span>Số thẻ</span><span class="f4-sm-w"><input class="px-in" data-t="card" inputmode="numeric" autocomplete="cc-number" aria-describedby="x4sm-h2" style="padding-right:96px"><span class="f4-sm-br" aria-hidden="true"></span></span><small class="f4-hint" id="x4sm-h2">16 chữ số in trên mặt thẻ.</small></label>
+<label class="f4-f"><span>Ngày sinh</span><input class="px-in" data-t="date" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/yyyy" aria-describedby="x4sm-h3"><small class="f4-hint" id="x4sm-h3">Ví dụ 07/03/1994.</small></label></form>
+
+<script>
+(function(r){
+  const H={money:'Tối đa 500.000.000đ mỗi lần.',tel:'10 chữ số, bắt đầu bằng 0.',card:'16 chữ số in trên mặt thẻ.',date:'Ví dụ 07/03/1994.'};
+  const fmt={money:d=>d.replace(/^0+(?=\d)/,'').slice(0,9).replace(/\B(?=(\d{3})+(?!\d))/g,'.'),tel:d=>{d=d.slice(0,10);return [d.slice(0,4),d.slice(4,7),d.slice(7)].filter(Boolean).join(' ')},card:d=>d.slice(0,19).replace(/(\d{4})(?=\d)/g,'$1 '),date:d=>{d=d.slice(0,8);return [d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/')}};
+  const brand=d=>/^4/.test(d)?'VISA':/^(5[1-5]|2(2[2-9]|[3-6]\d|7[01]|720))/.test(d)?'MASTERCARD':/^35(2[89]|[3-8]\d)/.test(d)?'JCB':/^9704/.test(d)?'NAPAS':'';
+  const luhn=d=>{let s=0;for(let i=0;i<d.length;i++){let n=+d[d.length-1-i];if(i%2){n*=2;if(n>9)n-=9}s+=n}return s%10===0};
+  const check={money:d=>!d?'':+d>500000000?'Vượt hạn mức 500.000.000đ.':+d<1000?'Tối thiểu 1.000đ.':'',
+   tel:d=>!d?'':d[0]!=='0'?'Số điện thoại bắt đầu bằng 0.':d.length<10?'Còn thiếu '+(10-d.length)+' chữ số.':'',
+   card:d=>!d?'':d.length<16?'Còn thiếu '+(16-d.length)+' chữ số.':!luhn(d)?'Số thẻ không đúng, kiểm tra lại các số đã gõ.':'',
+   date:d=>{if(!d)return'';if(d.length<8)return'Nhập đủ ngày, tháng, năm (dd/mm/yyyy).';const D=+d.slice(0,2),M=+d.slice(2,4),Y=+d.slice(4);if(M<1||M>12)return'Tháng chỉ từ 01 tới 12.';const max=new Date(Y,M,0).getDate();if(D<1||D>max)return'Tháng '+M+'/'+Y+' chỉ có '+max+' ngày.';const now=new Date();if(Y<1900||new Date(Y,M-1,D)>now)return'Năm sinh không hợp lệ.';return''}};
+  r.addEventListener('input',e=>{const el=e.target,t=el.dataset.t;if(!t)return;const pos=el.selectionStart==null?el.value.length:el.selectionStart,before=el.value.slice(0,pos).replace(/\D/g,'').length;
+   const d=el.value.replace(/\D/g,''),v=fmt[t](d);el.value=v;let k=0,n=0;while(k<v.length&&n<before){if(/\d/.test(v[k]))n++;k++}try{el.setSelectionRange(k,k)}catch(_){}
+   if(t==='card'){const b=r.querySelector('.f4-sm-br'),x=brand(d);b.textContent=x;b.classList.toggle('on',!!x)}
+   if(el.getAttribute('aria-invalid')==='true')judge(el,true)});
+  const judge=(el,quiet)=>{const t=el.dataset.t,d=el.value.replace(/\D/g,''),m=check[t](d),h=r.querySelector('#'+el.getAttribute('aria-describedby'));
+   if(m){el.setAttribute('aria-invalid','true');h.textContent=m;h.className='f4-er'}else{el.removeAttribute('aria-invalid');h.className='f4-hint'+(d&&!quiet?' f4-ok':'');h.textContent=d?(t==='card'?'Số thẻ hợp lệ'+(brand(d)?' · '+brand(d):'')+'.':t==='money'?'Đã ghi '+el.value+'đ.':'Đúng định dạng.'):H[t]}};
+  r.addEventListener('focusout',e=>{if(e.target.dataset.t)judge(e.target)});r.addEventListener('submit',e=>e.preventDefault())})(document.querySelector('[data-js="x4_smart"]'));
+</script>
+</body></html>

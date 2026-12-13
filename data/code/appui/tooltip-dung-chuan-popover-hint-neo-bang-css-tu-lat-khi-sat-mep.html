@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tooltip đúng chuẩn · popover="hint", neo bằng CSS, tự lật khi sát mép · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tooltip đúng chuẩn · popover="hint", neo bằng CSS, tự lật khi sát mép — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.p4-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.p4-pop{inset:auto;margin:0;border:1px solid #e2d8d2;border-radius:12px;background:#fff;color:#1a1210;box-shadow:0 10px 30px rgb(26 18 16/.16);padding:6px;font:400 14px/1.4 system-ui,sans-serif;position:fixed;
+opacity:1;transition:opacity .15s,translate .15s,overlay .15s allow-discrete,display .15s allow-discrete}@starting-style{.p4-pop{opacity:0;translate:0 4px}}
+@supports not selector(:popover-open){.p4-pop:not(.p4-on){display:none}}.p4-pop:not(:popover-open):not(.p4-on){opacity:0}
+.p4-mi{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:8px 10px;border-radius:8px;font:inherit;color:inherit;text-align:start;cursor:pointer;white-space:nowrap}.p4-mi:hover,.p4-mi:focus-visible{background:#f4eeea;outline:none}.p4-mi:focus-visible{box-shadow:inset 0 0 0 2px #1a1210}
+.p4-mi kbd{margin-inline-start:auto;font:600 11.5px/1 ui-monospace,monospace;color:#9a8a84}.p4-mi .ck{width:16px;text-align:center}.p4-mi.dg{color:#b3261e}.p4-hr{height:1px;background:#eee3dd;margin:4px 6px;border:0}
+@media (prefers-reduced-motion:reduce){.p4-pop{transition:none}}.p4-tt .bar{display:flex;gap:4px;padding:6px;border:1.5px solid #eee3dd;border-radius:12px;width:max-content;max-width:100%;flex-wrap:wrap}.p4-tt .bar button{width:38px;height:38px;border:0;border-radius:9px;background:none;cursor:pointer;display:grid;place-items:center}
+.p4-tt .bar button:hover,.p4-tt .bar button:focus-visible{background:#f4eeea}.p4-tt svg{width:19px;height:19px;fill:none;stroke:#1a1210;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.p4-tt .tip{background:#1a1210;color:#fff;border:0;border-radius:8px;padding:6px 9px;font:600 12.5px/1.3 system-ui,sans-serif;box-shadow:none;max-width:220px;position-area:var(--pa,top);position-try-fallbacks:flip-block,flip-inline;margin:6px}
+.p4-tt .tip kbd{font:600 11px/1 ui-monospace,monospace;opacity:.7;margin-inline-start:6px}.p4-tt .row{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;flex-wrap:wrap}</style>
+<div class="px-s p4-tt" data-js="x4_tooltip"><div class="bar" role="toolbar" aria-label="Định dạng"></div><div class="row"><label for="x4tt-s">Ưu tiên hiện ở</label><select class="px-in" id="x4tt-s" style="width:auto"><option value="top">trên</option><option value="bottom">dưới</option><option value="right">phải</option><option value="left">trái</option></select><span class="px-m x4tt-m"></span></div><div class="p4-pop tip" popover="hint" aria-hidden="true"></div></div>
+
+<script>
+(function(r){
+  const B=[['Cắt','Ctrl+X','M6 6l12 12M6 18 18 6'],['Sao chép','Ctrl+C','M8 8h11v11H8zM5 16V5h11'],['Dán','Ctrl+V','M8 4h8v4H8zM6 6H5v14h14V6h-1'],['In đậm','Ctrl+B','M7 5h6a3.5 3.5 0 0 1 0 7H7zm0 7h7a3.5 3.5 0 0 1 0 7H7z'],['Căn trái','Ctrl+Shift+L','M4 6h16M4 10h10M4 14h16M4 18h10'],['Chèn liên kết','Ctrl+K','M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1']];
+  const bar=r.querySelector('.bar'),tip=r.querySelector('.tip'),pref=r.querySelector('#x4tt-s'),anc=!!(window.CSS&&CSS.supports&&CSS.supports('anchor-name:--a'));
+  r.querySelector('.x4tt-m').textContent=anc?'Vị trí: CSS anchor':'Vị trí: JS tính (trình duyệt chưa có CSS anchor)';
+  bar.innerHTML=B.map(([n,k,d],i)=>'<button type="button" aria-label="'+n+'" aria-keyshortcuts="'+k.replace('Ctrl','Control')+'" data-i="'+i+'"'+(i?' tabindex="-1"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg></button>').join('');
+  const show=()=>{try{tip.showPopover()}catch(_){tip.classList.add('p4-on')}},hide=()=>{try{tip.hidePopover()}catch(_){}tip.classList.remove('p4-on')},isOn=()=>tip.classList.contains('p4-on')||(tip.matches&&(()=>{try{return tip.matches(':popover-open')}catch(_){return false}})());
+  const place=a=>{const s=pref.value;tip.style.setProperty('--pa',s);if(anc){a.style.setProperty('anchor-name','--p4tt');tip.style.setProperty('position-anchor','--p4tt');return}
+   const A=a.getBoundingClientRect(),P=tip.getBoundingClientRect(),W=innerWidth,H=innerHeight,g=8;const fit={top:A.top-P.height-g>=0,bottom:A.bottom+P.height+g<=H,left:A.left-P.width-g>=0,right:A.right+P.width+g<=W},opp={top:'bottom',bottom:'top',left:'right',right:'left'};
+   const side=fit[s]||!fit[opp[s]]?s:opp[s];let x=side==='left'?A.left-P.width-g:side==='right'?A.right+g:A.left+A.width/2-P.width/2,y=side==='top'?A.top-P.height-g:side==='bottom'?A.bottom+g:A.top+A.height/2-P.height/2;
+   tip.style.left=Math.max(g,Math.min(W-P.width-g,x))+'px';tip.style.top=Math.max(g,Math.min(H-P.height-g,y))+'px';tip.dataset.side=side};
+  let cur=null,tIn=0,tOut=0,lastHide=0;
+  const open=(a,now)=>{clearTimeout(tOut);clearTimeout(tIn);const go=()=>{if(cur&&cur!==a)cur.style.removeProperty('anchor-name');cur=a;const [n,k]=B[+a.dataset.i];tip.innerHTML='';tip.append(n);const kb=document.createElement('kbd');kb.textContent=k;tip.append(kb);show();place(a)};
+   now||Date.now()-lastHide<600||isOn()?go():tIn=setTimeout(go,500)};
+  const close=(delay)=>{clearTimeout(tIn);clearTimeout(tOut);const go=()=>{if(isOn()){hide();lastHide=Date.now()}};delay?tOut=setTimeout(go,delay):go()};
+  bar.addEventListener('pointerover',e=>{const a=e.target.closest('[data-i]');if(a&&e.pointerType!=='touch')open(a)});bar.addEventListener('pointerout',e=>{const a=e.target.closest('[data-i]');if(a&&!a.contains(e.relatedTarget))close(150)});
+  tip.addEventListener('pointerenter',()=>clearTimeout(tOut));tip.addEventListener('pointerleave',()=>close(150));
+  bar.addEventListener('focusin',e=>{const a=e.target.closest('[data-i]');a&&open(a,e.target.matches(':focus-visible')&&isOn())});bar.addEventListener('focusout',()=>close(0));
+  bar.addEventListener('keydown',e=>{const bs=[...bar.querySelectorAll('button')],i=bs.indexOf(document.activeElement);
+   if(e.key==='Escape'&&isOn()){e.preventDefault();e.stopPropagation();close(0);return}
+   const j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:bs.length-1}[e.key];if(j==null||i<0)return;e.preventDefault();const n=bs[(j+bs.length)%bs.length];bs.forEach(b=>b.tabIndex=b===n?0:-1);n.focus()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOn()&&!bar.contains(document.activeElement))close(0)});
+  pref.addEventListener('change',()=>cur&&isOn()&&place(cur));r.__open=open;r.__isOn=isOn})(document.querySelector('[data-js="x4_tooltip"]'));
+</script>
+</body></html>

@@ -4,7 +4,7 @@
 <!-- Chấm theo sau con trỏ — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
 .sf-df{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper)}.sf-df i{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--dark);border-radius:50%;pointer-events:none;transition:width .25s,height .25s,margin .25s,background .25s}.sf-df.hv i{width:64px;height:64px;margin:-32px 0 0 -32px;background:color-mix(in srgb,var(--bg) 20%,transparent);border-color:var(--bg)}.sf-df a{color:var(--dark);font:700 18px Archivo,sans-serif}</style>
-<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-df"><i></i><a href="#" onclick="return false">Rê vào liên kết</a></div></div>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-df"><i></i><a href="#">Rê vào liên kết</a></div></div>
 <script>
 (function(s){const b=s.querySelector('.sf-df'),d=b.querySelector('i');let x=0,y=0,tx=0,ty=0;b.onpointermove=e=>{const r=b.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;b.classList.toggle('hv',!!e.target.closest('a'))};const go=()=>{if(!s.isConnected)return;x+=(tx-x)*.18;y+=(ty-y)*.18;d.style.transform='translate('+x+'px,'+y+'px)';requestAnimationFrame(go)};go()})(document.querySelector(".stage"));
 </script>
