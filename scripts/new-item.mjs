@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /* Tạo khung cho một mục Application UI mới (APPX3), và cả nhóm mới nếu chưa có. Chỉ dùng Node, không thư viện ngoài.
 
-   node scripts/new-item.mjs <nhóm> <tên-khoá> [--prefix ab5] [--file lib/x5-nhom.js] [--title "Tên nhóm"] [--desc "Mô tả nhóm"] [--name "Tên mục"]
+   node scripts/new-item.mjs <nhóm> <tên-khoá> [--prefix ab5] [--dir lib/appui/x5-nhom] [--title "Tên nhóm"] [--desc "Mô tả nhóm"] [--name "Tên mục"]
 
-   Ví dụ, mục mới trong nhóm đã có:   node scripts/new-item.mjs map heatzone
+   Ví dụ, mục mới trong nhóm đã có:   node scripts/new-item.mjs forms otp
           nhóm mới:                    node scripts/new-item.mjs email digest --title "Email & thông báo đẩy" --desc "…"
 
+   Mỗi mục là một file lib/appui/<thư-mục>/NN-<khoá>.js; 00-chung.js của thư mục giữ CSS dùng chung (b) cho các mục trong đó.
    Lệnh này:
-   - thêm mục mẫu (g, n, d, b, css, html, js) vào cuối file của nhóm, mặc định lib/x5-<nhóm>.js;
-   - nếu file chưa có: tạo file, thêm vào manifest.json ngay trước lib/appx.js;
+   - tìm thư mục đang chứa nhóm (theo g:'<nhóm>'), không có thì dùng lib/appui/x5-<nhóm>/ và tạo 00-chung.js,
+     thêm "lib/appui/x5-<nhóm>/*.js" vào manifest.json ngay trước lib/appx.js;
+   - tạo file mục mẫu với số thứ tự tiếp theo;
    - nếu nhóm chưa có trong X3SEC (lib/appx.js): thêm section trước nhóm mùa vụ, và gỡ nhóm khỏi PLANNED (lib/found2.js).
    Xong thì viết nội dung thật, chạy node scripts/build.mjs rồi node scripts/test.mjs. */
 import fs from 'node:fs';
@@ -25,7 +27,10 @@ if (!group || !key) die('cần <nhóm> <tên-khoá>, ví dụ: node scripts/new-
 if (!/^[a-z][a-z0-9]*$/.test(group)) die('tên nhóm chỉ gồm chữ thường và số, bắt đầu bằng chữ: ' + group);
 if (!/^[a-z][a-z0-9]*$/.test(key)) die('tên khoá chỉ gồm chữ thường và số, bắt đầu bằng chữ: ' + key);
 
-const file = opt.file || `lib/x5-${group}.js`;
+const APPUI = 'lib/appui';
+const jsFiles = d => fs.existsSync(P(d)) ? fs.readdirSync(P(d)).filter(f => f.endsWith('.js')).sort() : [];
+const found = fs.existsSync(P(APPUI)) ? fs.readdirSync(P(APPUI)).find(d => jsFiles(APPUI + '/' + d).some(f => fs.readFileSync(P(`${APPUI}/${d}/${f}`), 'utf8').includes(`{g:'${group}'`))) : null;
+const dir = opt.dir || (found ? `${APPUI}/${found}` : `${APPUI}/x5-${group}`);
 const prefix = opt.prefix || group.slice(0, 2) + '5';
 if (!/^[a-z][a-z0-9]*$/.test(prefix)) die('tiền tố CSS chỉ gồm chữ thường và số: ' + prefix);
 const shared = 'X5' + group.toUpperCase();
@@ -51,31 +56,37 @@ if (!secSrc.includes(`['${group}',`)) {
   if (g2 !== f2) fs.writeFileSync(P('lib/found2.js'), g2);
 }
 
-/* 2. File của nhóm và manifest */
-if (!fs.existsSync(P(file))) {
+/* 2. Thư mục của nhóm, 00-chung.js và manifest */
+if (!fs.existsSync(P(dir + '/00-chung.js'))) {
+  fs.mkdirSync(P(dir), { recursive: true });
   const title = opt.title || group;
-  fs.writeFileSync(P(file), `/* Application UI · ${title}. Tự viết, không thư viện ngoài.
-   Mỗi mục: js tự đủ (nút Copy dán nguyên hàm ra trang trống), tiền tố CSS ${prefix}-, hẹn giờ chỉ chạy khi khung hiện ra. */
+  fs.writeFileSync(P(dir + '/00-chung.js'), `/* Application UI · ${title}. Tự viết, không thư viện ngoài.
+   Mỗi mục một file trong thư mục này: js tự đủ (nút Copy dán nguyên hàm ra trang trống), tiền tố CSS ${prefix}-, hẹn giờ chỉ chạy khi khung hiện ra. */
 const ${shared}=\`.${prefix}-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}\`;
 `);
-  const man = JSON.parse(fs.readFileSync(P('manifest.json'), 'utf8'));
-  if (!man.scripts.includes(file)) {
+}
+{
+  const man = JSON.parse(fs.readFileSync(P('manifest.json'), 'utf8')), entry = dir + '/*.js';
+  if (!man.scripts.includes(entry)) {
     const at = man.scripts.indexOf('lib/appx.js');
-    man.scripts.splice(at < 0 ? man.scripts.length - 1 : at, 0, file);
+    man.scripts.splice(at < 0 ? man.scripts.length - 1 : at, 0, entry);
     const s = '{\n  "_": ' + JSON.stringify(man._) + ',\n  "scripts": [\n' + man.scripts.map(x => '    ' + JSON.stringify(x)).join(',\n') +
       '\n  ],\n  "init": [\n' + man.init.map(x => '    ' + JSON.stringify(x)).join(',\n') + '\n  ]\n}\n';
     fs.writeFileSync(P('manifest.json'), s);
   }
 }
 
-/* 3. Mục mẫu */
-const src = fs.readFileSync(P(file), 'utf8');
-if (src.includes(`data-js="${jsKey}"`)) die(`khoá ${jsKey} đã có trong ${file}`);
-const sharedName = (src.match(/^const (X5[A-Z0-9_]+)=/m) || [])[1] || shared;
+/* 3. File mục mẫu */
+const all = jsFiles(dir);
+if (all.some(f => fs.readFileSync(P(dir + '/' + f), 'utf8').includes(`data-js="${jsKey}"`))) die(`khoá ${jsKey} đã có trong ${dir}`);
+const chung = fs.readFileSync(P(dir + '/00-chung.js'), 'utf8');
+const sharedName = (chung.match(/^const (X\d[A-Z0-9_]*)=/m) || [])[1] || shared;
+const num = String(Math.max(0, ...all.map(f => parseInt(f, 10) || 0)) + 1).padStart(2, '0');
+const file = `${dir}/${num}-${key}.js`;
 const cls = `${prefix}-${key}`;
-fs.appendFileSync(P(file), `
+fs.writeFileSync(P(file), `/* ${num} ── ${opt.name || key} */
 (window.APPX3=window.APPX3||[]).push({g:'${group}',
- n:'${q(opt.name || 'Tên ngắn · điểm chính')}',d:'Làm gì, khi nào dùng, khi nào tránh.',b:${sharedName},
+ n:'${q(opt.name || 'Tên ngắn · ' + key)}',d:'Làm gì, khi nào dùng, khi nào tránh.',b:${sharedName},
  css:\`.${cls}{display:grid;gap:10px}.${cls} button{min-height:44px}\`,
  html:'<div class="px-s ${cls}" data-js="${jsKey}"><p class="${cls}-st" role="status">Sẵn sàng.</p><button class="px-b">Thử</button></div>',
  js(r){const st=r.querySelector('.${cls}-st'),b=r.querySelector('button');let n=0;
@@ -85,5 +96,5 @@ fs.appendFileSync(P(file), `
   r.__count=()=>n}});
 `);
 
-console.log(`Đã thêm mục ${jsKey} vào ${file}${newGroup ? `, nhóm mới "${group}" vào X3SEC và gỡ khỏi PLANNED` : ''}.`);
+console.log(`Đã tạo ${file}${newGroup ? `, thêm nhóm mới "${group}" vào X3SEC và gỡ khỏi PLANNED` : ''}.`);
 console.log('Tiếp theo: viết nội dung thật, rồi chạy node scripts/build.mjs && node scripts/test.mjs');

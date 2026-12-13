@@ -14,7 +14,7 @@ import vm from 'node:vm';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadLib } from './lib/vm-lib.mjs';
+import { loadLib, expandScripts } from './lib/vm-lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -23,7 +23,7 @@ const t0 = Date.now();
 
 /* ---------- 1. Hình dạng mục ---------- */
 const MAN = JSON.parse(rd('manifest.json'));
-const L = loadLib({ html: rd('index.html'), scripts: MAN.scripts, read: rd });
+const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scripts), read: rd });
 for (const e of L.errors) errors.push('nạp lib: ' + e);
 const APPX = L.V('APPX') || [];
 const SEC = new Set(['primitive', 'ai', 'layout', 'script', 'icon', ...(L.V('typeof X3SEC!=="undefined"?X3SEC:[]') || []).map(x => x[0])]);
