@@ -51,9 +51,11 @@ appui:dat-hang-xong-ma-don-tien-trinh-goi-y-luu-thong-tin-de-sau
 appui:dat-phong-may-theo-dai-gio-chon-bang-chuot-hoac-phim
 appui:data-grid
 appui:date-picker-chon-khoang
+appui:dem-nguoc-ca-lam-con-bao-lau-toi-gio-nghi-het-ca-thanh-tien-do-theo-ca
 appui:dia-chi-viet-nam-2-cap-tinh-thanh-va-phuong-xa
 appui:doi-mat-nhin-theo-con-tro-trang-404
 appui:doi-ngon-ngu-ngay-tien-so-nhieu-theo-intl
+appui:dong-ho-the-gioi-kim-theo-mui-gio-ngay-hay-dem-chenh-bao-nhieu-gio
 appui:donut-co-cau-chi-phi
 appui:dot-slider
 appui:dropdown-context-menu
@@ -88,12 +90,14 @@ appui:lich-tuan-su-kien-chong-gio-tu-chia-cot-vach-gio-hien-tai
 appui:lich-xe-ngay-moi-to-mot-loi-nhan
 appui:link-bo-qua-cac-vung-moc-cua-trang
 appui:login-form
+appui:luoi-widget-nhieu-co-nho-vua-lon-cho-cung-du-lieu-doi-cho-bang-phim
 appui:ma-otp
 appui:machine-table
 appui:man-cho-hinh-chuyen-smt-bo-mach-chay-qua-may-tien-do-that-cau-chu-theo-buoc
 appui:man-goi-so-so-lon-quay-ro-co-am-bao
 appui:mascot-che-mat-khi-nhap-mat-khau
 appui:masonry-giu-thu-tu-tab
+appui:mat-dong-ho-deo-tay-o-thong-tin-doi-duoc-che-do-luon-sang
 appui:menu-chuot-phai-shift-f10-nhan-giu-tren-dien-thoai-doi-ten-tai-cho
 appui:menu-tha-xuong-mui-ten-go-chu-dau-menu-con-tu-lat
 appui:minh-hoa-co-chieu-sau-lop-doi-theo-con-tro-nha-xuong-ban-dem
@@ -154,6 +158,7 @@ appui:tro-giup-faq-tim-trong-ca-cau-tra-loi-lien-ket-thang-toi-cau-hoi
 appui:tu-huy-hieu-tien-do-hien-ro-tren-huy-hieu-khoa
 appui:tuy-chon-thong-bao-loai-kenh-gio-yen-lang-gom-thanh-ban-tom-tat
 appui:view-transition-trong-mot-khung
+appui:vong-tien-do-ngay-san-luong-oee-an-toan-vuot-chi-tieu-chay-vong-hai
 appui:xac-nhan-xoa-go-ten-de-xoa-hoan-tac-8-giay
 appui:xem-truoc-email-may-tinh-dien-thoai-che-do-toi-khi-tat-anh
 appui:xoe-quat-va-so-le-bang-sibling-index

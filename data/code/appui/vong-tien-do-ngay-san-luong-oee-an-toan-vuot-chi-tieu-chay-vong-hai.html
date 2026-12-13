@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vòng tiến độ ngày · Sản lượng, OEE, An toàn, vượt chỉ tiêu chạy vòng hai · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Vòng tiến độ ngày · Sản lượng, OEE, An toàn, vượt chỉ tiêu chạy vòng hai — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.wg5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wg5-n{font-variant-numeric:tabular-nums}.wg5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wg5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.wg5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.wg5-chip:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
+.wg5-card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 1px 0 #0000000d,0 8px 20px #1a121014;container-type:inline-size;overflow:hidden}.wg5-rg{display:grid;gap:10px}.wg5-rg .wg5-card{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}@container (max-width:340px){.wg5-rg .wg5-card{grid-template-columns:1fr;justify-items:center}}
+.wg5-rg svg{width:150px;height:150px;transform:rotate(-90deg)}.wg5-rg .tr{fill:none;stroke-width:14;opacity:.18}.wg5-rg .ar{fill:none;stroke-width:14;stroke-linecap:round}.wg5-rg .lap{fill:none;stroke-width:14;stroke-linecap:round;filter:brightness(.78) drop-shadow(0 0 2px #0006)}
+.wg5-rg [data-k=out]{stroke:#e0662f}.wg5-rg [data-k=oee]{stroke:#2f7de0}.wg5-rg [data-k=safe]{stroke:#1f9a57}.wg5-rg dl{margin:0;display:grid;gap:8px}.wg5-rg dl div{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
+.wg5-rg dt{font:600 13px system-ui,sans-serif;color:#5c524a}.wg5-rg dd{margin:0;font:800 15px system-ui,sans-serif}.wg5-rg dl i{width:12px;height:12px;border-radius:50%;background:var(--c)}.wg5-rg small{display:block;font-weight:500;color:#7a6a64;font-size:11.5px}
+.wg5-rg.win svg{animation:wg5pop .7s cubic-bezier(.3,1.6,.5,1)}@keyframes wg5pop{50%{transform:rotate(-90deg) scale(1.08)}}@media (prefers-reduced-motion:reduce){.wg5-rg.win svg{animation:none}}</style>
+<div class="px-s wg5-rg" data-js="x5_rings"><div class="wg5-card"><svg viewBox="0 0 150 150" aria-hidden="true"></svg><dl></dl></div><div class="wg5-bar"><button type="button" class="wg5-chip x5rg-u">Cập nhật ca</button><button type="button" class="wg5-chip x5rg-z">Đầu ngày</button></div><p class="wg5-sr" role="status" aria-live="polite"></p></div>
+
+<script>
+(function(r){
+  const R=[['out','Sản lượng','#e0662f',12000,v=>Math.round(v).toLocaleString('vi-VN')+' / 12.000 cái'],['oee','OEE','#2f7de0',85,v=>v.toFixed(1)+'% / mục tiêu 85%'],['safe','An toàn','#1f9a57',24,v=>Math.round(v)+' / 24 giờ không sự cố']];
+  const svg=r.querySelector('svg'),dl=r.querySelector('dl'),live=r.querySelector('[role=status]'),red=matchMedia('(prefers-reduced-motion: reduce)');
+  const START={out:2100,oee:61,safe:7},val=Object.assign({},START),cur={out:0,oee:0,safe:0};let won=false,raf=0;
+  svg.innerHTML=R.map(([k],i)=>{const rad=64-i*17;return '<circle class="tr" data-k="'+k+'" cx="75" cy="75" r="'+rad+'"/><circle class="ar" data-k="'+k+'" cx="75" cy="75" r="'+rad+'"/><circle class="lap" data-k="'+k+'" cx="75" cy="75" r="'+rad+'"/>'}).join('');
+  dl.innerHTML=R.map(([k,n,c])=>'<div><i style="--c:'+c+'"></i><dt>'+n+'<small></small></dt><dd class="wg5-n" data-k="'+k+'"></dd></div>').join('');
+  const paint=()=>{R.forEach(([k,,,goal,fmt],i)=>{const rad=64-i*17,C=2*Math.PI*rad,p=cur[k]/goal,a=svg.querySelector('.ar[data-k='+k+']'),l=svg.querySelector('.lap[data-k='+k+']');
+    a.setAttribute('stroke-dasharray',(Math.min(p,1)*C)+' '+C);a.style.opacity=p>0?1:0;const o=Math.max(0,Math.min(p-1,1));l.setAttribute('stroke-dasharray',(o*C)+' '+C);l.style.opacity=o>0?1:0;
+    const dd=dl.querySelector('dd[data-k='+k+']');dd.textContent=Math.round(p*100)+'%';dd.previousElementSibling.querySelector('small').textContent=fmt(cur[k])})};
+  const go=()=>{cancelAnimationFrame(raf);const from=Object.assign({},cur),t0=performance.now(),D=red.matches?0:900;
+   const step=now=>{const q=D?Math.min(1,(now-t0)/D):1,e=1-Math.pow(1-q,3);for(const k in val)cur[k]=from[k]+(val[k]-from[k])*e;paint();if(q<1)raf=requestAnimationFrame(step);else done()};raf=requestAnimationFrame(step)};
+  const done=()=>{const all=R.every(([k,,,g])=>val[k]>=g);if(all&&!won){won=true;r.classList.add('win');live.textContent='Cả ba chỉ tiêu hôm nay đã đạt.'}};
+  r.querySelector('.x5rg-u').addEventListener('click',()=>{val.out+=3400;val.oee=Math.min(99,val.oee+9.5);val.safe=Math.min(24,val.safe+8);
+   live.textContent=R.map(([k,n,,g])=>n+' '+Math.round(val[k]/g*100)+'%').join(', ');go()});
+  r.querySelector('.x5rg-z').addEventListener('click',()=>{Object.assign(val,START);won=false;r.classList.remove('win');live.textContent='Về số liệu đầu ngày.';go()});
+  paint();go();r.__val=()=>Object.assign({},cur)})(document.querySelector('[data-js="x5_rings"]'));
+</script>
+</body></html>
