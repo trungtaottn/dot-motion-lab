@@ -12,6 +12,7 @@ appui:bang-andon-chuyen-smt-tv-xuong
 appui:bang-chuyen-thuan-css-scroll-marker
 appui:bang-gia-co-may-tinh-so-nguoi-tra-theo-nam-tu-goi-y-goi
 appui:bang-pivot-nhom-theo-nha-may-sap-xep-xuat-csv
+appui:bang-quyen-theo-vai-tro-tick-o-hang-cot-di-bang-mui-ten-xem-lai-thay-doi-truoc-khi-luu
 appui:bang-truot-bo-loc-keo-xuong-de-dong-chan-mat-thay-doi
 appui:bang-xep-hang-tuan-doi-hang-co-chuyen-dong
 appui:bao-cao-in-a4-lap-tieu-de-bang-so-trang-chi-in-dung-tai-lieu
@@ -45,6 +46,7 @@ appui:combobox-chon-nhieu
 appui:command-palette
 appui:command-palette-day-du-tim-mo-ctrl-k
 appui:copy-doi-trang-thai-hoan-tac
+appui:danh-sach-nguoi-dung-loc-chon-nhieu-doi-vai-tro-hay-khoa-hang-loat-hoan-tac
 appui:danh-sach-phat-tron-bai-lap-doi-thu-tu-bang-phim
 appui:dashboard-shell
 appui:dat-hang-xong-ma-don-tien-trinh-goi-y-luu-thong-tin-de-sau
@@ -104,7 +106,9 @@ appui:menu-chuot-phai-shift-f10-nhan-giu-tren-dien-thoai-doi-ten-tai-cho
 appui:menu-tha-xuong-mui-ten-go-chu-dau-menu-con-tu-lat
 appui:minh-hoa-co-chieu-sau-lop-doi-theo-con-tro-nha-xuong-ban-dem
 appui:modal
+appui:moi-thanh-vien-dan-nhieu-email-bao-sai-hay-trung-tung-dia-chi-dem-cho-con-lai
 appui:muc-luc-bam-theo-cuon-danh-dau-muc-dang-doc-nhay-toi-va-focus-tieu-de
+appui:nhat-ky-thao-tac-ai-lam-gi-luc-nao-xem-truoc-va-sau-xuat-csv
 appui:notification-center
 appui:notification-list
 appui:nut-luu-deo-biet-than-tho
@@ -164,6 +168,7 @@ appui:tu-huy-hieu-tien-do-hien-ro-tren-huy-hieu-khoa
 appui:tuy-chon-thong-bao-loai-kenh-gio-yen-lang-gom-thanh-ban-tom-tat
 appui:view-transition-trong-mot-khung
 appui:vong-tien-do-ngay-san-luong-oee-an-toan-vuot-chi-tieu-chay-vong-hai
+appui:vung-thao-tac-nguy-hiem-go-ten-de-xac-nhan-10-giay-de-huy-30-ngay-de-khoi-phuc
 appui:xac-nhan-xoa-go-ten-de-xoa-hoan-tac-8-giay
 appui:xem-truoc-email-may-tinh-dien-thoai-che-do-toi-khi-tat-anh
 appui:xoe-quat-va-so-le-bang-sibling-index
