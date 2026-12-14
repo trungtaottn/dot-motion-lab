@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Theo dõi đơn đang giao · tuyến đường, mốc, giờ dự kiến · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Theo dõi đơn đang giao · tuyến đường, mốc, giờ dự kiến — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.mp5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mp5-n{font-variant-numeric:tabular-nums}.mp5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.mp5-chip{border:1.5px solid color-mix(in srgb,#1a1210 25%,transparent);background:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px system-ui,sans-serif;cursor:pointer;color:#1a1210}
+.mp5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.mp5-chip:focus-visible,.mp5-map:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
+.mp5-map{display:block;width:100%;height:auto;background:#f4f1ec;border-radius:14px;touch-action:none;user-select:none}
+.mp5-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}.mp5-rt{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;container-type:inline-size}@container (max-width:600px){.mp5-rt{grid-template-columns:1fr}}
+.mp5-rt .path{fill:none;stroke:#d8d0c6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mp5-rt .done{fill:none;stroke:#1a1210;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.mp5-rt .stop circle{fill:#fff;stroke:#1a1210;stroke-width:3}.mp5-rt .stop.ok circle{fill:#1a1210}.mp5-rt .stop text{font:600 11px system-ui,sans-serif;fill:#1a1210}
+.mp5-rt .car{transition:transform .9s cubic-bezier(.3,.7,.3,1)}@media (prefers-reduced-motion:reduce){.mp5-rt .car{transition:none}}
+.mp5-rt ol{list-style:none;margin:0;padding:0;display:grid;gap:0}.mp5-rt li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding-bottom:12px;position:relative;font-size:13px}
+.mp5-rt li::before{content:"";position:absolute;left:10px;top:20px;bottom:0;width:2px;background:#e4ddd4}.mp5-rt li:last-child::before{display:none}.mp5-rt li.ok::before{background:#1a1210}
+.mp5-rt li i{width:20px;height:20px;border-radius:50%;border:2px solid #1a1210;background:#fff;display:grid;place-items:center;font:700 11px system-ui;font-style:normal;color:#fff}.mp5-rt li.ok i{background:#1a1210}.mp5-rt li.now i{box-shadow:0 0 0 4px #e24a2b44;border-color:#e24a2b}
+.mp5-rt li small{color:#5c524a}.mp5-rt .eta{font:800 22px system-ui,sans-serif;margin:0}.mp5-rt .card{border:1.5px solid #e4ddd4;border-radius:14px;padding:12px;background:#fff;display:grid;gap:8px;align-content:start}
+.mp5-rt input[type=range]{width:100%}</style>
+<div class="px-s mp5-rt" data-js="x5_route"><div><svg class="mp5-map" viewBox="0 0 520 300" role="img" aria-labelledby="x5rt-e"><path class="path"/><path class="done"/><g class="stops" aria-hidden="true"></g><g class="car" aria-hidden="true"><circle r="14" fill="#e24a2b"/><path d="M-7-3h9l4 4v4h-13z" fill="#fff"/><circle cx="-4" cy="6" r="2" fill="#e24a2b"/><circle cx="4" cy="6" r="2" fill="#e24a2b"/></g></svg>
+<label class="px-m" style="font-size:12.5px;display:block;margin-top:8px">Xem như (thử giai đoạn) <input type="range" class="x5rt-s" min="0" max="100" value="58" aria-valuetext=""></label></div>
+<div class="card"><p class="px-m" style="margin:0;font-size:12.5px">Đơn DML-48213 · dự kiến tới</p><p class="eta mp5-n" id="x5rt-e"></p><ol></ol><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="px-g x5rt-c" href="tel:19001234">Gọi tài xế qua tổng đài</a><span class="px-m" style="font-size:12px">Anh Tài · 09•• ••• 482</span></div><p class="mp5-sr" role="status"></p></div></div>
+
+<script>
+(function(r){
+  const PTS=[[40,250],[120,250],[160,190],[260,190],[300,120],[400,120],[440,60],[480,60]],STOP=[['Kho Tân Thuận',0,'Đã lấy hàng 12:05'],['Trạm phân loại Q4',.3,'Đã qua 12:48'],['Bưu cục Thủ Thiêm',.66,'Tài xế nhận đơn'],['Nhà bạn',1,'Giao trong khoảng dự kiến']];
+  const seg=PTS.slice(1).map((p,i)=>Math.hypot(p[0]-PTS[i][0],p[1]-PTS[i][1])),T=seg.reduce((a,b)=>a+b,0);
+  const at=p=>{let d=p*T,i=0;while(i<seg.length-1&&d>seg[i]){d-=seg[i];i++}const f=Math.min(1,d/seg[i]),a=PTS[i],b=PTS[i+1];return{x:a[0]+(b[0]-a[0])*f,y:a[1]+(b[1]-a[1])*f,i,pts:PTS.slice(0,i+1).concat([[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]])}};
+  const d=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');r.querySelector('.path').setAttribute('d',d(PTS));
+  r.querySelector('.stops').innerHTML=STOP.map((s,i)=>{const q=at(s[1]);return '<g class="stop" data-i="'+i+'" transform="translate('+q.x+' '+q.y+')"><circle r="7"/><text y="'+(i%2?24:-14)+'" text-anchor="middle">'+s[0]+'</text></g>'}).join('');
+  const ol=r.querySelector('ol'),car=r.querySelector('.car'),eta=r.querySelector('.eta'),live=r.querySelector('[role=status]'),s=r.querySelector('.x5rt-s');let last=-1;
+  const fmt=m=>{const h=Math.floor(m/60)%24,mi=m%60;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
+  const set=v=>{const p=v/100,q=at(p);car.setAttribute('transform','translate('+q.x.toFixed(1)+' '+q.y.toFixed(1)+')');r.querySelector('.done').setAttribute('d',d(q.pts));
+   let k=0;STOP.forEach((st,i)=>{if(p>=st[1])k=i});const done=p>=1;
+   ol.innerHTML=STOP.map((st,i)=>'<li class="'+(i<k||done?'ok':i===k?'now':'')+'"><i aria-hidden="true">'+(i<k||done?'✓':'')+'</i><span><b>'+st[0]+'</b><br><small>'+(i<k||done?'Xong · ':i===k?'Đang ở đây · ':'Sắp tới · ')+st[2]+'</small></span></li>').join('');
+   r.querySelectorAll('.stop').forEach((g,i)=>g.classList.toggle('ok',i<=k));
+   const left=Math.round((1-p)*48),base=13*60+52+Math.round(p*48);eta.textContent=done?'Đã giao':left<6?'Sắp tới, vài phút nữa':fmt(base+left-10)+'–'+fmt(base+left+10);
+   s.setAttribute('aria-valuetext',done?'Đã giao':'Đang ở '+STOP[k][0]+', đi được '+Math.round(p*100)+'% quãng đường');
+   const st=done?4:k;if(last>=0&&st!==last)live.textContent=done?'Đơn đã giao tới nhà bạn':'Đơn đang ở '+STOP[k][0];last=st};
+  s.addEventListener('input',()=>set(+s.value));set(+s.value);r.__at=at})(document.querySelector('[data-js="x5_route"]'));
+</script>
+</body></html>

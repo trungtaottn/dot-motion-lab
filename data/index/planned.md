@@ -1,11 +1,9 @@
-# Sắp nghiên cứu (7)
+# Sắp nghiên cứu (5)
 
 > Nhóm đã đặt chỗ, chưa có nội dung.
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/planned/<phần sau dấu :>.json`.
 
-- planned:map | Bản đồ & vị trí
-- planned:email | Email & thông báo đẩy
 - planned:illustration | Minh hoạ & icon động
 - planned:audio | Âm thanh & nhạc
 - planned:widget | Widget & đồng hồ thông minh

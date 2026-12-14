@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Soạn thông báo đẩy · xem trước màn khoá, chỗ bị cắt, gửi theo giờ người nhận · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Soạn thông báo đẩy · xem trước màn khoá, chỗ bị cắt, gửi theo giờ người nhận — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.em5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.em5-n{font-variant-numeric:tabular-nums}.em5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.em5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.em5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}
+.em5-chip:focus-visible,.em5-x:focus-visible,.em5-sw input:focus-visible+i{outline:3px solid #1a1210;outline-offset:2px}
+.em5-x{border:0;background:none;color:#5c524a;font:600 12.5px system-ui,sans-serif;min-height:32px;padding:0 8px;border-radius:8px;cursor:pointer}.em5-x:hover{background:#f1ece6;color:#1a1210}
+.em5-badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c62828;color:#fff;font:700 11.5px system-ui,sans-serif}
+.em5-sw{position:relative;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:13px}.em5-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.em5-sw i{width:36px;height:22px;border-radius:999px;background:#cfc6bc;position:relative;flex:none;transition:background .2s}.em5-sw i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.em5-sw input:checked+i{background:#1f8a4c}.em5-sw input:checked+i::after{transform:translateX(14px)}.em5-sw input:disabled+i{opacity:.5}
+.em5-toast{position:absolute;left:50%;bottom:12px;transform:translate(-50%,8px);opacity:0;background:#1a1210;color:#fff;border-radius:10px;padding:8px 10px 8px 14px;display:flex;gap:10px;align-items:center;font-size:13px;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 24px)}
+.em5-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.em5-toast button{border:0;background:#fff;color:#1a1210;border-radius:8px;min-height:30px;padding:0 10px;font:700 12.5px system-ui,sans-serif;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.em5-toast,.em5-sw i,.em5-sw i::after{transition:none}}.em5-cp{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:14px;container-type:inline-size}@container (max-width:620px){.em5-cp{grid-template-columns:1fr}}
+.em5-cp .ed{display:grid;gap:10px;font-size:13px;align-content:start}.em5-cp label{display:grid;gap:3px;font-weight:600}.em5-cp textarea.px-in{min-height:72px;padding:8px 12px;resize:vertical}
+.em5-cp .cnt{font-weight:400;color:#7a6a64;font-size:12px}.em5-cp .cnt.bad{color:#b42318}.em5-cp select{font:inherit;font-size:13px;padding:7px 8px;border-radius:8px;border:1.5px solid #cfc6bc;background:#fff}
+.em5-cp .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.em5-cp .ph{border-radius:26px;padding:16px 10px 20px;background:linear-gradient(160deg,#334155,#0f172a);color:#fff;display:grid;gap:10px;align-content:start;min-height:300px}
+.em5-cp .clk{text-align:center;font:300 40px/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}.em5-cp .dte{text-align:center;font-size:12px;opacity:.8;margin-top:-6px}
+.em5-cp .nt{border-radius:16px;padding:10px 12px;background:#ffffffd9;color:#111;display:grid;gap:2px;font-size:13px}.em5-cp .nt.and{border-radius:12px;background:#f1f5f9}
+.em5-cp .nt .ap{display:flex;gap:6px;align-items:center;font-size:11.5px;color:#555}.em5-cp .nt .ap i{width:16px;height:16px;border-radius:4px;background:#b45309;flex:none}
+.em5-cp .nt b,.em5-cp .nt p{margin:0;overflow-wrap:anywhere}.em5-cp .nt mark{background:#fecaca;color:#7f1d1d;border-radius:3px}
+.em5-cp .em5-bar{margin-bottom:-2px}.em5-cp .go{min-height:44px}.em5-cp .cf{border:1.5px solid #b45309;background:#fff7ed;border-radius:12px;padding:10px 12px;display:grid;gap:8px;font-size:13px}</style>
+<div class="px-s em5-cp" data-js="x5_compose"><div class="ed">
+<label>Tiêu đề <input class="px-in x5cp-t" value="Kem hàn SAC305 sắp hết"><span class="cnt em5-n x5cp-tc"></span></label>
+<label>Nội dung <textarea class="px-in x5cp-b">Kho còn 8 hũ, đủ cho khoảng 1,5 ca. Bấm để tạo phiếu đặt thêm từ nhà cung cấp quen, giao trong 24 giờ.</textarea><span class="cnt em5-n x5cp-bc"></span></label>
+<div class="two"><label>Gửi cho <select class="x5cp-a"><option value="18">Quản lý kho (18)</option><option value="64">Trưởng ca (64)</option><option value="1240">Tất cả nhân viên (1.240)</option></select></label>
+<label>Lúc <select class="x5cp-w"><option value="now">Ngay bây giờ</option><option value="9">09:00 giờ của người nhận</option><option value="14">14:00 giờ của người nhận</option></select></label></div>
+<p class="cnt x5cp-n" aria-live="polite"></p><button type="button" class="px-b go x5cp-go">Gửi</button><div class="cf" role="alertdialog" aria-labelledby="x5cp-cq" hidden><b id="x5cp-cq"></b><div class="em5-bar"><button type="button" class="px-b x5cp-ok">Gửi</button><button type="button" class="px-g x5cp-no">Xem lại</button></div></div>
+<p class="em5-sr" role="status"></p></div>
+<div><div class="em5-bar" role="group" aria-label="Kiểu điện thoại"><button type="button" class="em5-chip" data-os="ios" aria-pressed="true">iOS</button><button type="button" class="em5-chip" data-os="and" aria-pressed="false">Android</button></div>
+<div class="ph" aria-label="Xem trước trên màn khoá"><div class="clk">09:41</div><div class="dte">Thứ Bảy, 13 tháng 12</div><div class="nt x5cp-pv"><span class="ap"><i></i>KHO SFV · bây giờ</span><b></b><p></p></div></div></div></div>
+
+<script>
+(function(r){
+  const t=r.querySelector('.x5cp-t'),b=r.querySelector('.x5cp-b'),a=r.querySelector('.x5cp-a'),w=r.querySelector('.x5cp-w'),pv=r.querySelector('.x5cp-pv'),go=r.querySelector('.x5cp-go'),cf=r.querySelector('.cf'),live=r.querySelector('.ed>[role=status]');
+  let os='ios';const LIM={ios:[40,110],and:[38,90]};
+  const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c]);
+  const cut=(s,n)=>{const c=[...s];return c.length<=n?esc(s):esc(c.slice(0,n).join(''))+'<mark title="Bị cắt trên màn khoá">'+esc(c.slice(n).join(''))+'</mark>'};
+  const fmt=n=>(+n).toLocaleString('vi-VN');
+  const draw=()=>{const[lt,lb]=LIM[os],T=t.value.trim(),B=b.value.trim(),nt=[...T].length,nb=[...B].length;
+   pv.className='nt x5cp-pv'+(os==='and'?' and':'');pv.querySelector('b').innerHTML=cut(T||'(chưa có tiêu đề)',lt);pv.querySelector('p').innerHTML=cut(B,lb);
+   const tc=r.querySelector('.x5cp-tc'),bc=r.querySelector('.x5cp-bc');tc.textContent=nt+' / '+lt+' ký tự hiện trên màn khoá';tc.classList.toggle('bad',nt>lt);bc.textContent=nb+' / '+lb+' ký tự hiện đủ';bc.classList.toggle('bad',nb>lb);
+   const n=a.value,when=w.value==='now'?'ngay':'lúc '+w.value.padStart(2,'0')+':00';
+   r.querySelector('.x5cp-n').textContent=w.value==='now'?'Người đang trong giờ yên lặng sẽ nhận khi hết giờ yên lặng.':'Mỗi người nhận lúc '+w.value.padStart(2,'0')+':00 theo giờ ở nơi họ đang ở.';
+   go.textContent=(w.value==='now'?'Gửi cho ':'Lên lịch cho ')+fmt(n)+' người '+when;go.disabled=!T||!B;cf.hidden=true};
+  [t,b].forEach(x=>x.addEventListener('input',draw));[a,w].forEach(x=>x.addEventListener('change',draw));
+  r.querySelector('[role=group]').addEventListener('click',e=>{const c=e.target.closest('[data-os]');if(!c)return;os=c.dataset.os;r.querySelectorAll('[data-os]').forEach(x=>x.setAttribute('aria-pressed',x===c));draw()});
+  const send=()=>{cf.hidden=true;live.textContent=(w.value==='now'?'Đã gửi cho ':'Đã lên lịch cho ')+fmt(a.value)+' người.';go.textContent=live.textContent;go.disabled=true;setTimeout(draw,2500)};
+  go.addEventListener('click',()=>{if(+a.value>100){r.querySelector('#x5cp-cq').textContent=(w.value==='now'?'Gửi ngay':'Lên lịch')+' cho '+fmt(a.value)+' người? Thông báo đẩy không thu hồi được.';cf.hidden=false;r.querySelector('.x5cp-no').focus()}else send()});
+  r.querySelector('.x5cp-ok').addEventListener('click',()=>{send();go.focus()});r.querySelector('.x5cp-no').addEventListener('click',()=>{cf.hidden=true;go.focus()});
+  draw();r.__cut=cut;r.__os=v=>{os=v;draw()}})(document.querySelector('[data-js="x5_compose"]'));
+</script>
+</body></html>

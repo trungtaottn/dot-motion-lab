@@ -7,6 +7,7 @@ appui:ai-tool-call-xin-phep
 appui:ai-voice-pill
 appui:auto-grid-co-tran-so-cot
 appui:ban-dich-gia-tim-cho-vo-chu-truoc-khi-dich-that
+appui:ban-do-nhiet-loi-tren-bo-mach-gom-theo-o-loc-loai-loi-linh-kien-loi-nhieu-nhat
 appui:bang-andon-chuyen-smt-tv-xuong
 appui:bang-chuyen-thuan-css-scroll-marker
 appui:bang-gia-co-may-tinh-so-nguoi-tra-theo-nam-tu-goi-y-goi
@@ -29,6 +30,7 @@ appui:breakout-cot-chu-va-anh-tran
 appui:bullet-chart-oee-theo-chuyen
 appui:carousel-pager
 appui:cat-doan-am-thanh-dang-song-hai-dau-keo-nghe-thu-vong-lap
+appui:cham-cong-theo-vung-chi-lay-vi-tri-khi-bam-ngoai-vung-thi-ghi-ly-do
 appui:chat
 appui:chat-nhom-tra-loi-cam-xuc-dang-nhap
 appui:checklist-bat-dau
@@ -66,7 +68,9 @@ appui:goc-kieu-moi-corner-shape
 appui:hien-khi-cuon-toi-khong-can-js
 appui:hoa-don-gtgt-thue-suat-tung-dong-so-tien-bang-chu
 appui:hoi-dap-binh-chon-va-chon-cau-tra-loi-dung
+appui:hoi-quyen-thong-bao-day-dung-luc-hoi-mem-truoc-nho-cau-tra-loi
 appui:hop-thoai-mo-bang-commandfor-thong-bao-xep-chong
+appui:hop-thong-bao-trong-app-gom-theo-ngay-gom-viec-giong-nhau-tam-an-hoan-tac
 appui:huong-dan-tung-buoc-soi-sang-dung-cho-di-bang-phim
 appui:kanban-keo-tha
 appui:keo-day-den-de-bat-giao-dien-toi
@@ -103,6 +107,8 @@ appui:sap-xep-va-tim-tieng-viet-collator-bo-dau-dung-ca-chu-d
 appui:segmented-tabs
 appui:select-tu-trang-tri-appearance-base-select
 appui:skeleton-list
+appui:so-do-xuong-smt-trang-thai-may-phong-to-di-bang-phim
+appui:soan-thong-bao-day-xem-truoc-man-khoa-cho-bi-cat-gui-theo-gio-nguoi-nhan
 appui:splitter-chia-khung-keo-duoc
 appui:spotlight-tour
 appui:stepper
@@ -120,7 +126,9 @@ appui:the-black-friday-minh-bach-gia-30-ngay-han-that-ton-kho-that
 appui:the-ho-so-khi-re-interestfor
 appui:the-kpi-so-ky-tot-hay-xau-tuy-chi-so
 appui:them-mot-muc-nua-danh-sach-nguoi-tham-du
+appui:theo-doi-don-dang-giao-tuyen-duong-moc-gio-du-kien
 appui:thong-bao-cho-trinh-doc-man-hinh-polite-va-assertive
+appui:tim-chi-nhanh-gan-ban-khoang-cach-dang-mo-cua-danh-sach-noi-voi-ban-do
 appui:tim-gio-hop-nhieu-nguoi-nhieu-mui-gio
 appui:toast-queue-hang-doi-thong-bao
 appui:toasts
@@ -134,8 +142,10 @@ appui:tree-view-cay-thu-muc
 appui:trinh-phat-video-phim-tat-chuong-phu-de-toc-do
 appui:tro-giup-faq-tim-trong-ca-cau-tra-loi-lien-ket-thang-toi-cau-hoi
 appui:tu-huy-hieu-tien-do-hien-ro-tren-huy-hieu-khoa
+appui:tuy-chon-thong-bao-loai-kenh-gio-yen-lang-gom-thanh-ban-tom-tat
 appui:view-transition-trong-mot-khung
 appui:xac-nhan-xoa-go-ten-de-xoa-hoan-tac-8-giay
+appui:xem-truoc-email-may-tinh-dien-thoai-che-do-toi-khi-tat-anh
 appui:xoe-quat-va-so-le-bang-sibling-index
 biz:a4-doc
 biz:address-2level
@@ -1006,13 +1016,6 @@ pattern:tr-explore
 pattern:tr-results
 pattern:tr-search
 pattern:tr-trip-mobile
-planned:admin
-planned:audio
-planned:docs
-planned:email
-planned:illustration
-planned:map
-planned:widget
 template:page-about
 template:page-agency
 template:page-app
