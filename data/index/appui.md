@@ -1,4 +1,4 @@
-# Application UI (149)
+# Application UI (154)
 
 > Primitives, AI kit, bố cục theo khung, mẫu có script, dashboard.
 
@@ -28,4 +28,5 @@ Chọn nhóm, mở file của nhóm đó.
 - [Chủ đề mùa vụ & dịp lễ (seasonal)](appui/seasonal.md): 5 mục
 - [Bản đồ & vị trí (map)](appui/map.md): 5 mục
 - [Email & thông báo đẩy (email)](appui/email.md): 5 mục
+- [Minh hoạ & icon động (illustration)](appui/illustration.md): 5 mục
 - [Dashboard dot (dashboard)](appui/dashboard.md): 19 mục

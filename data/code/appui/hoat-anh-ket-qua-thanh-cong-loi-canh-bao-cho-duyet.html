@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hoạt ảnh kết quả · thành công, lỗi, cảnh báo, chờ duyệt · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Hoạt ảnh kết quả · thành công, lỗi, cảnh báo, chờ duyệt — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.il5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.il5{--il-ink:#1a1210;--il-acc:#e0662f;--il-soft:#f3e7dc;--il-ok:#1f8a4c;--il-bad:#c62828;--il-warn:#b7791f}
+.il5 svg .ln{fill:none;stroke:var(--il-ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.il5 svg .ac{fill:var(--il-acc)}.il5 svg .so{fill:var(--il-soft)}
+.il5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.il5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.il5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.il5-chip:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.il5 *,.il5 *::before,.il5 *::after{animation-duration:1ms!important;animation-iteration-count:1!important;transition-duration:1ms!important}}.il5-st{display:grid;gap:12px}.il5-st .stage{display:grid;justify-items:center;gap:8px;padding:20px 12px;min-height:220px;align-content:center;text-align:center}
+.il5-st svg{width:96px;height:96px}.il5-st .rg{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:252;stroke-dashoffset:252;transform:rotate(-90deg);transform-origin:50% 50%;animation:il5ring .55s cubic-bezier(.65,0,.35,1) forwards}
+.il5-st .mk{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--l,60);stroke-dashoffset:var(--l,60);animation:il5ring .35s .45s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes il5ring{to{stroke-dashoffset:0}}.il5-st .ok{stroke:var(--il-ok);color:var(--il-ok)}.il5-st .bad{stroke:var(--il-bad);color:var(--il-bad)}.il5-st .warn{stroke:var(--il-warn);color:var(--il-warn)}.il5-st .wait{stroke:#2f5fb3;color:#2f5fb3}
+.il5-st .shake{animation:il5shk .4s .8s}@keyframes il5shk{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.il5-st .bump{transform-origin:50% 60%;animation:il5bmp .5s .8s}@keyframes il5bmp{40%{transform:scale(1.12)}}
+.il5-st .flip{transform-origin:50% 50%;animation:il5flp .6s .8s cubic-bezier(.6,0,.3,1)}@keyframes il5flp{to{transform:rotate(180deg)}}
+.il5-st h5{margin:4px 0 0;font-size:18px}.il5-st p{margin:0;color:#5c524a;font-size:13.5px;max-width:36ch}.il5-st .tip{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}</style>
+<div class="px-s il5 il5-st" data-js="x5_status"><div class="il5-bar" role="group" aria-label="Chọn kết quả"><button type="button" class="il5-chip" data-k="ok" aria-pressed="true">Thành công</button><button type="button" class="il5-chip" data-k="bad" aria-pressed="false">Lỗi</button><button type="button" class="il5-chip" data-k="warn" aria-pressed="false">Cảnh báo</button><button type="button" class="il5-chip" data-k="wait" aria-pressed="false">Chờ duyệt</button></div>
+<div class="stage"></div><p class="il5-sr" role="status" aria-live="polite"></p></div>
+
+<script>
+(function(r){
+  const K={ok:['Đã nhập kho 240 cuộn linh kiện','Phiếu NK-118 lưu lúc {t}. Tem đã in.','M30 51l14 14 26-28',''],
+   bad:['Chưa gửi được phiếu','Máy chủ không phản hồi. Dữ liệu vẫn giữ nguyên, bạn gửi lại là được.','M36 36l28 28M64 36L36 64','shake'],
+   warn:['Đã nhập, nhưng lệch số lượng','Phiếu ghi 240 cuộn, quét được 236. Kho sẽ đối chiếu trước 17:00.','M50 30v26M50 68v.5','bump'],
+   wait:['Đã gửi, chờ quản lý duyệt','Thường được duyệt trong 30 phút. Bạn sẽ nhận thông báo khi xong.','M36 28h28M36 72h28M38 28c0 14 24 18 24 22s-24 8-24 22M62 28c0 14-24 18-24 22s24 8 24 22','flip']};
+  const stage=r.querySelector('.stage'),live=r.querySelector('[role=status]');let cur='ok';
+  const show=k=>{cur=k;const[h,p,d,an]=K[k],t=new Intl.DateTimeFormat('vi-VN',{hour:'2-digit',minute:'2-digit'}).format(new Date());
+   stage.innerHTML='<svg viewBox="0 0 100 100" class="'+k+'" aria-hidden="true" focusable="false"><g class="'+an+'"><circle class="rg" cx="50" cy="50" r="40"/><path class="mk" d="'+d+'"/></g></svg><h5>'+h+'</h5><p>'+p.replace('{t}',t)+'</p><div class="tip"><button type="button" class="px-g">'+(k==='bad'?'Gửi lại':'Làm lại hoạt ảnh')+'</button></div>';
+   const mk=stage.querySelector('.mk');let l=60;try{l=Math.ceil(mk.getTotalLength())+2}catch(e){}mk.style.setProperty('--l',l);
+   live.textContent=h+'. '+p.replace('{t}',t);r.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===k))};
+  r.querySelector('.il5-bar').addEventListener('click',e=>{const c=e.target.closest('[data-k]');if(c)show(c.dataset.k)});
+  stage.addEventListener('click',e=>{if(e.target.closest('.px-g')){show(cur);stage.querySelector('.px-g').focus()}});
+  show(cur);r.__show=show})(document.querySelector('[data-js="x5_status"]'));
+</script>
+</body></html>
