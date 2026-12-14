@@ -17,7 +17,8 @@
 .mp5-chip{border:1.5px solid color-mix(in srgb,#1a1210 25%,transparent);background:#fff;border-radius:999px;padding:5px 11px;font:600 12.5px system-ui,sans-serif;cursor:pointer;color:#1a1210}
 .mp5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.mp5-chip:focus-visible,.mp5-map:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
 .mp5-map{display:block;width:100%;height:auto;background:#f4f1ec;border-radius:14px;touch-action:none;user-select:none}
-.mp5-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}.mp5-rt{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;container-type:inline-size}@container (max-width:600px){.mp5-rt{grid-template-columns:1fr}}
+.mp5-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+[data-js^=x5_] [hidden]{display:none!important}.mp5-rt{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px;container-type:inline-size}@container (max-width:600px){.mp5-rt{grid-template-columns:1fr}}
 .mp5-rt .path{fill:none;stroke:#d8d0c6;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mp5-rt .done{fill:none;stroke:#1a1210;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
 .mp5-rt .stop circle{fill:#fff;stroke:#1a1210;stroke-width:3}.mp5-rt .stop.ok circle{fill:#1a1210}.mp5-rt .stop text{font:600 11px system-ui,sans-serif;fill:#1a1210}
 .mp5-rt .car{transition:transform .9s cubic-bezier(.3,.7,.3,1)}@media (prefers-reduced-motion:reduce){.mp5-rt .car{transition:none}}
