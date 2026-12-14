@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đếm ngược ca làm · còn bao lâu tới giờ nghỉ, hết ca, thanh tiến độ theo ca · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đếm ngược ca làm · còn bao lâu tới giờ nghỉ, hết ca, thanh tiến độ theo ca — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.wg5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wg5-n{font-variant-numeric:tabular-nums}.wg5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.wg5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.wg5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.wg5-chip:focus-visible{outline:3px solid #1a1210;outline-offset:2px}
+.wg5-card{background:#fff;border-radius:22px;padding:14px;box-shadow:0 1px 0 #0000000d,0 8px 20px #1a121014;container-type:inline-size;overflow:hidden}.wg5-sh{display:grid;gap:10px}.wg5-sh .wg5-card{display:grid;gap:6px;--c:#e0662f}.wg5-sh .wg5-card.br{--c:#1f9a57;background:#f0faf4}
+.wg5-sh .k{font:600 12px system-ui,sans-serif;color:#7a6a64;text-transform:uppercase;letter-spacing:.04em}.wg5-sh .big{font:800 34px/1 system-ui,sans-serif;color:var(--c)}.wg5-sh .nx{font:600 14px system-ui,sans-serif}
+.wg5-sh .tl{position:relative;height:12px;border-radius:6px;background:#eee4dc;margin-top:6px}.wg5-sh .fl{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--c);transition:width .5s}
+.wg5-sh .tl b{position:absolute;top:-3px;bottom:-3px;background:#1a121033;border-radius:2px}.wg5-sh .ends{display:flex;justify-content:space-between;font:500 11.5px system-ui,sans-serif;color:#7a6a64}
+.wg5-sh label{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font:600 12.5px system-ui,sans-serif}.wg5-sh input{accent-color:#1a1210}
+@media (prefers-reduced-motion:reduce){.wg5-sh .fl{transition:none}}</style>
+<div class="px-s wg5-sh" data-js="x5_shift"><div class="wg5-card"><span class="k"></span><span class="big wg5-n"></span><span class="nx"></span><div class="tl" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span class="fl"></span></div><div class="ends wg5-n"><span></span><span></span></div></div><label><input type="checkbox" class="x5sh-t"> Thử giờ <input type="range" class="x5sh-r" min="0" max="1439" step="5" value="600" disabled aria-label="Giờ thử"><output class="wg5-n">10:00</output></label><p class="wg5-sr" role="status" aria-live="polite"></p></div>
+
+<script>
+(function(r){
+  /* Mốc tính bằng phút kể từ đầu ca */
+  const SH=[['Ca 1',360,[[120,15,'Nghỉ giữa ca'],[240,30,'Ăn ca'],[390,10,'Nghỉ giữa ca']]],['Ca 2',840,[[120,15,'Nghỉ giữa ca'],[240,30,'Ăn ca'],[390,10,'Nghỉ giữa ca']]],['Ca 3',1320,[[120,15,'Nghỉ giữa ca'],[240,30,'Ăn ca'],[390,10,'Nghỉ giữa ca']]]],LEN=480;
+  const $=s=>r.querySelector(s),card=$('.wg5-card'),live=$('[role=status]'),tl=$('.tl'),tg=$('.x5sh-t'),rg=$('.x5sh-r'),out=$('output');
+  const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')},dur=m=>m<60?m+' phút':Math.floor(m/60)+' giờ '+(m%60?m%60+' phút':'');
+  let last='',t=0,vis=false;
+  const state=now=>{const s=SH.find(([,st])=>((now-st+1440)%1440)<LEN),[name,st,br]=s,e=(now-st+1440)%1440;
+   for(const[at,len,lb]of br){if(e>=at&&e<at+len)return{name,st,br,e,on:lb,left:at+len-e,next:'Vào lại lúc '+hm(st+at+len)};if(e<at)return{name,st,br,e,left:at-e,next:lb+' lúc '+hm(st+at)}}
+   return{name,st,br,e,left:LEN-e,next:'Hết ca lúc '+hm(st+LEN)}};
+  const draw=()=>{const d=new Date(),now=tg.checked?+rg.value:d.getHours()*60+d.getMinutes(),s=state(now),p=Math.round(s.e/LEN*100);
+   card.classList.toggle('br',!!s.on);$('.k').textContent=s.name+(s.on?' · '+s.on:' · đang làm');$('.big').textContent=dur(s.left).trim();$('.nx').textContent=s.next;
+   $('.fl').style.width=p+'%';tl.setAttribute('aria-valuenow',p);tl.setAttribute('aria-valuetext',s.name+', đã qua '+p+'% ca');
+   tl.querySelectorAll('b').forEach(b=>b.remove());s.br.forEach(([at,len])=>{const b=document.createElement('b');b.style.left=at/LEN*100+'%';b.style.width=len/LEN*100+'%';tl.append(b)});
+   const ends=r.querySelectorAll('.ends span');ends[0].textContent=hm(s.st);ends[1].textContent=hm(s.st+LEN);out.textContent=hm(now);
+   const phase=s.name+'|'+(s.on||'');if(last&&phase!==last)live.textContent=s.on?s.on+' bắt đầu. '+s.next+'.':s.name+': đang làm. '+s.next+', còn '+dur(s.left).trim()+'.';last=phase};
+  const tick=()=>{clearTimeout(t);if(!vis)return;draw();t=setTimeout(tick,60000-Date.now()%60000)};
+  tg.addEventListener('change',()=>{rg.disabled=!tg.checked;draw()});rg.addEventListener('input',draw);
+  draw();new IntersectionObserver(es=>{vis=es[0].isIntersecting;vis?tick():clearTimeout(t)}).observe(r);r.__state=()=>state(+rg.value)})(document.querySelector('[data-js="x5_shift"]'));
+</script>
+</body></html>
