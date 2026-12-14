@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>text-box cắt khoảng thừa của chữ · nút và nhãn cân đúng giữa, tiêu đề sát lề · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- text-box cắt khoảng thừa của chữ · nút và nhãn cân đúng giữa, tiêu đề sát lề — Dot Motion Lab -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--txt:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.b1{background:var(--ink);color:var(--bg);border:0;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.b2{background:transparent;color:inherit;border:2px solid currentColor;min-height:48px;padding:0 22px;font:700 16px Archivo,sans-serif;cursor:pointer}
+.kcard{background:color-mix(in srgb,var(--txt) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--txt) 18%,transparent);padding:18px}
+.kdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.kin{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:2px solid color-mix(in srgb,var(--txt) 35%,transparent);background:transparent;color:var(--txt);width:100%}
+.kin:focus{border-color:var(--ink)}.kin:focus:not(:focus-visible){outline:none}.kin:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.kmuted{opacity:.75}
+@keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
+.s-w{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}.s-h2{font-size:clamp(26px,3.6vw,40px);font-weight:800;line-height:1.1;color:var(--ink);margin:0 0 10px}.s-lead{margin:0 0 22px;max-width:60ch;opacity:.9}.s-eb{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}.s-card{background:var(--paper);color:var(--dark);border-radius:16px;padding:20px}.s-g{display:grid;gap:16px}.s-c{text-align:center}.s-c .s-lead{margin-inline:auto}.s-av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-weight:800;flex:none}.s-img{border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--ink) 70%,var(--bg)),color-mix(in srgb,var(--paper) 40%,var(--bg)));min-height:200px}.s-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid color-mix(in srgb,var(--txt) 30%,transparent);border-radius:999px;padding:5px 12px;font-size:13px}.s-m{opacity:.75;font-size:14px}</style>
+<style>.px-s{background:var(--paper);color:var(--dark);border-radius:14px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:400 15px/1.45 Archivo,system-ui,sans-serif}.px-s *{box-sizing:border-box}.px-s button{font:inherit;cursor:pointer}.px-m{color:#7a6a64;font-size:13px}.px-b{border:0;border-radius:10px;min-height:40px;padding:0 14px;background:var(--dark);color:#fff;font-weight:700}.px-g{border:1.5px solid #e2d8d2;border-radius:10px;min-height:40px;padding:0 12px;background:#fff;color:var(--dark)}.px-in{width:100%;min-height:42px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;background:#fff;color:var(--dark)}.px-in:focus,.px-g:focus-visible,.px-b:focus-visible{outline:2px solid var(--bg);outline-offset:1px}.px-pv{display:grid;place-items:center;padding:28px 18px;min-height:300px}.nw5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.nw5-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.nw5-chip{border:1.5px solid #d9cfc8;background:#fff;border-radius:999px;min-height:34px;padding:0 12px;font:600 12.5px system-ui,sans-serif;color:#1a1210;cursor:pointer}
+.nw5-chip[aria-pressed=true]{background:#1a1210;color:#fff;border-color:#1a1210}.nw5-chip:focus-visible{outline:3px solid #2f6fe0;outline-offset:2px}
+.nw5-mode{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font:600 12px system-ui,sans-serif;background:#eee4dc;color:#3a322e}.nw5-mode::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.nw5-mode[data-m=native]{background:#e3f5ea;color:#1f6b40}.nw5-mode[data-m=fallback]{background:#fff1d6;color:#8a5300}.nw5-code{font:12px/1.5 ui-monospace,monospace;background:#17120f;color:#ede6df;border-radius:10px;padding:8px 10px;white-space:pre-wrap;margin:0}
+[data-js^=x5_] [hidden]{display:none!important}.nw5-tb{display:grid;gap:12px}.nw5-tb .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@container (max-width:460px){.nw5-tb .cols{grid-template-columns:1fr}}
+.nw5-tb .col{border:1px solid #e8dfd8;border-radius:14px;padding:12px;display:grid;gap:10px;align-content:start;background:#fff}.nw5-tb .col>span{font:700 11.5px system-ui,sans-serif;color:#7a6a64;text-transform:uppercase;letter-spacing:.05em}
+.nw5-tb .btn{justify-self:start;background:#1a1210;color:#fff;border:0;border-radius:10px;padding:12px 18px;font:600 16px system-ui,sans-serif}.nw5-tb .tag{justify-self:start;background:#e3f5ea;color:#1f6b40;border-radius:999px;padding:6px 12px;font:700 13px system-ui,sans-serif}
+.nw5-tb .big{font:800 56px/1 system-ui,sans-serif;letter-spacing:-.02em}.nw5-tb .hero{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start}.nw5-tb .hero i{height:64px;border-radius:10px;background:linear-gradient(135deg,#e0662f,#f5b26b)}
+.nw5-tb .hero h4{margin:0;font:800 28px/1.15 system-ui,sans-serif}.nw5-tb.show .t{outline:1px dashed #2f6fe0;outline-offset:0;background-image:linear-gradient(#2f6fe01a,#2f6fe01a)}
+.nw5-tb .on .t{text-box:trim-both cap alphabetic}.nw5-tb.fb .on .t{text-box:normal}.nw5-tb.fb .on .btn .t,.nw5-tb.fb .on .tag .t{display:inline-block;margin-block:-.18em -.16em}.nw5-tb.fb .on .big.t,.nw5-tb.fb .on h4.t{margin-block:-.12em -.08em}
+.nw5-tb .t{display:inline-block}</style>
+<div class="px-s nw5-tb" data-js="x5_textbox"><div class="nw5-bar"><span class="nw5-mode"></span><button type="button" class="nw5-chip sh" aria-pressed="false">Hiện khung chữ</button><button type="button" class="nw5-chip fbk" aria-pressed="false">Ép bản dự phòng</button></div><div class="cols">
+<div class="col"><span>Chưa cắt</span><button type="button" class="btn"><span class="t">Bắt đầu ca</span></button><span class="tag"><span class="t">ĐẠT</span></span><span class="big t">98,6%</span><div class="hero"><i aria-hidden="true"></i><h4 class="t">Line 3 vượt chỉ tiêu</h4></div></div>
+<div class="col on"><span>Đã cắt bằng text-box</span><button type="button" class="btn"><span class="t">Bắt đầu ca</span></button><span class="tag"><span class="t">ĐẠT</span></span><span class="big t">98,6%</span><div class="hero"><i aria-hidden="true"></i><h4 class="t">Line 3 vượt chỉ tiêu</h4></div></div></div>
+<pre class="nw5-code">.btn span { text-box: trim-both cap alphabetic; }</pre></div>
+
+<script>
+(function(r){
+  const ok=window.CSS&&CSS.supports&&CSS.supports('text-box','trim-both cap alphabetic'),mode=r.querySelector('.nw5-mode'),fb=r.querySelector('.fbk');
+  const sync=()=>{const f=!ok||r.classList.contains('fb');r.classList.toggle('fb',f);mode.dataset.m=f?'fallback':'native';mode.textContent=f?(ok?'Đang ép bản dự phòng (margin âm bù tay)':'Trình duyệt chưa có text-box, đang bù bằng margin âm'):'Đang chạy text-box gốc của trình duyệt'};
+  const tg=(b,cls)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);r.classList.toggle(cls,on);sync()});
+  tg(r.querySelector('.sh'),'show');fb.disabled=!ok;if(ok)tg(fb,'fb');sync();r.__ok=ok})(document.querySelector('[data-js="x5_textbox"]'));
+</script>
+</body></html>
