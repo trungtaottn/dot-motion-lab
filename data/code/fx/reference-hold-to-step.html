@@ -10,13 +10,19 @@
 @media(prefers-reduced-motion:reduce){.rf *,.rf *::before,.rf *::after{animation:none!important;transition:none!important}.rf-stop{display:none}}.rf-repeat>div:first-child{display:flex;align-items:center;gap:12px}.rf-repeat button{width:42px;height:42px;touch-action:none;font-size:21px;user-select:none}.rf-repeat button:active{background:var(--ink);color:var(--dark)}.rf-repeat output{min-width:40px;text-align:center;font-size:23px;font-variant-numeric:tabular-nums}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="rf rf-repeat"><div><button type="button" data-by="-1" aria-label="Giảm số lượng">−</button><output aria-live="polite">2</output><button type="button" data-by="1" aria-label="Tăng số lượng">+</button></div><div class="rf-foot"><span>Giữ nút để thay đổi nhanh</span></div></div></div>
 <script>
-(function(s){const root=s.querySelector('.rf-repeat'),out=root.querySelector('output');let value=2,delay=0,interval=0,repeated=false;
+(function(s){const root=s.querySelector('.rf-repeat'),out=root.querySelector('output');let value=2,delay=0,interval=0,press=null;
 function stop(){clearTimeout(delay);clearInterval(interval)}
+function cancel(){stop();press=null}
 function step(by){const next=Math.max(0,Math.min(20,value+by));if(next===value){stop();return}value=next;out.textContent=String(value)}
 root.querySelectorAll('button').forEach(button=>{const by=Number(button.dataset.by);
-button.onpointerdown=e=>{if(e.button!==0)return;stop();repeated=false;button.setPointerCapture(e.pointerId);delay=setTimeout(()=>{repeated=true;interval=setInterval(()=>step(by),110);step(by)},380)};
-button.onpointerup=button.onpointercancel=button.onlostpointercapture=button.onblur=stop;
+const owns=e=>press?.button===button&&press.pointerId===e.pointerId;
+function inside(e){const r=button.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom}
+button.onpointerdown=e=>{if(e.button!==0||press)return;button.setPointerCapture(e.pointerId);press={button,pointerId:e.pointerId,repeated:false};delay=setTimeout(()=>{press.repeated=true;interval=setInterval(()=>step(by),110);step(by)},380)};
+button.onpointermove=button.onpointerleave=e=>{if(owns(e)&&!inside(e))cancel()};
+button.onpointerup=e=>{if(!owns(e))return;const commit=!press.repeated&&inside(e);cancel();if(commit)step(by)};
+button.onpointercancel=button.onlostpointercapture=e=>{if(owns(e))cancel()};
+button.onblur=()=>{if(press?.button===button)cancel()};
 button.onkeydown=e=>{if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();step(by)};
-button.onclick=e=>{if(e.detail===0||!repeated)step(by);repeated=false}});document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})})(document.querySelector(".stage"));
+button.onclick=e=>{if(e.detail===0)step(by)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()})})(document.querySelector(".stage"));
 </script>
 </body></html>
