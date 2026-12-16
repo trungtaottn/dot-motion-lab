@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Phản hồi & trạng thái (26)
+# Hiệu ứng & component · Phản hồi & trạng thái (29)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -22,6 +22,9 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:libraries-bot-avatars | Avatar bot có nét mặt | soft · feedback · cost thấp | Trợ lý nhiều vai, nhận diện bot trong hội thoại
 - fx:libraries-voice-ring | Vòng sáng hội thoại | liquid · feedback · cost thấp | Chỉ báo trạng thái thoại, giao diện rảnh tay
 - fx:libraries-mood-preview | Trợ giúp theo trạng thái mẫu | soft · feedback · cost thấp | Duyệt thiết kế trợ giúp theo ngữ cảnh
+- fx:reference-notification-queue | Hàng thông báo thêm từng thẻ | soft · feedback · cost thấp | Mô phỏng luồng sự kiện với dữ liệu mẫu
+- fx:reference-morph-step-indicator | Mốc tiến độ nở theo bước | liquid · feedback · cost thấp | Tiến trình hữu hạn như đặt lịch hoặc trả hàng
+- fx:reference-hinged-note | Thẻ nhắc đung đưa trên bản lề | soft · feedback · cost thấp | Phản hồi sau hành động chủ động
 - fx:toast-kinh-xep-chong | Toast kính xếp chồng | glass · feedback · cost vừa | Xác nhận lưu, sao chép, gửi thành công
 - fx:huy-hieu-xong-viec-phong-len | Huy hiệu xong việc phồng lên | clay · feedback · cost thấp | Hoàn thành bài học, nhiệm vụ, thói quen hằng ngày
 - fx:gat-de-xac-nhan | Gạt để xác nhận | metal · feedback · cost thấp | Mở khoá thiết bị, xác nhận lệnh chạy máy, thanh toán tại quầy

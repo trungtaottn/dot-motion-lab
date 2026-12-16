@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Chuyển trang (28)
+# Hiệu ứng & component · Chuyển trang (29)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -24,6 +24,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:fade-through-mem | Fade through mềm | soft · page-trans · cost thấp | Đổi tab bottom nav, đổi mục sidebar
 - fx:truot-ngang-co-chieu-sau | Trượt ngang có chiều sâu | soft · page-trans · cost thấp | Danh sách → chi tiết, cài đặt nhiều cấp
 - fx:mo-rong-tu-the | Mở rộng từ thẻ | soft · page-trans · cost thấp | Lưới sản phẩm → chi tiết, thẻ bài viết, ảnh
+- fx:reference-stagger-inward | Nhịp xuất hiện từ hai mép | graphic · page-trans · cost thấp | Mở một nhóm mục ngang cân đối
 - fx:doi-trang-qua-lop-kinh-mo | Đổi trang qua lớp kính mờ | glass · page-trans · cost vừa | Đổi tab lớn, đổi chế độ xem, bước trong form dài
 - fx:vien-dat-set-phong-lap-trang | Viên đất sét phồng lấp trang | clay · page-trans · cost thấp | Chuyển màn trong app vui, game, onboarding
 - fx:cua-chop-kim-loai | Cửa chớp kim loại | metal · page-trans · cost thấp | Chuyển màn trong app công nghiệp, game, trang ra mắt

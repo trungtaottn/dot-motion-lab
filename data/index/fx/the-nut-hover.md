@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Thẻ, nút & hover (31)
+# Hiệu ứng & component · Thẻ, nút & hover (33)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -27,6 +27,8 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:libraries-gooey-controls | Nút biến hình gooey | liquid · card-hover,cta · cost thấp | Menu hành động ngắn hoặc nút đính kèm
 - fx:libraries-liquid-metal | Kim loại lỏng theo con trỏ | metal · card-hover,cta · cost thấp | CTA trưng bày, huy hiệu hoặc điểm nhấn sản phẩm
 - fx:hoverdev-sliding-label | Nút lật nhãn theo chiều dọc | flow · card-hover,cta · cost thấp | CTA ngắn, nhãn thay thế cùng nghĩa
+- fx:reference-curved-field | Ô đăng ký cong nhẹ | soft · card-hover,cta · cost thấp | Biểu mẫu một ô trong khối sáng tạo
+- fx:reference-inset-sheet-button | Nút phủ mực từ phía trong | graphic · card-hover,cta · cost thấp | Nút phụ theo phong cách in
 - fx:the-kinh-vien-sang-theo-con-tro | Thẻ kính viền sáng theo con trỏ | glass · card-hover,cta · cost vừa | Thẻ tính năng, bảng giá, thẻ dự án
 - fx:the-dat-set-nhan-lun | Thẻ đất sét nhấn lún | clay · card-hover,cta · cost thấp | Chọn gói, chọn chủ đề, thẻ lựa chọn trong onboarding
 - fx:the-kim-loai-phan-sang | Thẻ kim loại phản sáng | metal · card-hover,cta · cost thấp | Thẻ ngân hàng, gói cao cấp, thẻ VIP, phần cứng
