@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bảng công cụ hoa mai · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Bảng công cụ hoa mai — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+
+.mai-demo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;isolation:isolate;overflow:hidden;font:600 14px/1.35 system-ui,sans-serif}
+.mai-demo *{box-sizing:border-box}
+.mai-demo button{cursor:pointer;min-height:44px;border:none;font:inherit;padding:0}
+.mai-demo :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.mai-demo *,.mai-demo *::before,.mai-demo *::after{transition:none!important;animation:none!important}}
+
+.mai-tools{color:#fff1c9;background:radial-gradient(#c3452b 1px,transparent 1.5px) 50% 50% / 14px 14px,#9e2016;gap:8px}
+.mai-wheel{position:relative;width:210px;height:210px}
+.mai-wheel button{position:absolute;top:50%;left:50%;border-radius:50%;width:56px;height:56px;margin:-28px;background:#ffbd25;color:#4c180d}
+.mai-wheel>button{z-index:1;background:#fff1c9;color:#921b14;font-size:28px;box-shadow:0 4px 14px #54100840}
+.mai-wheel>button[aria-expanded=true]{transform:rotate(45deg)}
+.mai-wheel>button{transition:transform .25s}
+.mai-wheel button:focus-visible{outline-color:white}
+.mai-wheel [role=group] button{opacity:0;border-radius:48% 52% 45% 55%;transition:transform .36s cubic-bezier(.2,.86,.34,1.28),opacity .2s}
+.mai-wheel [aria-expanded=true]+div button{opacity:1;transform:rotate(var(--angle)) translateY(-74px) rotate(calc(-1 * var(--angle)))}
+.mai-wheel [role=group] button:is(:hover,:focus-visible){background:#fff1c9}
+.mai-tools output{background:#9e2016;padding:0 6px}
+</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="mai-demo mai-tools"><div class="mai-wheel"><button type="button" aria-expanded="false" aria-label="Công cụ vẽ">+</button><div role="group" aria-label="Chọn công cụ" inert><button type="button" style="--angle:0deg">Bút</button><button type="button" style="--angle:72deg">Ảnh</button><button type="button" style="--angle:144deg">Chữ</button><button type="button" style="--angle:216deg">Màu</button><button type="button" style="--angle:288deg">Tẩy</button></div></div><output>Chạm để chọn công cụ</output></div></div>
+<script>
+(function(root){
+      const hub=root.querySelector('.mai-wheel>button'),group=hub.nextElementSibling;
+      function expand(open){
+        hub.setAttribute('aria-expanded',String(open));
+        group.inert=!open;
+        if(!open)hub.focus({preventScroll:true});
+      }
+      hub.onclick=()=>expand(group.inert);
+      group.onclick=ev=>{
+        const tool=ev.target.closest('button');
+        if(!tool)return;
+        root.querySelector('output').textContent='Đã chọn: '+tool.textContent;
+        expand(false);
+      };
+      root.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&!group.inert)expand(false)});
+    })(document.querySelector(".stage"));
+</script>
+</body></html>

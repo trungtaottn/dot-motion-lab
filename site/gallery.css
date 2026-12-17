@@ -156,6 +156,10 @@ body.gallery {
 @media (max-width: 600px) {
   #uxFields { grid-template-columns: 1fr; }
 }
+.gallery .ux > .fig { flex: none; border-radius: 5px 5px 0 0; }
+.gallery .ux-b:has(.act) { flex: 1; }
+.gallery .ux-b .act { flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+.gallery .ux-b .act + .ux-cp { background: transparent; color: var(--wb-red); padding: 0; min-height: 44px; }
 .gallery .gd { padding: clamp(16px,2vw,28px); }
 .gallery .gd header, .gallery .fd header, .gallery .dg header { border-bottom: 1px solid var(--line); margin-bottom: 16px; }
 .gallery .gd header h3 { font-size: 23px; }

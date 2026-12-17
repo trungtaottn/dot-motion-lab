@@ -614,6 +614,9 @@ fx:luoi-cham-theo-con-tro
 fx:luoi-o-xoay
 fx:luoi-poster-cat-o
 fx:magnetic-button
+fx:mai-mood
+fx:mai-ticket
+fx:mai-tools
 fx:mang-luoi-goi-du-lieu
 fx:marquee-logo-muot
 fx:marquee-theo-toc-do-cuon
@@ -1022,6 +1025,9 @@ pattern:m-profile
 pattern:m-search
 pattern:m-settings
 pattern:m-sheet
+pattern:mai-mood
+pattern:mai-ticket
+pattern:mai-tools
 pattern:md-article
 pattern:md-home
 pattern:md-paywall

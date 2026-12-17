@@ -1,9 +1,12 @@
-# UX patterns (191)
+# UX patterns (194)
 
 > Section, component, layout, mobile; chung và theo 12 ngành.
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/pattern/<phần sau dấu :>.json`.
 
+- pattern:mai-tools | Chọn công cụ theo cánh hoa | Thử tương tác · mobile | Chạm nhụy để xòe năm cánh, chọn công cụ vẽ rồi trở lại vùng làm việc.
+- pattern:mai-mood | Thanh đánh giá đổi nét mặt | Thử tương tác · component | Kéo để đổi nét mặt và xem mức hài lòng tương ứng trước khi gửi đánh g…
+- pattern:mai-ticket | Xác nhận bằng cuống vé | Thử tương tác · component | Bấm soát vé để tách cuống theo đường chấm. Giữ lại thông tin ghế và c…
 - pattern:header-simple | Header cơ bản | Header · section | Website marketing có ≤ 6 mục điều hướng.
 - pattern:header-centered | Logo giữa | Header · section | Thương hiệu thời trang, editorial, nhà hàng — logo là trọng tâm.
 - pattern:header-mega | Mega menu | Header · section | Nhiều sản phẩm hoặc nhiều nhóm giải pháp.
