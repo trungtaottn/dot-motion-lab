@@ -3,10 +3,16 @@
 <body style="margin:0;padding:24px">
 <!-- Segmented + haptic press — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-seg{display:grid;place-items:center}.u-seg .sg{position:relative;display:flex;background:#e9e2dc;border-radius:12px;padding:3px;width:170px}.u-seg .sg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:#fff;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .35s cubic-bezier(.34,1.3,.64,1)}.u-seg button{position:relative;flex:1;border:0;background:none;font:600 13px Archivo,sans-serif;min-height:34px;transition:transform .15s}.u-seg button:active{transform:scale(.94)}
+.u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-seg{display:grid;place-items:center}.u-seg .sg{position:relative;display:flex;background:#e9e2dc;border-radius:12px;padding:3px;width:170px;box-sizing:border-box}.u-seg .sg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:var(--paper);border-radius:9px;transition:transform .18s ease-out}.u-seg button{position:relative;flex:1;padding:0;color:var(--dark);border:0;background:none;font:600 13px Archivo,sans-serif;min-height:44px;transition:transform .15s;cursor:pointer}.u-seg button[aria-pressed=true]{text-decoration:underline}.u-seg button:active{transform:scale(.94)}
 @media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
-<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-seg"><div class="sg"><i></i><button>Ngày</button><button>Tuần</button><button>Tháng</button></div></div></div>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-seg"><div class="sg" role="group" aria-label="Khoảng thời gian"><i aria-hidden="true"></i><button type="button" aria-pressed="true">Ngày</button><button type="button" aria-pressed="false">Tuần</button><button type="button" aria-pressed="false">Tháng</button></div></div></div>
 <script>
-(function(s){const bs=[...s.querySelectorAll('.u-seg button')],i=s.querySelector('.sg i');bs.forEach((b,k)=>b.onclick=()=>i.style.transform='translateX('+k*100+'%)')})(document.querySelector(".stage"));
+(function(s){
+   const bs=[...s.querySelectorAll('.u-seg button')],i=s.querySelector('.sg i');
+   bs.forEach((b,k)=>b.onclick=()=>{
+     i.style.transform='translateX('+k*100+'%)';
+     bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+   });
+ })(document.querySelector(".stage"));
 </script>
 </body></html>

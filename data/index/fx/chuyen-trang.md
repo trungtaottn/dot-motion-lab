@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Chuyển trang (29)
+# Hiệu ứng & component · Chuyển trang (30)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -31,3 +31,4 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:xe-giay-sang-trang | Xé giấy sang trang | grain · page-trans · cost thấp | Chuyển chương trong truyện, zine, lịch, kỷ niệm
 - fx:tat-den-doi-canh | Tắt đèn đổi cảnh | neon · page-trans · cost thấp | Đổi màn trong game, app sự kiện đêm, trình chiếu
 - fx:quet-cau-vong-sang-trang | Quét cầu vồng sang trang | holo · page-trans · cost thấp | Mở hộp quà, đổi bước khi nhận ưu đãi, chuyển chương lookbook
+- fx:press-gatefold | Mở tranh ba cánh | graphic · page-trans · cost thấp | Mở đầu chương mới

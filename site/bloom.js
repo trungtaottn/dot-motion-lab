@@ -24,19 +24,7 @@ function drawBloom(ctx, size, phase) {
     dot(260 * Math.cos(a), 260 * Math.sin(a), i % 12 ? 1 : 3, gold);
   }
   ctx.rotate(phase * .14);
-  // Vary both dot size and radius along each spoke to fold the paper into petals.
-  for (let j = 0; j < 144; j++) {
-    const a = turn * j / 144;
-    const petal = .5 + .5 * Math.cos(a * 12);
-    for (let i = 1; i <= 26; i++) {
-      const u = i / 26;
-      const twist = u * (.58 + .2 * Math.sin(phase)) + a;
-      const r = 22 + u * 222 - 74 * u ** 3 * (1 - petal);
-      const shade = .5 + .5 * Math.cos(a * 12 + u * 4 + phase * .8);
-      const scale = (.6 + 4.1 * Math.sin(u * 2.4)) * (.32 + .68 * shade);
-      dot(Math.cos(twist) * r, Math.sin(twist) * r, scale, shade > .84 ? cream : gold);
-    }
-  }
+  bloomDots(phase, 144, 26, (x, y, r, shade) => dot(x, y, r, shade > .84 ? cream : gold));
   ring(20, .9);
   dot(0, 0, 9, gold);
   for (let i = 0; i < 3; i++) {
@@ -44,4 +32,21 @@ function drawBloom(ctx, size, phase) {
     dot(272, 0, 6, cream);
   }
   ctx.restore();
+}
+
+function bloomDots(phase, spokes, steps, dot) {
+  const turn = Math.PI * 2;
+  // Vary both dot size and radius along each spoke to fold the paper into petals.
+  for (let j = 0; j < spokes; j++) {
+    const a = turn * j / spokes;
+    const petal = .5 + .5 * Math.cos(a * 12);
+    for (let i = 1; i <= steps; i++) {
+      const u = i / steps;
+      const twist = u * (.58 + .2 * Math.sin(phase)) + a;
+      const r = 22 + u * 222 - 74 * u ** 3 * (1 - petal);
+      const shade = .5 + .5 * Math.cos(a * 12 + u * 4 + phase * .8);
+      const scale = (.6 + 4.1 * Math.sin(u * 2.4)) * (.32 + .68 * shade);
+      dot(Math.cos(twist) * r, Math.sin(twist) * r, scale, shade);
+    }
+  }
 }

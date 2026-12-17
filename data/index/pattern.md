@@ -1,4 +1,4 @@
-# UX patterns (194)
+# UX patterns (206)
 
 > Section, component, layout, mobile; chung và theo 12 ngành.
 
@@ -188,6 +188,18 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/pattern/<ph�
 - pattern:mes-maintenance | Lịch bảo trì | App · layout · mes | Bảo trì định kỳ.
 - pattern:mes-trace | Truy vết lô | App · layout · mes | Truy xuất nguồn gốc.
 - pattern:mes-mobile-check | Checklist ca (mobile) | Mobile · mobile · mes | Tổ trưởng kiểm tra đầu ca.
+- pattern:press-edition | Ấn phẩm mở bán | Xưởng in · section · ecommerce | Ra mắt một ấn phẩm có bản xem trước
+- pattern:press-portfolio | Hồ sơ dự án lệch nhịp | Xưởng in · section · media | Studio muốn kể một loạt dự án theo thứ tự ưu tiên
+- pattern:press-shows | Tuyến xem theo tầng | Xưởng in · section · media | Bảo tàng có nhiều phòng trên cùng hành trình
+- pattern:press-festival | Áp phích ngày hội | Xưởng in · section · media | Lễ hội có nhiều hoạt động tại một địa chỉ
+- pattern:press-schedule | Lịch xưởng mở tại chỗ | Xưởng in · section · edu | Ngày trải nghiệm có nhiều ca học
+- pattern:press-release | Nhật ký phiên bản có lề ngày | Xưởng in · section · devtools | Ghi chú phát hành có hướng dẫn nâng cấp
+- pattern:press-specimen | Bản thử chữ tiếng Việt | Xưởng in · section · media | Trang giới thiệu bộ chữ hoặc cẩm nang nhận diện
+- pattern:press-digest | Bản tin số đặc biệt | Xưởng in · section · media | Trang chủ tòa soạn hoặc bản tin tuần
+- pattern:press-shelf | Kệ bản in kèm quy cách | Xưởng in · section · ecommerce | Bộ sưu tập giới hạn cần so sánh nhanh
+- pattern:press-visit | Phiếu hướng dẫn tham quan | Xưởng in · section · travel | Bảo tàng hoặc xưởng mở cho khách
+- pattern:press-course | Phiếu học thực hành | Xưởng in · section · edu | Khóa học thủ công có sản phẩm đầu ra
+- pattern:press-lineup | Danh sách nghệ sĩ kèm tác phẩm | Xưởng in · section · media | Danh sách nghệ sĩ tham gia liên hoan
 - pattern:camp-hero | Hero chiến dịch theo dịp | Hero · section · ecommerce | Landing Tết, Trung thu, Black Friday, ra mắt mùa.
 - pattern:camp-offer | Thẻ ưu đãi / quà | Conversion · section · ecommerce | Ưu đãi theo dịp, combo quà, voucher.
 - pattern:camp-story | Chương kể chuyện có hình | Content · section · ecommerce | Kể câu chuyện thương hiệu/văn hoá theo chương.

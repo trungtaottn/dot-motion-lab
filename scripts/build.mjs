@@ -34,7 +34,7 @@ const KINDS = {
   biz: ['Bộ SME & doanh nghiệp', 'Component tự chạy cho quán, tiệm, xưởng Việt Nam (tiền VND, VietQR, chứng từ…).'],
   pattern: ['UX patterns', 'Section, component, layout, mobile; chung và theo 12 ngành.'],
   flow: ['Flows', 'Luồng nhiều màn, mỗi bước trỏ tới pattern.'],
-  template: ['Page templates', 'Bố cục cả trang, thứ tự section và lý do.'],
+  template: ['Page templates', 'Sơ đồ máy tính/di động, thứ tự khối, chuyển động, câu chữ Việt – Anh.'],
   motion: ['Motion', 'Chuyển màn, micro-interaction, cuộn, spring.'],
   foundation: ['Foundations', 'Quy tắc nền: chữ, màu, khoảng cách, bố cục, nội dung, art direction.'],
   guide: ['Chọn nhanh theo mục đích', 'Mỗi mục đích nên dùng hiệu ứng, chuyển động, bố cục nào.'],
@@ -71,6 +71,8 @@ out.set('index.html', html);
 const L = loadLib({ html, scripts: SCRIPTS, read: rd });
 const ctx = L.ctx, V = L.V;
 const loadErr = L.errors;
+out.set('site/logo.svg', L.run('spiroLogo()'));
+out.set('site/favicon.svg', L.run('spiroLogo(true)'));
 for (const n of MAN.init) {
   if (V('typeof ' + n) !== 'function') { errors.push('manifest.json init: ' + n + ' không phải hàm'); continue; }
   try { L.run(n + '()', 'init:' + n); } catch (e) { errors.push('hàm dựng ' + n + '() lỗi khi xuất dữ liệu: ' + e.message); }
@@ -106,10 +108,10 @@ vm.runInContext(`var __gen = (function(TXT){
   const kit=()=>document.getElementById('kit').textContent;
   function fx(e){
     if(e.k==='dom')return page(e.n,domCode(e));
+    if(e.k==='trans'||e.k==='btn')return page(e.n,overlayCode(e));
     const call=e.f.name+'('+e.a.map(a=>JSON.stringify(a)).join(', ')+')';
     let use='const st = run(document.querySelector("canvas"), '+call+', {pal:'+JSON.stringify(PAL)+'});';
-    let body=String(e.f);if(e.f===fxShader)body='const GLHEAD='+JSON.stringify(GLHEAD)+';\\nconst SH={'+e.a[0]+':'+JSON.stringify(SH[e.a[0]])+'};\\n'+body;
-    if(e.k==='trans')use+='\\n// đặt canvas đè lên trang, đổi nội dung ở giữa hiệu ứng:\\nst.onSwap = () => { /* swap page */ };';
+    let body=fxCode([e]);if(e.f===fxShader)body='const GLHEAD='+JSON.stringify(GLHEAD)+';\\nconst SH={'+e.a[0]+':'+JSON.stringify(SH[e.a[0]])+'};\\n'+body;
     return page(e.n,'<!-- '+e.n+' — Dot Motion Lab, canvas 2D, không thư viện. pal = [nền, mực, accent] -->\\n<canvas style="width:100%;height:400px;display:block"></canvas>\\n<script>\\n'+HELP+'\\n\\n'+body+'\\n\\n'+use+'\\n<\\/script>\\n')}
   function blk(name,css,inner){
     const fxs=[...new Set([...inner.matchAll(/data-fx="(\\w+)"/g)].map(m=>m[1]))].map(n=>({f:window[n]})).filter(x=>typeof x.f==='function');
