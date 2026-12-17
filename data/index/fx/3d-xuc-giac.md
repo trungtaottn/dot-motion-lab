@@ -1,4 +1,4 @@
-# Hiệu ứng & component · 3D & xúc giác (14)
+# Hiệu ứng & component · 3D & xúc giác (15)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -6,6 +6,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:dot-torus | Dot torus | dot · showpiece · cost vừa | Hero sản phẩm công nghệ, khoa học, trang ra mắt
 - fx:dot-helix | Dot helix | dot · showpiece · cost vừa | Hero sản phẩm công nghệ, khoa học, trang ra mắt
 - fx:pin-screen | Pin screen | dot · showpiece · cost vừa | Hero sản phẩm công nghệ, khoa học, trang ra mắt
+- fx:hybrid-mobius | Hybrid · Dải Möbius | dot · showpiece · cost vừa | Minh họa vòng tuần hoàn, trang giới thiệu công nghệ
 - fx:the-nghieng-anh-sang-mem | Thẻ nghiêng ánh sáng mềm | soft · showpiece · cost thấp | Thẻ sản phẩm, thẻ thành viên, ưu đãi nổi bật
 - fx:lop-kinh-lo-lung | Lớp kính lơ lửng | liquid · showpiece · cost vừa | Hero app, màn giới thiệu tính năng, thẻ thống kê
 - fx:dai-lua-3d | Dải lụa 3D | flow · showpiece · cost thấp | Hero công nghệ, AI, âm thanh; nền section giới thiệu

@@ -565,6 +565,10 @@ fx:hinh-khoi-bien-hinh
 fx:hoverdev-sliding-label
 fx:huy-hieu-sticker
 fx:huy-hieu-xong-viec-phong-len
+fx:hybrid-mobius
+fx:hybrid-relief
+fx:hybrid-rosette
+fx:hybrid-tide
 fx:ink-flow
 fx:instrument-dial
 fx:interference-ripple

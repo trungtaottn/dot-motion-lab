@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Chữ & tiêu đề (42)
+# Hiệu ứng & component · Chữ & tiêu đề (43)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -13,6 +13,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:halftone-reveal | Halftone reveal | dot · hero-title · cost thấp | Tiêu đề hero, màn chào, số liệu nổi bật, 404
 - fx:led-marquee | LED marquee | dot · hero-title · cost thấp | Dải logo đối tác, thông báo, bảng giờ
 - fx:dot-clock | Dot clock | dot · hero-title · cost thấp | Màn hình xưởng, kiosk, đếm ngược sự kiện
+- fx:hybrid-relief | Hybrid · Chữ địa hình | dot · hero-title · cost thấp | Một từ ngắn trên bìa hoặc tiêu đề sự kiện
 - fx:word-blur-in | Word blur-in | soft · hero-title · cost thấp | Tiêu đề hero, câu tuyên ngôn
 - fx:rotating-words | Rotating words | soft · hero-title · cost thấp | Hero nói tới nhiều đối tượng/use case
 - fx:gradient-shimmer | Gradient shimmer | soft · hero-title,loading · cost thấp | Nhãn "Mới", tiêu đề ngắn, tên sản phẩm

@@ -8,6 +8,7 @@
     "lib/fx-image.js",
     "lib/fx-ui.js",
     "lib/fx-flow.js",
+    "lib/fx-hybrid.js",
     "lib/fx-gl.js",
     "lib/uic.js",
     "lib/uic2.js",

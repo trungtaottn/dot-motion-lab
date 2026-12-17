@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Ảnh & gallery (26)
+# Hiệu ứng & component · Ảnh & gallery (27)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -8,6 +8,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:dot-gallery | Dot gallery | dot · gallery · cost thấp | Portfolio, e-commerce, gallery, case study
 - fx:loupe-halftone | Loupe halftone | dot · gallery · cost thấp | Portfolio, e-commerce, gallery, case study
 - fx:scroll-pixelate | Scroll pixelate | dot · gallery · cost thấp | Portfolio, e-commerce, gallery, case study
+- fx:hybrid-tide | Hybrid · Bóng nước | dot · gallery · cost thấp | Phong cảnh tương phản mạnh, bìa du lịch
 - fx:anh-meo-khi-re-chuot | Ảnh méo khi rê chuột | liquid · gallery · cost vừa | Gallery sản phẩm, portfolio, thời trang
 - fx:kinh-lup-giot-nuoc | Kính lúp giọt nước | liquid · gallery · cost thấp | Ảnh sản phẩm chi tiết, bản đồ, tranh
 - fx:anh-thanh-duong-dong | Ảnh thành đường dòng | flow · gallery · cost vừa | Hero editorial, poster, ảnh chân dung nghệ thuật

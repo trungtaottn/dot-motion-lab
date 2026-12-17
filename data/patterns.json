@@ -14859,6 +14859,106 @@
    }
   },
   {
+   "name": "Hybrid · Hoa chỉ",
+   "group": "Nền & hero",
+   "desc": "Spirograph × Silk lines × Dot. Một nhịp sáng chạy dọc sợi, kéo cánh hoa bung ra rồi khép lại.",
+   "fit": "Dấu hiệu thương hiệu, bìa nhạc, tâm poster",
+   "avoid": "Nền sau chữ hoặc logo có nét mảnh",
+   "factory": "fxThreadBloom",
+   "args": [],
+   "style": "flow",
+   "meta": {
+    "engine": "canvas",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "hữu cơ, mềm mại",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
+   "name": "Hybrid · Chữ địa hình",
+   "group": "Chữ & tiêu đề",
+   "desc": "Dot morph × Pin screen × Silk lines. Từng hàng sợi nổi lên theo mặt chữ. Thử đổi từ trong tùy chọn.",
+   "fit": "Một từ ngắn trên bìa hoặc tiêu đề sự kiện",
+   "avoid": "Câu dài, nhãn điều khiển; luôn giữ bản chữ thật cho trình đọc màn hình",
+   "factory": "fxTypeRelief",
+   "args": [
+    "SÓNG"
+   ],
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "hero-title"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
+   "name": "Hybrid · Dải Möbius",
+   "group": "3D & xúc giác",
+   "desc": "Dot torus × Dải lụa 3D. Những hàng chấm dệt thành nan ở mặt trước rồi tách ra khi dải xoắn.",
+   "fit": "Minh họa vòng tuần hoàn, trang giới thiệu công nghệ",
+   "avoid": "Biểu thị tiến độ thật hoặc nhiều vòng chạy cạnh nhau",
+   "factory": "fxMobiusLoom",
+   "args": [],
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "showpiece"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
+   "name": "Hybrid · Bóng nước",
+   "group": "Ảnh & gallery",
+   "desc": "Particle image × Interference ripple. Cùng một cảnh in thành hạt trên bờ, vỡ thành vệt mực trên mặt nước.",
+   "fit": "Phong cảnh tương phản mạnh, bìa du lịch",
+   "avoid": "Ảnh chứa chữ, chân dung hoặc sản phẩm cần đúng màu",
+   "factory": "fxPrintTide",
+   "args": [],
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
    "name": "Soft gradient blobs",
    "group": "Nền & hero",
    "desc": "Ba khối màu mờ trôi chậm, chỉ CSS. Nền dễ chịu nhất cho hero.",

@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Nền & hero (81)
+# Hiệu ứng & component · Nền & hero (82)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -51,6 +51,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:organic-blobs | Organic blobs | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:rubber-grid | Rubber grid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:gooey-liquid | Gooey liquid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:hybrid-rosette | Hybrid · Hoa chỉ | flow · hero-bg · cost vừa | Dấu hiệu thương hiệu, bìa nhạc, tâm poster
 - fx:soft-gradient-blobs | Soft gradient blobs | soft · hero-bg · cost thấp | Hero SaaS, app tiêu dùng, màn đăng nhập
 - fx:aurora-css | Aurora CSS | soft · hero-bg · cost thấp | Hero AI, fintech, sản phẩm đêm
 - fx:grain-gradient | Grain gradient | soft · hero-bg · cost thấp | Thương hiệu cao cấp, editorial, portfolio
