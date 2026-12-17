@@ -81,17 +81,34 @@ L.run(`{
   delete globalThis.scrollY;
 }`, 'gallery routes');
 L.run(`{
-  const all={query:'',industry:'all',type:'all',topic:''};
-  const {patterns,flows,pages}=uxMatches(all);
-  if(patterns.length!==UXP.length||flows.length!==UXFLOWS.length||pages.length!==UXPAGES.length)
+  const rows=[
+    ...UXP.map(item=>({item,tags:uxFacets(item,item.type),text:norm(item.name)})),
+    ...UXFLOWS.map(item=>({item,tags:uxFacets(item,'flow'),text:norm(item.name)})),
+    ...UXPAGES.map(item=>({item,tags:uxFacets(item,'page'),text:norm(item.name)})),
+  ];
+  const filter=(keys=[],query='')=>navResults(rows,{keys:new Set(keys),query});
+  if(filter().visible.size!==UXP.length+UXFLOWS.length+UXPAGES.length)
     throw Error('Bộ lọc mặc định làm mất mẫu');
-  const topic=patterns[0].cat,subset=uxMatches({...all,topic});
-  if(!subset.patterns.length||subset.patterns.some(p=>p.cat!==topic)||subset.flows.length||subset.pages.length)
+  const topic=UXP[0].cat,subset=filter(['c-'+topic]);
+  if(!subset.visible.size||[...subset.visible].some(r=>r.item.cat!==topic)||subset.counts.has('t-page'))
     throw Error('Lọc theo chủ đề vẫn hiển thị nội dung khác');
-  const item=patterns.find(p=>p.ind);
-  const narrowed=uxMatches({query:item.name,industry:item.ind,type:item.type,topic:item.cat});
-  if(!narrowed.patterns.includes(item)||narrowed.patterns.some(p=>p.ind!==item.ind||p.type!==item.type))
+  const item=UXP.find(p=>p.ind);
+  const narrowed=filter(uxFacets(item,item.type),norm(item.name));
+  if(![...narrowed.visible].some(r=>r.item===item)||[...narrowed.visible].some(r=>r.item.ind!==item.ind||r.item.type!==item.type))
     throw Error('Các điều kiện lọc mẫu UX không kết hợp đúng');
+  const pages=filter(['t-page']);
+  if(pages.visible.size!==UXPAGES.length||pages.counts.get('t-flow')!==UXFLOWS.length||
+     filter(['t-page','t-flow']).visible.size!==UXPAGES.length+UXFLOWS.length)
+    throw Error('Không cộng được các loại mẫu trong cùng nhóm');
+  const cards=[{tags:['s-dot','p-mobile','scroll'],text:norm('Đổi hướng')},
+    {tags:['s-glass','p-landing','scroll'],text:'glass'},{tags:['s-dot','p-landing'],text:'dot'}];
+  const state={keys:new Set(['s-dot','s-glass','p-landing','scroll']),query:''};
+  const result=navResults(cards,state);
+  if(result.visible.size!==1||!result.visible.has(cards[1])||result.counts.has('s-dot')||result.counts.get('p-mobile')!==1)
+    throw Error('Sai kết quả hoặc số đếm khi kết hợp phong cách, nền tảng và nhãn');
+  if(!navResults(cards,{keys:[],query:'huong DOI'}).visible.has(cards[0])||
+     navResults(cards,{keys:[],query:'zzzzzz'}).visible.size)
+    throw Error('Sai kết quả tìm không dấu hoặc tìm chuỗi không khớp');
 }`, 'UX facets');
 // Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
 {

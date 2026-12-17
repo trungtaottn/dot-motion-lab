@@ -116,10 +116,7 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
           <summary><span data-icon="list"></span><span id="jump-label">Đến nhóm</span></summary>
           <div class="subn" id="sub"></div>
         </details>
-        <details class="gallery-menu" id="filter-menu">
-          <summary><span data-icon="filter"></span><span id="filter-label">Bộ lọc</span> <span id="filter-count"></span></summary>
-          <div class="filter-panel"><div class="nf" id="nf" role="group" aria-label="Lọc theo nhãn"></div></div>
-        </details>
+        <button id="filter-menu" aria-haspopup="dialog" aria-controls="filter-dialog"><span data-icon="filter"></span>Bộ lọc<span id="filter-count"></span></button>
         <details class="gallery-menu gallery-controls">
           <summary><span data-icon="settings"></span>Tùy chỉnh</summary>
           <div class="ctl">
@@ -132,7 +129,27 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
         </details>
       </div>
     </div>
-    <div id="filter-state" role="status" hidden></div>
+    <div id="filter-state">
+      <output id="filter-total" aria-live="polite"></output>
+      <div id="filter-picks" role="group" aria-label="Lọc nhanh"></div>
+      <button id="filter-clear" hidden>Xóa tất cả</button>
+    </div>
+    <div id="filter-empty" hidden>Không có mẫu phù hợp. Hãy bỏ bớt điều kiện hoặc đổi từ khóa.</div>
+    <dialog id="filter-dialog" aria-labelledby="filter-title">
+      <header>
+        <h2 id="filter-title"></h2>
+        <button id="filter-close" aria-label="Đóng và bỏ thay đổi" autofocus><span data-icon="close"></span></button>
+      </header>
+      <label class="filter-find"><span data-icon="search"></span><input type="search" id="filter-query" aria-label="Tìm mẫu trong chuyên mục"></label>
+      <div class="filter-body">
+        <div id="filter-groups" role="group" aria-label="Nhóm bộ lọc"></div>
+        <div id="filter-options" role="group"></div>
+      </div>
+      <footer>
+        <button id="filter-reset">Xóa tất cả</button>
+        <button id="filter-apply" aria-live="polite"></button>
+      </footer>
+    </dialog>
 
 <style>
 .view{padding-top:28px;padding-bottom:40px}
@@ -534,20 +551,6 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
 .k-code{background:#2b2422}
 </style>
 <section id="ux" class="view" hidden>
-  <div class="uxbar" role="search" aria-label="Lọc mẫu UX">
-    <label class="ux-find"><span data-icon="search"></span><input type="search" id="uxQ" placeholder="Tìm trong Mẫu UX…" aria-label="Tìm mẫu UX"></label>
-    <button id="uxToggle" aria-expanded="false" aria-controls="uxFields"><span data-icon="filter"></span>Lọc</button>
-    <div id="uxFields">
-      <label>Ngành<select id="uxI"></select></label>
-      <label>Loại mẫu<select id="uxT"></select></label>
-      <label>Chủ đề<select id="uxC"></select></label>
-    </div>
-  </div>
-  <div class="ux-summary">
-    <output id="uxCount" aria-live="polite"></output>
-    <div id="uxChosen"></div>
-    <button id="uxReset" hidden>Xóa tất cả</button>
-  </div>
   <details class="agent-notes"><summary>Hướng dẫn và dữ liệu cho agent</summary><div class="agent"><div><p>Mỗi mẫu có wireframe, khi nào dùng, quy tắc UX, điều cần tránh, tag và hiệu ứng gợi ý trong thư viện. Flow nối các màn hình theo thứ tự; page template sắp xếp section cho cả trang kèm lý do.</p>
     <ol><li>Agent đọc <b>llms.txt</b> rồi mở chỉ mục và chi tiết từng mục trong <b>data/</b> (hoặc bấm Copy JSON rồi dán vào chat).</li><li>Chọn flow → lấy pattern từng bước → ghép page template.</li><li>Trả về sitemap, bố cục từng trang, component dùng lại và checklist UX.</li></ol></div>
     <div class="ab"><button data-uxall="json">Copy toàn bộ JSON</button><button data-uxall="prompt">Copy prompt cho agent</button><a href="llms.txt">Mở llms.txt</a> <a href="data/patterns.json">Mở patterns.json</a></div></div></details>
