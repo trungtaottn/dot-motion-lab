@@ -26,6 +26,28 @@ const MAN = JSON.parse(rd('manifest.json'));
 const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scripts), read: rd });
 for (const e of L.errors) errors.push('nạp lib: ' + e);
 L.run(`{
+  const ctx={
+    clearRect(){this.dots=0;this.pens=[]},beginPath(){},lineTo(){},stroke(){},fill(){},
+    createLinearGradient(){return {addColorStop(){}}},
+    arc(x,y,r){
+      if(![x,y,r,this.globalAlpha].every(Number.isFinite))throw Error('Logo: tọa độ không hợp lệ');
+      if(this.globalAlpha>0)this.dots++;
+      if(r===4.6&&this.globalAlpha===1)this.pens.push([x,y]);
+    }
+  };
+  for(const t of [.32,1.32]){
+    drawBrand(ctx,t);
+    for(let s=0;s<3;s++){
+      const [x,y]=fxSpirograph().tip(spiroFrame+t,s);
+      if(ctx.pens[s]?.[0]!==106*x||ctx.pens[s]?.[1]!==106*y)throw Error('Sai tốc độ Spirograph');
+    }
+  }
+  drawBrand(ctx,5.5);
+  if(ctx.dots!==5*maiPetal.length+6)throw Error('Chưa vẽ đủ hoa mai');
+  drawBrand(ctx,7.8);
+  if(!(ctx.globalAlpha>0&&ctx.globalAlpha<.3))throw Error('Logo chưa mờ dần');
+}`, 'brand cycle');
+L.run(`{
   for(const p of ALLP){
     const t=galleryTheme(p);
     if(t.paper!==p.c[0])throw Error('Nền thư viện không theo bảng màu '+p.n);

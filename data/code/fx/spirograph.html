@@ -95,6 +95,7 @@ function fxSpirograph(){
   }
   return {
     trace,
+    tip(t,s){return point(t,.42+.2*Math.sin(t*.07),s,40)},
     init({ctx,w,h,pal}){if(ctx){ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h)}},
     frame({ctx,w,h,pal,t}){
       const R=Math.min(w,h)*.42;
