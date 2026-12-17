@@ -3,6 +3,7 @@
 <body style="margin:0;padding:24px">
 <!-- Bouncing dots — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-bd{display:flex;gap:8px}.u-bd i{width:14px;height:14px;border-radius:50%;background:var(--bg);animation:ubd 1s cubic-bezier(.4,0,.2,1) infinite}.u-bd i:nth-child(2){animation-delay:.15s}.u-bd i:nth-child(3){animation-delay:.3s}@keyframes ubd{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-12px);opacity:1}}</style>
+.u-bd{display:flex;gap:8px}.u-bd i{width:14px;height:14px;border-radius:50%;background:var(--bg);animation:ubd 1s cubic-bezier(.4,0,.2,1) infinite}.u-bd i:nth-child(2){animation-delay:.15s}.u-bd i:nth-child(3){animation-delay:.3s}@keyframes ubd{0%,80%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-12px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-bd"><i></i><i></i><i></i></div></div>
 </body></html>

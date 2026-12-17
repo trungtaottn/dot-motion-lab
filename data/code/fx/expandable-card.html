@@ -3,7 +3,8 @@
 <body style="margin:0;padding:24px">
 <!-- Expandable card — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-ex{width:85%}.u-exc{background:#fff;border-radius:16px;padding:18px;color:var(--dark);display:flex;flex-direction:column;gap:4px;cursor:pointer;overflow:hidden}.u-exc span{font-size:13px;color:#7a6c66}.u-exc p{margin:6px 0 0;max-height:0;opacity:0;transition:max-height .35s cubic-bezier(.2,0,0,1),opacity .25s}.u-exc.open p{max-height:120px;opacity:1}</style>
+.u-ex{width:85%}.u-exc{background:#fff;border-radius:16px;padding:18px;color:var(--dark);display:flex;flex-direction:column;gap:4px;cursor:pointer;overflow:hidden}.u-exc span{font-size:13px;color:#7a6c66}.u-exc p{margin:6px 0 0;max-height:0;opacity:0;transition:max-height .35s cubic-bezier(.2,0,0,1),opacity .25s}.u-exc.open p{max-height:120px;opacity:1}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ex"><div class="u-exc"><b>Case: Mekong Pack</b><span>Bấm để mở</span><p>OEE tăng từ 71% lên 84% sau 3 tháng nhờ cảnh báo sớm và lập lịch theo năng lực thực.</p></div></div></div>
 <script>
 (function(s){const c=s.querySelector('.u-exc');c.onclick=()=>c.classList.toggle('open')})(document.querySelector(".stage"));

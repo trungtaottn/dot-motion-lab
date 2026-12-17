@@ -3,6 +3,7 @@
 <body style="margin:0;padding:24px">
 <!-- Ripple rings — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-rings{position:absolute;inset:0;background:var(--paper);display:grid;place-items:center}.u-rings i{position:absolute;width:60px;height:60px;border-radius:50%;border:2px solid var(--bg);animation:ur 3s cubic-bezier(.2,0,0,1) infinite}.u-rings i:nth-child(2){animation-delay:1s}.u-rings i:nth-child(3){animation-delay:2s}.u-rings b{width:48px;height:48px;border-radius:50%;background:var(--bg);position:relative}@keyframes ur{from{transform:scale(.8);opacity:1}to{transform:scale(4);opacity:0}}</style>
+.u-rings{position:absolute;inset:0;background:var(--paper);display:grid;place-items:center}.u-rings i{position:absolute;width:60px;height:60px;border-radius:50%;border:2px solid var(--bg);animation:ur 3s cubic-bezier(.2,0,0,1) infinite}.u-rings i:nth-child(2){animation-delay:1s}.u-rings i:nth-child(3){animation-delay:2s}.u-rings b{width:48px;height:48px;border-radius:50%;background:var(--bg);position:relative}@keyframes ur{from{transform:scale(.8);opacity:1}to{transform:scale(4);opacity:0}}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-rings"><i></i><i></i><i></i><b></b></div></div>
 </body></html>

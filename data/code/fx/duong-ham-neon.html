@@ -8,12 +8,46 @@
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-st"><canvas aria-hidden="true"></canvas></div></div>
 <script>
 function uCol(){const r=getComputedStyle(document.documentElement),g=k=>(r.getPropertyValue(k)||'').trim();return {bg:g('--bg')||'#c81e16',ink:g('--ink')||'#ffb800',acc:g('--acc')||'#fff1c9',paper:g('--paper')||'#ffffff',dark:g('--dark')||'#1a1210'}}
-function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};let vis=true;
-  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;c.setTransform(d,0,0,d,0,0)};fit();new ResizeObserver(fit).observe(cv);
-  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
-  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});s.addEventListener('pointerleave',()=>{S.mx=S.my=-1});s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});s.addEventListener('pointerup',()=>S.down=0);
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
-  const tick=now=>{if(!cv.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(vis&&S.w>8&&S.h>8){if(S.f%60===0)S.col=uCol();S.t+=dt;S.f++;draw(c,S,dt)}if(!still)requestAnimationFrame(tick)};requestAnimationFrame(tick);return S}
+function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let vis=false,frame=null,last=0;
+  function schedule(){
+    if(vis&&S.w>8&&S.h>8&&frame===null)frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=null;
+    if(!cv.isConnected||!vis||S.w<=8||S.h<=8)return;
+    S.reduced=still.matches;
+    const dt=S.reduced||!last?0:Math.min(.05,(now-last)/1000);
+    last=now;
+    if(still.matches||S.f%60===0)S.col=uCol();
+    S.t+=dt;S.f++;draw(c,S,dt);
+    if(!still.matches)schedule();
+  }
+  function fit(){
+    const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+    S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;
+    c.setTransform(d,0,0,d,0,0);schedule();
+  }
+  fit();new ResizeObserver(fit).observe(cv);
+  const onChange=()=>{last=0;schedule()};
+  new IntersectionObserver(entries=>{
+    vis=entries[entries.length-1].isIntersecting;last=0;
+    if(still.addEventListener){
+      if(vis)still.addEventListener('change',onChange);
+      else still.removeEventListener('change',onChange);
+    }else if(vis)still.addListener(onChange);
+    else still.removeListener(onChange);
+    if(!vis&&frame!==null){cancelAnimationFrame(frame);frame=null}
+    schedule();
+  }).observe(cv);
+  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});
+  s.addEventListener('pointerleave',()=>{S.mx=S.my=-1;S.down=0});
+  s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});
+  s.addEventListener('pointerup',()=>S.down=0);
+  s.addEventListener('pointercancel',()=>S.down=0);
+  return S;
+}
 function uRng(seed){let x=seed||1;return ()=>(x=(x*16807)%2147483647)/2147483647}
 (function(s){uLoop(s,(c,S)=>{c.fillStyle='#07050b';c.fillRect(0,0,S.w,S.h);const cx=S.w/2+(S.mx<0?0:(S.mx-S.w/2)*.25),cy=S.h/2+(S.my<0?0:(S.my-S.h/2)*.25),N=14;c.lineWidth=2;
   for(let i=N;i>0;i--){const z=((i-S.t*1.2)%N+N)%N+.4,sc=1/z,r=Math.max(S.w,S.h)*.9*sc,x=S.w/2+(cx-S.w/2)*(1-sc),y=S.h/2+(cy-S.h/2)*(1-sc),a=Math.min(1,sc*2.2);

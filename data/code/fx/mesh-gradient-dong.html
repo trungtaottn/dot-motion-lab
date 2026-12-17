@@ -3,6 +3,7 @@
 <body style="margin:0;padding:24px">
 <!-- Mesh gradient động — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-@property --mx{syntax:"<percentage>";inherits:false;initial-value:20%}@property --my{syntax:"<percentage>";inherits:false;initial-value:30%}.v-mesh{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at var(--mx) var(--my),var(--bg),transparent 70%),radial-gradient(50% 60% at 80% 20%,var(--acc),transparent 70%),radial-gradient(70% 60% at 70% 90%,var(--ink),transparent 70%),var(--paper);animation:vmesh 12s ease-in-out infinite alternate}.v-mesh b{font-size:28px;color:var(--dark)}@keyframes vmesh{to{--mx:75%;--my:70%}}</style>
+@property --mx{syntax:"<percentage>";inherits:false;initial-value:20%}@property --my{syntax:"<percentage>";inherits:false;initial-value:30%}.v-mesh{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 60% at var(--mx) var(--my),var(--bg),transparent 70%),radial-gradient(50% 60% at 80% 20%,var(--acc),transparent 70%),radial-gradient(70% 60% at 70% 90%,var(--ink),transparent 70%),var(--paper);animation:vmesh 12s ease-in-out infinite alternate}.v-mesh b{font-size:28px;color:var(--dark)}@keyframes vmesh{to{--mx:75%;--my:70%}}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="v-mesh"><b>Mesh</b></div></div>
 </body></html>

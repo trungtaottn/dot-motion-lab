@@ -3,7 +3,8 @@
 <body style="margin:0;padding:24px">
 <!-- Card stack swipe — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-cs{display:grid;place-items:center}.u-cs div{position:absolute;width:150px;height:210px;border-radius:18px;color:#fff;display:flex;align-items:flex-end;padding:14px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.18);touch-action:none;transition:transform .3s cubic-bezier(.2,0,0,1)}</style>
+.u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-cs{display:grid;place-items:center}.u-cs div{position:absolute;width:150px;height:210px;border-radius:18px;color:#fff;display:flex;align-items:flex-end;padding:14px;font-weight:800;box-shadow:0 10px 24px rgba(0,0,0,.18);touch-action:none;transition:transform .3s cubic-bezier(.2,0,0,1)}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-cs"></div></div>
 <script>
 (function(s){const box=s.querySelector('.u-cs'),C=['var(--bg)','var(--dark)','#6b5c57','var(--bg)','var(--dark)'];let n=0;const add=()=>{const c=document.createElement('div');c.textContent='Thẻ '+(++n);c.style.background=C[n%C.length];box.prepend(c);lay()};
