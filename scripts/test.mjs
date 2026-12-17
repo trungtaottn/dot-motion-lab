@@ -32,7 +32,7 @@ L.run(`{
     arc(x,y,r){
       if(![x,y,r,this.globalAlpha].every(Number.isFinite))throw Error('Logo: tọa độ không hợp lệ');
       if(this.globalAlpha>0)this.dots++;
-      if(r===4.6&&this.globalAlpha===1)this.pens.push([x,y]);
+      if(r===2.7&&this.globalAlpha===1)this.pens.push([x,y]);
     }
   };
   for(const t of [.32,1.32]){
@@ -43,7 +43,7 @@ L.run(`{
     }
   }
   drawBrand(ctx,5.5);
-  if(ctx.dots!==5*maiPetal.length+6)throw Error('Chưa vẽ đủ hoa mai');
+  if(ctx.dots!==brandDots.length+103)throw Error('Chưa vẽ đủ hoa chấm');
   drawBrand(ctx,7.8);
   if(!(ctx.globalAlpha>0&&ctx.globalAlpha<.3))throw Error('Logo chưa mờ dần');
 }`, 'brand cycle');

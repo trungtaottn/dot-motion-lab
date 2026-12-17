@@ -29,6 +29,7 @@
     "lib/industry.js",
     "lib/fit.js",
     "lib/meta.js",
+    "site/bloom.js",
     "lib/spiro-logo.js",
     "lib/app.js",
     "lib/ux.js",
