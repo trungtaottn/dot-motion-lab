@@ -121,6 +121,18 @@ L.run(`{
   navState('guide').keys.clear();
   gDel=before;
 }`, 'guide filters');
+L.run(`{
+  const rows=MO.map(m=>{
+    const card={dataset:{},textContent:m.n,querySelectorAll:()=>[],
+      querySelector:sel=>sel.includes('.ux-tg')?{textContent:m.spec}:null};
+    const {tags,text}=navTag(card,'motion');
+    return {tags,text:norm(text)};
+  });
+  const matches=navResults(rows,{keys:[],query:'450ms'}).visible;
+  for(const id of ['morph','press']){
+    if(!matches.has(rows[MO.findIndex(m=>m.id===id)]))throw Error('Thiếu thời lượng chuyển động '+id);
+  }
+}`, 'motion duration filters');
 // Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
 {
   const reduced = { matches: true, addEventListener(type, fn) { this.change = fn; } };
