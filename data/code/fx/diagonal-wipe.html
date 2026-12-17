@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diagonal wipe · Dot Motion Lab</title></head>
 <body style="margin:0;padding:24px">
-<!-- Diagonal wipe — Dot Motion Lab, canvas 2D, không thư viện. pal = [nền, mực, accent] -->
-<canvas style="width:100%;height:400px;display:block"></canvas>
+<style>.demo{position:relative;display:grid;place-items:center;background:#C81E16;color:#FFB800;font:800 20px system-ui,sans-serif}.demo canvas{position:absolute;inset:0;width:100%;height:100%}.demo{height:400px;cursor:pointer}.demo.next{background:#FFF1C9;color:#1a1210}</style>
+<div class="demo"><b>Trang chủ</b><canvas></canvas></div>
 <script>
 function hash(n){const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 function clamp01(v){return v<0?0:v>1?1:v}
@@ -74,7 +74,7 @@ function run(cv,fx,opt){
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
   cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still.matches)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -82,23 +82,26 @@ function run(cv,fx,opt){
   return st;
 }
 const EASE={out:easeOut,inout:easeInOut,linear:t=>t,back:t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},elastic:t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.0944)+1};
-
 function fxTransition(o){
   if(typeof o==='string')o={src:o};o=Object.assign({src:'diag',shape:'circle',ease:'out',dur:850},o);
   let cell=20,start=-1e9,swapped=true,lastAuto=-3800+String(o.src).length*300,c={x:.5,y:.5};
   function go(st,x,y){if(st.t-start<o.dur*2.3)return;start=st.t;swapped=false;c={x:x/st.w,y:y/st.h}}
   return {init(st){cell=Math.max(14,Math.round(Math.min(st.w,st.h)/13))},
-    click(st){go(st,st.ptr.x,st.ptr.y)},
-    frame(st){const {ctx,w,h,pal}=st;if(st.t-start>o.dur*4.4&&st.t-lastAuto>3800){lastAuto=st.t;go(st,w/2,h/2)}
+    click(st){if(st.reduced)st.onSwap?.();else go(st,st.ptr.x,st.ptr.y)},
+    frame(st){const {ctx,w,h,pal}=st;if(st.reduced){
+        ctx.clearRect(0,0,w,h);
+        if(!swapped)st.onSwap?.();
+        swapped=true;start=-1e9;lastAuto=st.t;return
+      }
+      if(st.t-start>o.dur*4.4&&st.t-lastAuto>3800){lastAuto=st.t;go(st,w/2,h/2)}
       ctx.clearRect(0,0,w,h);const k=(st.t-start)/o.dur;if(k>=2.3)return;if(k>=1&&!swapped){swapped=true;if(st.onSwap)st.onSwap()}
       const E=EASE[o.ease]||easeOut,full=cell*(o.shape==='diamond'?.86:o.shape==='plus'?1.05:.74),fr=Math.floor(st.t/40),cols=Math.ceil(w/cell)+1,rows=Math.ceil(h/cell)+1;ctx.fillStyle=pal[1];
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const d=fieldU(o.src,i,j,cols,rows,c)*.6;
         const s=k<1?E(clamp01((k-d)/.4)):1-E(clamp01((k-1.1-d)/.4));if(s<=0)continue;
         const ox=o.src==='glitch'&&s<1?(hash(Math.floor(j/2)+fr)-.5)*cell*3:0;dotShape(ctx,o.shape,i*cell+cell/2+ox,j*cell+cell/2,full*Math.max(0,s))}}};
 }
-
-const st = run(document.querySelector("canvas"), fxTransition({"shape":"circle","ease":"out","src":"diag"}), {pal:["#C81E16","#FFB800","#FFF1C9"]});
-// đặt canvas đè lên trang, đổi nội dung ở giữa hiệu ứng:
-st.onSwap = () => { /* swap page */ };
+const demo=document.querySelector(".demo");
+const st=run(demo.querySelector("canvas"),fxTransition({"shape":"circle","ease":"out","src":"diag"}),{pal:["#C81E16","#FFB800","#FFF1C9"]});
+st.onSwap=()=>{demo.querySelector("b").textContent=demo.classList.toggle("next")?"Dự án":"Trang chủ"};
 </script>
 </body></html>

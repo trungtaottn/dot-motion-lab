@@ -106,10 +106,10 @@ vm.runInContext(`var __gen = (function(TXT){
   const kit=()=>document.getElementById('kit').textContent;
   function fx(e){
     if(e.k==='dom')return page(e.n,domCode(e));
+    if(e.k==='trans'||e.k==='btn')return page(e.n,overlayCode(e));
     const call=e.f.name+'('+e.a.map(a=>JSON.stringify(a)).join(', ')+')';
     let use='const st = run(document.querySelector("canvas"), '+call+', {pal:'+JSON.stringify(PAL)+'});';
     let body=String(e.f);if(e.f===fxShader)body='const GLHEAD='+JSON.stringify(GLHEAD)+';\\nconst SH={'+e.a[0]+':'+JSON.stringify(SH[e.a[0]])+'};\\n'+body;
-    if(e.k==='trans')use+='\\n// đặt canvas đè lên trang, đổi nội dung ở giữa hiệu ứng:\\nst.onSwap = () => { /* swap page */ };';
     return page(e.n,'<!-- '+e.n+' — Dot Motion Lab, canvas 2D, không thư viện. pal = [nền, mực, accent] -->\\n<canvas style="width:100%;height:400px;display:block"></canvas>\\n<script>\\n'+HELP+'\\n\\n'+body+'\\n\\n'+use+'\\n<\\/script>\\n')}
   function blk(name,css,inner){
     const fxs=[...new Set([...inner.matchAll(/data-fx="(\\w+)"/g)].map(m=>m[1]))].map(n=>({f:window[n]})).filter(x=>typeof x.f==='function');

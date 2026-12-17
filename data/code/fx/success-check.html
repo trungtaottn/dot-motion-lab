@@ -74,7 +74,7 @@ function run(cv,fx,opt){
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
   cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still.matches)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -86,7 +86,7 @@ const EASE={out:easeOut,inout:easeInOut,linear:t=>t,back:t=>{const c=1.70158;ret
 function fxSuccess(){
   let start=0;
   return {init(st){start=st.t},click(st){start=st.t},
-    frame(st){const {ctx,w,h,pal}=st,el=(st.t-start)/1000,cx=w/2,cy=h/2,R=Math.min(w,h)*.26,dim=dimOf(pal);if(el>3.2)start=st.t;ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);
+    frame(st){const {ctx,w,h,pal}=st,el=st.reduced?2:(st.t-start)/1000,cx=w/2,cy=h/2,R=Math.min(w,h)*.26,dim=dimOf(pal);if(el>3.2)start=st.t;ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);
       const ring=clamp01(el/.7),n=40;for(let i=0;i<n;i++){const a=-Math.PI/2+i/n*6.2832;circ(ctx,cx+Math.cos(a)*R,cy+Math.sin(a)*R,2.4,i/n<easeOut(ring)?pal[1]:dim)}
       const path=[[-.42,0],[-.12,.3],[.45,-.32]],ck=clamp01((el-.6)/.5),m=24;for(let i=0;i<=m;i++){const q=i/m;if(q>ck)break;const seg=q<.4?0:1,lq=seg?(q-.4)/.6:q/.4,A=path[seg],B=path[seg+1];circ(ctx,cx+(A[0]+(B[0]-A[0])*lq)*R,cy+(A[1]+(B[1]-A[1])*lq)*R,4,pal[2])}
       if(el>1.1&&el<2){const k=(el-1.1)/.9;for(let i=0;i<16;i++){const a=i/16*6.2832;circ(ctx,cx+Math.cos(a)*R*(1.1+k*.6),cy+Math.sin(a)*R*(1.1+k*.6),3*(1-k),pal[2])}}

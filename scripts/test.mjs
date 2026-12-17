@@ -157,7 +157,8 @@ L.run(`{
   cancelAnimationFrame=()=>frame=null;
   const step=now=>{const fn=frame;frame=null;fn(now)};
   const cv={isConnected:true,classList:{add(){}},getBoundingClientRect:()=>({width,height:90}),getContext:()=>({setTransform(){}})};
-  const state=uLoop({querySelector:()=>cv,addEventListener(){}},()=>draws++);
+  const fits=[];
+  const state=uLoop({querySelector:()=>cv,addEventListener(){}},(c,s)=>{draws++;fits.push(s.resized)});
   intersect([{isIntersecting:true}]);
   if(frame)throw Error('uLoop: canvas chưa có kích thước');
   width=120;resize();step(100);
@@ -165,6 +166,7 @@ L.run(`{
   width=200;resize();step(200);
   if(draws!==2||frame||state.w!==200)throw Error('uLoop: mất hình sau khi đổi kích thước');
   media.matches=false;change();step(300);step(320);
+  if(fits.join()!=='true,true,false,false')throw Error('uLoop: không báo đúng khung cần dựng lại ảnh');
   if(!frame||state.t!==.02)throw Error('uLoop: không chạy lại khi đổi tùy chọn');
   intersect([{isIntersecting:false}]);resize();
   if(frame||change)throw Error('uLoop: vẫn chạy ngoài màn hình');
@@ -189,6 +191,36 @@ L.run(`{
   intersect([{isIntersecting:false}]);
   Object.assign(globalThis,saved);
 }`, 'uLoop');
+
+L.run(`{
+  const st={cv:{style:{}},pal:['#111111','#aaaaaa','#ffffff'],gl:null};
+  const backgrounds=new Set();
+  for(const name of Object.keys(SH)){
+    const fx=fxShader(name);
+    st.cv.style.backgroundImage='';
+    fx.init(st);fx.frame(st);
+    if(!st.cv.style.backgroundImage)throw Error(name+': mất hình khi thiếu WebGL');
+    backgrounds.add(st.cv.style.backgroundImage);
+  }
+  if(backgrounds.size!==Object.keys(SH).length)throw Error('Nền dự phòng trùng nhau');
+  let swaps=0;
+  const tr=fxTransition('diag');
+  Object.assign(st,{ctx:{clearRect(){}},w:300,h:200,t:1200,ptr:{x:0,y:0},reduced:true,onSwap:()=>swaps++});
+  tr.init(st);tr.frame(st);tr.click(st);tr.frame(st);tr.click(st);
+  if(swaps!==2)throw Error('Chuyển trang bị kẹt khi giảm chuyển động');
+
+  const saved=makeScene;
+  makeScene=(w,h,i)=>i;
+  let scene;
+  st.ctx={drawImage:i=>scene=i,fillRect(){},beginPath(){},arc(){},fill(){}};
+  const gallery=fxDotGallery();
+  st.reduced=false;gallery.init(st);gallery.click(st);
+  for(const t of [1800,1900,2000]){st.t=t;gallery.frame(st)}
+  if(scene!==1)throw Error('Dot gallery bỏ qua mốc chuyển ảnh khi khung hình chậm');
+  st.reduced=true;gallery.frame(st);gallery.click(st);gallery.frame(st);
+  if(scene!==2)throw Error('Dot gallery không đổi ảnh khi giảm chuyển động');
+  makeScene=saved;
+}`, 'effect previews');
 
 /* ---------- 2. Code chạy độc lập trong trình duyệt giả ---------- */
 /* Tên có sẵn trong trình duyệt. Code dùng tên ngoài danh sách này mà không tự khai báo là chưa tự đủ. */

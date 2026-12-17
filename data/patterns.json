@@ -15502,7 +15502,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<button class=\"u-bm\"><span>Thanh toán</span></button>",
-   "css": "@keyframes uSpin{to{transform:rotate(1turn)}}.u-bm{font:800 16px Archivo,sans-serif;min-height:52px;width:200px;border:0;border-radius:26px;background:var(--dark);color:#fff;position:relative;transition:width .35s cubic-bezier(.2,0,0,1),background .3s;overflow:hidden}.u-bm.ld{width:52px}.u-bm.ld span{opacity:0}.u-bm.ld::after{content:\"\";position:absolute;inset:14px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:uSpin .8s linear infinite}.u-bm.ok{width:52px;background:#2e9e5b}.u-bm.ok span{opacity:0}.u-bm.ok::after{content:\"✓\";position:absolute;inset:0;display:grid;place-items:center;font-size:22px}"
+   "css": "@keyframes uSpin{to{transform:rotate(1turn)}}.u-bm{max-width:100%;font:800 16px Archivo,sans-serif;min-height:52px;width:200px;border:0;border-radius:26px;background:var(--dark);color:#fff;position:relative;transition:width .35s cubic-bezier(.2,0,0,1),background .3s;overflow:hidden}.u-bm.ld{width:52px}.u-bm.ld span{opacity:0}.u-bm.ld::after{content:\"\";position:absolute;inset:14px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:uSpin .8s linear infinite}.u-bm.ok{width:52px;background:#2e9e5b}.u-bm.ok span{opacity:0}.u-bm.ok::after{content:\"✓\";position:absolute;inset:0;display:grid;place-items:center;font-size:22px}"
   },
   {
    "name": "Bouncing dots",
@@ -16124,7 +16124,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<h2 class=\"v-tp\"><span>M</span><span>O</span><span>T</span><span>I</span><span>O</span><span>N</span></h2>",
-   "css": ".v-tp{margin:0;font:400 64px/1 Archivo,sans-serif;color:var(--dark);display:flex}.v-tp span{display:inline-block;transition:transform .15s,font-weight .15s;transform-origin:bottom}"
+   "css": ".v-tp{margin:0;font:400 min(64px,18vw)/1 Archivo,sans-serif;color:var(--dark);display:flex}.v-tp span{display:inline-block;transition:transform .15s,font-weight .15s;transform-origin:bottom}"
   },
   {
    "name": "Bảng lật split-flap",
@@ -16151,7 +16151,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"v-sf\"></div><button class=\"u-again\">Đổi chữ</button>",
-   "css": ".v-sf{display:flex;gap:4px}.v-sf span{width:30px;height:44px;border-radius:5px;background:var(--dark);color:var(--acc);font:800 26px/44px ui-monospace,monospace;text-align:center;position:relative;overflow:hidden}.v-sf span::after{content:\"\";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}"
+   "css": ".v-sf{display:flex;gap:4px;width:min(404px,100%)}.v-sf span{flex:1;min-width:0;height:44px;border-radius:5px;background:var(--dark);color:var(--acc);font:800 26px/44px ui-monospace,monospace;text-align:center;position:relative;overflow:hidden}.v-sf span::after{content:\"\";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}"
   },
   {
    "name": "Chữ chạy vòng tròn",
@@ -16739,7 +16739,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<form class=\"v-fv\" novalidate><label>Email<input type=\"email\" placeholder=\"ban@congty.vn\" required></label><small></small><button class=\"u-again\">Tiếp tục</button></form>",
-   "css": ".v-fv{width:250px;display:grid;gap:6px;color:var(--dark)}.v-fv label{display:grid;gap:4px;font-size:13px}.v-fv input{min-height:44px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;font-size:15px}.v-fv.err input{border-color:#b3261e;animation:vfv .3s}.v-fv.ok input{border-color:#2e7d4f;background:#f2faf5}.v-fv small{min-height:18px;font-size:13px;color:#b3261e}.v-fv.ok small{color:#2e7d4f}@keyframes vfv{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}"
+   "css": ".v-fv{width:min(250px,100%);display:grid;gap:6px;color:var(--dark)}.v-fv label{display:grid;gap:4px;font-size:13px}.v-fv input{min-height:44px;border:1.5px solid #e2d8d2;border-radius:10px;padding:0 12px;font:inherit;font-size:15px}.v-fv.err input{border-color:#b3261e;animation:vfv .3s}.v-fv.ok input{border-color:#2e7d4f;background:#f2faf5}.v-fv small{min-height:18px;font-size:13px;color:#b3261e}.v-fv.ok small{color:#2e7d4f}@keyframes vfv{25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}"
   },
   {
    "name": "Pháo giấy chúc mừng",
@@ -17101,7 +17101,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"lq-gt\"><span>BLOB</span></div>",
-   "css": ".lq-gt{background:var(--paper);padding:20px 30px;filter:contrast(18)}.lq-gt span{display:inline-block;font:800 74px/1 Archivo,sans-serif;color:var(--bg);letter-spacing:.02em;filter:blur(1px);transition:letter-spacing .6s cubic-bezier(.3,1.4,.5,1),filter .4s}.lq-gt:hover span{letter-spacing:-.18em;filter:blur(5px)}"
+   "css": ".lq-gt{background:var(--paper);padding:20px min(30px,3%);filter:contrast(18)}.lq-gt span{display:inline-block;font:800 74px/1 Archivo,sans-serif;color:var(--bg);letter-spacing:.02em;filter:blur(1px);transition:letter-spacing .6s cubic-bezier(.3,1.4,.5,1),filter .4s}.lq-gt:hover span{letter-spacing:-.18em;filter:blur(5px)}"
   },
   {
    "name": "Chữ kính mờ",
@@ -17415,7 +17415,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"lq-lens\"><div class=\"ph\"></div><i></i></div>",
-   "css": ".lq-lens{position:relative;width:260px;height:190px;border-radius:16px;overflow:hidden;cursor:none}.lq-lens .ph{position:absolute;inset:0;background:radial-gradient(circle at 25% 30%,var(--ink) 0 18%,transparent 19%),radial-gradient(circle at 70% 65%,var(--acc) 0 22%,transparent 23%),repeating-linear-gradient(45deg,var(--bg) 0 14px,color-mix(in srgb,var(--bg) 70%,#000) 14px 28px)}.lq-lens i{position:absolute;width:96px;height:96px;border-radius:50%;left:-200px;top:0;pointer-events:none;background:radial-gradient(circle at 25% 30%,var(--ink) 0 18%,transparent 19%),radial-gradient(circle at 70% 65%,var(--acc) 0 22%,transparent 23%),repeating-linear-gradient(45deg,var(--bg) 0 14px,color-mix(in srgb,var(--bg) 70%,#000) 14px 28px);background-size:auto;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -10px 20px rgba(255,255,255,.35),inset 0 10px 20px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3)}"
+   "css": ".lq-lens{position:relative;width:min(260px,100%);height:190px;border-radius:16px;overflow:hidden;cursor:none}.lq-lens .ph{position:absolute;inset:0;background:radial-gradient(circle at 25% 30%,var(--ink) 0 18%,transparent 19%),radial-gradient(circle at 70% 65%,var(--acc) 0 22%,transparent 23%),repeating-linear-gradient(45deg,var(--bg) 0 14px,color-mix(in srgb,var(--bg) 70%,#000) 14px 28px)}.lq-lens i{position:absolute;width:96px;height:96px;border-radius:50%;left:-200px;top:0;pointer-events:none;background:radial-gradient(circle at 25% 30%,var(--ink) 0 18%,transparent 19%),radial-gradient(circle at 70% 65%,var(--acc) 0 22%,transparent 23%),repeating-linear-gradient(45deg,var(--bg) 0 14px,color-mix(in srgb,var(--bg) 70%,#000) 14px 28px);background-size:auto;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7),inset 0 -10px 20px rgba(255,255,255,.35),inset 0 10px 20px rgba(0,0,0,.25),0 10px 24px rgba(0,0,0,.3)}"
   },
   {
    "name": "Đồng hồ chất lỏng",
@@ -18217,7 +18217,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"gr-ec\"><b>BOLD</b><b>BOLD</b><b>BOLD</b><b>BOLD</b><b>BOLD</b></div>",
-   "css": ".gr-ec{position:relative;font:800 80px/1 Archivo,sans-serif}.gr-ec b{display:block;color:transparent;-webkit-text-stroke:2px var(--bg)}.gr-ec b+b{position:absolute;left:0;top:0;animation:grec 2.4s ease-in-out infinite}.gr-ec b:nth-child(2){animation-delay:-.2s;--d:8px}.gr-ec b:nth-child(3){animation-delay:-.4s;--d:16px}.gr-ec b:nth-child(4){animation-delay:-.6s;--d:24px}.gr-ec b:nth-child(5){color:var(--dark);-webkit-text-stroke:0;animation:none;transform:translate(0,0)}.gr-ec b:first-child{transform:translate(32px,32px)}@keyframes grec{0%,100%{transform:translate(var(--d),var(--d))}50%{transform:translate(calc(var(--d)*.4),calc(var(--d)*.4))}}"
+   "css": ".gr-ec{position:relative;font:800 min(80px,21vw)/1 Archivo,sans-serif}.gr-ec b{display:block;color:transparent;-webkit-text-stroke:2px var(--bg)}.gr-ec b+b{position:absolute;left:0;top:0;animation:grec 2.4s ease-in-out infinite}.gr-ec b:nth-child(2){animation-delay:-.2s;--d:8px}.gr-ec b:nth-child(3){animation-delay:-.4s;--d:16px}.gr-ec b:nth-child(4){animation-delay:-.6s;--d:24px}.gr-ec b:nth-child(5){color:var(--dark);-webkit-text-stroke:0;animation:none;transform:translate(0,0)}.gr-ec b:first-child{transform:translate(32px,32px)}@keyframes grec{0%,100%{transform:translate(var(--d),var(--d))}50%{transform:translate(calc(var(--d)*.4),calc(var(--d)*.4))}}"
   },
   {
    "name": "Khối chữ lật màu",
@@ -18244,7 +18244,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"gr-fb\"><span style=\"--i:0\">D</span><span style=\"--i:1\">E</span><span style=\"--i:2\">S</span><span style=\"--i:3\">I</span><span style=\"--i:4\">G</span><span style=\"--i:5\">N</span></div>",
-   "css": ".gr-fb{display:flex;gap:6px}.gr-fb span{width:52px;height:64px;display:grid;place-items:center;font:800 36px Archivo,sans-serif;background:var(--bg);color:#fff;animation:grfb 3.6s cubic-bezier(.6,0,.3,1) infinite;animation-delay:calc(var(--i)*.12s)}.gr-fb span:nth-child(odd){background:var(--dark)}.gr-fb:hover span{animation-duration:1.2s}@keyframes grfb{0%,40%{transform:rotateX(0);background:var(--bg)}50%,90%{transform:rotateX(360deg);background:var(--ink);color:var(--dark)}100%{transform:rotateX(360deg)}}"
+   "css": ".gr-fb{display:flex;gap:6px;width:min(342px,100%)}.gr-fb span{flex:1;min-width:0;height:64px;display:grid;place-items:center;font:800 36px Archivo,sans-serif;background:var(--bg);color:#fff;animation:grfb 3.6s cubic-bezier(.6,0,.3,1) infinite;animation-delay:calc(var(--i)*.12s)}.gr-fb span:nth-child(odd){background:var(--dark)}.gr-fb:hover span{animation-duration:1.2s}@keyframes grfb{0%,40%{transform:rotateX(0);background:var(--bg)}50%,90%{transform:rotateX(360deg);background:var(--ink);color:var(--dark)}100%{transform:rotateX(360deg)}}"
   },
   {
    "name": "Huy hiệu sticker",
@@ -18353,7 +18353,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"gr-tk\"><div><small>SỰ KIỆN</small><b>Design Fest 2027</b><span>12.03 · TP.HCM</span></div><div class=\"r\"><small>GHẾ</small><b>A12</b></div></div>",
-   "css": ".gr-tk{display:flex;width:280px;background:var(--ink);color:var(--dark);border-radius:14px;-webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .3s cubic-bezier(.2,0,0,1)}.gr-tk:hover{transform:rotate(-3deg) translateY(-4px)}.gr-tk>div{padding:18px 20px;display:grid;gap:2px}.gr-tk>div:first-child{flex:1;border-right:2px dashed var(--dark)}.gr-tk small{font-size:11px;font-weight:800;letter-spacing:.1em}.gr-tk b{font:800 20px Archivo,sans-serif}.gr-tk .r{text-align:center;place-content:center}"
+   "css": ".gr-tk{display:flex;width:min(280px,100%);background:var(--ink);color:var(--dark);border-radius:14px;-webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;transition:transform .3s cubic-bezier(.2,0,0,1)}.gr-tk:hover{transform:rotate(-3deg) translateY(-4px)}.gr-tk>div{padding:18px 20px;display:grid;gap:2px}.gr-tk>div:first-child{flex:1;border-right:2px dashed var(--dark)}.gr-tk small{font-size:11px;font-weight:800;letter-spacing:.1em}.gr-tk b{font:800 20px Archivo,sans-serif}.gr-tk .r{text-align:center;place-content:center}"
   },
   {
    "name": "Chuyển trang sọc chéo",
@@ -18614,7 +18614,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"gr-mk\"><i></i><i></i><i></i></div>",
-   "css": ".gr-mk{display:flex;gap:10px}.gr-mk i{width:80px;height:110px;background:linear-gradient(160deg,var(--ink),var(--bg));transition:clip-path .5s cubic-bezier(.6,0,.2,1)}.gr-mk i:nth-child(1){clip-path:inset(0 round 40px 40px 0 0)}.gr-mk i:nth-child(2){clip-path:circle(40px at 50% 50%)}.gr-mk i:nth-child(3){clip-path:inset(0 round 40px 0 40px 0)}.gr-mk i:hover{clip-path:inset(0 round 4px)}"
+   "css": ".gr-mk{display:flex;gap:10px;max-width:100%}.gr-mk i{width:80px;height:110px;background:linear-gradient(160deg,var(--ink),var(--bg));transition:clip-path .5s cubic-bezier(.6,0,.2,1)}.gr-mk i:nth-child(1){clip-path:inset(0 round 40px 40px 0 0)}.gr-mk i:nth-child(2){clip-path:circle(40px at 50% 50%)}.gr-mk i:nth-child(3){clip-path:inset(0 round 40px 0 40px 0)}.gr-mk i:hover{clip-path:inset(0 round 4px)}"
   },
   {
    "name": "Lưới poster cắt ô",
@@ -18922,7 +18922,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"sf-ba\" tabindex=\"0\" role=\"slider\" aria-label=\"So sánh\" aria-valuenow=\"50\"><div class=\"a\"><span>Trước</span></div><div class=\"b\"><span>Sau</span></div><i></i></div>",
-   "css": ".sf-ba{--x:50%;position:relative;width:260px;height:180px;border-radius:16px;overflow:hidden;touch-action:none;cursor:ew-resize}.sf-ba .a,.sf-ba .b{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px}.sf-ba .a{background:linear-gradient(135deg,#9a8f8a,#5b524e);filter:grayscale(1)}.sf-ba .b{background:radial-gradient(circle at 60% 40%,var(--ink) 0 20%,transparent 21%),linear-gradient(135deg,var(--bg),var(--acc));clip-path:inset(0 0 0 var(--x));justify-content:flex-end}.sf-ba span{background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#1a1210}.sf-ba i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff}.sf-ba i::after{content:\"⟷\";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:14px;color:#1a1210}"
+   "css": ".sf-ba{--x:50%;position:relative;width:min(260px,100%);height:180px;border-radius:16px;overflow:hidden;touch-action:none;cursor:ew-resize}.sf-ba .a,.sf-ba .b{position:absolute;inset:0;display:flex;align-items:flex-end;padding:10px}.sf-ba .a{background:linear-gradient(135deg,#9a8f8a,#5b524e);filter:grayscale(1)}.sf-ba .b{background:radial-gradient(circle at 60% 40%,var(--ink) 0 20%,transparent 21%),linear-gradient(135deg,var(--bg),var(--acc));clip-path:inset(0 0 0 var(--x));justify-content:flex-end}.sf-ba span{background:rgba(255,255,255,.85);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:#1a1210}.sf-ba i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff}.sf-ba i::after{content:\"⟷\";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,0,0,.25);font-size:14px;color:#1a1210}"
   },
   {
    "name": "Thẻ KPI mềm",
@@ -21944,7 +21944,7 @@
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
    "html": "<div class=\"xh-ld\"><p id=\"xh-ldl\">Đang tạo thiệp chúc Tết</p><div class=\"xh-bar\" role=\"progressbar\" aria-labelledby=\"xh-ldl\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"0\"><i></i></div><b>0%</b></div>",
-   "css": ".xh-ld{position:absolute;inset:0;display:grid;place-content:center;gap:10px;padding:0 24px;background:var(--paper);color:var(--dark);font:600 13px Archivo,sans-serif}.xh-ld p{margin:0}.xh-bar{width:220px;height:14px;border-radius:99px;background:color-mix(in srgb,var(--dark) 10%,transparent);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}.xh-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 45%,transparent 60%),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:200% 100%,220px 100%;animation:xhl 1.4s linear infinite}@keyframes xhl{from{background-position:200% 0,0 0}to{background-position:-100% 0,0 0}}.xh-ld b{font:800 18px Archivo,sans-serif}@media (prefers-reduced-motion:reduce){.xh-bar i{animation:none}}"
+   "css": ".xh-ld{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,220px);place-content:center;gap:10px;padding:0 24px;background:var(--paper);color:var(--dark);font:600 13px Archivo,sans-serif}.xh-ld p{margin:0}.xh-bar{width:100%;height:14px;border-radius:99px;background:color-mix(in srgb,var(--dark) 10%,transparent);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}.xh-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.8) 45%,transparent 60%),linear-gradient(115deg,#ff9ad5,#ffd28a 18%,#b6ff9e 34%,#8ae9ff 52%,#b49cff 70%,#ff9ad5 88%);background-size:200% 100%,220px 100%;animation:xhl 1.4s linear infinite}@keyframes xhl{from{background-position:200% 0,0 0}to{background-position:-100% 0,0 0}}.xh-ld b{font:800 18px Archivo,sans-serif}@media (prefers-reduced-motion:reduce){.xh-bar i{animation:none}}"
   },
   {
    "name": "Tem chống giả đã xác thực",
