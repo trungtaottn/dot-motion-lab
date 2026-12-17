@@ -1,0 +1,32 @@
+name: Main promotion
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions:
+  statuses: write
+
+jobs:
+  verify-source:
+    runs-on: ubuntu-latest
+    steps:
+      # Use only GitHub metadata, never check out or execute the PR.
+      - name: Require this repository's dev branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          state=failure
+          if jq -e '.pull_request.head.ref == "dev" and .pull_request.head.repo.id == .repository.id' "$GITHUB_EVENT_PATH"; then
+            state=success
+          fi
+
+          # pull_request_target runs on the default branch, not the PR head.
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" \
+            -f context=main-from-dev -f state="$state" \
+            -f description="Only this repository's dev branch can merge into main" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --silent
+          test "$state" = success

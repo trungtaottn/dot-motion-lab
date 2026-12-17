@@ -21,6 +21,12 @@ Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định kh
 
 Mã chung được kiểm tra trên máy chủ; phiên truy cập hết hạn sau 6 giờ hoặc có thể kết thúc bằng **Khóa thư viện**. HTML, dữ liệu và demo đều đi qua cổng kiểm tra, không được xuất thành tài nguyên tĩnh công khai trên Vercel. `robots.txt` và `noindex` hỗ trợ tránh lập chỉ mục; quyền xem mã nguồn GitHub vẫn do cài đặt của repo quyết định.
 
+### Quy trình đưa mã vào main
+
+Mở PR vào `dev`. Khi phát hành, mở PR từ `dev` của chính kho này vào `main` và dùng **Create a merge commit** để giữ lịch sử phiên bản.
+
+Trong GitHub, đặt nhánh mặc định là `dev`. Tạo ruleset **Active** cho riêng `main` (không chọn nhánh mặc định), không cho phép ngoại lệ, yêu cầu PR và trạng thái `main-from-dev` từ GitHub Actions, chặn xóa nhánh và force push. Nếu chưa thấy trạng thái này, mở PR từ `dev` vào `main` sau khi workflow đã có trên nhánh mặc định. Chỉ thêm workflow mà không bắt buộc trạng thái này thì GitHub chưa chặn merge.
+
 ### Phát hành tự động trên GitHub
 
 Sau khi kiểm tra thành công trên mỗi lần đẩy mã, semantic-release phát hành bản ổn định từ `main` và bản thử nghiệm `vX.Y.Z-beta.N` từ `dev` (chỉ trên GitHub Releases). Dùng Conventional Commits: `fix:` cho bản vá, `feat:` cho bản nhỏ, và `BREAKING CHANGE:` cho bản lớn. Không tạo bản phát hành nếu không có commit yêu cầu tăng phiên bản.
