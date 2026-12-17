@@ -46,7 +46,8 @@ L.run(`{
   }
   ctx.reset();
   logoBloom.draw(ctx,5.5);
-  if(ctx.dots!==logoBloom.petal.length*12+103)throw Error('Chưa vẽ đủ hoa chấm');
+  if(ctx.dots!==logoBloom.petal.length*12+4)throw Error('Chưa vẽ đủ hoa chấm');
+  if(logoBloom.petal.some(p=>Math.hypot(p.x,p.y)<25))throw Error('Chấm lấn vào khoảng trống ở tâm');
   logoBloom.draw(ctx,7.8);
   if(!(ctx.globalAlpha>0&&ctx.globalAlpha<.3))throw Error('Logo chưa mờ dần');
 }`, 'brand cycle');

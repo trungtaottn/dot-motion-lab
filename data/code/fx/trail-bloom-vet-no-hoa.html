@@ -134,11 +134,15 @@ function fxSpirograph(){
 
 function fxTrailBloom(){
   const spiro=fxSpirograph(),spiroFrame=22.55,period=8;
-  const phase=17.25,rotation=phase*.14,steps=16;
+  const phase=17.25,rotation=phase*.14,steps=14;
   const spokes=[];
+  let sample=0;
   bloomDots(phase,96,steps,(x,y,r,shade)=>{
-    if(!spokes.length||spokes.at(-1).length===steps)spokes.push([]);
-    spokes.at(-1).push({x:x/3,y:y/3,r:r*.5,light:shade<.78});
+    const row=sample++%steps;
+    if(!row)spokes.push([]);
+    // Leave the core and the shaded folds open at masthead size.
+    if(row<3||shade<.66)return;
+    spokes.at(-1).push({x:x*.36,y:y*.36,r:r*.43,light:shade<.87});
   });
 
   // Sample the pen paths in the rotating flower's coordinate system once.
@@ -153,10 +157,10 @@ function fxTrailBloom(){
 
   // Each pass seeds a fine filament at the nearest bead. It writes in
   // both directions along the curl; deposited beads never fly away.
-  const filaments=spokes.map((points,i)=>{
+  const filaments=spokes.filter(points=>points.length).map((points,i)=>{
     let best=Infinity,seed,start;
     for(const pen of sweep){
-      for(let j=0;j<steps;j++){
+      for(let j=0;j<points.length;j++){
         const d=(points[j].x-pen.x)**2+(points[j].y-pen.y)**2;
         if(d<best){best=d;seed=j;start=pen.t}
       }
@@ -209,7 +213,7 @@ function fxTrailBloom(){
     ctx.save();
     ctx.rotate(turn);
     for(const {points,seed} of filaments){
-      for(let j=0;j<steps;j++){
+      for(let j=0;j<points.length;j++){
         const p=points[j],dt=age-p.at;
         if(dt<-.055||age>p.fade+1.12)continue;
         const color=p.light?accent:ink;
@@ -233,23 +237,11 @@ function fxTrailBloom(){
     }
     ctx.restore();
     const ring=Math.min(1,Math.max(0,(age-.3)/3.8),Math.max(0,(8.3-age)/1.9));
-    ctx.strokeStyle=ink;
-    for(const r of [272/3,222/3,20/3]){
-      ctx.lineWidth=r===74?.55:1;
-      ctx.globalAlpha=ring*(r===74?.22:r>80?.5:.9);
-      ctx.beginPath();
-      ctx.arc(0,0,r,0,2*Math.PI);
-      ctx.stroke();
-    }
-    for(let i=0;i<96;i++){
-      const a=i*2*Math.PI/96;
-      dot(260/3*Math.cos(a),260/3*Math.sin(a),i%8?.64:1.4,accent,ring);
-    }
     for(let i=0;i<3;i++){
       const a=i*2*Math.PI/3+turn;
-      dot(272/3*Math.cos(a),272/3*Math.sin(a),3,ink,ring);
+      dot(272/3*Math.cos(a),272/3*Math.sin(a),2,ink,ring);
     }
-    dot(0,0,3.5,accent,ring);
+    dot(0,0,4,accent,ring);
   }
 
   const still=matchMedia('(prefers-reduced-motion: reduce)');
