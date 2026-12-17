@@ -12449,6 +12449,30 @@
    }
   },
   {
+   "name": "Trail Bloom · Vệt nở hoa",
+   "group": "Nền & hero",
+   "desc": "Dot + Flow + Graphic. Ba nét Spirograph lướt qua, vẽ từng dải chấm thành hoa xoáy, mờ dần rồi lặp lại.",
+   "fit": "Agency, sự kiện, giáo dục, thương hiệu trẻ",
+   "avoid": "Ngân hàng, y tế, B2B trang trọng",
+   "factory": "fxTrailBloom",
+   "args": [],
+   "style": "graphic",
+   "meta": {
+    "engine": "canvas",
+    "cost": "vừa",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "hero-bg"
+    ],
+    "mood": "táo bạo, poster",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   }
+  },
+  {
    "name": "Organic blobs",
    "group": "Nền & hero",
    "desc": "",

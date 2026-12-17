@@ -27,7 +27,8 @@ const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scr
 for (const e of L.errors) errors.push('nạp lib: ' + e);
 L.run(`{
   const ctx={
-    clearRect(){this.dots=0;this.pens=[]},beginPath(){},lineTo(){},stroke(){},fill(){},
+    save(){},restore(){},rotate(){},moveTo(){},
+    reset(){this.dots=0;this.pens=[]},beginPath(){},lineTo(){},stroke(){},fill(){},
     createLinearGradient(){return {addColorStop(){}}},
     arc(x,y,r){
       if(![x,y,r,this.globalAlpha].every(Number.isFinite))throw Error('Logo: tọa độ không hợp lệ');
@@ -36,15 +37,17 @@ L.run(`{
     }
   };
   for(const t of [.32,1.32]){
-    drawBrand(ctx,t);
+    ctx.reset();
+    logoBloom.draw(ctx,t);
     for(let s=0;s<3;s++){
-      const [x,y]=fxSpirograph().tip(spiroFrame+t,s);
+      const [x,y]=fxSpirograph().tip(22.55+t,s);
       if(ctx.pens[s]?.[0]!==106*x||ctx.pens[s]?.[1]!==106*y)throw Error('Sai tốc độ Spirograph');
     }
   }
-  drawBrand(ctx,5.5);
-  if(ctx.dots!==brandDots.length+103)throw Error('Chưa vẽ đủ hoa chấm');
-  drawBrand(ctx,7.8);
+  ctx.reset();
+  logoBloom.draw(ctx,5.5);
+  if(ctx.dots!==logoBloom.petal.length*12+103)throw Error('Chưa vẽ đủ hoa chấm');
+  logoBloom.draw(ctx,7.8);
   if(!(ctx.globalAlpha>0&&ctx.globalAlpha<.3))throw Error('Logo chưa mờ dần');
 }`, 'brand cycle');
 L.run(`{

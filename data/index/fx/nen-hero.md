@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Nền & hero (81)
+# Hiệu ứng & component · Nền & hero (82)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -48,6 +48,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:truchet | Truchet | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:op-art-stripes | Op-art stripes | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:spirograph | Spirograph | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:trail-bloom-vet-no-hoa | Trail Bloom · Vệt nở hoa | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:organic-blobs | Organic blobs | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:rubber-grid | Rubber grid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:gooey-liquid | Gooey liquid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ

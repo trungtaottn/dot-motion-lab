@@ -797,6 +797,7 @@ fx:tilt-3d-card
 fx:toast-kinh-xep-chong
 fx:toast-stack
 fx:topographic
+fx:trail-bloom-vet-no-hoa
 fx:truchet
 fx:truot-ngang-co-chieu-sau
 fx:typewriter
