@@ -25,6 +25,40 @@ const t0 = Date.now();
 const MAN = JSON.parse(rd('manifest.json'));
 const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scripts), read: rd });
 for (const e of L.errors) errors.push('nạp lib: ' + e);
+L.run(`{
+  const saved={document,addEventListener,requestAnimationFrame,scrollTo,history,navSync};
+  const clickHandlers={}, hashHandlers={}, frames=[], scrolls=[];
+  const heading={focus(opts){this.focused=opts.preventScroll}};
+  const section={id:'motion',hidden:true,querySelector:()=>heading,getBoundingClientRect:()=>({top:650})};
+  addEventListener=(type,fn)=>hashHandlers[type]=fn;
+  document={
+    addEventListener:(type,fn)=>clickHandlers[type]=fn,
+    getElementById:id=>id==='motion'?section:{},
+    querySelectorAll:sel=>sel==='.view'?[section]:[],
+    querySelector:()=>({offsetHeight:120}),
+  };
+  requestAnimationFrame=fn=>frames.push(fn);
+  scrollTo=(x,y)=>scrolls.push(y);
+  history={state:null,pushState(state,unused,hash){this.state=state;location.hash=hash}};
+  navSync=()=>{};
+  globalThis.scrollY=0;
+  bindGalleryRoutes();
+  const click=()=>clickHandlers.click({target:{closest:()=>({hash:'#motion'})},button:0,preventDefault(){}});
+  click(); frames.shift()();
+  if(section.hidden||scrolls.pop()!==530||!heading.focused)throw Error('Liên kết Motion không cuộn đến thư viện');
+  click(); frames.shift()();
+  if(scrolls.pop()!==530)throw Error('Liên kết Motion không cuộn lại khi đã chọn');
+  const shortcutState=history.state;
+  history.state=null; location.hash='#guide'; hashHandlers.hashchange();
+  if(scrolls.pop()!==0)throw Error('Chuyển tab thường đổi hành vi cuộn');
+  history.state=shortcutState; location.hash='#motion'; hashHandlers.popstate(); hashHandlers.hashchange();
+  if(section.hidden||scrolls.length||frames.length)throw Error('Forward ghi đè vị trí cuộn đã lưu');
+  history.state=null;
+  location.hash=''; hashHandlers.hashchange();
+  if(scrolls.pop()!==0||frames.length)throw Error('Quay lại trang đầu không cuộn về đầu');
+  Object.assign(globalThis,saved);
+  delete globalThis.scrollY;
+}`, 'gallery routes');
 const APPX = L.V('APPX') || [];
 const SEC = new Set(['primitive', 'ai', 'layout', 'script', 'icon', ...(L.V('typeof X3SEC!=="undefined"?X3SEC:[]') || []).map(x => x[0])]);
 const keys = {};
@@ -115,3 +149,4 @@ for (const f of files) {
 console.log(`${APPX.length} mục Application UI · ${files.length} file code, ${scripts} script, gọi thử ${handlers} hàm xử lý · ${((Date.now() - t0) / 1000).toFixed(1)} giây`);
 if (errors.length) { console.error('LỖI:\n- ' + errors.slice(0, 60).join('\n- ') + (errors.length > 60 ? `\n… và ${errors.length - 60} lỗi khác` : '')); process.exit(1); }
 console.log('OK: mục đúng hình dạng, code chạy độc lập tự đủ, đúng quy tắc viết');
+await import('./lib/test-private.mjs');
