@@ -110,6 +110,17 @@ L.run(`{
      navResults(cards,{keys:[],query:'zzzzzz'}).visible.size)
     throw Error('Sai kết quả tìm không dấu hoặc tìm chuỗi không khớp');
 }`, 'UX facets');
+L.run(`{
+  const before=gDel;
+  gDel='mobile';
+  navState('guide').keys.add('overlay');
+  gDel='video';
+  if(navState('guide').keys.has('overlay'))throw Error('Lọc Mobile áp dụng nhầm cho Video');
+  gDel='mobile';
+  if(!navState('guide').keys.has('overlay'))throw Error('Mất lựa chọn khi quay lại Mobile');
+  navState('guide').keys.clear();
+  gDel=before;
+}`, 'guide filters');
 // Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
 {
   const reduced = { matches: true, addEventListener(type, fn) { this.change = fn; } };
