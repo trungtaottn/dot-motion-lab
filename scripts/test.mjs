@@ -59,6 +59,19 @@ L.run(`{
   Object.assign(globalThis,saved);
   delete globalThis.scrollY;
 }`, 'gallery routes');
+L.run(`{
+  const all={query:'',industry:'all',type:'all',topic:''};
+  const {patterns,flows,pages}=uxMatches(all);
+  if(patterns.length!==UXP.length||flows.length!==UXFLOWS.length||pages.length!==UXPAGES.length)
+    throw Error('Bộ lọc mặc định làm mất mẫu');
+  const topic=patterns[0].cat,subset=uxMatches({...all,topic});
+  if(!subset.patterns.length||subset.patterns.some(p=>p.cat!==topic)||subset.flows.length||subset.pages.length)
+    throw Error('Lọc theo chủ đề vẫn hiển thị nội dung khác');
+  const item=patterns.find(p=>p.ind);
+  const narrowed=uxMatches({query:item.name,industry:item.ind,type:item.type,topic:item.cat});
+  if(!narrowed.patterns.includes(item)||narrowed.patterns.some(p=>p.ind!==item.ind||p.type!==item.type))
+    throw Error('Các điều kiện lọc mẫu UX không kết hợp đúng');
+}`, 'UX facets');
 // Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
 {
   const reduced = { matches: true, addEventListener(type, fn) { this.change = fn; } };

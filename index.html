@@ -117,7 +117,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
           <div class="subn" id="sub"></div>
         </details>
         <details class="gallery-menu" id="filter-menu">
-          <summary><span data-icon="filter"></span>Bộ lọc <span id="filter-count"></span></summary>
+          <summary><span data-icon="filter"></span><span id="filter-label">Bộ lọc</span> <span id="filter-count"></span></summary>
           <div class="filter-panel"><div class="nf" id="nf" role="group" aria-label="Lọc theo nhãn"></div></div>
         </details>
         <details class="gallery-menu gallery-controls">
@@ -483,9 +483,6 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .agent .ab{display:flex;flex-direction:column;gap:8px;justify-content:center}.agent .ab button,.agent .ab a{background:var(--dark);color:#fff;border:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}
 .agent .ab a{background:transparent;color:var(--dark);border:2px solid var(--dark)}
 @media(max-width:760px){.agent{grid-template-columns:1fr}}
-.uxbar{display:grid;gap:10px;margin-bottom:8px}.uxq{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:0;width:100%}
-.uxf2{display:flex;gap:6px}.uxf2 button{flex:none;background:transparent;color:var(--txt);border:1.5px solid color-mix(in srgb,var(--txt) 35%,transparent);min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}
-.uxf2 button[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .uxh{font-size:22px;font-weight:800;color:var(--ink);margin:26px 0 12px}.uxh span{font-size:14px;color:var(--txt);opacity:.7}
 .uxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}.uxg.one{grid-template-columns:1fr}.uxg.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
 .ux{background:var(--paper);color:var(--dark);display:flex;flex-direction:column}
@@ -537,11 +534,23 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .k-code{background:#2b2422}
 </style>
 <section id="ux" class="view" hidden>
-  <div class="sh"><h2>UX Patterns</h2><p id="uxCount"></p></div>
+  <div class="uxbar" role="search" aria-label="Lọc mẫu UX">
+    <label class="ux-find"><span data-icon="search"></span><input type="search" id="uxQ" placeholder="Tìm trong Mẫu UX…" aria-label="Tìm mẫu UX"></label>
+    <button id="uxToggle" aria-expanded="false" aria-controls="uxFields"><span data-icon="filter"></span>Lọc</button>
+    <div id="uxFields">
+      <label>Ngành<select id="uxI"></select></label>
+      <label>Loại mẫu<select id="uxT"></select></label>
+      <label>Chủ đề<select id="uxC"></select></label>
+    </div>
+  </div>
+  <div class="ux-summary">
+    <output id="uxCount" aria-live="polite"></output>
+    <div id="uxChosen"></div>
+    <button id="uxReset" hidden>Xóa tất cả</button>
+  </div>
   <details class="agent-notes"><summary>Hướng dẫn và dữ liệu cho agent</summary><div class="agent"><div><p>Mỗi mẫu có wireframe, khi nào dùng, quy tắc UX, điều cần tránh, tag và hiệu ứng gợi ý trong thư viện. Flow nối các màn hình theo thứ tự; page template sắp xếp section cho cả trang kèm lý do.</p>
     <ol><li>Agent đọc <b>llms.txt</b> rồi mở chỉ mục và chi tiết từng mục trong <b>data/</b> (hoặc bấm Copy JSON rồi dán vào chat).</li><li>Chọn flow → lấy pattern từng bước → ghép page template.</li><li>Trả về sitemap, bố cục từng trang, component dùng lại và checklist UX.</li></ol></div>
     <div class="ab"><button data-uxall="json">Copy toàn bộ JSON</button><button data-uxall="prompt">Copy prompt cho agent</button><a href="llms.txt">Mở llms.txt</a> <a href="data/patterns.json">Mở patterns.json</a></div></div></details>
-  <div class="uxbar"><input id="uxQ" class="uxq" placeholder="Tìm: blog, pricing, onboarding, mobile, mes, header…" aria-label="Tìm mẫu UX"><div class="uxf2 scroll" id="uxI"></div><div class="uxf2 scroll" id="uxT"></div><div class="uxf2 scroll" id="uxC"></div></div>
   <div id="uxRes"></div>
 </section>
 <!-- ================= FOUNDATIONS ================= -->
