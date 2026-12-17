@@ -97,6 +97,15 @@ function makeGateway({ passcode, secure = true }) {
       if (!isLibraryAsset(asset)) return send(404, 'Không tìm thấy.');
       if (!hasSession) return send(401, 'Cần mã truy cập để xem nội dung này.');
 
+      if (/^site\/gallery-[01]\.js$/.test(asset)) {
+        res.setHeader('Vary', 'Accept-Encoding');
+        const encodings = (req.headers['accept-encoding'] || '').split(',');
+        if (encodings.some(encoding => encoding.trim().toLowerCase() === 'gzip')) {
+          const compressed = await readFile(join(__dirname, asset + '.gz'));
+          res.setHeader('Content-Encoding', 'gzip');
+          return send(200, compressed, MIME['.js']);
+        }
+      }
       let body = await readFile(join(__dirname, asset));
       if (asset === 'index.html' || asset === 'landing.html') {
         body = body.toString().replace('hidden id="lab-logout"', 'id="lab-logout"');

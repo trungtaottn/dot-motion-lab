@@ -76,9 +76,14 @@ try {
     assert.match(html, /<form id="lab-logout"/);
   }
   for (const name of ['gallery-0', 'gallery-1']) {
-    const js = await get('/site/' + name + '.js', cookie);
+    const url = base + '/site/' + name + '.js';
+    const js = await fetch(url, { headers: { cookie, 'accept-encoding': 'gzip' } });
+    assert.equal(js.headers.get('content-encoding'), 'gzip');
+    const plain = await fetch(url, { headers: { cookie, 'accept-encoding': 'identity' } });
+    assert.equal(plain.headers.get('content-encoding'), null);
     assert.equal(js.status, 200);
     const source = await js.text();
+    assert.equal(await plain.text(), source);
     new Script(source);
     if (name === 'gallery-1') assert.match(source, /bootPage\(\[.*\]\)$/);
   }

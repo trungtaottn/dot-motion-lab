@@ -1,5 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { expandScripts } from './lib/vm-lib.mjs';
 
 const root = new URL('../', import.meta.url);
 
@@ -9,16 +11,19 @@ async function bundleGallery(fn) {
   const page = new URL('index.html', fn);
   const html = await readFile(page, 'utf8');
   const scripts = html.match(/<!-- build:scripts[\s\S]*?<!-- \/build:scripts -->/)[0];
-  const files = [...scripts.matchAll(/<script src="(lib\/[^"]+\.js)"><\/script>/g)].map(m => m[1]);
+  const manifest = JSON.parse(await readFile(new URL('manifest.json', root), 'utf8'));
+  const files = expandScripts(fileURLToPath(root), manifest.scripts);
   const split = files.indexOf('lib/app.js') + 1;
-  const boot = scripts.match(/<script>(bootPage\(.*\))<\/script>/)[1];
+  const boot = 'bootPage(' + JSON.stringify(manifest.init) + ')';
   if (!split || files.at(-1) !== 'lib/boot.js') throw Error('Unexpected gallery script order');
   const source = await Promise.all(files.map(file => readFile(new URL(file, fn), 'utf8')));
   const bundles = [source.slice(0, split), [...source.slice(split), boot]];
   const tags = [];
   for (const [i, parts] of bundles.entries()) {
     const name = 'site/gallery-' + i + '.js';
-    await writeFile(new URL(name, fn), parts.join('\n;\n'));
+    const bundle = parts.join('\n;\n');
+    await writeFile(new URL(name, fn), bundle);
+    await writeFile(new URL(name + '.gz', fn), gzipSync(bundle, { level: 9 }));
     tags.push('<script defer src="' + name + '"></script>');
   }
   await writeFile(page, html.replace(scripts, '').replace('</head>', tags.join('\n') + '\n</head>'));
