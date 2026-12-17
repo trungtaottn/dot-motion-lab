@@ -302,6 +302,7 @@ biz:zalo-share
 block:404-page
 block:bang-gia-3-goi-toggle-nam
 block:bang-gia-bang-so-sanh-tinh-nang
+block:banner-chong-the-quay-vong
 block:banner-cookie
 block:bento-grid
 block:blog-bai-noi-bat-luoi
@@ -336,6 +337,7 @@ block:logo-khach-hang-luoi-xam
 block:logo-marquee-led
 block:luoi-san-pham-bo-loc-chip
 block:newsletter
+block:poster-cap-mau-chat-lieu
 block:pricing
 block:quy-trinh-3-buoc-co-so
 block:stats-sparkline
@@ -378,6 +380,7 @@ flow:flow-search
 flow:flow-upgrade
 foundation:align
 foundation:art
+foundation:bo-mau-viet
 foundation:color
 foundation:colorsys
 foundation:compimpl

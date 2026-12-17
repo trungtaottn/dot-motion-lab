@@ -1,4 +1,4 @@
-# Blocks (50)
+# Blocks (52)
 
 > Section landing/website: header, hero, giá, CTA, FAQ, footer…
 
@@ -40,6 +40,8 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/block/<phầ
 - block:chi-tiet-san-pham | Chi tiết sản phẩm | ecommerce | Trang sản phẩm
 - block:banner-cookie | Banner cookie | misc | Mọi website có tracking
 - block:trang-loi-500-bao-tri | Trang lỗi 500 / bảo trì | misc | Lỗi máy chủ, bảo trì định kỳ
+- block:banner-chong-the-quay-vong | Banner chồng thẻ quay vòng | hero | Hero landing, ra mắt sản phẩm, giới thiệu 3 đến 5 ý mỗi ý một thẻ
+- block:poster-cap-mau-chat-lieu | Poster cặp màu trên hai mảng chất liệu | hero | Giới thiệu bộ màu, bài mạng xã hội 4:5, đầu trang 21:9, thẻ trong chồ…
 - block:hero-metaball | Hero · metaball | hero · dot | Landing công nghệ, sản phẩm số có chất dot/halftone
 - block:hero-split-globe | Hero · split globe | hero · dot | SaaS toàn cầu, logistics, dữ liệu
 - block:logo-marquee-led | Logo marquee LED | proof · dot | Dải đối tác phong cách kỹ thuật/retro
