@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { Script } from 'node:vm';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
@@ -41,7 +42,7 @@ try {
   const deepLink = await post('/unlock', settings.passcode, '/gallery#app-ui');
   assert.equal(deepLink.headers.get('location'), '/gallery#app-ui');
   assert.equal((await post('/unlock', settings.passcode, 'https://example.com')).headers.get('location'), '/');
-  for (const path of ['/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json',
+  for (const path of ['/site/gallery-0.js', '/site/gallery-1.js', '/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json',
     '/site/logo.svg', '/site/favicon.svg', '/site/workbench.css', '/site/landing.js', '/data/code/fx/halftone-wave.html']) {
     assert.equal((await get(path)).status, 401);
   }
@@ -69,7 +70,17 @@ try {
     assert.doesNotMatch(html, /href="\.\/"/);
     assert.match(html, /href="#motion"/);
     assert.match(html, /id="gq"/);
+    assert.doesNotMatch(html, /<script src="lib\//);
+    assert.deepEqual([...html.matchAll(/<script defer src="(site\/gallery-\d.js)"/g)].map(m => m[1]),
+      ['site/gallery-0.js', 'site/gallery-1.js']);
     assert.match(html, /<form id="lab-logout"/);
+  }
+  for (const name of ['gallery-0', 'gallery-1']) {
+    const js = await get('/site/' + name + '.js', cookie);
+    assert.equal(js.status, 200);
+    const source = await js.text();
+    new Script(source);
+    if (name === 'gallery-1') assert.match(source, /bootPage\(\[.*\]\)$/);
   }
   for (const icon of ['site/logo.svg', 'site/favicon.svg']) {
     assert.ok(landing.includes(icon));

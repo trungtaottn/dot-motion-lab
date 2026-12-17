@@ -3,6 +3,27 @@ import { pathToFileURL } from 'node:url';
 
 const root = new URL('../', import.meta.url);
 
+// Keep the offline source tree intact. Two deferred scripts replace hundreds of
+// authenticated requests; app.js must run before the later fdColor declaration.
+async function bundleGallery(fn) {
+  const page = new URL('index.html', fn);
+  const html = await readFile(page, 'utf8');
+  const scripts = html.match(/<!-- build:scripts[\s\S]*?<!-- \/build:scripts -->/)[0];
+  const files = [...scripts.matchAll(/<script src="(lib\/[^"]+\.js)"><\/script>/g)].map(m => m[1]);
+  const split = files.indexOf('lib/app.js') + 1;
+  const boot = scripts.match(/<script>(bootPage\(.*\))<\/script>/)[1];
+  if (!split || files.at(-1) !== 'lib/boot.js') throw Error('Unexpected gallery script order');
+  const source = await Promise.all(files.map(file => readFile(new URL(file, fn), 'utf8')));
+  const bundles = [source.slice(0, split), [...source.slice(split), boot]];
+  const tags = [];
+  for (const [i, parts] of bundles.entries()) {
+    const name = 'site/gallery-' + i + '.js';
+    await writeFile(new URL(name, fn), parts.join('\n;\n'));
+    tags.push('<script defer src="' + name + '"></script>');
+  }
+  await writeFile(page, html.replace(scripts, '').replace('</head>', tags.join('\n') + '\n</head>'));
+}
+
 export async function buildPrivate(output = new URL('.vercel/output/', root)) {
   const fn = new URL('functions/library.func/', output);
   const config = {
@@ -37,6 +58,7 @@ export async function buildPrivate(output = new URL('.vercel/output/', root)) {
       launcherType: 'Nodejs',
     }, null, 2)),
   ]);
+  await bundleGallery(fn);
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
