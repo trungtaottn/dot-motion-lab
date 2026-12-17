@@ -104,6 +104,8 @@ L.run(`{
   if(mount(banner,a.dataset).card.style['--c-bg']!==deck[0].bg||
      copied.dataset.name!==palette.n||copied.dataset.idx!=='23'||copied.dataset.cols!==JSON.stringify(palette.cols))
     throw Error('Bản sao banner hoặc poster không giữ bộ màu đã chọn');
+  a.bnxSet([]);
+  if('deck' in a.dataset)throw Error('Banner dùng màu CSS vẫn giữ bộ màu cố định');
 }
 L.run(`{
   const active=(tops,end=false,target=-1)=>navActiveIndex(tops,220,812,end,target);
