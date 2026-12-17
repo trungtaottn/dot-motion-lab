@@ -14,13 +14,21 @@
 .fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}
 .fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}
 .fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}
+.fl-feedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}
 .fl-gauge .fl-jaw{}.fl-gauge input:checked~svg .fl-jaw{transform:translateX(32px)}
 .fl-gauge .fl-jaw2{}.fl-gauge input:checked~svg .fl-jaw2{transform:translateX(-32px)}</style>
-<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><label class="fl-study fl-gauge"><input type="checkbox"><strong>Đặt dưỡng đo mẫu</strong>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><label class="fl-study fl-gauge"><input type="checkbox" aria-label="Đặt dưỡng đo mẫu"><strong>Đặt dưỡng đo mẫu</strong>
     <svg viewBox="0 0 240 124" aria-hidden="true"><path class="fl-line" d="M22 38h196"/><path d="M24 38v-14" stroke="currentColor"/><path d="M32 38v-6" stroke="currentColor"/><path d="M40 38v-6" stroke="currentColor"/><path d="M48 38v-6" stroke="currentColor"/><path d="M56 38v-14" stroke="currentColor"/><path d="M64 38v-6" stroke="currentColor"/><path d="M72 38v-6" stroke="currentColor"/><path d="M80 38v-6" stroke="currentColor"/><path d="M88 38v-14" stroke="currentColor"/><path d="M96 38v-6" stroke="currentColor"/><path d="M104 38v-6" stroke="currentColor"/><path d="M112 38v-6" stroke="currentColor"/><path d="M120 38v-14" stroke="currentColor"/><path d="M128 38v-6" stroke="currentColor"/><path d="M136 38v-6" stroke="currentColor"/><path d="M144 38v-6" stroke="currentColor"/><path d="M152 38v-14" stroke="currentColor"/><path d="M160 38v-6" stroke="currentColor"/><path d="M168 38v-6" stroke="currentColor"/><path d="M176 38v-6" stroke="currentColor"/><path d="M184 38v-14" stroke="currentColor"/><path d="M192 38v-6" stroke="currentColor"/><path d="M200 38v-6" stroke="currentColor"/><path d="M208 38v-6" stroke="currentColor"/><path d="M216 38v-14" stroke="currentColor"/>
     <rect class="fl-tone" x="84" y="56" width="72" height="48" rx="8"/>
     <circle cx="120" cy="80" r="13" fill="var(--dark)"/>
     <path class="fl-shift fl-jaw" d="M30 34h22v72l-12-10V48H30Z"/><path class="fl-shift fl-jaw2" d="M210 34h-22v72l12-10V48h10Z"/></svg>
-    <span>Mẫu · 24,0 ± 0,2 mm<br><b class="fl-before">Chưa đo</b><b class="fl-after">24,1 mm · trong dung sai</b></span></label></div>
+    <span>Mẫu · 24,0 ± 0,2 mm<br><b class="fl-before">Chưa đo</b><b class="fl-after">24,1 mm · trong dung sai</b></span></label>
+    <span class="fl-feedback" role="status" aria-atomic="true"></span></div>
+<script>
+(function(root){
+      const result=root.querySelector('.fl-study>span'),feedback=root.querySelector('.fl-feedback');
+      root.querySelector('.fl-study input').onchange=()=>{feedback.textContent=result.innerText};
+    })(document.querySelector(".stage"));
+</script>
 </body></html>

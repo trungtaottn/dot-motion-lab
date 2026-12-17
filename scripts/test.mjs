@@ -115,6 +115,17 @@ L.run(`{
       }
     }
     if(d.effect&&!html.includes('data-copy='))throw Error('Thiếu demo: '+p.id);
+    if(d.effect?.startsWith('fx:folio-')){
+      const i=E.findIndex(e=>'fx:'+e.id===d.effect);
+      const input={},feedback={textContent:''},result={innerText:'Kết quả'};
+      const nodes={'.fl-study input':input,'.fl-feedback':feedback,'.fl-study>span':result};
+      if(!html.includes('data-u="'+i+'"')||!html.includes('role="status" aria-atomic="true"></span>'))
+        throw Error('Demo chưa có vùng thông báo trống: '+p.id);
+      E[i].u.run({querySelector:s=>nodes[s]});
+      if(feedback.textContent)throw Error('Demo tự thông báo khi lọc: '+p.id);
+      input.onchange();
+      if(feedback.textContent!==result.innerText)throw Error('Demo không thông báo kết quả: '+p.id);
+    }
   }
 }`, 'Template studies');
 // Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.

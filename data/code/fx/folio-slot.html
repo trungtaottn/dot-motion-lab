@@ -14,12 +14,20 @@
 .fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}
 .fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}
 .fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}
+.fl-feedback{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}
 .fl-slot .fl-slot-frame{}.fl-slot input:checked~svg .fl-slot-frame{transform:translateX(104px)}</style>
-<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><label class="fl-study fl-slot"><input type="checkbox"><strong>Chọn ca chiều</strong>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><label class="fl-study fl-slot"><input type="checkbox" aria-label="Chọn ca chiều"><strong>Chọn ca chiều</strong>
     <svg viewBox="0 0 240 124" aria-hidden="true"><rect class="fl-shift fl-slot-frame fl-line" x="21" y="14" width="94" height="96" rx="12" style="stroke:var(--signal);stroke-width:4"/>
     <g class="fl-tone"><circle cx="68" cy="48" r="12"/><path d="M66 25h4v7h-4z" transform="rotate(0 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(45 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(90 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(135 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(180 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(225 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(270 68 48)"/><path d="M66 25h4v7h-4z" transform="rotate(315 68 48)"/>
     <path d="M184 26a22 22 0 1 0 10 37 23 23 0 0 1-10-37Z"/></g>
     <g text-anchor="middle"><text x="68" y="92">08:30</text><text x="172" y="92">14:00</text></g></svg>
-    <span>Lịch cũ 08:30<br><b class="fl-before">Đang chọn 08:30</b><b class="fl-after">Đang chọn 14:00</b></span></label></div>
+    <span>Lịch cũ 08:30<br><b class="fl-before">Đang chọn 08:30</b><b class="fl-after">Đang chọn 14:00</b></span></label>
+    <span class="fl-feedback" role="status" aria-atomic="true"></span></div>
+<script>
+(function(root){
+      const result=root.querySelector('.fl-study>span'),feedback=root.querySelector('.fl-feedback');
+      root.querySelector('.fl-study input').onchange=()=>{feedback.textContent=result.innerText};
+    })(document.querySelector(".stage"));
+</script>
 </body></html>
