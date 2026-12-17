@@ -26,6 +26,27 @@ const MAN = JSON.parse(rd('manifest.json'));
 const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scripts), read: rd });
 for (const e of L.errors) errors.push('nạp lib: ' + e);
 L.run(`{
+  const active=(tops,end=false,target=-1)=>navActiveIndex(tops,220,812,end,target);
+  if(active([240,700])!==0||active([-600,240,700])!==1||active([-600,520],true)!==1||
+     active([-600,240,240])!==1||active([-600,240,240],false,2)!==2||
+     active([-600,-200,240],false,1)!==2)throw Error('Sai nhóm khi cuộn hoặc nhảy đến tiêu đề');
+  const saved={document,IntersectionObserver,mountEffect};
+  let observe,focus,mounts=0;
+  const fig={dataset:{}};
+  const root={querySelectorAll:()=>[fig],addEventListener:(type,fn)=>{if(type==='focusin')focus=fn}};
+  document={getElementById:()=>root};
+  IntersectionObserver=class{constructor(fn){observe=fn} observe(){} unobserve(){}};
+  mountEffect=()=>mounts++;
+  buildEffects();
+  observe([{target:fig,isIntersecting:false}]);
+  if(mounts)throw Error('Khởi động mẫu ngoài màn hình');
+  focus({target:{closest:()=>({querySelector:()=>fig})}});
+  observe([{target:fig,isIntersecting:true},{target:{dataset:{}},isIntersecting:true}]);
+  if(mounts!==2)throw Error('Không khởi động mỗi mẫu đúng một lần');
+  Object.assign(globalThis,saved);
+}`, 'gallery');
+
+L.run(`{
   const saved={document,addEventListener,requestAnimationFrame,scrollTo,history,navSync};
   const clickHandlers={}, hashHandlers={}, frames=[], scrolls=[];
   const heading={focus(opts){this.focused=opts.preventScroll}};

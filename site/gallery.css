@@ -67,6 +67,13 @@ body.gallery {
 .gallery-menu .subn { padding: 8px; width: min(100%, 340px); }
 .gallery-menu .subn button { display: block; width: 100%; color: inherit; background: none; text-align: left; border: 0; }
 .gallery-menu .subn button:hover { background: #efe1cc; }
+.gallery-menu .subn button[aria-current=location] { background: var(--wb-red); color: var(--wb-cream); }
+#jump-menu, #jump-label, .gallery-menus { min-width: 0; }
+#jump-menu summary { max-width: 250px; }
+#jump-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#jump-menu summary [data-icon] { flex: none; }
+#jump-menu summary::after { content: ""; width: 6px; height: 6px; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: -3px 2px 0; }
+.gallery-menus > :not(#jump-menu) { flex: none; }
 .gallery-menu .pkw { flex-wrap: wrap; }
 .gallery-menu .pk { position: static; width: 100%; box-shadow: none; padding: 0; }
 .gallery-menu .pkb { padding-inline: 8px; }
@@ -171,7 +178,9 @@ body.gallery {
 .gallery .ap-db .sb > * { flex-shrink: 0; }
 .gallery .u-wb span + span { margin-inline-start: .18em; }
 .gallery .vplayer { padding: clamp(10px,2vw,24px); }
-.gallery :is(.sec,.sh,h2,.uxh,.card,.blk,.gd) { scroll-margin-top: 96px; }
+.gallery :is(.sec,.sh,h2,h3,.card,.blk,.gd) {
+  scroll-margin-top: calc(var(--sticky) + var(--tools-height, 100px) + 12px);
+}
 .gallery :focus-visible { outline: 3px solid var(--wb-red); outline-offset: 2px; }
 .gallery :is(.card,.lab-jumps,.gallery-menu) :focus-visible { outline-offset: -3px; }
 @media (max-width: 1080px) {
@@ -186,7 +195,6 @@ body.gallery {
     box-shadow: 0 12px 32px #38151026;
   }
   .gallery-tools { padding-block: 14px; }
-  .gallery :is(.sec,.sh,h2,.uxh,.card,.blk,.gd) { scroll-margin-top: 112px; }
   .gallery-shell .wb-link { display: none; }
 }
 @media (max-width: 720px) {
@@ -203,7 +211,6 @@ body.gallery {
   .gallery .bh h3, .gallery .bh p { flex-basis: 100%; }
   .gallery .bh p { order: 0; }
   .gallery .info .ntag button { min-height: 44px; }
-  .gallery :is(.sec,.sh,h2,.uxh,.card,.blk,.gd) { scroll-margin-top: 122px; }
   .gallery .gsec { grid-template-columns: 20px minmax(0,1fr); }
   .gallery .gsec > span:last-child { grid-column: 2; }
 }
