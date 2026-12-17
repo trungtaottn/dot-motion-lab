@@ -53,6 +53,7 @@ export async function buildPrivate(output = new URL('.vercel/output/', root)) {
     writeFile(new URL('gate.html', fn),
       (await readFile(new URL('lib/private-gate.html', import.meta.url), 'utf8'))
         .replace('site/logo.svg', await inlineIcon('logo'))
+        .replace('/* brand */', await readFile(new URL('lib/spiro-logo.js', root), 'utf8'))
         .replace('site/favicon.svg', await inlineIcon('favicon'))
         .replace('/* bloom */', await readFile(new URL('site/bloom.js', root), 'utf8'))),
     writeFile(new URL('static/robots.txt', output), 'User-agent: *\nDisallow: /\n'),

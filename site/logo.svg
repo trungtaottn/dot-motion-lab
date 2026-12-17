@@ -1,23 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-100 -100 200 200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
   <title>Dot Motion Lab · Spirograph</title>
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      #bloom { animation: turn 26s linear infinite; }
-      #outer, #inner { animation: open 4s ease-in-out infinite alternate; }
-      #inner { animation-name: close; }
-      #pen { animation: trace 8s linear infinite; }
-    }
-    @keyframes turn { to { transform: rotate(360deg); } }
-    @keyframes open { from { transform: rotate(6deg); } to { transform: rotate(16deg); } }
-    @keyframes close { from { transform: rotate(-6deg); } to { transform: rotate(-16deg); } }
-    @keyframes trace { to { stroke-dashoffset: -1000; } }
-  </style>
-  <defs><path id="curve" pathLength="1000" d="M0,-90 C-6.28,-90 -12.54,-85.27 -17.1,-76.57 C-21.66,-67.88 -24.47,-55.27 -24.6,-40.78 C-24.74,-26.28 -22.17,-9.97 -17.12,5.56 C-12.07,21.1 -4.56,35.8 4.06,47.45 C12.69,59.1 22.38,67.65 31.18,72 C39.97,76.35 47.82,76.5 52.9,72.81 C57.98,69.12 60.26,61.61 58.84,51.9 C57.42,42.19 52.28,30.33 43.87,18.53 C35.46,6.73 23.8,-4.96 10.58,-14.56 C-2.64,-24.16 -17.35,-31.65 -31.18,-36 C-45,-40.35 -57.87,-41.57 -67.54,-39.92 C-77.22,-38.28 -83.65,-33.79 -85.6,-27.81 C-87.54,-21.84 -84.97,-14.42 -78.11,-7.4 C-71.25,-0.38 -60.12,6.2 -46.38,10.8 C-32.64,15.4 -16.34,18 0,18 C16.34,18 32.64,15.4 46.38,10.8 C60.12,6.2 71.25,-0.38 78.11,-7.4 C84.97,-14.42 87.54,-21.84 85.6,-27.81 C83.65,-33.79 77.22,-38.28 67.54,-39.92 C57.87,-41.57 45,-40.35 31.18,-36 C17.35,-31.65 2.64,-24.16 -10.58,-14.56 C-23.8,-4.96 -35.46,6.73 -43.87,18.53 C-52.28,30.33 -57.42,42.19 -58.84,51.9 C-60.26,61.61 -57.98,69.12 -52.9,72.81 C-47.82,76.5 -39.97,76.35 -31.18,72 C-22.38,67.65 -12.69,59.1 -4.06,47.45 C4.56,35.8 12.07,21.1 17.12,5.56 C22.17,-9.97 24.74,-26.28 24.6,-40.78 C24.47,-55.27 21.66,-67.88 17.1,-76.57 C12.54,-85.27 6.28,-90 0,-90 Z"/></defs>
-  <g id="bloom" fill="none" stroke-width="6" stroke-linecap="round">
-    <use id="outer" xlink:href="#curve" stroke="#ac2014" transform="rotate(11)"/>
-    <use id="inner" xlink:href="#curve" stroke="#ac2014" transform="rotate(-11)"/>
-    <use xlink:href="#curve" stroke="#e99800"/>
-    <use id="pen" xlink:href="#curve" stroke="#ac2014" stroke-width="10" stroke-dasharray="1 199"/>
-  </g>
-  <circle r="9" fill="#e99800"/>
+  <linearGradient id="s0" gradientUnits="userSpaceOnUse" x1="34.6" y1="58.5" x2="109.2" y2="127.5">
+    <stop stop-color="#ac2014" stop-opacity="0"/>
+    <stop offset=".56" stop-color="#ac2014"/>
+  </linearGradient>
+  <path d="M34.6,58.5 37.5,59.7 40.5,61.2 43.7,62.9 47.1,64.9 50.6,67.1 54.3,69.6 58,72.3 61.8,75.2 65.7,78.3 69.6,81.6 73.5,85.2 77.4,88.9 81.3,92.8 85.2,96.8 88.9,100.9 92.6,105.2 96.2,109.6 99.7,114 103,118.5 106.1,123 109.2,127.5" opacity="1" stroke="url(#s0)"/>
+  <linearGradient id="s1" gradientUnits="userSpaceOnUse" x1="139.2" y1="22.8" x2="77.5" y2="107.6">
+    <stop stop-color="#d98400" stop-opacity="0"/>
+    <stop offset=".56" stop-color="#d98400"/>
+  </linearGradient>
+  <path d="M139.2,22.8 139,24.9 138.6,27.4 137.9,30.2 136.8,33.4 135.5,36.8 133.8,40.6 131.9,44.5 129.6,48.7 127,53.1 124.1,57.6 121,62.3 117.5,67 113.8,71.7 109.9,76.5 105.7,81.3 101.4,85.9 96.8,90.6 92.1,95 87.4,99.4 82.5,103.6 77.5,107.6" opacity="1" stroke="url(#s1)"/>
+  <linearGradient id="s2" gradientUnits="userSpaceOnUse" x1="183.6" y1="132.3" x2="94.8" y2="82.2">
+    <stop stop-color="#ac2014" stop-opacity="0"/>
+    <stop offset=".56" stop-color="#ac2014"/>
+  </linearGradient>
+  <path d="M183.6,132.3 182.9,133.1 181.7,133.8 180,134.1 177.7,134.1 174.9,133.8 171.6,133.2 167.9,132.2 163.7,130.8 159.2,129.1 154.4,126.9 149.4,124.4 144.1,121.5 138.6,118.3 133,114.7 127.4,110.8 121.7,106.6 116.1,102.1 110.6,97.4 105.1,92.5 99.9,87.4 94.8,82.2" opacity="0.62" stroke="url(#s2)"/>
 </svg>

@@ -28,11 +28,11 @@
 .wb-mast, .wb-footer { justify-content: space-between; min-height: 5rem; }
 .wb-mast { border-bottom: 1px solid var(--wb-line); }
 .wb-brand { min-height: 44px; gap: .75rem; font: 800 1.25rem/1 var(--wb-font); letter-spacing: -.055em; white-space: nowrap; }
-.wb-brand img { width: 2.2em; height: 2.2em; flex: none; }
+.wb-brand :is(img,canvas) { width: 2.2em; height: 2.2em; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .wb-brand img { transition: transform .75s cubic-bezier(.2,.7,.25,1); }
-  .wb-brand:is(:hover,:focus-visible) img { transform: rotate(60deg) scale(1.08); }
-  .wb-brand:active img { transform: rotate(75deg) scale(.94); transition-duration: .14s; }
+  .wb-brand canvas { transition: transform .75s cubic-bezier(.2,.7,.25,1); }
+  .wb-brand:is(:hover,:focus-visible) canvas { transform: scale(1.08); }
+  .wb-brand:active canvas { transform: scale(.94); transition-duration: .14s; }
 }
 .wb-meta { font: 700 .75rem/1.45 var(--wb-mono); text-transform: uppercase; letter-spacing: .085em; }
 .wb-mast .wb-meta, .wb-footer { color: var(--wb-muted); }

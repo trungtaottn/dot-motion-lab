@@ -35,25 +35,26 @@ L.run(`{
   }
   const original=document,props=new Map();
   try{
-    const mark={},icon={};
+    const icon={};
+    let mark;
+    brandMarks.push(theme=>{mark=theme});
     document={...original,documentElement:{style:{setProperty:(k,v)=>props.set(k,v)}},
-      querySelector:sel=>sel==='.wb-brand img'?mark:sel==='link[rel="icon"]'?icon:null,
+      querySelector:sel=>sel==='link[rel="icon"]'?icon:null,
       body:original.body,getElementById:id=>id==='crBox'?null:original.getElementById(id)};
     for(const name of ['Night','Newsprint']){
       const i=ALLP.findIndex(p=>p.n===name);
       applyPal(i);
       const theme=galleryTheme(ALLP[i]);
-      for(const uri of [mark.src,icon.href]){
-        const svg=decodeURIComponent(uri);
-        if(!svg.includes(theme.red)||!svg.includes(theme.deep))throw Error('Sai màu logo '+name);
-      }
+      const svg=decodeURIComponent(icon.href);
+      if(mark.red!==theme.red||mark.deep!==theme.deep||!svg.includes(theme.red)||!svg.includes(theme.deep))
+        throw Error('Sai màu logo '+name);
       if(props.get('--wb-paper')!==ALLP[i].c[0]||props.get('--ink')!==ALLP[i].c[1]||
          props.get('--wb-scheme')!==(name==='Night'?'dark':'light'))throw Error('Sai giao diện '+name);
     }
     applyPal(defaultPalette);
-    if(mark.src!=='site/logo.svg'||icon.href!=='site/favicon.svg')throw Error('Chưa khôi phục logo Tết');
+    if(mark!==null||icon.href!=='site/favicon.svg')throw Error('Chưa khôi phục logo Tết');
     for(const [k,v] of props)if(k.startsWith('--wb-')&&v)throw Error('Chưa khôi phục màu Tết '+k);
-  }finally{document=original}
+  }finally{brandMarks.pop();document=original}
 }`, 'gallery palettes');
 L.run(`{
   const active=(tops,end=false,target=-1)=>navActiveIndex(tops,220,812,end,target);
