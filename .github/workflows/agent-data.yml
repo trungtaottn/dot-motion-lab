@@ -1,10 +1,10 @@
-# Kiểm mọi phần sinh ra (khối script trong index.html, catalog, patterns, id đã công bố, file cho agent) ở mỗi PR và mỗi lần đẩy lên main.
+# Kiểm mọi phần sinh ra ở mỗi PR và mỗi lần đẩy lên main hoặc dev.
 # Chỉ dùng git và node có sẵn trên máy chạy GitHub, không dùng action của bên ngoài.
 name: agent-data
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev]
 permissions:
   contents: read
 jobs:
@@ -24,3 +24,24 @@ jobs:
         run: node scripts/build.mjs --check
       - name: Chạy thử code độc lập của mọi mục, kiểm hình dạng mục và quy tắc viết
         run: node scripts/test.mjs
+  release:
+    if: github.event_name == 'push'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Phát hành trên GitHub
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx --yes semantic-release@25.0.9

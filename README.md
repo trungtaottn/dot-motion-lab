@@ -16,10 +16,16 @@ Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định kh
 ### Triển khai riêng trên Vercel
 
 1. Import repo GitHub này vào Vercel (framework **Other**, thư mục gốc của repo). Giữ lệnh build trong `vercel.json` và không ghi đè Output Directory.
-2. Trong **Settings → Environment Variables**, đặt `DOT_MOTION_PASSCODE` cho Preview và Production theo nhu cầu. Dùng một mã dài, ngẫu nhiên; không đưa mã vào Git. Triển khai lại sau khi đổi mã để vô hiệu hóa các phiên cũ.
-3. Chia sẻ URL và mã với nhóm. Nếu Vercel yêu cầu đăng nhập trên URL Preview, cấp quyền Preview cho các thành viên cần thử. Bản triển khai thiếu mã sẽ không mở thư viện.
+2. Trong **Settings → Environment Variables**, đặt `DOT_MOTION_PASSCODE` cho Production. Dùng một mã dài, ngẫu nhiên; không đưa mã vào Git. Triển khai lại sau khi đổi mã để vô hiệu hóa các phiên cũ.
+3. Đặt **Production Branch** là `main`. Vercel chỉ tự triển khai nhánh `main`; `dev` và các nhánh PR không có bản triển khai tự động. Chia sẻ URL và mã với nhóm; nếu bật Vercel Authentication, cấp quyền Vercel cho thành viên cần xem. Bản triển khai thiếu mã sẽ không mở thư viện.
 
 Mã chung được kiểm tra trên máy chủ; phiên truy cập hết hạn sau 6 giờ hoặc có thể kết thúc bằng **Khóa thư viện**. HTML, dữ liệu và demo đều đi qua cổng kiểm tra, không được xuất thành tài nguyên tĩnh công khai trên Vercel. `robots.txt` và `noindex` hỗ trợ tránh lập chỉ mục; quyền xem mã nguồn GitHub vẫn do cài đặt của repo quyết định.
+
+### Phát hành tự động trên GitHub
+
+Sau khi kiểm tra thành công trên mỗi lần đẩy mã, semantic-release phát hành bản ổn định từ `main` và bản thử nghiệm `vX.Y.Z-beta.N` từ `dev` (chỉ trên GitHub Releases). Dùng Conventional Commits: `fix:` cho bản vá, `feat:` cho bản nhỏ, và `BREAKING CHANGE:` cho bản lớn. Không tạo bản phát hành nếu không có commit yêu cầu tăng phiên bản.
+
+Workflow dùng `GITHUB_TOKEN` với `contents: write`. Nếu đặt chính sách hạn chế token hoặc quy tắc cho tag `v*`, bảo đảm workflow được phép tạo tag và GitHub Release. PR chỉ chạy kiểm tra, không phát hành.
 
 ## Có gì trong kho
 
