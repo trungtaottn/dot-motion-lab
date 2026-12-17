@@ -1,15 +1,24 @@
-/* Keep the workbench readable when a demo palette changes. */
+/* Demos use the original swatches; the surrounding UI uses contrast-safe tones. */
 :root {
   --demo-bg: var(--bg); --demo-ink: var(--ink); --demo-acc: var(--acc); --demo-txt: var(--txt);
 }
 body.gallery {
   --bg: var(--wb-paper); --ink: var(--wb-red); --acc: var(--wb-deep);
-  --txt: var(--wb-text); --line: var(--wb-line); color-scheme: light;
+  --txt: var(--wb-text); --line: var(--wb-line); color-scheme: var(--wb-scheme, light);
+  --wb-hover: #efe1cc; --wb-selected: #fae4cf; --wb-selected-line: #d7a68a;
   --mast: 76px; --sticky: var(--mast);
+}
+body.gallery.custom-palette {
+  --wb-hover: color-mix(in srgb, var(--ink) 9%, var(--wb-panel));
+  --wb-selected: var(--wb-panel); --wb-selected-line: var(--ink);
 }
 .gallery :is(.fig,.pv,.mst,.fd-demo) {
   --bg: var(--demo-bg); --ink: var(--demo-ink); --acc: var(--demo-acc); --txt: var(--demo-txt);
+  color-scheme: light;
 }
+.custom-palette .pv { color: var(--wb-text); }
+.gallery :is(.mst,.ust,.fd-demo) { color: var(--dark); }
+.custom-palette .fd-demo { background: var(--paper); }
 .gallery-shell > .wrap, .gallery-layout.wrap { max-width: 1620px; padding-inline: clamp(16px, 3.5vw, 60px); }
 .gallery-shell { position: sticky; top: 0; z-index: 42; background: var(--wb-panel); border-bottom: 1px solid var(--line); }
 .gallery-shell .wb-mast { min-height: var(--mast); border: 0; }
@@ -42,7 +51,7 @@ body.gallery {
 }
 #index-toggle { display: none; }
 .lab-jumps small { margin-left: auto; font: 13px var(--wb-mono); }
-.lab-jumps a:hover, .gallery-menu summary:hover, .subn button:hover { background: #efe1cc; }
+.lab-jumps a:hover, .gallery-menu summary:hover, .subn button:hover { background: var(--wb-hover); }
 .lab-jumps a[aria-current=page], .gallery-menu[open] summary {
   color: var(--wb-cream); background: var(--ink);
 }
@@ -66,7 +75,7 @@ body.gallery {
 }
 .gallery-menu .subn { padding: 8px; width: min(100%, 340px); }
 .gallery-menu .subn button { display: block; width: 100%; color: inherit; background: none; text-align: left; border: 0; }
-.gallery-menu .subn button:hover { background: #efe1cc; }
+.gallery-menu .subn button:hover { background: var(--wb-hover); }
 .gallery-menu .subn button[aria-current=location] { background: var(--wb-red); color: var(--wb-cream); }
 #jump-menu, #jump-label, .gallery-menus { min-width: 0; }
 #jump-menu summary { max-width: 250px; }
@@ -75,8 +84,13 @@ body.gallery {
 #jump-menu summary::after { content: ""; width: 6px; height: 6px; flex: none; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: -3px 2px 0; }
 .gallery-menus > :not(#jump-menu) { flex: none; }
 .gallery-menu .pkw { flex-wrap: wrap; }
+.palette-heading { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+#pkReset { background: none; color: var(--ink); border: 0; padding: 0; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.gallery-menu .pkgrid button[aria-pressed=true]::after { content: "✓"; margin-left: auto; }
+.gallery-menu .pkb span:not(.sw) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gallery-menu .pkg button { min-height: 44px; }
 .gallery-menu .pk { position: static; width: 100%; box-shadow: none; padding: 0; }
-.gallery-menu .pkb { padding-inline: 8px; }
+.gallery-menu .pkb { padding-inline: 8px; min-width: 130px; }
 .gallery-menu .pkb small { display: none; }
 .gallery-menu .pkgrid { max-height: 240px; }
 .gallery-menu .spd { flex-wrap: wrap; }
@@ -100,7 +114,7 @@ body.gallery {
 #filter-picks span { overflow-wrap: anywhere; text-align: left; }
 #filter-picks i { color: var(--wb-red); font: 20px/1 var(--wb-font); }
 #filter-state:has(#filter-clear:not([hidden])) #filter-picks button {
-  background: #fae4cf; border-color: #d7a68a; color: var(--wb-deep);
+  background: var(--wb-selected); border-color: var(--wb-selected-line); color: var(--wb-deep);
 }
 #filter-state #filter-picks button:hover { border-color: var(--wb-red); }
 #filter-clear, #filter-reset { background: none; border: 0; color: var(--wb-red); text-decoration: underline; text-underline-offset: 3px; padding: 0 8px; }
@@ -136,10 +150,10 @@ body:has(#filter-dialog[open]) { overflow: hidden; }
 #filter-options input { width: 19px; height: 19px; flex: none; margin: 0; accent-color: var(--wb-red); cursor: pointer; }
 #filter-options small, #filter-groups small { margin-left: auto; flex: none; font: 13px var(--wb-mono); }
 #filter-options input:checked ~ small { max-width: 40%; text-align: right; font: 600 13px var(--wb-font); }
-#filter-options label:has(:disabled) { color: #74665c; cursor: not-allowed; }
-#filter-dialog :is(button,label):hover:not(:disabled,:has(:disabled),#filter-apply) { background: #f3e4d1; }
+#filter-options label:has(:disabled) { color: var(--wb-muted); cursor: not-allowed; }
+#filter-dialog :is(button,label):hover:not(:disabled,:has(:disabled),#filter-apply) { background: var(--wb-hover); }
 #filter-options label:has(:checked), #filter-groups button[aria-pressed=true] {
-  background: #f9e2cd; color: var(--wb-deep); font-weight: 650;
+  background: var(--wb-selected); color: var(--wb-deep); font-weight: 650;
 }
 #filter-groups button[aria-pressed=true] { box-shadow: inset 4px 0 var(--wb-red); }
 #filter-groups button:focus-visible { outline-offset: -3px; }
@@ -193,7 +207,7 @@ body:has(#filter-dialog[open]) { overflow: hidden; }
 .gallery :is(.act,.bh) button, .gallery .up { min-height: 44px; font-size: 14px; border-radius: 4px; }
 .gallery :is(.act,.bh) button:not(.peek) { background: var(--wb-red); color: var(--wb-cream); }
 .gallery :is(.act,.bh) .peek { border: 1px solid var(--line); opacity: 1; color: var(--wb-text); }
-.gallery :is(.act,.bh) button:hover { background: var(--wb-deep); color: white; }
+.gallery :is(.act,.bh) button:hover { background: var(--wb-deep); color: var(--wb-cream); }
 .gallery .small .info { padding: 10px; }
 .gallery .small .act button { padding-inline: 6px; font-size: 13px; }
 .gallery .bh { flex-wrap: wrap; }
@@ -219,6 +233,27 @@ body:has(#filter-dialog[open]) { overflow: hidden; }
 .gallery .ap-db .sb > * { flex-shrink: 0; }
 .gallery .u-wb span + span { margin-inline-start: .18em; }
 .gallery .vplayer { padding: clamp(10px,2vw,24px); }
+.custom-palette :is(.card,.blk,.gd,.mo,.fd,.ux,.dg,.vplayer,.vcard,.gen,.vrules div,.agent,.mtok,.gqr,.pk,.cd,.cd-h) {
+  background: var(--wb-panel); color: var(--wb-text); border-color: var(--line);
+}
+.custom-palette :is(.info p,.info .fit,.opts label,.bh p,.ux-b p,.ux .tg2,.fsn,.fs small,.pgr,
+  .agent p,.agent li,.gd header p,.gd h4,.gd small,.fd header p,.vp-bar label,.vcard code,.vcard small,.vrules p) {
+  color: var(--wb-muted);
+}
+.custom-palette :is(.pgr b,.info .fit b,.gd a,.gd-c p,.gqr button,.up,.agent .ab a,.fd-r b) {
+  color: var(--wb-text); border-color: var(--line);
+}
+.custom-palette :is(.gqr button span,.gqr button:hover,.gqr button:focus,.ux-tg span,.pkg button,.vp-tl button,
+  .vp-bar button[data-vcopy],.opts select,.opts input,.spd select,.pkq,.vsb .px-g,.cd-h button) {
+  background: var(--wb-paper); color: var(--wb-text); border-color: var(--line);
+}
+.custom-palette :is(.pkg button[aria-pressed=true],.ux-tg .ind,.ux-cp,.fd-cp,.vp-bar button,.agent .ab button) {
+  background: var(--ink); color: var(--bg);
+}
+.custom-palette .gallery-menu .pkg button:not([aria-pressed=true]):hover,
+.custom-palette .gd a:hover { outline: 1px solid var(--ink); outline-offset: -1px; }
+.custom-palette .gallery-controls .pkgrid button:focus-visible { outline-color: currentColor; }
+.custom-palette .sh p { opacity: 1; }
 .gallery :is(.sec,.sh,h2,h3,.card,.blk,.gd) {
   scroll-margin-top: 12px;
 }

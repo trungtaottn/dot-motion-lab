@@ -26,6 +26,28 @@ const MAN = JSON.parse(rd('manifest.json'));
 const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scripts), read: rd });
 for (const e of L.errors) errors.push('nạp lib: ' + e);
 L.run(`{
+  for(const p of ALLP){
+    const t=galleryTheme(p);
+    if(t.paper!==p.c[0])throw Error('Nền thư viện không theo bảng màu '+p.n);
+    for(const bg of [t.paper,t.panel])for(const fg of [t.text,t.muted,t.red,t.deep]){
+      if(!(contrastOf(bg,fg)>=4.5))throw Error('Thiếu tương phản '+p.n+' '+bg+' '+fg);
+    }
+  }
+  const original=document,props=new Map();
+  try{
+    document={...original,documentElement:{style:{setProperty:(k,v)=>props.set(k,v)}},
+      body:original.body,getElementById:id=>id==='crBox'?null:original.getElementById(id)};
+    for(const name of ['Night','Newsprint']){
+      const i=ALLP.findIndex(p=>p.n===name);
+      applyPal(i);
+      if(props.get('--wb-paper')!==ALLP[i].c[0]||props.get('--ink')!==ALLP[i].c[1]||
+         props.get('--wb-scheme')!==(name==='Night'?'dark':'light'))throw Error('Sai giao diện '+name);
+    }
+    applyPal(defaultPalette);
+    for(const [k,v] of props)if(k.startsWith('--wb-')&&v)throw Error('Chưa khôi phục màu Tết '+k);
+  }finally{document=original}
+}`, 'gallery palettes');
+L.run(`{
   const active=(tops,end=false,target=-1)=>navActiveIndex(tops,220,812,end,target);
   if(active([240,700])!==0||active([-600,240,700])!==1||active([-600,520],true)!==1||
      active([-600,240,240])!==1||active([-600,240,240],false,2)!==2||

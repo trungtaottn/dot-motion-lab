@@ -120,7 +120,7 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
         <details class="gallery-menu gallery-controls">
           <summary><span data-icon="settings"></span>Tùy chỉnh</summary>
           <div class="ctl">
-            <span class="lbl">Bảng màu bản xem thử</span>
+            <div class="palette-heading"><span class="lbl">Bảng màu thư viện</span><button id="pkReset" hidden>Về màu Tết</button></div>
             <div class="pkw"><button id="pkBtn" class="pkb" aria-label="Chọn bảng màu" aria-expanded="false" aria-controls="pk"></button><button id="pkRand" class="pkr" aria-label="Bảng màu ngẫu nhiên">Ngẫu nhiên</button>
               <div id="pk" class="pk" hidden><input id="pkQ" class="pkq" placeholder="Tìm tên: Mint, Sumi, Cobalt…" aria-label="Tìm bảng màu"><div id="pkG" class="pkg scroll"></div><div id="pkGrid" class="pkgrid"></div></div></div>
             <label class="spd"><span class="lbl">Cảm giác spring</span><select id="feel"><option value="dot">Dot · gọn, nảy nhẹ</option><option value="soft">Soft · chậm, gần như không nảy</option><option value="liquid">Liquid · nảy như giọt nước</option><option value="flow">Flow · trôi, không nảy</option><option value="graphic">Graphic · nhanh, dừng gắt</option></select></label>
