@@ -1,4 +1,4 @@
-# Page templates (27)
+# Page templates (35)
 
 > Bố cục cả trang, thứ tự section và lý do.
 
@@ -29,5 +29,13 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/template/<ph
 - template:tp-prod | Workspace làm việc | productivity | Tìm → soạn → tổ chức → lên lịch.
 - template:tp-dev | Dev tool | devtools | Code ngay → tài liệu → dashboard.
 - template:tp-mes | Hệ thống MES | mes | Xưởng → OEE → bảo trì → truy vết.
+- template:tp-press-book | Trang sách độc lập | ecommerce | Đọc thử trước, xem các bản cùng bộ rồi mới giải đáp chuyện giao sách.
+- template:tp-press-studio | Hồ sơ xưởng thiết kế | media | Cho thấy sản phẩm trước khi kể về người làm và cách liên hệ.
+- template:tp-press-museum | Hướng dẫn xem triển lãm | travel | Chọn phòng theo tầng rồi kiểm tra giờ vào và khả năng tiếp cận.
+- template:tp-press-fair | Liên hoan sáng tạo nhiều xưởng | media | Đọc ngày và nơi tổ chức trước, chọn nghệ sĩ, sau đó lên lịch theo ca.
+- template:tp-press-updates | Bản tin phát hành sản phẩm | devtools | Lọc theo chủ đề, đọc bản mới nhất rồi tra cứu các bản trước.
+- template:tp-press-foundry | Trang giới thiệu bộ chữ | media | So mặt chữ cùng nội dung, xem ứng dụng thực tế rồi kiểm tra giấy phép.
+- template:tp-press-news | Phòng tin và tư liệu báo chí | media | Ưu tiên thông báo đang có hiệu lực, sau đó tới kho lưu và đầu mối phá…
+- template:tp-press-class | Đăng ký lớp trải nghiệm tại xưởng | edu | Biết thành phẩm và mức độ, chọn ca học rồi kiểm tra vật liệu và đường…
 - template:tp-campaign-tet | Landing chiến dịch Tết / dịp lễ | ecommerce | Cảm xúc → ưu đãi → câu chuyện ngắn → khoảnh khắc → hành động. Ít chữ,…
 - template:tp-event | Landing sự kiện | media | Sự kiện gì, khi nào, ở đâu → vì sao nên tới → ai nói → lịch trình → v…

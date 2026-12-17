@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Loading (59)
+# Hiệu ứng & component · Loading (65)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -61,3 +61,9 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:muc-loang-tren-giay | Mực loang trên giấy | grain · loading · cost thấp | Chờ ngắn trong app viết, đọc sách, thư pháp, thủ công
 - fx:vong-neon | Vòng neon | neon · loading · cost thấp | Chờ ngắn trong app tối, game, nhạc
 - fx:thanh-tien-do-ong-anh | Thanh tiến độ óng ánh | holo · loading · cost thấp | Tải lên ảnh, tạo thiết kế, đổi điểm thưởng
+- fx:press-sort | Băng chuyền phân loại | graphic · loading · cost thấp | Đang phân loại nhiều tệp
+- fx:press-pendulum | Quả lắc điều nhịp | flow · loading · cost thấp | Chờ đồng bộ âm thanh
+- fx:press-facets | Hai khuôn đa giác ngược chiều | graphic · loading · cost thấp | Chờ dựng hình vector
+- fx:press-tiles | Lật mặt ba con chữ | graphic · loading · cost thấp | Chờ xử lý bản dàn trang
+- fx:press-stitch | Đường khâu răng cưa | flow · loading · cost thấp | Nối các trang trước khi in
+- fx:press-split | Tách và ráp hình thoi | graphic · loading · cost thấp | Chờ ghép hai lớp dữ liệu

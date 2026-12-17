@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Công tắc nhật thực · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Công tắc nhật thực — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+
+.pr-demo{--pr-night:color-mix(in srgb,var(--bg) 14%,var(--dark));
+    --pr-page:color-mix(in srgb,var(--acc) 36%,var(--paper));
+    --pr-gold:color-mix(in srgb,var(--ink) 72%,var(--paper));
+    --pr-red:var(--bg);--pr-faint:color-mix(in srgb,currentColor 24%,transparent);
+    --pr-serif:Georgia,'Times New Roman',serif;--pr-ease:cubic-bezier(.2,.8,.2,1);
+    --pr-fast:180ms;--pr-move:360ms;--pr-slow:620ms;position:absolute;inset:0;container-type:size;display:grid;place-items:center;isolation:isolate;
+  background:var(--pr-page);color:var(--pr-night);font:600 14px/1.3 system-ui,sans-serif}
+.pr-demo *{box-sizing:border-box}
+.pr-demo svg{display:block;width:100%;height:100%}
+.pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+.pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.pr-demo button:active{translate:0 1px}
+.pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
+.pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.pr-demo [aria-pressed=true]>small:before{background:currentColor}
+@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-eclipse{background:var(--pr-night);color:var(--pr-page)}
+.pr-eclipse span{display:block;position:relative;width:138px;height:68px;border-radius:50px;border:2px solid;overflow:hidden}
+.pr-eclipse i,.pr-eclipse i:after,.pr-eclipse b{display:block;position:absolute;border-radius:50%;transition:transform var(--pr-move) var(--pr-ease)}
+.pr-eclipse i{width:50px;height:50px;background:var(--pr-gold);left:7px;top:7px;overflow:hidden}
+.pr-eclipse i:after{content:"";inset:0;background:var(--pr-night);transform:translate(110%,-30%)}
+.pr-eclipse b{width:6px;height:6px;background:currentColor;left:20px;top:24px;box-shadow:22px 15px,33px -9px;transform:scale(0)}
+.pr-eclipse [aria-pressed=true] i{transform:translateX(70px)}.pr-eclipse [aria-pressed=true] i:after{transform:translate(26%,-22%)}.pr-eclipse [aria-pressed=true] b{transform:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-eclipse"><button type="button" aria-pressed="false"><span aria-hidden="true"><i></i><b></b></span><small>Chế độ đêm</small></button></div></div>
+<script>
+(function toggle(stage) {
+  const button=stage.querySelector('button');
+  button.onclick=()=>button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+})(document.querySelector(".stage"));
+</script>
+</body></html>

@@ -1,9 +1,21 @@
-# Blocks (50)
+# Blocks (62)
 
 > Section landing/website: header, hero, giá, CTA, FAQ, footer…
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/block/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/block/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
+- block:press-edition | Ấn phẩm mở bán | hero | Ra mắt một ấn phẩm có bản xem trước
+- block:press-portfolio | Hồ sơ dự án lệch nhịp | feature | Studio muốn kể một loạt dự án theo thứ tự ưu tiên
+- block:press-shows | Tuyến xem theo tầng | feature | Bảo tàng có nhiều phòng trên cùng hành trình
+- block:press-festival | Áp phích ngày hội | hero | Lễ hội có nhiều hoạt động tại một địa chỉ
+- block:press-schedule | Lịch xưởng mở tại chỗ | feature | Ngày trải nghiệm có nhiều ca học
+- block:press-release | Nhật ký phiên bản có lề ngày | blog | Ghi chú phát hành có hướng dẫn nâng cấp
+- block:press-specimen | Bản thử chữ tiếng Việt | feature | Trang giới thiệu bộ chữ hoặc cẩm nang nhận diện
+- block:press-digest | Bản tin số đặc biệt | blog | Trang chủ tòa soạn hoặc bản tin tuần
+- block:press-shelf | Kệ bản in kèm quy cách | ecommerce | Bộ sưu tập giới hạn cần so sánh nhanh
+- block:press-visit | Phiếu hướng dẫn tham quan | contact | Bảo tàng hoặc xưởng mở cho khách
+- block:press-course | Phiếu học thực hành | feature | Khóa học thủ công có sản phẩm đầu ra
+- block:press-lineup | Danh sách nghệ sĩ kèm tác phẩm | team | Danh sách nghệ sĩ tham gia liên hoan
 - block:header-logo-menu-cta | Header · logo + menu + CTA | header | Mọi landing, website SaaS
 - block:header-menu-giua-vien-thuoc-noi | Header · menu giữa, viên thuốc nổi | header | Landing sản phẩm, AI, portfolio
 - block:header-thanh-thong-bao-mega-menu | Header · thanh thông báo + mega menu | header | Website doanh nghiệp, nhiều sản phẩm

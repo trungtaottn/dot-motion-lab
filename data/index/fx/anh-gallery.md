@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Ảnh & gallery (26)
+# Hiệu ứng & component · Ảnh & gallery (29)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -28,3 +28,6 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:anh-in-riso-hai-muc | Ảnh in riso hai mực | grain · gallery · cost vừa | Ảnh bìa bài viết, poster sự kiện, ảnh đội ngũ phong cách zine
 - fx:anh-khung-neon-phan-chieu | Ảnh khung neon phản chiếu | neon · gallery · cost thấp | Ảnh nghệ sĩ, poster sự kiện, bìa album
 - fx:anh-phu-lop-holo | Ảnh phủ lớp holo | holo · gallery · cost thấp | Ảnh hộp quà, mỹ phẩm, bao bì phiên bản đặc biệt
+- fx:press-hinge | Áp phích treo một chốt | flow · gallery · cost thấp | Bộ sưu tập đánh số
+- fx:press-panels | Dải ảnh đổi tiêu điểm | flow · gallery · cost thấp | Hai biến thể của một loạt ảnh
+- fx:press-proof | Dải phim soi bản in | graphic · gallery · cost thấp | Hai phương án đóng khung

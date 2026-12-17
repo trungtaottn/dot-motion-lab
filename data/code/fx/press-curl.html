@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gấp góc đánh dấu trang · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Gấp góc đánh dấu trang — Dot Motion Lab · graphic -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+
+.pr-demo{--pr-night:color-mix(in srgb,var(--bg) 14%,var(--dark));
+    --pr-page:color-mix(in srgb,var(--acc) 36%,var(--paper));
+    --pr-gold:color-mix(in srgb,var(--ink) 72%,var(--paper));
+    --pr-red:var(--bg);--pr-faint:color-mix(in srgb,currentColor 24%,transparent);
+    --pr-serif:Georgia,'Times New Roman',serif;--pr-ease:cubic-bezier(.2,.8,.2,1);
+    --pr-fast:180ms;--pr-move:360ms;--pr-slow:620ms;position:absolute;inset:0;container-type:size;display:grid;place-items:center;isolation:isolate;
+  background:var(--pr-page);color:var(--pr-night);font:600 14px/1.3 system-ui,sans-serif}
+.pr-demo *{box-sizing:border-box}
+.pr-demo svg{display:block;width:100%;height:100%}
+.pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+.pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.pr-demo button:active{translate:0 1px}
+.pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
+.pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.pr-demo [aria-pressed=true]>small:before{background:currentColor}
+@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-curl{background:var(--pr-night);color:var(--pr-page)}
+.pr-curl span{display:grid;place-content:center;position:relative;width:calc(36 * var(--pr-unit));aspect-ratio:4/5;
+  background:var(--pr-page);color:var(--pr-night);font:italic 700 calc(18 * var(--pr-unit)) var(--pr-serif)}
+.pr-curl i{position:absolute;inset:0 0 auto auto;aspect-ratio:1;width:36%;background:linear-gradient(45deg,var(--pr-gold) 50%,var(--pr-night) 51%);
+  transform:scale(.2);transform-origin:right top;transition:transform var(--pr-move) var(--pr-ease)}
+.pr-curl [aria-pressed=true] i{transform:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-curl"><button type="button" aria-pressed="false"><span aria-hidden="true">08<i></i></span><small>Đánh dấu</small></button></div></div>
+<script>
+(function toggle(stage) {
+  const button=stage.querySelector('button');
+  button.onclick=()=>button.setAttribute('aria-pressed',String(button.getAttribute('aria-pressed')!=='true'));
+})(document.querySelector(".stage"));
+</script>
+</body></html>

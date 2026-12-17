@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Chữ & tiêu đề (42)
+# Hiệu ứng & component · Chữ & tiêu đề (48)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -44,3 +44,9 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:chu-in-lech-khuon | Chữ in lệch khuôn | grain · hero-title · cost thấp | Tiêu đề poster, menu quán, bìa zine, thương hiệu trẻ
 - fx:bien-chu-neon-bat-tat | Biển chữ neon bật tắt | neon · hero-title · cost thấp | Biển hiệu quán, tiêu đề sự kiện, màn hình game
 - fx:chu-ong-anh-cau-vong | Chữ óng ánh cầu vồng | holo · hero-title · cost thấp | Tiêu đề ngắn của sản phẩm cao cấp, sự kiện, quà tặng
+- fx:press-elastic | Chữ nén lấy đà | flow · hero-title · cost thấp | Điểm nhấn khi đổi cỡ chữ
+- fx:press-jack | Nhãn phụ bật từ chân chữ | graphic · hero-title · cost thấp | Nhãn phiên bản mới cạnh tiêu đề
+- fx:press-skew | Dòng chữ đổ như quân cờ | graphic · hero-title · cost thấp | Tên chuyên mục ngắn
+- fx:press-pencil | Khoanh chữ hai nét bút | soft · hero-title · cost thấp | Gạch ý chính trong một câu
+- fx:press-index | Mục lục lộ số trang | soft · hero-title · cost thấp | Chỉ mục chương trong ấn phẩm
+- fx:press-roller | Đổi mặt chữ qua trục lăn | flow · hero-title · cost thấp | Đổi ngôn ngữ nhãn ngắn
