@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wipe từ dưới · Dot Motion Lab</title></head>
 <body style="margin:0;padding:24px">
-<style>.demo{position:relative;display:grid;place-items:center;background:#C81E16;color:#FFB800;font:800 20px system-ui,sans-serif}.demo canvas{position:absolute;inset:0;width:100%;height:100%}.demo{height:400px;cursor:pointer}.demo.next{background:#FFF1C9;color:#1a1210}</style>
-<div class="demo"><b>Trang chủ</b><canvas></canvas></div>
+<style>.demo{position:relative;display:grid;place-items:center;background:#C81E16;color:#FFB800;font:800 20px system-ui,sans-serif}.demo canvas{position:absolute;inset:0;width:100%;height:100%}.demo{width:100%;height:400px;border:0;cursor:pointer;color:#ffffff}.demo.next{background:#FFF1C9;color:#1a1210}</style>
+<button type="button" class="demo"><b aria-live="polite">Trang chủ</b><canvas></canvas></button>
 <script>
 function hash(n){const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)}
 function clamp01(v){return v<0?0:v>1?1:v}
@@ -72,7 +72,7 @@ function run(cv,fx,opt){
   const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;st.ptr.vx=x-st.ptr.x;st.ptr.vy=y-st.ptr.y;st.ptr.x=x;st.ptr.y=y};
   cv.addEventListener('pointermove',e=>{at(e);st.ptr.in=true});
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
-  cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
+  cv.addEventListener(fx.activateOnClick?'click':'pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
     if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
@@ -86,7 +86,7 @@ function fxTransition(o){
   if(typeof o==='string')o={src:o};o=Object.assign({src:'diag',shape:'circle',ease:'out',dur:850},o);
   let cell=20,start=-1e9,swapped=true,lastAuto=-3800+String(o.src).length*300,c={x:.5,y:.5};
   function go(st,x,y){if(st.t-start<o.dur*2.3)return;start=st.t;swapped=false;c={x:x/st.w,y:y/st.h}}
-  return {init(st){cell=Math.max(14,Math.round(Math.min(st.w,st.h)/13))},
+  return {activateOnClick:true,init(st){cell=Math.max(14,Math.round(Math.min(st.w,st.h)/13))},
     click(st){if(st.reduced)st.onSwap?.();else go(st,st.ptr.x,st.ptr.y)},
     frame(st){const {ctx,w,h,pal}=st;if(st.reduced){
         ctx.clearRect(0,0,w,h);
@@ -103,5 +103,6 @@ function fxTransition(o){
 const demo=document.querySelector(".demo");
 const st=run(demo.querySelector("canvas"),fxTransition({"shape":"square","ease":"back","src":"up"}),{pal:["#C81E16","#FFB800","#FFF1C9"]});
 st.onSwap=()=>{demo.querySelector("b").textContent=demo.classList.toggle("next")?"Dự án":"Trang chủ"};
+demo.addEventListener("click",e=>{if(e.target===demo){st.ptr.x=st.w/2;st.ptr.y=st.h/2;st.fx.click(st)}});
 </script>
 </body></html>

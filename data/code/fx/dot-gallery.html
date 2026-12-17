@@ -72,7 +72,7 @@ function run(cv,fx,opt){
   const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;st.ptr.vx=x-st.ptr.x;st.ptr.vy=y-st.ptr.y;st.ptr.x=x;st.ptr.y=y};
   cv.addEventListener('pointermove',e=>{at(e);st.ptr.in=true});
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
-  cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
+  cv.addEventListener(fx.activateOnClick?'click':'pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
     if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
@@ -92,7 +92,7 @@ function fxDotGallery(){
     else{start=st.t;pending=true}
   }
   return {init(st){S=[0,1,2].map(v=>makeScene(st.w,st.h,v));cell=Math.max(10,Math.round(Math.min(st.w,st.h)/16));last=st.t},
-    click:next,
+    activateOnClick:true,click:next,
     frame(st){const {ctx,w,h,pal}=st;
       if(st.reduced)start=-1e9;
       else if(st.t-last>3000)next(st);
