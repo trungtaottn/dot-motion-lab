@@ -164,9 +164,15 @@ L.run(`{
   const rows=[
     ...UXP.map(item=>({item,tags:uxFacets(item,item.type),text:norm(item.name)})),
     ...UXFLOWS.map(item=>({item,tags:uxFacets(item,'flow'),text:norm(item.name)})),
-    ...UXPAGES.map(item=>({item,tags:uxFacets(item,'page'),text:norm(item.name)})),
+    ...UXPAGES.map(item=>({item,tags:uxFacets(item,'page'),text:norm(uxSearchText(item))})),
   ];
   const filter=(keys=[],query='')=>navResults(rows,{keys:new Set(keys),query});
+  const gauge=rows.find(r=>r.item.id==='tp-gauge');
+  for(const query of ['First-piece inspection','Ghi số đo']){
+    if(!filter(['t-page'],query).visible.has(gauge)||
+       !searchIndex().some(r=>r.k==='Template'&&r.n===gauge.item.name&&r.d.includes(query)))
+      throw Error('Không tìm thấy mẫu theo câu chữ: '+query);
+  }
   if(filter().visible.size!==UXP.length+UXFLOWS.length+UXPAGES.length)
     throw Error('Bộ lọc mặc định làm mất mẫu');
   const topic=UXP[0].cat,subset=filter(['c-'+topic]);
