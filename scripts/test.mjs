@@ -74,6 +74,34 @@ for (const x of APPX) {
   }
 }
 
+L.run(`{
+  const saved={matchMedia,ResizeObserver,IntersectionObserver,requestAnimationFrame,cancelAnimationFrame};
+  let resize,intersect,change,frame=null,width=0,draws=0;
+  const media={matches:true,addEventListener(t,fn){change=fn},removeEventListener(){change=null}};
+  matchMedia=()=>media;
+  ResizeObserver=class{observe(){} constructor(fn){resize=fn}};
+  IntersectionObserver=class{observe(){} constructor(fn){intersect=fn}};
+  requestAnimationFrame=fn=>{if(frame)throw Error('uLoop: hai vòng vẽ');frame=fn;return 1};
+  cancelAnimationFrame=()=>frame=null;
+  const step=now=>{const fn=frame;frame=null;fn(now)};
+  const cv={isConnected:true,classList:{add(){}},getBoundingClientRect:()=>({width,height:90}),getContext:()=>({setTransform(){}})};
+  const state=uLoop({querySelector:()=>cv,addEventListener(){}},()=>draws++);
+  intersect([{isIntersecting:true}]);
+  if(frame)throw Error('uLoop: canvas chưa có kích thước');
+  width=120;resize();step(100);
+  if(draws!==1||frame||state.t)throw Error('uLoop: thiếu khung tĩnh');
+  width=200;resize();step(200);
+  if(draws!==2||frame||state.w!==200)throw Error('uLoop: mất hình sau khi đổi kích thước');
+  media.matches=false;change();step(300);step(320);
+  if(!frame||state.t!==.02)throw Error('uLoop: không chạy lại khi đổi tùy chọn');
+  intersect([{isIntersecting:false}]);resize();
+  if(frame||change)throw Error('uLoop: vẫn chạy ngoài màn hình');
+  intersect([{isIntersecting:true}]);step(400);
+  media.matches=true;change();step(420);
+  if(frame||state.t!==.02)throw Error('uLoop: không dừng khi bật giảm chuyển động');
+  Object.assign(globalThis,saved);
+}`, 'uLoop');
+
 /* ---------- 2. Code chạy độc lập trong trình duyệt giả ---------- */
 /* Tên có sẵn trong trình duyệt. Code dùng tên ngoài danh sách này mà không tự khai báo là chưa tự đủ. */
 const BROWSER = `IntersectionObserver ResizeObserver MutationObserver PerformanceObserver requestAnimationFrame cancelAnimationFrame
@@ -139,6 +167,15 @@ for (const f of files) {
   for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g))
     if (LAYOUT.test(m[2])) errors.push(`${f}: @keyframes ${m[1]} đổi kích thước/vị trí bố cục (dùng transform, opacity)`);
   const html = s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  if (f.includes('code/fx/')) {
+    const names = new Set([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m => m[1]));
+    for (const m of css.matchAll(/\banimation(?:-name)?\s*:\s*([a-zA-Z_][\w-]*)/g))
+      if (m[1] !== 'none' && !names.has(m[1])) errors.push(`${f}: thiếu @keyframes ${m[1]}`);
+    const classes = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)));
+    for (const cls of ['u-ph', 'u-scr', 'u-lb', 'u-st', 'u-again', 'fl-pg', 'fl-ov']) {
+      if (classes.has(cls) && !css.includes('.'+cls+'{')) errors.push(`${f}: thiếu CSS dùng chung .${cls}`);
+    }
+  }
   for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
     if (/aria-label(ledby)?=|title=|\bhidden\b/.test(m[1]) || /<selectedcontent|aria-label=/.test(m[2])) continue;
     if (!m[2].replace(/<[^>]*>/g, '').trim()) errors.push(`${f}: nút không có chữ, cần aria-label (${m[0].slice(0, 80)})`);

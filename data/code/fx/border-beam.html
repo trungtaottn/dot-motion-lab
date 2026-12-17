@@ -3,6 +3,7 @@
 <body style="margin:0;padding:24px">
 <!-- Border beam — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-bb{position:relative;padding:2px;border-radius:16px;overflow:hidden;width:70%}.u-bb::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 70%,var(--bg),var(--acc),transparent);animation:ua 3s linear infinite}.u-bb>div{position:relative;background:#fff;border-radius:14px;padding:24px;color:var(--dark)}.u-bb b{font-size:28px}</style>
+@keyframes uSpin{to{transform:rotate(1turn)}}.u-bb{position:relative;padding:2px;border-radius:16px;overflow:hidden;width:70%}.u-bb::before{content:"";position:absolute;inset:-50%;background:conic-gradient(from 0deg,transparent 70%,var(--bg),var(--acc),transparent);animation:uSpin 3s linear infinite}.u-bb>div{position:relative;background:#fff;border-radius:14px;padding:24px;color:var(--dark)}.u-bb b{font-size:28px}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-bb"><div>Gói Nhà máy<br><b>4,9 tr ₫</b></div></div></div>
 </body></html>
