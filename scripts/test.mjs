@@ -168,9 +168,12 @@ L.run(`{
   ];
   const filter=(keys=[],query='')=>navResults(rows,{keys:new Set(keys),query});
   const gauge=rows.find(r=>r.item.id==='tp-gauge');
+  const index=searchIndex().map(searchable);
+  if(!searchHits(index,norm('template chữ')).some(r=>r.n==='Trang giới thiệu bộ chữ'))
+    throw Error('Kết quả khớp tiêu đề bị đẩy ra khỏi danh sách');
   for(const query of ['First-piece inspection','Ghi số đo']){
     if(!filter(['t-page'],query).visible.has(gauge)||
-       !searchIndex().some(r=>r.k==='Template'&&r.n===gauge.item.name&&r.d.includes(query)))
+       !searchHits(index,norm(query)).some(r=>r.k==='Template'&&r.n===gauge.item.name))
       throw Error('Không tìm thấy mẫu theo câu chữ: '+query);
   }
   if(filter().visible.size!==UXP.length+UXFLOWS.length+UXPAGES.length)
