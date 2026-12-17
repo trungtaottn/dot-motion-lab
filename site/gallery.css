@@ -179,7 +179,7 @@ body.gallery {
 .gallery .u-wb span + span { margin-inline-start: .18em; }
 .gallery .vplayer { padding: clamp(10px,2vw,24px); }
 .gallery :is(.sec,.sh,h2,h3,.card,.blk,.gd) {
-  scroll-margin-top: calc(var(--sticky) + var(--tools-height, 100px) + 12px);
+  scroll-margin-top: 12px;
 }
 .gallery :focus-visible { outline: 3px solid var(--wb-red); outline-offset: 2px; }
 .gallery :is(.card,.lab-jumps,.gallery-menu) :focus-visible { outline-offset: -3px; }
