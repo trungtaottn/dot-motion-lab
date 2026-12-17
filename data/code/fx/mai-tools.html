@@ -5,11 +5,14 @@
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
 
 .mai-demo{
-  --mai-ground:color-mix(in srgb,var(--bg) 65%,var(--dark));
-  --mai-type:color-mix(in srgb,var(--bg) 23%,var(--dark));
-  --mai-card:color-mix(in srgb,var(--acc) 52%,var(--paper));
-  --mai-highlight:color-mix(in srgb,var(--ink) 70%,var(--paper));
+  --mai-ground:color-mix(in srgb,var(--bg) 42%,var(--dark));
+  --mai-type:color-mix(in srgb,var(--bg) 10%,var(--dark));
+  --mai-card:color-mix(in srgb,var(--acc) 32%,var(--paper));
+  --mai-highlight:color-mix(in srgb,var(--ink) 38%,var(--paper));
   position:absolute;inset:0;display:grid;place-content:center;justify-items:center;isolation:isolate;overflow:hidden;font:600 14px/1.35 system-ui,sans-serif}
+@supports (color:oklch(from red max(.76, l) c h)){
+  .mai-demo{--mai-highlight:oklch(from var(--ink) max(.76, l) c h)}
+}
 .mai-demo *{box-sizing:border-box}
 .mai-demo button{cursor:pointer;min-height:44px;border:none;font:inherit;padding:0}
 .mai-demo :focus-visible{outline:3px solid currentColor;outline-offset:3px}
