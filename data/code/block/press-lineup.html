@@ -15,10 +15,14 @@
 <style>
 .pr-layout{--pr-night:color-mix(in srgb,var(--bg) 14%,var(--dark));
     --pr-page:color-mix(in srgb,var(--acc) 36%,var(--paper));
-    --pr-gold:color-mix(in srgb,var(--ink) 72%,var(--paper));
+    --pr-gold:color-mix(in srgb,var(--ink) 36%,var(--paper));
     --pr-red:var(--bg);--pr-faint:color-mix(in srgb,currentColor 24%,transparent);
     --pr-serif:Georgia,'Times New Roman',serif;--pr-ease:cubic-bezier(.2,.8,.2,1);
-    --pr-fast:180ms;--pr-move:360ms;--pr-slow:620ms;container-type:inline-size;color:var(--pr-night);background:var(--pr-page);font:400 16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+    --pr-fast:180ms;--pr-move:360ms;--pr-slow:620ms}
+  @supports (color:oklch(from red max(.79, l) c h)){
+    .pr-layout{--pr-gold:oklch(from color-mix(in srgb,var(--ink) 72%,var(--paper)) max(.79, l) c h)}
+  }
+.pr-layout{container-type:inline-size;color:var(--pr-night);background:var(--pr-page);font:400 16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
 .pr-layout *{box-sizing:border-box}
 .pr-layout :is(h2,h3,p,figure,ol,dl,dd){margin:0;padding:0}
 .pr-layout h2{font:500 clamp(32px,6cqw,68px)/1.05 var(--pr-serif);letter-spacing:-.045em;text-wrap:balance}
