@@ -106,7 +106,9 @@ L.run(`{
       if(copy.length!==2||copy.some(s=>!s.trim()||!html.includes(esc(s))))
         throw Error('Thiếu câu chữ '+lang+': '+p.id);
     }
-    for(const layout of [d.desktop,d.mobile]){
+    for(const [device,layout] of [['Máy tính',d.desktop],['Di động',d.mobile]]){
+      if(!html.includes('role="img" aria-label="'+device+'. Hàng 1.'))
+        throw Error('Thiếu mô tả sơ đồ '+device+': '+p.id);
       for(const row of layout.split('/')){
         const cols=[...row.matchAll(/:([0-9]+)/g)].reduce((sum,m)=>sum+Number(m[1]),0);
         if(cols!==12)throw Error('Sai lưới 12 cột: '+p.id+' '+row);
