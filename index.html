@@ -618,7 +618,7 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
 .mpr i{position:sticky;top:-14px;display:block;height:4px;background:var(--bg);margin:-14px -14px 10px;width:0}.mpr p{background:#fff;padding:20px;border-radius:8px;margin:0 0 10px;font-size:14px}
 </style>
 <section id="templates" class="view" hidden>
-  <div class="sh"><h2>Templates</h2><p>Bố cục cả trang/app theo ngành: thứ tự section, lý do, chuyển cảnh, responsive; kèm token gợi ý theo phong cách và nền tảng.</p></div>
+  <div class="sh"><h2>Templates</h2><p>So sánh bố cục máy tính và di động. Mở từng mẫu để xem lý do đặt khối, câu chữ Việt – Anh và cách dùng chuyển động. Các mẫu có hiệu ứng thử được xếp trước.</p></div>
   <div id="genBody"></div>
 </section>
 <section id="diagrams" class="view" hidden>
@@ -675,6 +675,7 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
 <script src="lib/patterns.js"></script>
 <script src="lib/uic-mai.js"></script>
 <script src="lib/industry.js"></script>
+<script src="lib/uic-folio.js"></script>
 <script src="lib/fit.js"></script>
 <script src="lib/meta.js"></script>
 <script src="lib/app.js"></script>
@@ -853,6 +854,7 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
 <script src="lib/biz-gallery.js"></script>
 <script src="lib/found2.js"></script>
 <script src="lib/found3.js"></script>
+<script src="lib/page-studies.js"></script>
 <script src="lib/video.js"></script>
 <script src="lib/akstyles.js"></script>
 <script src="lib/akvideo.js"></script>
@@ -860,6 +862,6 @@ html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
 <script src="lib/boot.js"></script>
 <script>bootPage(["oldMeta","plannedBuild","uxInit","fdBuild","fdBuild2","fd3Build","moBuild","moBuild2","genBuild","dgBuild","guideBuild","vidBuild","akvBuild","searchInit"])</script>
 <!-- /build:scripts -->
-<dialog id="cd" class="cd"><div class="cd-h"><h3></h3><button data-cdcopy>Copy</button><button type="button" data-cdclose>Đóng</button></div><pre></pre></dialog>
+<dialog id="cd" class="cd" aria-labelledby="cd-title"><div class="cd-h"><h3 id="cd-title"></h3><button data-cdcopy>Copy</button><button type="button" data-cdclose>Đóng</button></div><pre></pre></dialog>
 </body>
 </html>

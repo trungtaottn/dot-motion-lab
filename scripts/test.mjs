@@ -93,6 +93,28 @@ L.run(`{
   if(!narrowed.patterns.includes(item)||narrowed.patterns.some(p=>p.ind!==item.ind||p.type!==item.type))
     throw Error('Các điều kiện lọc mẫu UX không kết hợp đúng');
 }`, 'UX facets');
+L.run(`{
+  const studies=UXPAGES.filter(p=>p.design);
+  if(!studies.some(p=>p.design.effect))throw Error('Thiếu mẫu có hiệu ứng thử');
+  for(const p of studies){
+    const d=p.design,html=pageCard(p);
+    if(![p.motion,p.resp,d.placement,d.reduced,d.style.art,d.voice].every(v=>v?.trim())||
+       p.s.some(([id,reason])=>!UXBY[id]||!reason?.trim()))
+      throw Error('Thiếu hướng dẫn hoặc khối không tồn tại: '+p.id);
+    for(const lang of ['vi','en']){
+      const copy=d.copy[lang];
+      if(copy.length!==2||copy.some(s=>!s.trim()||!html.includes(esc(s))))
+        throw Error('Thiếu câu chữ '+lang+': '+p.id);
+    }
+    for(const layout of [d.desktop,d.mobile]){
+      for(const row of layout.split('/')){
+        const cols=[...row.matchAll(/:([0-9]+)/g)].reduce((sum,m)=>sum+Number(m[1]),0);
+        if(cols!==12)throw Error('Sai lưới 12 cột: '+p.id+' '+row);
+      }
+    }
+    if(d.effect&&!html.includes('data-copy='))throw Error('Thiếu demo: '+p.id);
+  }
+}`, 'Template studies');
 // Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
 {
   const reduced = { matches: true, addEventListener(type, fn) { this.change = fn; } };

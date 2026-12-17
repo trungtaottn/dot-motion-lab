@@ -34,7 +34,7 @@ const KINDS = {
   biz: ['Bộ SME & doanh nghiệp', 'Component tự chạy cho quán, tiệm, xưởng Việt Nam (tiền VND, VietQR, chứng từ…).'],
   pattern: ['UX patterns', 'Section, component, layout, mobile; chung và theo 12 ngành.'],
   flow: ['Flows', 'Luồng nhiều màn, mỗi bước trỏ tới pattern.'],
-  template: ['Page templates', 'Bố cục cả trang, thứ tự section và lý do.'],
+  template: ['Page templates', 'Sơ đồ máy tính/di động, thứ tự khối, chuyển động, câu chữ Việt – Anh.'],
   motion: ['Motion', 'Chuyển màn, micro-interaction, cuộn, spring.'],
   foundation: ['Foundations', 'Quy tắc nền: chữ, màu, khoảng cách, bố cục, nội dung, art direction.'],
   guide: ['Chọn nhanh theo mục đích', 'Mỗi mục đích nên dùng hiệu ứng, chuyển động, bố cục nào.'],

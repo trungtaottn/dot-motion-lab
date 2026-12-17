@@ -5131,6 +5131,30 @@
      "Điều hướng phụ"
     ]
    ],
+   "motion": "Cho ảnh sản phẩm hiện một lần trong 180 ms, không đẩy dòng tiêu đề.",
+   "resp": "Đặt nút trước ảnh, cắt ảnh vào vùng thao tác thay vì thu nhỏ cả màn hình.",
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "[title text btn]:5 img:7 =23",
+    "mobile": "[title btn]:12 =13/img:12 =12",
+    "placement": "Lời hứa và nút ở 5 cột trái; 7 cột phải dành cho một tác vụ thật.",
+    "voice": "Mở bằng việc đội nhóm làm được, tránh khẩu hiệu.",
+    "copy": {
+     "vi": [
+      "Mọi đơn hàng trong một bảng",
+      "Xem bảng mẫu"
+     ],
+     "en": [
+      "Every order in one view",
+      "View sample board"
+     ]
+    },
+    "reduced": "Đặt sẵn ảnh sản phẩm ngay khi tải, không chờ hiệu ứng để hiện nút."
+   },
    "ind": "general"
   },
   {
@@ -5163,9 +5187,33 @@
     ],
     [
      "footer-minimal",
-     ""
+     "Giữ liên kết pháp lý sau ô nhận tin"
     ]
    ],
+   "motion": "Mở ảnh bằng độ mờ trong 180 ms; video đợi người xem bấm.",
+   "resp": "Ảnh dọc trước, tiếp theo là ngày ra mắt và ô email một cột.",
+   "design": {
+    "style": {
+     "name": "Sân khấu",
+     "accent": "#703c18",
+     "art": "Ảnh lớn trên nền than, chữ trắng, điểm hổ phách cho nút chính. Archivo đậm đối lập với chú thích mảnh."
+    },
+    "desktop": "video:12 =16/title:7 input:3 btn:2 =7",
+    "mobile": "img:12 =11/title:12 =6/input:12 =5/btn:12 =5",
+    "placement": "Ảnh tràn chiều ngang, hàng kế chia 7/5 cho tên sản phẩm và đăng ký.",
+    "voice": "Mời nhận đúng một thông báo; nói rõ gửi khi nào.",
+    "copy": {
+     "vi": [
+      "Máy ảnh bỏ túi sắp ra mắt",
+      "Báo tôi khi mở bán"
+     ],
+     "en": [
+      "A pocket camera is coming",
+      "Notify me at launch"
+     ]
+    },
+    "reduced": "Dùng ảnh bìa tĩnh và nút phát có tên; không tự mở video."
+   },
    "ind": "general"
   },
   {
@@ -5178,7 +5226,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Đi thẳng tới chuyên mục"
     ],
     [
      "blog-featured",
@@ -5194,9 +5242,33 @@
     ],
     [
      "footer-newsletter",
-     ""
+     "Cho phép quản lý đăng ký cũ"
     ]
    ],
+   "motion": "Gạch chân đường dẫn khi trỏ hoặc focus trong 120 ms, không phóng ảnh.",
+   "resp": "Ảnh bìa nằm trên tựa, danh sách bài mới xếp một cột theo thời gian.",
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "img:7 [sub title text]:5 =17/card:4 card:4 card:4 =7",
+    "mobile": "img:12 =10/title:12 =6/list:12 =10",
+    "placement": "Đặt bài chọn lọc cạnh ảnh 7 cột. Bên dưới chia ba chủ đề đồng cấp.",
+    "voice": "Gợi tò mò bằng một chi tiết địa phương, không giật tít.",
+    "copy": {
+     "vi": [
+      "Một sáng ở chợ nổi",
+      "Đọc phóng sự"
+     ],
+     "en": [
+      "A morning at the floating market",
+      "Read the story"
+     ]
+    },
+    "reduced": "Gạch chân liên kết ngay khi nhận tiêu điểm, giữ ảnh đứng yên."
+   },
    "ind": "general"
   },
   {
@@ -5210,7 +5282,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Trở về mục lục"
     ],
     [
      "blog-post",
@@ -5230,9 +5302,33 @@
     ],
     [
      "footer-simple",
-     ""
+     "Đường dẫn bản quyền sau bài"
     ]
    ],
+   "motion": "Khi chuyển đề mục, hiện dấu mốc ở lề; không chạy chữ khi cuộn.",
+   "resp": "Mục lục thu vào phần mở rộng trước bài; chú thích theo ngay sau ảnh.",
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "toc:3 [title text img]:7 gap:2 =24",
+    "mobile": "tab:12 =3/title:12 =6/img:12 =9/text:12 =6",
+    "placement": "Neo mục lục ở lề trái, giữ thân bài tối đa 68 ký tự một dòng, chừa lề phải.",
+    "voice": "Giữ giọng người kể và gọi tên phần đọc tiếp.",
+    "copy": {
+     "vi": [
+      "Theo dấu một mẻ gốm",
+      "Đọc phần nung men"
+     ],
+     "en": [
+      "Following a batch of pottery",
+      "Read about glazing"
+     ]
+    },
+    "reduced": "Đổi dấu mục đang đọc tại chỗ, nhảy thẳng tới đề mục đã chọn."
+   },
    "ind": "general"
   },
   {
@@ -5253,9 +5349,33 @@
     ],
     [
      "footer-minimal",
-     ""
+     "Đặt liên kết báo lỗi cuối tài liệu"
     ]
    ],
+   "motion": "Mục đang đọc đổi dấu ngay; phản hồi sao chép hiện trong 120 ms.",
+   "resp": "Tìm kiếm trên cùng; hai mục lục thu gọn riêng, mã dài cuộn trong khung.",
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "search:12 =5/toc:3 [title code]:7 list:2 =18",
+    "mobile": "search:12 =5/tab:12 =4/title:12 =6/code:12 =10",
+    "placement": "Cây tài liệu 3 cột, ví dụ chạy được 7 cột, liên kết trong bài 2 cột.",
+    "voice": "Dùng động từ mệnh lệnh và giữ nguyên tên lệnh.",
+    "copy": {
+     "vi": [
+      "Gửi yêu cầu đầu tiên",
+      "Sao chép ví dụ"
+     ],
+     "en": [
+      "Send your first request",
+      "Copy example"
+     ]
+    },
+    "reduced": "Đổi nhãn thành “Đã sao chép” ngay cạnh đoạn mã, không trượt thông báo."
+   },
    "ind": "general"
   },
   {
@@ -5268,7 +5388,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Quay về thông tin sản phẩm"
     ],
     [
      "price-3tier",
@@ -5288,13 +5408,37 @@
     ],
     [
      "cta-band",
-     ""
+     "Chọn gói khi đã rõ điều kiện"
     ],
     [
      "footer-columns",
-     ""
+     "Tra cứu điều khoản thanh toán"
     ]
    ],
+   "motion": "Chuyển kỳ bằng con trỏ trượt 160 ms; thay giá ngay, không đếm số.",
+   "resp": "Gói đang xem ở đầu, các gói khác xếp dọc. Hiện tổng cả kỳ dưới đơn giá.",
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "gap:4 toggle:4 gap:4 =4/[price list btn]:4 [price list btn]:4 [price list btn]:4 =20",
+    "mobile": "toggle:12 =4/[price list btn]:12 =16/price:12 =5",
+    "placement": "Đặt kỳ thanh toán trên ba gói bằng nhau, nút chọn chung đường cơ sở.",
+    "voice": "Nêu đơn vị, chu kỳ và phí phát sinh trước khi mời chọn.",
+    "copy": {
+     "vi": [
+      "Chọn gói theo số thành viên",
+      "So sánh giới hạn"
+     ],
+     "en": [
+      "Choose by team size",
+      "Compare limits"
+     ]
+    },
+    "reduced": "Đánh dấu kỳ đã chọn và hiện giá mới tức thì, không trượt con trỏ."
+   },
    "ind": "general"
   },
   {
@@ -5307,7 +5451,7 @@
    "s": [
     [
      "header-centered",
-     ""
+     "Giữ lối đến dự án và liên hệ"
     ],
     [
      "hero-type",
@@ -5327,9 +5471,33 @@
     ],
     [
      "footer-simple",
-     ""
+     "Bổ sung địa chỉ sau biểu mẫu"
     ]
    ],
+   "motion": "Chú thích dịch lên 4 px trong 160 ms khi focus hoặc trỏ; trên cảm ứng luôn hiện.",
+   "resp": "Mỗi hàng một tác phẩm, giữ tỷ lệ ảnh và tên dự án ngay dưới.",
+   "design": {
+    "style": {
+     "name": "Sân khấu",
+     "accent": "#703c18",
+     "art": "Ảnh lớn trên nền than, chữ trắng, điểm hổ phách cho nút chính. Archivo đậm đối lập với chú thích mảnh."
+    },
+    "desktop": "title:9 gap:3 =7/img:8 [img text]:4 =17",
+    "mobile": "title:12 =7/img:12 =13/sub:12 =3",
+    "placement": "Mở bằng tuyên ngôn lệch trái. Chọn một ảnh ngang 8 cột đối trọng ảnh dọc 4 cột.",
+    "voice": "Nói về chất liệu và mục tiêu của từng dự án.",
+    "copy": {
+     "vi": [
+      "Nhận diện cho xưởng mộc",
+      "Xem bộ ứng dụng"
+     ],
+     "en": [
+      "An identity for a woodshop",
+      "Explore the identity"
+     ]
+    },
+    "reduced": "Hiện chú thích cố định dưới ảnh với cả chuột và cảm ứng."
+   },
    "ind": "general"
   },
   {
@@ -5361,6 +5529,30 @@
      "Chi tiết"
     ]
    ],
+   "motion": "Mở chi tiết từ cạnh phải trong 180 ms, giữ hàng đang chọn.",
+   "resp": "Ưu tiên cảnh báo, chuyển hàng thành thẻ và mở chi tiết ở màn riêng.",
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "list:2 [kpi chart table]:10 =26",
+    "mobile": "banner:12 =5/kpi:6 kpi:6 =6/list:12 =14",
+    "placement": "Thanh bên 2 cột. Phần còn lại đi từ chỉ số tới biểu đồ rồi bảng cần xử lý.",
+    "voice": "Nêu kỳ báo cáo, mô tả ngoại lệ thay vì chỉ tô màu.",
+    "copy": {
+     "vi": [
+      "Đơn trễ trong ca này",
+      "Xem đơn cần xử lý"
+     ],
+     "en": [
+      "Late orders this shift",
+      "Review late orders"
+     ]
+    },
+    "reduced": "Mở chi tiết ngay, giữ dấu chọn ở hàng gốc để dễ quay lại."
+   },
    "ind": "general"
   },
   {
@@ -5393,9 +5585,33 @@
     ],
     [
      "footer-mega",
-     ""
+     "Đặt chính sách đổi trả cạnh hỗ trợ"
     ]
    ],
+   "motion": "Đổi ảnh theo lựa chọn màu trong 160 ms; giữ tên và giá đứng yên.",
+   "resp": "Đặt ảnh trên lời giới thiệu, lưới hai cột có tên và giá luôn hiện.",
+   "design": {
+    "style": {
+     "name": "Quầy hàng",
+     "accent": "#a82218",
+     "art": "Ảnh vật thật trên nền kem, chữ đen, đỏ gạch cho hành động. Archivo đậm cho tên món, giá dùng số thẳng cột."
+    },
+    "desktop": "[title btn]:5 img:7 =16/card:3 card:3 card:3 card:3 =8",
+    "mobile": "img:12 =10/title:12 =6/card:6 card:6 =9",
+    "placement": "Bên trái là đường vào bộ sưu tập, bên phải là ảnh đang dùng; dưới ảnh là bốn món.",
+    "voice": "Gọi đúng chất liệu và công dụng, không tạo khan hiếm giả.",
+    "copy": {
+     "vi": [
+      "Vải lanh cho ngày nóng",
+      "Xem bộ sưu tập"
+     ],
+     "en": [
+      "Linen for warm days",
+      "Shop the collection"
+     ]
+    },
+    "reduced": "Thay ảnh tức thì, ghi tên màu đã chọn cạnh giá."
+   },
    "ind": "general"
   },
   {
@@ -5408,7 +5624,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Lối tắt đến đội ngũ"
     ],
     [
      "hero-type",
@@ -5432,9 +5648,33 @@
     ],
     [
      "footer-columns",
-     ""
+     "Đưa về các trang sản phẩm"
     ]
    ],
+   "motion": "Đổi ảnh tư liệu khi chọn mốc trong 180 ms, không tự chuyển năm.",
+   "resp": "Dòng thời gian chạy dọc, đặt năm trước mỗi ảnh và lời kể.",
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "title:7 img:5 =14/steps:12 =4/text:6 text:6 =6",
+    "mobile": "title:12 =7/img:12 =11/text:12 =6",
+    "placement": "Lời mở ở trái, ảnh đội ngũ ở phải. Mốc thời gian nối hai cột chuyện ngắn.",
+    "voice": "Kể ở ngôi thứ nhất số nhiều bằng sự kiện kiểm chứng được.",
+    "copy": {
+     "vi": [
+      "Chúng tôi bắt đầu từ một xưởng nhỏ",
+      "Gặp đội ngũ"
+     ],
+     "en": [
+      "We started in a small workshop",
+      "Meet the team"
+     ]
+    },
+    "reduced": "Thay năm và ảnh cùng lúc khi nhấn mốc, không cuộn tự động."
+   },
    "ind": "general"
   },
   {
@@ -5447,7 +5687,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Nhảy tới giá hoặc bản thử"
     ],
     [
      "saas-hero-product",
@@ -5475,17 +5715,39 @@
     ],
     [
      "faq-accordion",
-     ""
+     "Giải đáp về dữ liệu và hợp đồng"
     ],
     [
      "cta-band",
-     ""
+     "Hẹn buổi giới thiệu"
     ],
     [
      "footer-columns",
-     ""
+     "Tra cứu pháp lý và hỗ trợ"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "[title text btn]:6 [img tab]:6 =23",
+    "mobile": "title:12 =6/btn:12 =5/img:12 =10/tab:12 =4",
+    "placement": "Chia đôi lời hứa và minh họa; đặt công tắc vai trò sát hình sẽ đổi.",
+    "voice": "Nói với người duyệt và người dùng bằng cùng một kết quả cụ thể.",
+    "copy": {
+     "vi": [
+      "Duyệt đề xuất ngay trong nhóm",
+      "Xem quy trình duyệt"
+     ],
+     "en": [
+      "Approve requests as a team",
+      "See the workflow"
+     ]
+    },
+    "reduced": "Hiện sẵn tất cả khối; đổi nội dung tab tại chỗ."
+   }
   },
   {
    "ind": "saas",
@@ -5497,41 +5759,63 @@
    "s": [
     [
      "nav-sidebar",
-     ""
+     "Giữ phạm vi tổ chức"
     ],
     [
      "app-dashboard",
-     ""
+     "Chỉ ra việc cần chú ý"
     ],
     [
      "app-table",
-     ""
+     "Lọc bản ghi theo vấn đề"
     ],
     [
      "app-detail",
-     ""
+     "Xử lý một bản ghi không mất bộ lọc"
     ],
     [
      "saas-billing",
-     ""
+     "Đối chiếu gói trước khi đổi"
     ],
     [
      "app-settings",
-     ""
+     "Tách thiết lập khỏi tác vụ hằng ngày"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "toc:2 table:6 [title form]:4 =24",
+    "mobile": "search:12 =5/list:12 =15/nav:12 =4",
+    "placement": "Điều hướng, danh sách và quyền của người đang chọn chia 2/6/4 cột.",
+    "voice": "Nêu tên đối tượng và phạm vi trước khi đổi quyền.",
+    "copy": {
+     "vi": [
+      "Quyền truy cập của nhóm Kho",
+      "Xem lại quyền"
+     ],
+     "en": [
+      "Warehouse team access",
+      "Review permissions"
+     ]
+    },
+    "reduced": "Chuyển bước ngay, giữ tiêu đề và số bước hiện tại."
+   }
   },
   {
    "ind": "ai",
    "id": "tp-ai-landing",
    "name": "Landing sản phẩm AI",
    "why": "Cho thử ngay, rồi mới thuyết phục.",
-   "motion": "Typing cursor trong ô nhập, word blur-in tiêu đề.",
+   "motion": "Gợi ý xuất hiện một lần khi chọn nghề, không tự gõ vào ô nhập.",
    "resp": "Ô nhập full width, gợi ý cuộn ngang.",
    "s": [
     [
      "header-simple",
-     ""
+     "Vào lại phiên đã lưu"
     ],
     [
      "ai-empty-skills",
@@ -5539,7 +5823,7 @@
     ],
     [
      "proof-logos",
-     ""
+     "Nêu đơn vị đã cho phép công bố"
     ],
     [
      "feat-tabs",
@@ -5551,13 +5835,35 @@
     ],
     [
      "faq-accordion",
-     ""
+     "Giải thích giới hạn và quyền riêng tư"
     ],
     [
      "footer-simple",
-     ""
+     "Truy cập điều khoản sử dụng"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Nhịp chậm",
+     "accent": "#315c83",
+     "art": "Nền sương, mực xanh đậm, xanh biển cho lựa chọn. Noto Sans nét vừa, khoảng dòng rộng."
+    },
+    "desktop": "gap:2 [title form btn]:8 gap:2 =18/card:4 card:4 card:4 =7",
+    "mobile": "title:12 =7/form:12 =9/btn:12 =5/tab:6 tab:6 =4",
+    "placement": "Căn giữa khung thử 8 cột; ba ví dụ nằm ngay dưới, chưa điền sẵn dữ liệu riêng.",
+    "voice": "Nêu định dạng đầu ra và mời kiểm tra, không hứa chính xác tuyệt đối.",
+    "copy": {
+     "vi": [
+      "Thử tóm tắt một biên bản",
+      "Dùng đoạn mẫu"
+     ],
+     "en": [
+      "Try summarizing meeting notes",
+      "Use sample text"
+     ]
+    },
+    "reduced": "Hiện trọn gợi ý ngay khi chọn nghề, không mô phỏng gõ chữ."
+   }
   },
   {
    "ind": "ai",
@@ -5569,21 +5875,43 @@
    "s": [
     [
      "ai-home-prompt",
-     ""
+     "Chọn việc trước khi viết yêu cầu"
     ],
     [
      "ai-chat",
-     ""
+     "Làm rõ đầu vào bằng hội thoại"
     ],
     [
      "ai-artifact",
-     ""
+     "Đọc bản nháp riêng với luồng chat"
     ],
     [
      "ai-agent-steps",
-     ""
+     "Kiểm tra các bước trước khi áp dụng"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "[list input]:5 [title code]:7 =24",
+    "mobile": "list:12 =13/card:12 =7/input:12 =5",
+    "placement": "Hội thoại trái 5 cột, bản nháp phải 7 cột. Giữ nút áp dụng bên bản nháp.",
+    "voice": "Phân biệt đề xuất với thay đổi đã lưu.",
+    "copy": {
+     "vi": [
+      "Bản nháp chưa áp dụng",
+      "So sánh hai bản"
+     ],
+     "en": [
+      "Draft not yet applied",
+      "Compare versions"
+     ]
+    },
+    "reduced": "Mở ngay bảng kết quả, vẫn giữ bản nháp bên cạnh để so sánh."
+   }
   },
   {
    "ind": "fintech",
@@ -5595,49 +5923,71 @@
    "s": [
     [
      "fin-home",
-     ""
+     "Xem số dư khả dụng"
     ],
     [
      "fin-transfer",
-     ""
+     "Đối chiếu người nhận và số tiền"
     ],
     [
      "fin-pin",
-     ""
+     "Xác thực sau khi đã kiểm tra"
     ],
     [
      "fin-cards",
-     ""
+     "Quản lý hạn mức riêng"
     ],
     [
      "fin-insights",
-     ""
+     "Nhìn lại khoản chi theo kỳ"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "[kpi btn]:5 table:7 =20",
+    "mobile": "kpi:12 =7/btn:6 btn2:6 =5/list:12 =12",
+    "placement": "Số dư và nút chuyển tiền cùng một vùng; lịch sử có người nhận và thời điểm ở bên phải.",
+    "voice": "Gọi đúng bước xác nhận, không nói tiền đã gửi khi còn chờ.",
+    "copy": {
+     "vi": [
+      "Kiểm tra người nhận",
+      "Xem lại giao dịch"
+     ],
+     "en": [
+      "Check the recipient",
+      "Review transfer"
+     ]
+    },
+    "reduced": "Hiện màn xác nhận tĩnh, giữ nguyên tên người nhận và số tiền."
+   }
   },
   {
    "ind": "fintech",
    "id": "tp-fin-landing",
    "name": "Landing fintech",
    "why": "Lợi ích tiền → tin cậy → tải app.",
-   "motion": "Glass card nổi, số lãi suất number ticker.",
+   "motion": "Hiện thẻ khi chọn kỳ hạn; giữ số liệu tĩnh để so sánh.",
    "resp": "Ảnh điện thoại xuống dưới chữ.",
    "s": [
     [
      "header-simple",
-     ""
+     "Phân biệt đăng nhập với tải ứng dụng"
     ],
     [
      "fin-landing",
-     ""
+     "Nêu lợi ích và điều kiện cùng lúc"
     ],
     [
      "proof-stats",
-     ""
+     "Dẫn nguồn cho từng con số"
     ],
     [
      "feat-zigzag",
-     ""
+     "Minh họa từng cách dùng tiền"
     ],
     [
      "saas-security",
@@ -5649,9 +5999,31 @@
     ],
     [
      "footer-columns",
-     ""
+     "Tra cứu biểu phí và khiếu nại"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Nhịp chậm",
+     "accent": "#315c83",
+     "art": "Nền sương, mực xanh đậm, xanh biển cho lựa chọn. Noto Sans nét vừa, khoảng dòng rộng."
+    },
+    "desktop": "[title text btn]:7 phone:5 =24",
+    "mobile": "title:12 =7/sub:12 =3/btn:12 =5/phone:12 =11",
+    "placement": "Đặt điều kiện hưởng lãi cạnh con số, minh họa kỳ hạn trên điện thoại phía phải.",
+    "voice": "Viết trung tính, nêu rõ giả định và nguồn của số liệu.",
+    "copy": {
+     "vi": [
+      "Tiền lãi thay đổi theo kỳ hạn",
+      "Xem cách tính"
+     ],
+     "en": [
+      "Interest varies by term",
+      "See the calculation"
+     ]
+    },
+    "reduced": "Đổi kỳ hạn và tiền lãi cùng lúc, không đếm tăng."
+   }
   },
   {
    "ind": "ecommerce",
@@ -5663,25 +6035,47 @@
    "s": [
     [
      "shop-home-mobile",
-     ""
+     "Chọn nhóm hàng"
     ],
     [
      "shop-filters-sheet",
-     ""
+     "Thu hẹp trước khi xem món"
     ],
     [
      "shop-pdp-mobile",
-     ""
+     "Chọn đúng phiên bản"
     ],
     [
      "m-checkout",
-     ""
+     "Chốt tổng tiền gồm phí"
     ],
     [
      "shop-order-track",
-     ""
+     "Theo dõi sau khi đặt"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Quầy hàng",
+     "accent": "#a82218",
+     "art": "Ảnh vật thật trên nền kem, chữ đen, đỏ gạch cho hành động. Archivo đậm cho tên món, giá dùng số thẳng cột."
+    },
+    "desktop": "list:3 card:2 card:2 card:2 card:3 =19",
+    "mobile": "search:12 =5/tab:4 tab:4 tab:4 =4/card:6 card:6 =14",
+    "placement": "Lọc bên trái lưới trên web; ở màn nhỏ đặt bộ lọc và số kết quả ngay dưới tìm kiếm.",
+    "voice": "Mô tả thuộc tính phân biệt món trước lời mời mua.",
+    "copy": {
+     "vi": [
+      "Chọn đôi vừa chân",
+      "Mở bảng kích cỡ"
+     ],
+     "en": [
+      "Find your fit",
+      "Open size guide"
+     ]
+    },
+    "reduced": "Mở thẳng chi tiết, giữ cùng ảnh đại diện và tên món."
+   }
   },
   {
    "ind": "health",
@@ -5689,25 +6083,47 @@
    "name": "App sức khoẻ",
    "why": "Hôm nay → ghi nhanh → tiến bộ.",
    "motion": "Chuyển động chậm, spring nhẹ, không nhấp nháy.",
-   "resp": "Widget màn hình khoá.",
+   "resp": "Trên điện thoại, đưa nút ghi nhanh lên trước lịch sử.",
    "s": [
     [
      "hl-today",
-     ""
+     "Đặt hôm nay làm mốc"
     ],
     [
      "hl-log",
-     ""
+     "Ghi một lần ngay tại chỗ"
     ],
     [
      "hl-workout",
-     ""
+     "Xem bài tập theo sức"
     ],
     [
      "hl-records",
-     ""
+     "Đối chiếu lịch sử theo tuần"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Nhịp chậm",
+     "accent": "#315c83",
+     "art": "Nền sương, mực xanh đậm, xanh biển cho lựa chọn. Noto Sans nét vừa, khoảng dòng rộng."
+    },
+    "desktop": "[title btn]:4 [chart list]:8 =22",
+    "mobile": "title:12 =7/btn:12 =5/chart:12 =8/sub:12 =3",
+    "placement": "Tách nút ghi hôm nay khỏi xu hướng dài hạn; luôn đặt đơn vị cạnh số đo.",
+    "voice": "Mời quan sát, không phán xét hay đưa chẩn đoán.",
+    "copy": {
+     "vi": [
+      "Hôm nay bạn thấy thế nào?",
+      "Ghi cảm nhận"
+     ],
+     "en": [
+      "How do you feel today?",
+      "Log how I feel"
+     ]
+    },
+    "reduced": "Thay hiệu ứng nảy bằng dấu chọn và thời điểm ghi nhận."
+   }
   },
   {
    "ind": "edu",
@@ -5719,25 +6135,47 @@
    "s": [
     [
      "edu-landing",
-     ""
+     "Chọn mục tiêu học"
     ],
     [
      "edu-course",
-     ""
+     "Xem yêu cầu đầu vào"
     ],
     [
      "edu-lesson",
-     ""
+     "Học một ý mỗi lần"
     ],
     [
      "edu-quiz",
-     ""
+     "Kiểm tra ngay sau bài"
     ],
     [
      "edu-streak",
-     ""
+     "Gợi ý buổi tiếp theo không gây áp lực"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Nhịp chậm",
+     "accent": "#315c83",
+     "art": "Nền sương, mực xanh đậm, xanh biển cho lựa chọn. Noto Sans nét vừa, khoảng dòng rộng."
+    },
+    "desktop": "[video progress]:8 [title list]:4 =23",
+    "mobile": "video:12 =11/progress:12 =4/title:12 =6/btn:12 =5",
+    "placement": "Bài học chiếm 8 cột, đề cương và vị trí đang học ở 4 cột phải.",
+    "voice": "Nhắc lại bước vừa xong và gợi ý việc kế tiếp.",
+    "copy": {
+     "vi": [
+      "Tiếp tục bài về tỉ lệ",
+      "Học tiếp từ ví dụ"
+     ],
+     "en": [
+      "Resume your lesson on ratios",
+      "Continue from the example"
+     ]
+    },
+    "reduced": "Dùng nhãn đúng hoặc sai kèm giải thích, bỏ hiệu ứng chúc mừng."
+   }
   },
   {
    "ind": "travel",
@@ -5749,77 +6187,143 @@
    "s": [
     [
      "tr-search",
-     ""
+     "Chốt ngày và số khách"
     ],
     [
      "tr-results",
-     ""
+     "So tổng giá cùng điều kiện"
     ],
     [
      "tr-detail",
-     ""
+     "Kiểm tra tiện nghi và hủy chỗ"
     ],
     [
      "shop-checkout",
-     ""
+     "Duyệt chi phí trước trả tiền"
     ],
     [
      "tr-boarding",
-     ""
+     "Lưu vé dùng ngoại tuyến"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "search:12 =5/list:5 map:7 =19",
+    "mobile": "search:12 =5/toggle:12 =4/card:12 =14",
+    "placement": "Tìm theo ngày ở hàng đầu, kết quả bên trái và vị trí đồng bộ trên bản đồ phải.",
+    "voice": "Nêu tổng giá theo đêm đã chọn, không giấu phụ phí.",
+    "copy": {
+     "vi": [
+      "Chỗ ở gần ga Huế",
+      "So tổng chi phí"
+     ],
+     "en": [
+      "Stays near Huế station",
+      "Compare total costs"
+     ]
+    },
+    "reduced": "Mở ảnh tĩnh đúng tỷ lệ, giữ tên chỗ ở khi đổi chế độ."
+   }
   },
   {
    "ind": "media",
    "id": "tp-media",
    "name": "Streaming",
    "why": "Nổi bật → khám phá → xem → đăng ký.",
-   "motion": "Mini player thu nhỏ bằng drag.",
-   "resp": "TV: điều hướng bằng remote, focus to.",
+   "motion": "Thu nhỏ trình phát bằng nút hoặc kéo, không tự phát tập kế tiếp.",
+   "resp": "Điện thoại xếp danh sách dưới trình phát; TV có viền chọn lớn.",
    "s": [
     [
      "md-home",
-     ""
+     "Tiếp tục nội dung dở dang"
     ],
     [
      "md-player",
-     ""
+     "Xem tập đã chọn"
     ],
     [
      "md-podcast",
-     ""
+     "Nghe tiếp khi rời màn hình"
     ],
     [
      "md-paywall",
-     ""
+     "Nêu giới hạn trước khi mời nâng gói"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sân khấu",
+     "accent": "#703c18",
+     "art": "Ảnh lớn trên nền than, chữ trắng, điểm hổ phách cho nút chính. Archivo đậm đối lập với chú thích mảnh."
+    },
+    "desktop": "video:9 list:3 =18/progress:12 =4",
+    "mobile": "video:12 =10/progress:12 =3/list:12 =11",
+    "placement": "Đặt danh sách tập cạnh khung phim và thanh thời gian dưới phim, tránh che phụ đề.",
+    "voice": "Nhắc đúng tập và vị trí đang xem.",
+    "copy": {
+     "vi": [
+      "Bạn đang xem tập hai",
+      "Xem tiếp từ 12:04"
+     ],
+     "en": [
+      "You are on episode two",
+      "Resume at 12:04"
+     ]
+    },
+    "reduced": "Thu trình phát tức thì, giữ mốc thời gian và nút phát."
+   }
   },
   {
    "ind": "social",
    "id": "tp-social",
    "name": "Mạng xã hội",
    "why": "Feed → tương tác → hồ sơ → nhắn tin.",
-   "motion": "Like burst, pull to refresh, story progress.",
+   "motion": "Chỉ chạy tiến độ tin khi bấm Tự phát; cho dừng và đổi tin thủ công.",
    "resp": "Desktop: 3 cột (nav, feed, gợi ý).",
    "s": [
     [
      "so-feed",
-     ""
+     "Mở bằng nội dung theo dõi"
     ],
     [
      "so-stories",
-     ""
+     "Xem cập nhật ngắn theo ý muốn"
     ],
     [
      "so-profile",
-     ""
+     "Kiểm tra danh tính tác giả"
     ],
     [
      "so-dm",
-     ""
+     "Đưa trao đổi riêng ra khỏi luồng công khai"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "toc:3 [img text]:6 list:3 =24",
+    "mobile": "avatar:3 sub:9 =5/img:12 =12/text:12 =6",
+    "placement": "Cột giữa cho bài viết, hai bên dành cho điều hướng và gợi ý. Điện thoại ưu tiên tác giả trước ảnh.",
+    "voice": "Gần gũi nhưng không gây áp lực phải đăng bài.",
+    "copy": {
+     "vi": [
+      "Một góc phố bạn thích",
+      "Chia sẻ với nhóm"
+     ],
+     "en": [
+      "A street corner you love",
+      "Share with the group"
+     ]
+    },
+    "reduced": "Tắt tự phát, hiện số thứ tự và hai nút chuyển tin."
+   }
   },
   {
    "ind": "productivity",
@@ -5831,21 +6335,43 @@
    "s": [
     [
      "pr-search",
-     ""
+     "Tìm đúng không gian làm việc"
     ],
     [
      "pr-doc",
-     ""
+     "Ghi quyết định khi còn ngữ cảnh"
     ],
     [
      "pr-board",
-     ""
+     "Gắn trách nhiệm cho từng việc"
     ],
     [
      "pr-calendar",
-     ""
+     "Đối chiếu thời hạn với lịch"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "search:9 btn:3 =5/list:4 list:4 list:4 =18",
+    "mobile": "input:9 btn:3 =5/list:12 =18",
+    "placement": "Đặt tạo nhanh cạnh tìm kiếm. Ba cột việc tương ứng chờ, đang làm và xong.",
+    "voice": "Dùng tên việc có động từ, không dùng mã làm tiêu đề.",
+    "copy": {
+     "vi": [
+      "Việc cần bàn giao hôm nay",
+      "Thêm việc"
+     ],
+     "en": [
+      "Handovers due today",
+      "Add task"
+     ]
+    },
+    "reduced": "Đổi bảng và lịch ngay, giữ ngày cùng việc đang chọn."
+   }
   },
   {
    "ind": "devtools",
@@ -5857,55 +6383,99 @@
    "s": [
     [
      "dev-hero",
-     ""
+     "Cho thấy kết quả đầu tiên"
     ],
     [
      "dev-onboard",
-     ""
+     "Chạy thử tối thiểu"
     ],
     [
      "dev-docs",
-     ""
+     "Tra tham số khi cần mở rộng"
     ],
     [
      "dev-dashboard",
-     ""
+     "Xem sức khỏe dịch vụ"
     ],
     [
      "dev-logs",
-     ""
+     "Đi từ lỗi cụ thể tới dấu vết"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "[title text btn]:5 code:7 =22",
+    "mobile": "title:12 =6/code:12 =12/btn:12 =5",
+    "placement": "Lệnh đầu tiên ở 7 cột cạnh phần giới thiệu; trên điện thoại đặt nút sao chép dưới mã.",
+    "voice": "Tên tham số giữ nguyên, báo rõ ví dụ chỉ dùng dữ liệu mẫu.",
+    "copy": {
+     "vi": [
+      "Tạo dự án thử trên máy",
+      "Chép lệnh khởi tạo"
+     ],
+     "en": [
+      "Start a local demo",
+      "Copy setup command"
+     ]
+    },
+    "reduced": "Hiện ngay mã và nhãn xác nhận khi sao chép thành công."
+   }
   },
   {
    "ind": "mes",
    "id": "tp-mes",
    "name": "Hệ thống MES",
    "why": "Xưởng → OEE → bảo trì → truy vết.",
-   "motion": "Gần như không chuyển động trên màn xưởng; chỉ trạng thái nhấp nháy khi lỗi.",
+   "motion": "Giữ màn hình tĩnh; lỗi có nhãn, biểu tượng và thời điểm, không nhấp nháy.",
    "resp": "Mobile cho tổ trưởng, TV cho xưởng.",
    "s": [
     [
      "mes-shopfloor",
-     ""
+     "Nhận diện dây chuyền"
     ],
     [
      "mes-oee",
-     ""
+     "Khoanh vùng mất năng suất"
     ],
     [
      "mes-maintenance",
-     ""
+     "Xếp việc theo máy"
     ],
     [
      "mes-trace",
-     ""
+     "Lần theo lô liên quan"
     ],
     [
      "mes-andon",
-     ""
+     "Nêu người phụ trách khi cần hỗ trợ"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "banner:12 =4/kpi:4 kpi:4 kpi:4 =6/table:12 =13",
+    "mobile": "banner:12 =5/list:12 =13/btn:12 =5",
+    "placement": "Cảnh báo ở trên cùng, ba chỉ số đứng trước bảng máy; trên điện thoại đưa nút nhận việc sau danh sách.",
+    "voice": "Mã máy, hiện trạng, thời điểm rồi mới đến hành động.",
+    "copy": {
+     "vi": [
+      "Máy 04 chờ kiểm tra",
+      "Xem phiếu bảo trì"
+     ],
+     "en": [
+      "Machine 04 awaits inspection",
+      "View service ticket"
+     ]
+    },
+    "reduced": "Giữ nguyên vị trí hàng máy khi cập nhật lỗi; ghi thời điểm ngay trong hàng."
+   }
   },
   {
    "ind": "ecommerce",
@@ -5917,7 +6487,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Đi thẳng đến bộ quà"
     ],
     [
      "camp-hero",
@@ -5949,9 +6519,31 @@
     ],
     [
      "footer-simple",
-     ""
+     "Giữ thông tin liên hệ sau ưu đãi"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Quầy hàng",
+     "accent": "#a82218",
+     "art": "Ảnh vật thật trên nền kem, chữ đen, đỏ gạch cho hành động. Archivo đậm cho tên món, giá dùng số thẳng cột."
+    },
+    "desktop": "[title btn]:5 img:7 =18/card:4 card:4 card:4 =7",
+    "mobile": "img:12 =12/title:12 =6/btn:12 =5",
+    "placement": "Để quà chiếm 7 cột, chừa nền thoáng quanh lời chúc. Nêu hạn giao ngay cạnh nút.",
+    "voice": "Lời chúc ngắn, gọi đúng người nhận thay vì thúc ép.",
+    "copy": {
+     "vi": [
+      "Một hộp trà gửi về nhà",
+      "Chọn quà Tết"
+     ],
+     "en": [
+      "A box of tea for home",
+      "Choose a Tết gift"
+     ]
+    },
+    "reduced": "Bỏ hạt rơi và hiệu ứng khi cuộn, hiện sẵn ảnh quà cùng hạn giao."
+   }
   },
   {
    "ind": "media",
@@ -5963,7 +6555,7 @@
    "s": [
     [
      "header-simple",
-     ""
+     "Nhảy tới lịch hoặc vé"
     ],
     [
      "camp-hero",
@@ -5971,29 +6563,443 @@
     ],
     [
      "camp-countdown",
-     ""
+     "Đặt mốc mở cửa theo giờ địa phương"
     ],
     [
      "evt-speakers",
-     ""
+     "Gắn từng người với chủ đề"
     ],
     [
      "evt-agenda",
-     ""
+     "Kiểm tra phiên trùng giờ"
     ],
     [
      "evt-tickets",
-     ""
+     "So quyền lợi rồi chọn hạng vé"
     ],
     [
      "faq-accordion",
-     ""
+     "Nêu quy định hoàn và chuyển vé"
     ],
     [
      "footer-simple",
-     ""
+     "Lưu đầu mối hỗ trợ"
     ]
-   ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sân khấu",
+     "accent": "#703c18",
+     "art": "Ảnh lớn trên nền than, chữ trắng, điểm hổ phách cho nút chính. Archivo đậm đối lập với chú thích mảnh."
+    },
+    "desktop": "[title sub btn]:7 img:5 =16/tab:3 list:9 =9",
+    "mobile": "title:12 =6/sub:12 =3/btn:12 =5/tab:6 tab:6 =3/list:12 =8",
+    "placement": "Tên, thời gian và đường vào vé cùng bên trái; ảnh khách mời ở phải, lịch bên dưới.",
+    "voice": "Ghi rõ ngày, múi giờ và địa điểm trước lời mời.",
+    "copy": {
+     "vi": [
+      "Đêm nhạc bên sông",
+      "Xem lịch biểu diễn"
+     ],
+     "en": [
+      "A night of riverside music",
+      "View the lineup"
+     ]
+    },
+    "reduced": "Thay bộ đếm bằng ngày giờ cố định kèm múi giờ."
+   }
+  },
+  {
+   "id": "tp-tide",
+   "ind": "travel",
+   "name": "Lịch tham quan theo con nước",
+   "why": "Chọn giờ đi → so hai bến → kiểm tra điều kiện → lưu tuyến.",
+   "motion": "Khi đổi mực nước, nâng lớp nước và thay dấu bến trong 160 ms. Luôn có tên bến bằng chữ.",
+   "resp": "Đặt giờ, tên bến và nguồn dự báo trước sơ đồ; nút lưu nằm dưới lộ trình.",
+   "s": [
+    [
+     "tr-search",
+     "Chọn ngày và giờ khởi hành"
+    ],
+    [
+     "tr-results",
+     "Đối chiếu các bến cùng thời điểm"
+    ],
+    [
+     "tr-detail",
+     "Xem giờ cập nhật và điều kiện di chuyển"
+    ],
+    [
+     "tr-trip-mobile",
+     "Lưu điểm hẹn trước khi rời mạng"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "[title toggle list]:5 map:7 =24",
+    "mobile": "title:12 =6/toggle:12 =3/map:12 =11/btn:12 =5",
+    "placement": "Bảng giờ 5 cột đặt sát bản đồ 7 cột. Cùng một ký hiệu bến xuất hiện ở cả hai.",
+    "voice": "Giọng hướng dẫn viên. Phân biệt dự báo với thông báo vận hành thực tế.",
+    "copy": {
+     "vi": [
+      "Ra đảo từ bến nào?",
+      "Xem bến theo giờ"
+     ],
+     "en": [
+      "Which pier serves the island?",
+      "Check by departure time"
+     ]
+    },
+    "reduced": "Thay sơ đồ tức thì và luôn ghi tên bến cạnh mực nước.",
+    "effect": "fx:folio-tide"
+   }
+  },
+  {
+   "id": "tp-slot",
+   "ind": "health",
+   "name": "Đổi lịch hẹn tại phòng khám",
+   "why": "Đọc lịch cũ → chọn giờ mới → so sánh → xác nhận riêng.",
+   "motion": "Trượt viền chọn 160 ms, không di chuyển giờ. Chọn giờ chưa phải xác nhận.",
+   "resp": "Lịch cũ thành dòng đầu; các ca xếp hai cột, nút xem lại ở cuối.",
+   "s": [
+    [
+     "hl-today",
+     "Chỉ rõ lịch sắp tới"
+    ],
+    [
+     "hl-booking",
+     "Chỉ hiện giờ có thể chuyển"
+    ],
+    [
+     "form-multistep",
+     "Đặt giờ cũ và mới cạnh nhau trước bước gửi"
+    ],
+    [
+     "fb-inline",
+     "Giữ lịch cũ nếu đổi không thành công"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Nhịp chậm",
+     "accent": "#315c83",
+     "art": "Nền sương, mực xanh đậm, xanh biển cho lựa chọn. Noto Sans nét vừa, khoảng dòng rộng."
+    },
+    "desktop": "[title text]:4 [tab table btn]:8 =22",
+    "mobile": "title:12 =7/card:6 card:6 =11/btn:12 =5",
+    "placement": "Tóm tắt lịch cũ chiếm 4 cột trái, lưới giờ và nút xem lại chiếm 8 cột phải.",
+    "voice": "Bình tĩnh, nêu lịch nào còn hiệu lực. Không dùng “Đã đổi” trước phản hồi.",
+    "copy": {
+     "vi": [
+      "Chọn giờ khám mới",
+      "Xem lại hai lịch"
+     ],
+     "en": [
+      "Choose a new time",
+      "Compare appointments"
+     ]
+    },
+    "reduced": "Đổi viền chọn tại chỗ, hiển thị giờ mới bằng chữ.",
+    "effect": "fx:folio-slot"
+   }
+  },
+  {
+   "id": "tp-fold",
+   "ind": "edu",
+   "name": "Phiếu ôn tập có lời giải trực quan",
+   "why": "Dự đoán trước khi mở đáp án, đối chiếu bằng hình rồi thử một câu tương tự.",
+   "motion": "Khi mở lời giải, ghép hai mảnh trong 160 ms. Không giới hạn thời gian trả lời.",
+   "resp": "Câu hỏi ở đầu, tiếp theo là hình, lựa chọn và nút mở lời giải.",
+   "s": [
+    [
+     "edu-lesson",
+     "Nhắc quy tắc bằng một ví dụ"
+    ],
+    [
+     "edu-quiz",
+     "Để người học tự chọn trước"
+    ],
+    [
+     "fb-inline",
+     "Giải thích vì sao thay vì chỉ báo điểm"
+    ],
+    [
+     "edu-dashboard",
+     "Đánh dấu phần cần ôn lại"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Nhịp chậm",
+     "accent": "#315c83",
+     "art": "Nền sương, mực xanh đậm, xanh biển cho lựa chọn. Noto Sans nét vừa, khoảng dòng rộng."
+    },
+    "desktop": "img:6 [title form btn]:6 =23",
+    "mobile": "title:12 =6/img:12 =10/form:12 =6/btn:12 =5",
+    "placement": "Chia đôi vùng minh họa và phiếu trả lời. Giữ kết quả bằng chữ ngay dưới hình.",
+    "voice": "Đặt câu hỏi gợi mở và chỉ ra bước có thể thử lại.",
+    "copy": {
+     "vi": [
+      "Hai phần tư bằng bao nhiêu?",
+      "Ghép thử hai mảnh"
+     ],
+     "en": [
+      "What do two quarters make?",
+      "Join the pieces"
+     ]
+    },
+    "reduced": "Hiện hình nửa vòng tròn và phép tính cùng lúc, không xoay mảnh.",
+    "effect": "fx:folio-fold"
+   }
+  },
+  {
+   "id": "tp-pair",
+   "ind": "ecommerce",
+   "name": "Chọn bộ trà theo số khách",
+   "why": "Xem món lẻ → thử ghép bộ → đọc tổng giá → kiểm tra giỏ.",
+   "motion": "Tách thêm xuất hiện trong 160 ms khi chọn bộ. Tổng tiền đổi ngay, không tự thêm giỏ.",
+   "resp": "Ảnh đứng trên tùy chọn, tổng tiền và nút xem giỏ liền nhau.",
+   "s": [
+    [
+     "shop-pdp",
+     "Đặt đơn giá cạnh tên sản phẩm"
+    ],
+    [
+     "shop-bundle",
+     "Chọn số lượng có chủ ý"
+    ],
+    [
+     "shop-reviews",
+     "Đối chiếu ảnh thực và kích thước"
+    ],
+    [
+     "shop-cart",
+     "Cho sửa từng món trước khi trả"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Quầy hàng",
+     "accent": "#a82218",
+     "art": "Ảnh vật thật trên nền kem, chữ đen, đỏ gạch cho hành động. Archivo đậm cho tên món, giá dùng số thẳng cột."
+    },
+    "desktop": "img:7 [title price toggle btn]:5 =24",
+    "mobile": "img:12 =11/toggle:12 =4/price:12 =5/btn:12 =5",
+    "placement": "Ảnh chính chiếm 7 cột trái, các lựa chọn gói và tổng giá cùng trục ở 5 cột phải.",
+    "voice": "Gọi tên món và số lượng; chỉ nói tiết kiệm khi có giá đối chiếu.",
+    "copy": {
+     "vi": [
+      "Một tách hay một đôi?",
+      "Xem tổng tiền"
+     ],
+     "en": [
+      "One cup or a pair?",
+      "Check total"
+     ]
+    },
+    "reduced": "Hiện ngay số tách đã chọn và tổng giá, không dịch ảnh.",
+    "effect": "fx:folio-pair"
+   }
+  },
+  {
+   "id": "tp-split",
+   "ind": "fintech",
+   "name": "Bảng chia chi phí chuyến đi",
+   "why": "Chọn khoản chi → xem cách chia → sửa phần lẻ → gửi bản nháp cho nhóm.",
+   "motion": "Tách ba phần bằng nhau trong 160 ms; giữ tổng và đơn vị tiền đứng yên.",
+   "resp": "Ghim tổng ở đầu danh sách, mỗi người một dòng gồm tên và phần phải trả.",
+   "s": [
+    [
+     "fin-insights",
+     "Chọn khoản trong kỳ thay vì gõ lại"
+    ],
+    [
+     "form-long",
+     "Đánh dấu người tham gia và người ứng tiền"
+    ],
+    [
+     "app-report",
+     "Cộng lại các phần, chỉ rõ ai nhận phần lẻ"
+    ],
+    [
+     "fb-inline",
+     "Báo chênh lệch ngay cạnh tổng trước khi chia sẻ"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Sổ việc",
+     "accent": "#155a54",
+     "art": "Nền trắng, mực than, xanh cổ vịt cho thao tác. Archivo đậm cho tên việc, số thẳng cột."
+    },
+    "desktop": "[title table]:8 [price list btn]:4 =24",
+    "mobile": "price:12 =6/list:12 =13/btn:12 =5",
+    "placement": "Các khoản chi ở 8 cột, phép tính và tổng đối soát ở 4 cột còn lại.",
+    "voice": "Dùng “dự tính” để phân biệt với lệnh chuyển tiền. Hiện đầy đủ đơn vị.",
+    "copy": {
+     "vi": [
+      "Mỗi người góp bao nhiêu?",
+      "Xem bảng chia dự tính"
+     ],
+     "en": [
+      "How much per person?",
+      "Preview the split"
+     ]
+    },
+    "reduced": "Hiện ba phần tĩnh cùng số tiền mỗi người, không tách thanh.",
+    "effect": "fx:folio-split"
+   }
+  },
+  {
+   "id": "tp-caption",
+   "ind": "media",
+   "name": "Kho phỏng vấn có bản chép lời",
+   "why": "Chọn đoạn theo chủ đề, nghe hoặc đọc, rồi lấy trích dẫn kèm mốc thời gian.",
+   "motion": "Thu sóng âm trong 160 ms khi mở bản chép. Không tự phát hay cuộn theo lời.",
+   "resp": "Thanh nghe ở trên, bản chép một cột ngay dưới. Giữ nút trở về mốc đang nghe.",
+   "s": [
+    [
+     "blog-list",
+     "Tìm câu chuyện theo người kể"
+    ],
+    [
+     "md-podcast",
+     "Nghe từ mốc đã chọn"
+    ],
+    [
+     "md-article",
+     "Đọc nguyên văn, phân biệt người nói"
+    ],
+    [
+     "blog-author",
+     "Ghi nguồn và quyền sử dụng bản ghi"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Tạp chí",
+     "accent": "#943020",
+     "art": "Giấy ngà, chữ nâu đen, son đỏ cho mục đang đọc. Noto Serif cho tựa, Archivo cho chú thích."
+    },
+    "desktop": "[img progress btn]:4 [title text text]:8 =23",
+    "mobile": "title:12 =6/progress:12 =4/btn:12 =5/text:12 =6/text:12 =6",
+    "placement": "Khung nghe 4 cột bên trái, lời thoại 8 cột bên phải. Căn thẳng mốc thời gian.",
+    "voice": "Giữ nguyên lời kể, ghi chú đoạn không nghe rõ thay vì tự điền.",
+    "copy": {
+     "vi": [
+      "Chuyện người lái đò",
+      "Đọc lời phỏng vấn"
+     ],
+     "en": [
+      "The ferry operator’s story",
+      "Read transcript"
+     ]
+    },
+    "reduced": "Đổi trực tiếp từ sóng âm sang lời thoại, giữ nguyên mốc nghe.",
+    "effect": "fx:folio-caption"
+   }
+  },
+  {
+   "id": "tp-diff",
+   "ind": "devtools",
+   "name": "Đối chiếu cấu hình trước phát hành",
+   "why": "Chọn hai phiên bản → khoanh dòng thay đổi → tra ý nghĩa → ghi quyết định.",
+   "motion": "Cặp dấu ngoặc dịch vào trong 160 ms. Giữ ký hiệu cộng, trừ và số dòng.",
+   "resp": "Xếp bản cũ trước bản mới theo cặp; giữ số dòng cạnh giá trị khi cuộn ngang.",
+   "s": [
+    [
+     "docs-changelog",
+     "Chọn mốc so sánh"
+    ],
+    [
+     "dev-logs",
+     "Xem dòng đổi trong ngữ cảnh"
+    ],
+    [
+     "dev-docs",
+     "Tra đơn vị và giá trị mặc định"
+    ],
+    [
+     "saas-audit",
+     "Lưu người duyệt và lý do"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "tab:6 tab:6 =4/code:6 code:6 =16/btn:4 gap:8 =5",
+    "mobile": "tab:12 =3/code:12 =8/code:12 =8/btn:12 =5",
+    "placement": "Hai phiên bản rộng bằng nhau, tiêu đề mỗi bên ghi môi trường và thời điểm.",
+    "voice": "Nêu tham số, giá trị cũ và mới. Không dùng màu làm tín hiệu duy nhất.",
+    "copy": {
+     "vi": [
+      "Thời gian chờ đã đổi",
+      "Xem dòng khác biệt"
+     ],
+     "en": [
+      "Timeout changed",
+      "Show changed lines"
+     ]
+    },
+    "reduced": "Đặt ngoặc sẵn quanh dòng sửa, hiện giá trị trước và sau bằng chữ.",
+    "effect": "fx:folio-diff"
+   }
+  },
+  {
+   "id": "tp-gauge",
+   "ind": "mes",
+   "name": "Phiếu kiểm kích thước đầu ca",
+   "why": "Chọn lô → đọc dung sai → ghi giá trị đo → chuyển người phụ trách nếu lệch.",
+   "motion": "Hai mép khép trong 160 ms khi xem minh họa. Số đo thực tế không chạy đếm.",
+   "resp": "Mã lô và giới hạn trên ô nhập, kết luận bằng chữ dưới số đo, nút gửi cuối phiếu.",
+   "s": [
+    [
+     "mes-trace",
+     "Xác định đúng lô và phiên bản bản vẽ"
+    ],
+    [
+     "mes-mobile-check",
+     "Cho đối chiếu yêu cầu trước khi ghi"
+    ],
+    [
+     "fb-inline",
+     "Ghi đơn vị, giá trị và trạng thái bằng chữ"
+    ],
+    [
+     "mes-maintenance",
+     "Chuyển sai lệch cùng dữ liệu gốc"
+    ]
+   ],
+   "design": {
+    "style": {
+     "name": "Bàn kỹ thuật",
+     "accent": "#324b75",
+     "art": "Nền xám nhạt, mực than, xanh chàm cho tiêu điểm. Archivo cho nhãn, monospace cho mã và số đo."
+    },
+    "desktop": "[title img]:7 [kpi form btn]:5 =23",
+    "mobile": "sub:12 =3/kpi:12 =5/form:12 =9/btn:12 =5",
+    "placement": "Bản vẽ ở 7 cột trái. Giới hạn và ô nhập nằm cùng trục ở 5 cột phải.",
+    "voice": "Mã và đơn vị rõ ràng; chưa nhập thì ghi “Chưa đo”, không mặc định đạt.",
+    "copy": {
+     "vi": [
+      "Kiểm kích thước mẫu đầu ca",
+      "Ghi số đo"
+     ],
+     "en": [
+      "First-piece inspection",
+      "Record measurement"
+     ]
+    },
+    "reduced": "Hiện dưỡng ở vị trí cuối, kèm số đo và kết luận bằng chữ.",
+    "effect": "fx:folio-gauge"
+   }
   }
  ],
  "diagrams": [
@@ -15428,7 +16434,7 @@
   {
    "name": "Progress ring",
    "group": "Loading",
-   "desc": "Vòng tiến độ có số, đầu bo tròn.",
+   "desc": "Nhấn vòng để tăng 25 điểm phần trăm. Đạt 100% thì nhấn để đặt lại.",
    "fit": "Upload, đồng bộ, mục tiêu ngày",
    "avoid": "Chờ không biết tổng (dùng spinner)",
    "factory": "dom",
@@ -15436,7 +16442,7 @@
    "meta": {
     "engine": "css+js",
     "cost": "thấp",
-    "input": "tự chạy",
+    "input": "chạm hoặc bàn phím",
     "platforms": [
      "webapp",
      "mobile"
@@ -15448,8 +16454,8 @@
     "touch": "có",
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
-   "html": "<svg class=\"u-ring\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"50\"/><circle class=\"v\" cx=\"60\" cy=\"60\" r=\"50\"/><text x=\"60\" y=\"68\">0%</text></svg>",
-   "css": ".u-ring{width:130px}.u-ring circle{fill:none;stroke:#e6ddd7;stroke-width:10}.u-ring .v{stroke:var(--bg);stroke-linecap:round;stroke-dasharray:314;stroke-dashoffset:314;transform:rotate(-90deg);transform-origin:center}.u-ring text{font:800 24px Archivo,sans-serif;text-anchor:middle;fill:var(--dark)}"
+   "html": "<button type=\"button\" class=\"u-ring\" aria-label=\"Tăng tiến độ, hiện 25%\"><svg aria-hidden=\"true\" viewBox=\"0 0 120 120\"><circle cx=\"60\" cy=\"60\" r=\"50\"/><circle class=\"v\" cx=\"60\" cy=\"60\" r=\"50\" pathLength=\"100\"/><text x=\"60\" y=\"68\">25%</text></svg></button>",
+   "css": ".u-ring{width:108px;height:108px;padding:0;border:0;border-radius:50%;background:var(--paper);cursor:pointer}.u-ring:focus-visible{outline:3px solid var(--dark)}.u-ring circle{fill:none;stroke:#e6ddd7;stroke-width:10}.u-ring .v{stroke:var(--dark);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:75;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset .16s ease-out}.u-ring text{font:800 24px Archivo,sans-serif;text-anchor:middle;fill:var(--dark)}"
   },
   {
    "name": "Shimmer skeleton",
@@ -15846,7 +16852,7 @@
   {
    "name": "Story progress",
    "group": "Mobile & cử chỉ",
-   "desc": "Thanh tiến độ dạng story, chạm trái/phải để lùi/tới.",
+   "desc": "Chạm trái/phải để lùi/tới. Chủ động bật phát tự động hoặc dừng để đọc.",
    "fit": "Story, onboarding, tóm tắt năm",
    "avoid": "Nội dung cần đọc lâu",
    "factory": "dom",
@@ -15854,7 +16860,7 @@
    "meta": {
     "engine": "css+js",
     "cost": "thấp",
-    "input": "chạm, vuốt",
+    "input": "chạm hoặc bàn phím",
     "platforms": [
      "webapp",
      "mobile"
@@ -15866,8 +16872,8 @@
     "touch": "có",
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
-   "html": "<div class=\"u-ph u-story\"><div class=\"bars\"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div class=\"ct\">1</div></div>",
-   "css": ".u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-ph.u-story{background:linear-gradient(170deg,var(--bg),var(--dark))}.u-story .bars{position:absolute;top:12px;left:10px;right:10px;display:flex;gap:4px}.u-story .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}.u-story .bars b{display:block;height:100%;width:0;background:#fff}.u-story .ct{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:60px;font-weight:800}"
+   "html": "<div class=\"u-ph u-story\"><div class=\"bars\" aria-hidden=\"true\"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class=\"ct\" role=\"status\">1 / 4</span><button type=\"button\" aria-label=\"Mục trước\">‹</button><button type=\"button\" aria-label=\"Mục sau\">›</button><button type=\"button\" class=\"play\">Tự phát</button></div>",
+   "css": ".u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}\n.u-ph.u-story{background:var(--dark);color:var(--paper);display:flex;align-items:center;justify-content:space-between}\n.u-story .bars{position:absolute;top:14px;left:10px;right:10px;display:flex;gap:4px}\n.u-story .bars i{flex:1;height:4px;background:rgba(255,255,255,.35)}\n.u-story .bars b{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:var(--paper)}\n.u-story .done b,.u-story .current b{transform:scaleX(1)}\n.u-story.playing .current b{animation:uStoryRead 2.5s linear both}\n.u-story.playing.away .current b{animation-play-state:paused}\n@keyframes uStoryRead{from{transform:scaleX(0)}to{transform:scaleX(1)}}\n.u-story .ct{position:absolute;inset:0;display:grid;place-items:center;font:800 32px system-ui;pointer-events:none}\n.u-story button{height:78%;width:48px;border:0;background:transparent;color:inherit;font-size:28px;padding:0;cursor:pointer}\n.u-story button:focus-visible{outline:2px solid;outline-offset:-4px}\n.u-story .play{position:absolute;bottom:12px;left:25%;height:44px;width:50%;font-size:14px;border:1px solid;border-radius:22px}\n@media(prefers-reduced-motion:reduce){.u-story .play{display:none}.u-story.playing .current b{animation:none}}"
   },
   {
    "name": "Dynamic island pill",
@@ -15880,7 +16886,7 @@
    "meta": {
     "engine": "css+js",
     "cost": "thấp",
-    "input": "chạm, vuốt",
+    "input": "chạm hoặc bàn phím",
     "platforms": [
      "webapp",
      "mobile"
@@ -15892,8 +16898,8 @@
     "touch": "có",
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
-   "html": "<div class=\"u-ph u-di\"><div class=\"pill\"><i></i><span>Đơn đang giao · 8 phút</span></div><p>Bấm vào viên ở trên</p></div>",
-   "css": ".u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-di .pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:28px;border-radius:16px;background:#111;color:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;overflow:hidden;transition:width .45s cubic-bezier(.34,1.3,.64,1),height .45s cubic-bezier(.34,1.3,.64,1),border-radius .45s;cursor:pointer}.u-di .pill i{flex:none;width:10px;height:10px;border-radius:50%;background:#3ac46b}.u-di .pill span{white-space:nowrap;font-size:13px;opacity:0;transition:opacity .2s}.u-di .pill.open{width:180px;height:64px;border-radius:26px}.u-di .pill.open span{opacity:1;transition-delay:.2s}.u-di p{position:absolute;top:120px;width:100%;text-align:center;font-size:13px;color:#7a6c66}"
+   "html": "<div class=\"u-ph u-di\"><button type=\"button\" class=\"pill\" aria-expanded=\"false\" aria-label=\"Tình trạng giao hàng\"><span hidden>Đơn đang giao · 8 phút</span></button><p>Bấm vào viên ở trên</p></div>",
+   "css": ".u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}\n.u-di .pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:180px;height:64px;color:var(--paper);background:none;border:0;cursor:pointer;font:600 13px system-ui}\n.u-di .pill::before,.u-di .pill::after{content:\"\";position:absolute;inset:0;background:var(--dark);border-radius:32px;transform:scale(.5,.55);transition:transform .18s ease-out}\n.u-di .pill::after{margin:auto;width:10px;height:10px;background:var(--acc);transform:none}\n.u-di .pill[aria-expanded=true]::before{transform:none}\n.u-di .pill[aria-expanded=true]::after{transform:scale(0)}\n.u-di .pill:focus-visible{outline:2px solid var(--dark)}\n.u-di .pill span{position:relative;z-index:1}\n.u-di p{position:absolute;top:120px;width:100%;text-align:center;font-size:13px;color:var(--dark)}"
   },
   {
    "name": "Segmented + haptic press",
@@ -15906,7 +16912,7 @@
    "meta": {
     "engine": "css+js",
     "cost": "thấp",
-    "input": "chạm, vuốt",
+    "input": "chạm hoặc bàn phím",
     "platforms": [
      "webapp",
      "mobile"
@@ -15918,8 +16924,8 @@
     "touch": "có",
     "reduced": "tắt animation, giữ trạng thái cuối"
    },
-   "html": "<div class=\"u-ph u-seg\"><div class=\"sg\"><i></i><button>Ngày</button><button>Tuần</button><button>Tháng</button></div></div>",
-   "css": ".u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-seg{display:grid;place-items:center}.u-seg .sg{position:relative;display:flex;background:#e9e2dc;border-radius:12px;padding:3px;width:170px}.u-seg .sg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:#fff;border-radius:9px;box-shadow:0 2px 6px rgba(0,0,0,.12);transition:transform .35s cubic-bezier(.34,1.3,.64,1)}.u-seg button{position:relative;flex:1;border:0;background:none;font:600 13px Archivo,sans-serif;min-height:34px;transition:transform .15s}.u-seg button:active{transform:scale(.94)}"
+   "html": "<div class=\"u-ph u-seg\"><div class=\"sg\" role=\"group\" aria-label=\"Khoảng thời gian\"><i aria-hidden=\"true\"></i><button type=\"button\" aria-pressed=\"true\">Ngày</button><button type=\"button\" aria-pressed=\"false\">Tuần</button><button type=\"button\" aria-pressed=\"false\">Tháng</button></div></div>",
+   "css": ".u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-seg{display:grid;place-items:center}.u-seg .sg{position:relative;display:flex;background:#e9e2dc;border-radius:12px;padding:3px;width:170px;box-sizing:border-box}.u-seg .sg i{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);background:var(--paper);border-radius:9px;transition:transform .18s ease-out}.u-seg button{position:relative;flex:1;padding:0;color:var(--dark);border:0;background:none;font:600 13px Archivo,sans-serif;min-height:44px;transition:transform .15s;cursor:pointer}.u-seg button[aria-pressed=true]{text-decoration:underline}.u-seg button:active{transform:scale(.94)}"
   },
   {
    "name": "Mesh gradient động",
@@ -22176,6 +23182,222 @@
    },
    "html": "<div class=\"mai-demo mai-pass\"><div class=\"mai-ticket\"><div><small>SUẤT 19:30</small><strong>Đêm hoa</strong><output>Ghế A12 · Chưa soát</output></div><span aria-hidden=\"true\">A12</span></div><button type=\"button\">Soát vé</button></div>",
    "css": "\n.mai-demo{\n  --mai-ground:color-mix(in srgb,var(--bg) 42%,var(--dark));\n  --mai-type:color-mix(in srgb,var(--bg) 10%,var(--dark));\n  --mai-card:color-mix(in srgb,var(--acc) 32%,var(--paper));\n  --mai-highlight:color-mix(in srgb,var(--ink) 38%,var(--paper));\n  position:absolute;inset:0;display:grid;place-content:center;justify-items:center;isolation:isolate;overflow:hidden;font:600 14px/1.35 system-ui,sans-serif}\n@supports (color:oklch(from red max(.76, l) c h)){\n  .mai-demo{--mai-highlight:oklch(from var(--ink) max(.76, l) c h)}\n}\n.mai-demo *{box-sizing:border-box}\n.mai-demo button{cursor:pointer;min-height:44px;border:none;font:inherit;padding:0}\n.mai-demo :focus-visible{outline:3px solid currentColor;outline-offset:3px}\n@media(prefers-reduced-motion:reduce){.mai-demo *,.mai-demo *::before,.mai-demo *::after{transition:none!important;animation:none!important}}\n\n.mai-pass{background:var(--mai-type);color:var(--mai-type);gap:22px;grid-template-columns:min(88%,258px)}\n.mai-ticket{position:relative;width:100%;display:grid;grid-template-columns:1fr 22%;filter:drop-shadow(0 8px 5px #160e0c45)}\n.mai-ticket>div,.mai-ticket span{background:var(--mai-card);border-radius:8px}\n.mai-ticket>div{display:grid;gap:9px;padding:15px 12px;align-content:center}\n.mai-ticket small{letter-spacing:.1em;color:var(--mai-type)}\n.mai-ticket strong{font:700 clamp(21px,4vw,28px)/1.1 Georgia,serif}\n.mai-ticket output{font-size:12px}\n.mai-ticket span{display:grid;place-items:center;background:var(--mai-highlight);border-left:3px dotted var(--mai-type);font:800 19px monospace;transform-origin:0 100%;transition:transform .55s cubic-bezier(.18,.75,.15,1),opacity .45s}\n.mai-pass.is-used span{transform:translate(52px,96px) rotate(42deg);opacity:0}\n.mai-pass.is-used .mai-ticket>div{transform:translateX(11%)}\n.mai-ticket>div{transition:transform .4s .12s}\n.mai-pass button{border-radius:22px;background:var(--mai-highlight);color:var(--mai-type);padding:0 20px}\n.mai-pass button:focus-visible{outline-color:var(--mai-card)}\n"
+  },
+  {
+   "name": "Thủy triều trên bản đồ",
+   "group": "Thẻ, nút & hover",
+   "desc": "Bật lớp nước lớn để xem bến nào còn lối đi. Đường bờ dâng, biển báo nổi lên.",
+   "fit": "Lịch tham quan vùng ven biển, so sánh hai kịch bản",
+   "avoid": "Dùng minh họa thay dữ liệu thủy triều thực",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-tide\"><input type=\"checkbox\" aria-label=\"Xem lúc nước lớn\"><strong>Xem lúc nước lớn</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><path class=\"fl-line\" d=\"M12 85h57V69h50V53h54V37h55M12 94h65V78h50V62h54V46h47\"/>\n    <g class=\"fl-shift fl-water\"><path class=\"fl-tone\" d=\"M0 98q30 -9 60 0t60 0t60 0t60 0v78H0Z\"/>\n    <path stroke=\"var(--dark)\" fill=\"none\" d=\"M24 111q12 -6 24 0t24 0m84 0q12 -6 24 0t24 0\"/></g>\n    <g class=\"fl-shift fl-port0\"><circle cx=\"56\" cy=\"67\" r=\"14\"/><text x=\"56\" y=\"72\" fill=\"var(--dark)\" text-anchor=\"middle\">A</text></g><g class=\"fl-shift fl-port1\"><circle cx=\"187\" cy=\"21\" r=\"14\"/><text x=\"187\" y=\"26\" fill=\"var(--dark)\" text-anchor=\"middle\">B</text></g></svg>\n    <span role=\"status\"><b class=\"fl-before\">Nước ròng · đi bến A</b><b class=\"fl-after\">Nước lớn · đi bến B</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-tide .fl-water{}.fl-tide input:checked~svg .fl-water{transform:translateY(-36px)}\n.fl-tide .fl-port0{}.fl-tide input:checked~svg .fl-port0{transform:translateY(8px);opacity:0}\n.fl-tide .fl-port1{opacity:.45}.fl-tide input:checked~svg .fl-port1{opacity:1;transform:scale(1.12)}"
+  },
+  {
+   "name": "Cửa sổ chọn giờ khám",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Khung giờ đã chọn dịch giữa hai cột, thời gian cũ còn nguyên để đối chiếu.",
+   "fit": "Đổi giờ hẹn trước khi xác nhận",
+   "avoid": "Tự đổi lịch thật khi chưa xin phép",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-slot\"><input type=\"checkbox\" aria-label=\"Chọn ca chiều\"><strong>Chọn ca chiều</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><rect class=\"fl-shift fl-slot-frame fl-line\" x=\"21\" y=\"14\" width=\"94\" height=\"96\" rx=\"12\" style=\"stroke:var(--signal);stroke-width:4\"/>\n    <g class=\"fl-tone\"><circle cx=\"68\" cy=\"48\" r=\"12\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(0 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(45 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(90 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(135 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(180 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(225 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(270 68 48)\"/><path d=\"M66 25h4v7h-4z\" transform=\"rotate(315 68 48)\"/>\n    <path d=\"M184 26a22 22 0 1 0 10 37 23 23 0 0 1-10-37Z\"/></g>\n    <g text-anchor=\"middle\"><text x=\"68\" y=\"92\">08:30</text><text x=\"172\" y=\"92\">14:00</text></g></svg>\n    <span role=\"status\"><b class=\"fl-before\">Đang chọn 08:30</b><b class=\"fl-after\">Đang chọn 14:00</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-slot .fl-slot-frame{}.fl-slot input:checked~svg .fl-slot-frame{transform:translateX(104px)}"
+  },
+  {
+   "name": "Gập hình giải toán",
+   "group": "Thẻ, nút & hover",
+   "desc": "Hai phần tư ghép thành một nửa khi mở lời giải. Phép tính luôn có bản chữ.",
+   "fit": "Thẻ ôn phân số, minh họa hình học",
+   "avoid": "Thay lời giải đầy đủ bằng chuyển động",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-fold\"><input type=\"checkbox\" aria-label=\"Ghép hai phần tư\"><strong>Ghép hai phần tư</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><circle class=\"fl-line\" cx=\"120\" cy=\"62\" r=\"46\" stroke-dasharray=\"2 6\"/>\n    <path class=\"fl-tone fl-shift fl-quarter\" d=\"M119 60H74a45 45 0 0 1 45-45Z\"/>\n    <path class=\"fl-shift fl-quarter2\" d=\"M121 60V15a45 45 0 0 1 45 45Z\"/></svg>\n    <span role=\"status\"><b class=\"fl-before\">¼ + ¼ = ?</b><b class=\"fl-after\">¼ + ¼ = ½</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-fold .fl-quarter{transform:translate(-22px,22px) rotate(-20deg)}.fl-fold input:checked~svg .fl-quarter{transform:none}\n.fl-fold .fl-quarter2{transform:translate(22px,22px) rotate(20deg)}.fl-fold input:checked~svg .fl-quarter2{transform:none}"
+  },
+  {
+   "name": "Ghép bộ tách trà",
+   "group": "Thẻ, nút & hover",
+   "desc": "Tách thứ hai trượt khỏi bóng tách đầu, đĩa lót mở ngang. Tổng tiền đổi ngay.",
+   "fit": "Chọn bộ đôi, so sánh số lượng và tổng tiền",
+   "avoid": "Thêm món tính phí theo mặc định",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-pair\"><input type=\"checkbox\" aria-label=\"Chọn bộ đôi\"><strong>Chọn bộ đôi</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><ellipse class=\"fl-shift fl-saucer fl-tone\" cx=\"116\" cy=\"93\" rx=\"50\" ry=\"7\"/>\n    <g class=\"fl-shift fl-cup1\"><path class=\"fl-line\" d=\"M141 48q34 -8 15 15l-15 4\"/>\n    <path class=\"fl-tone\" d=\"M84 40h64q0 50-32 50T84 40\"/><ellipse fill=\"var(--dark)\" cx=\"116\" cy=\"43\" rx=\"27\" ry=\"5\"/></g><g class=\"fl-shift fl-cup0\"><path class=\"fl-line\" d=\"M141 48q34 -8 15 15l-15 4\"/>\n    <path class=\"\" d=\"M84 40h64q0 50-32 50T84 40\"/><ellipse fill=\"var(--dark)\" cx=\"116\" cy=\"43\" rx=\"27\" ry=\"5\"/></g></svg>\n    <span role=\"status\"><b class=\"fl-before\">1 tách · 180.000 ₫</b><b class=\"fl-after\">2 tách · 360.000 ₫</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-pair .fl-cup0{}.fl-pair input:checked~svg .fl-cup0{transform:translateX(-44px)}\n.fl-pair .fl-cup1{opacity:0}.fl-pair input:checked~svg .fl-cup1{opacity:1;transform:translateX(44px)}\n.fl-pair .fl-saucer{}.fl-pair input:checked~svg .fl-saucer{transform:scaleX(1.85)}"
+  },
+  {
+   "name": "Tách khoản chi thành ba",
+   "group": "Dữ liệu & interface",
+   "desc": "Các phần bằng nhau tách ra khỏi một thanh tổng. Giữ nguyên đơn vị và số tiền gốc.",
+   "fit": "Dự tính chia hóa đơn, quỹ nhóm",
+   "avoid": "Trường hợp phải chia theo tỷ lệ riêng",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-split\"><input type=\"checkbox\" aria-label=\"Chia đều ba người\"><strong>Chia đều ba người</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><text x=\"120\" y=\"30\" text-anchor=\"middle\">450.000 ₫</text>\n    <g class=\"fl-shift fl-part0\"><rect class=\"fl-tone\" x=\"30\" y=\"47\" width=\"60\" height=\"22\"/>\n    <text class=\"fl-shift fl-amount\" x=\"60\" y=\"95\" text-anchor=\"middle\">150k</text></g><g class=\"fl-shift fl-part1\"><rect class=\"fl-tone\" x=\"90\" y=\"47\" width=\"60\" height=\"22\"/>\n    <text class=\"fl-shift fl-amount\" x=\"120\" y=\"95\" text-anchor=\"middle\">150k</text></g><g class=\"fl-shift fl-part2\"><rect class=\"fl-tone\" x=\"150\" y=\"47\" width=\"60\" height=\"22\"/>\n    <text class=\"fl-shift fl-amount\" x=\"180\" y=\"95\" text-anchor=\"middle\">150k</text></g></svg>\n    <span role=\"status\"><b class=\"fl-before\">Tổng 450.000 ₫</b><b class=\"fl-after\">Mỗi người 150.000 ₫</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-split .fl-part0{}.fl-split input:checked~svg .fl-part0{transform:translateX(-12px)}\n.fl-split .fl-part2{}.fl-split input:checked~svg .fl-part2{transform:translateX(12px)}\n.fl-split .fl-amount{opacity:0;transform:translateY(-8px)}.fl-split input:checked~svg .fl-amount{opacity:1;transform:none}"
+  },
+  {
+   "name": "Sóng âm nhường chỗ cho lời",
+   "group": "Thẻ, nút & hover",
+   "desc": "Thu gọn biên độ sóng để mở lời thoại, không khởi chạy âm thanh.",
+   "fit": "Phụ đề podcast, bài nghe",
+   "avoid": "Dùng sóng giả làm tiến độ phát",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "landing",
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-caption\"><input type=\"checkbox\" aria-label=\"Hiện lời thoại\"><strong>Hiện lời thoại</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><g class=\"fl-shift fl-audio fl-tone\"><rect x=\"13\" y=\"57\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"20\" y=\"42.5\" width=\"4\" height=\"39\" rx=\"2\"/><rect x=\"27\" y=\"33.5\" width=\"4\" height=\"57\" rx=\"2\"/><rect x=\"34\" y=\"33\" width=\"4\" height=\"58\" rx=\"2\"/><rect x=\"41\" y=\"40\" width=\"4\" height=\"44\" rx=\"2\"/><rect x=\"48\" y=\"49.5\" width=\"4\" height=\"25\" rx=\"2\"/><rect x=\"55\" y=\"56.5\" width=\"4\" height=\"11\" rx=\"2\"/><rect x=\"62\" y=\"56\" width=\"4\" height=\"12\" rx=\"2\"/><rect x=\"69\" y=\"49\" width=\"4\" height=\"26\" rx=\"2\"/><rect x=\"76\" y=\"38.5\" width=\"4\" height=\"47\" rx=\"2\"/><rect x=\"83\" y=\"30.5\" width=\"4\" height=\"63\" rx=\"2\"/><rect x=\"90\" y=\"29.5\" width=\"4\" height=\"65\" rx=\"2\"/><rect x=\"97\" y=\"37.5\" width=\"4\" height=\"49\" rx=\"2\"/><rect x=\"104\" y=\"51.5\" width=\"4\" height=\"21\" rx=\"2\"/><rect x=\"111\" y=\"48\" width=\"4\" height=\"28\" rx=\"2\"/><rect x=\"118\" y=\"38\" width=\"4\" height=\"48\" rx=\"2\"/><rect x=\"125\" y=\"36.5\" width=\"4\" height=\"51\" rx=\"2\"/><rect x=\"132\" y=\"42.5\" width=\"4\" height=\"39\" rx=\"2\"/><rect x=\"139\" y=\"51.5\" width=\"4\" height=\"21\" rx=\"2\"/><rect x=\"146\" y=\"56.5\" width=\"4\" height=\"11\" rx=\"2\"/><rect x=\"153\" y=\"57\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"160\" y=\"49.5\" width=\"4\" height=\"25\" rx=\"2\"/><rect x=\"167\" y=\"38.5\" width=\"4\" height=\"47\" rx=\"2\"/><rect x=\"174\" y=\"29\" width=\"4\" height=\"66\" rx=\"2\"/><rect x=\"181\" y=\"26.5\" width=\"4\" height=\"71\" rx=\"2\"/><rect x=\"188\" y=\"33\" width=\"4\" height=\"58\" rx=\"2\"/><rect x=\"195\" y=\"46\" width=\"4\" height=\"32\" rx=\"2\"/><rect x=\"202\" y=\"53.5\" width=\"4\" height=\"17\" rx=\"2\"/><rect x=\"209\" y=\"43\" width=\"4\" height=\"38\" rx=\"2\"/><rect x=\"216\" y=\"40.5\" width=\"4\" height=\"43\" rx=\"2\"/><rect x=\"223\" y=\"45.5\" width=\"4\" height=\"33\" rx=\"2\"/></g><g class=\"fl-shift fl-words\"><path d=\"M45 61h150v6H45zm0 15h98v6H45zm0 15h124v6H45z\"/></g></svg>\n    <span role=\"status\"><b class=\"fl-before\">Đoạn 02 · 00:15</b><b class=\"fl-after\">“Hẹn nhau ở bến cũ.”</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-caption .fl-audio{}.fl-caption input:checked~svg .fl-audio{transform:translateY(-30px) scaleY(.42)}\n.fl-caption .fl-words{opacity:0;transform:translateY(10px)}.fl-caption input:checked~svg .fl-words{opacity:1;transform:none}"
+  },
+  {
+   "name": "Kẹp dòng thay đổi",
+   "group": "Dữ liệu & interface",
+   "desc": "Nẹp hai bên ép sát dòng khác biệt, các dòng ngữ cảnh lùi xuống nền.",
+   "fit": "So phiên bản cấu hình, duyệt thay đổi",
+   "avoid": "Làm mờ nội dung bắt buộc đọc",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-diff\"><input type=\"checkbox\" aria-label=\"Tập trung vào thay đổi\"><strong>Tập trung vào thay đổi</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><g class=\"fl-shift fl-context\"><rect x=\"54\" y=\"17\" width=\"100\" height=\"6\" rx=\"2\"/><rect x=\"54\" y=\"38\" width=\"132\" height=\"6\" rx=\"2\"/><rect x=\"54\" y=\"80\" width=\"110\" height=\"6\" rx=\"2\"/><rect x=\"54\" y=\"101\" width=\"76\" height=\"6\" rx=\"2\"/></g>\n    <text class=\"fl-tone\" x=\"120\" y=\"67\" text-anchor=\"middle\">− 30 s  /  + 45 s</text>\n    <path class=\"fl-line fl-shift fl-left\" d=\"M32 46h-8v32h8\"/><path class=\"fl-line fl-shift fl-right\" d=\"M208 46h8v32h-8\"/></svg>\n    <span role=\"status\"><b class=\"fl-before\">Tệp · 5 dòng</b><b class=\"fl-after\">Dòng 3 · 30 s → 45 s</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-diff .fl-left{}.fl-diff input:checked~svg .fl-left{transform:translateX(28px)}\n.fl-diff .fl-right{}.fl-diff input:checked~svg .fl-right{transform:translateX(-28px)}\n.fl-diff .fl-context{}.fl-diff input:checked~svg .fl-context{opacity:.28;transform:scaleX(.9)}"
+  },
+  {
+   "name": "Dưỡng đo khớp hai mép",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Hai má đo khép vào mẫu. Kích thước và dung sai vẫn đọc được khi tắt chuyển động.",
+   "fit": "Minh họa bước kiểm kích thước, bàn giao ca",
+   "avoid": "Hiển thị thay kết quả đo từ thiết bị",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css",
+    "cost": "thấp",
+    "input": "chạm, bấm hoặc phím cách",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<label class=\"fl-study fl-gauge\"><input type=\"checkbox\" aria-label=\"Đặt dưỡng đo mẫu\"><strong>Đặt dưỡng đo mẫu</strong>\n    <svg viewBox=\"0 0 240 124\" aria-hidden=\"true\"><path class=\"fl-line\" d=\"M22 38h196\"/><path d=\"M24 38v-14\" stroke=\"currentColor\"/><path d=\"M32 38v-6\" stroke=\"currentColor\"/><path d=\"M40 38v-6\" stroke=\"currentColor\"/><path d=\"M48 38v-6\" stroke=\"currentColor\"/><path d=\"M56 38v-14\" stroke=\"currentColor\"/><path d=\"M64 38v-6\" stroke=\"currentColor\"/><path d=\"M72 38v-6\" stroke=\"currentColor\"/><path d=\"M80 38v-6\" stroke=\"currentColor\"/><path d=\"M88 38v-14\" stroke=\"currentColor\"/><path d=\"M96 38v-6\" stroke=\"currentColor\"/><path d=\"M104 38v-6\" stroke=\"currentColor\"/><path d=\"M112 38v-6\" stroke=\"currentColor\"/><path d=\"M120 38v-14\" stroke=\"currentColor\"/><path d=\"M128 38v-6\" stroke=\"currentColor\"/><path d=\"M136 38v-6\" stroke=\"currentColor\"/><path d=\"M144 38v-6\" stroke=\"currentColor\"/><path d=\"M152 38v-14\" stroke=\"currentColor\"/><path d=\"M160 38v-6\" stroke=\"currentColor\"/><path d=\"M168 38v-6\" stroke=\"currentColor\"/><path d=\"M176 38v-6\" stroke=\"currentColor\"/><path d=\"M184 38v-14\" stroke=\"currentColor\"/><path d=\"M192 38v-6\" stroke=\"currentColor\"/><path d=\"M200 38v-6\" stroke=\"currentColor\"/><path d=\"M208 38v-6\" stroke=\"currentColor\"/><path d=\"M216 38v-14\" stroke=\"currentColor\"/>\n    <rect class=\"fl-tone\" x=\"84\" y=\"56\" width=\"72\" height=\"48\" rx=\"8\"/>\n    <circle cx=\"120\" cy=\"80\" r=\"13\" fill=\"var(--dark)\"/>\n    <path class=\"fl-shift fl-jaw\" d=\"M30 34h22v72l-12-10V48H30Z\"/><path class=\"fl-shift fl-jaw2\" d=\"M210 34h-22v72l12-10V48h10Z\"/></svg>\n    <span role=\"status\"><b class=\"fl-before\">Mẫu · 24,0 ± 0,2 mm</b><b class=\"fl-after\">24,1 mm · trong dung sai</b></span></label>",
+   "css": "\n.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}\n.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}\n.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}\n.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}\n.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}\n.fl-study .fl-tone{fill:var(--signal)}\n.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}\n.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}\n.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}\n.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}\n@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}\n.fl-gauge .fl-jaw{}.fl-gauge input:checked~svg .fl-jaw{transform:translateX(32px)}\n.fl-gauge .fl-jaw2{}.fl-gauge input:checked~svg .fl-jaw2{transform:translateX(-32px)}"
   }
  ],
  "foundations": [

@@ -117,7 +117,7 @@ body.gallery {
 .gallery .info .act { order: 3; border-top: 1px solid var(--line); padding-top: 12px; }
 .gallery :is(.act,.bh) button, .gallery .up { min-height: 44px; font-size: 14px; border-radius: 4px; }
 .gallery :is(.act,.bh) button:not(.peek) { background: var(--wb-red); color: var(--wb-cream); }
-.gallery :is(.act,.bh) .peek { border: 1px solid var(--line); opacity: 1; color: var(--wb-text); }
+.gallery :is(.act,.bh) .peek { border: 1px solid var(--line); opacity: 1; background: var(--wb-panel); color: var(--wb-text); }
 .gallery :is(.act,.bh) button:hover { background: var(--wb-deep); color: white; }
 .gallery .small .info { padding: 10px; }
 .gallery .small .act button { padding-inline: 6px; font-size: 13px; }
@@ -220,3 +220,39 @@ body.gallery {
 @media (max-width: 390px) {
   .gallery-menu summary [data-icon] { display: none; }
 }
+
+/* Template studies: wide and narrow first viewports share the existing wireframe grid. */
+.gallery .uxp { align-self: start; }
+.uxp .tp-plan {
+  display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(72px, 1fr); gap: 16px;
+  padding: 20px 18px 12px; background: color-mix(in srgb, var(--bg) 8%, var(--wb-panel));
+  border-radius: 6px 6px 0 0; border-bottom: 1px solid var(--wb-line);
+}
+.tp-plan .wf {
+  --u: 3px; height: 112px; justify-content: center; padding: 9px;
+  background: var(--paper); border: 1px solid var(--bg); border-radius: 6px;
+}
+.tp-plan > div:last-child .wf { max-width: 96px; margin: auto; border-radius: 12px; }
+.tp-plan span { display: block; text-align: center; margin-top: 6px; color: var(--wb-text); font: 600 12px var(--wb-mono); }
+.tp-plan :is(.k-card,.k-phone,.k-sheet,.k-img) { background: color-mix(in srgb, var(--bg) 20%, white); }
+.tp-plan .k-img { display: grid; place-items: center; overflow: hidden; }
+.tp-plan .k-img::before { content: ""; height: 72%; aspect-ratio: 1; border-radius: 50% 50% 0 0; background: var(--bg); }
+.uxp .ux-b { gap: 10px; padding: 16px; }
+.uxp .ux-b h3 { font-size: 19px; line-height: 1.3; }
+.uxp .ux-tg { flex-wrap: wrap; }
+.uxp p { text-wrap: pretty; }
+.uxp details { border-top: 1px solid var(--wb-line); }
+.uxp details + details { margin-top: -10px; }
+.uxp summary { justify-content: space-between; gap: 8px; min-height: 44px; color: var(--wb-red); }
+.uxp summary::-webkit-details-marker { display: none; }
+.uxp summary::after { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); flex: none; }
+.uxp details[open] > summary::after { transform: rotate(225deg); }
+.uxp details[open] { padding-bottom: 12px; }
+.uxp details p + p, .uxp .tp-copy, .uxp .tp-demo p { margin-top: 8px; }
+.tp-copy { padding: 10px; border-left: 3px solid var(--wb-red); background: var(--wb-paper); }
+.uxp .pgs { margin: 0; padding: 0; }
+.uxp .pgr { display: grid; grid-template-columns: 33% minmax(0,1fr); padding-block: 4px; }
+.uxp .pgr .ux-th { width: 100%; }
+.uxp .ux-cp { min-height: 44px; border-radius: 4px; }
+.uxp .tp-demo .fig { height: auto; min-height: 230px; }
+.uxp .tp-demo .act { display: flex; }

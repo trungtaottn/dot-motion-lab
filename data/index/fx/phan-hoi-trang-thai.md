@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Phản hồi & trạng thái (29)
+# Hiệu ứng & component · Phản hồi & trạng thái (31)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -31,3 +31,5 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:tem-muc-dong-dau | Tem mực đóng dấu | grain · feedback · cost thấp | Duyệt đơn, xác nhận phiếu, hoàn thành nhiệm vụ trong app có chất thủ…
 - fx:den-trang-thai-neon | Đèn trạng thái neon | neon · feedback · cost thấp | Bảng điều khiển máy, trạng thái server, phòng họp trống/bận
 - fx:tem-chong-gia-da-xac-thuc | Tem chống giả đã xác thực | holo · feedback · cost thấp | Xác thực sản phẩm, bảo hành điện tử, vé chính chủ
+- fx:folio-slot | Cửa sổ chọn giờ khám | soft · feedback · cost thấp | Đổi giờ hẹn trước khi xác nhận
+- fx:folio-gauge | Dưỡng đo khớp hai mép | soft · feedback · cost thấp | Minh họa bước kiểm kích thước, bàn giao ca

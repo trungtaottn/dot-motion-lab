@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dưỡng đo khớp hai mép · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Dưỡng đo khớp hai mép — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+
+.fl-study{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;width:min(100%,260px);color:var(--dark);background:var(--paper);border:1px solid currentColor;border-radius:8px;overflow:hidden;font:600 14px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;box-sizing:border-box}
+.fl-study input{width:20px;height:20px;margin:0 0 0 14px;accent-color:var(--dark);cursor:pointer}
+.fl-study:focus-within{outline:3px solid var(--dark);outline-offset:3px}
+.fl-study>strong{display:flex;align-items:center;min-height:44px;padding-right:8px}
+.fl-study>svg{grid-area:1/1/2/3;width:100%;height:124px;background:var(--dark);color:var(--paper);fill:currentColor;--signal:color-mix(in srgb,var(--ink) 65%,var(--paper))}
+.fl-study .fl-tone{fill:var(--signal)}
+.fl-study .fl-line{stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.fl-study .fl-shift{transform-box:fill-box;transform-origin:center;transition:transform .16s ease-out,opacity .16s ease-out}
+.fl-study>span{grid-area:2/1/3/3;display:block;padding:8px 12px;background:color-mix(in srgb,var(--ink) 18%,var(--paper));border-bottom:1px solid currentColor;text-align:center}
+.fl-study input:not(:checked)~span .fl-after,.fl-study input:checked~span .fl-before{display:none}
+@media(prefers-reduced-motion:reduce){.fl-study .fl-shift{transition:none}}
+.fl-gauge .fl-jaw{}.fl-gauge input:checked~svg .fl-jaw{transform:translateX(32px)}
+.fl-gauge .fl-jaw2{}.fl-gauge input:checked~svg .fl-jaw2{transform:translateX(-32px)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><label class="fl-study fl-gauge"><input type="checkbox" aria-label="Đặt dưỡng đo mẫu"><strong>Đặt dưỡng đo mẫu</strong>
+    <svg viewBox="0 0 240 124" aria-hidden="true"><path class="fl-line" d="M22 38h196"/><path d="M24 38v-14" stroke="currentColor"/><path d="M32 38v-6" stroke="currentColor"/><path d="M40 38v-6" stroke="currentColor"/><path d="M48 38v-6" stroke="currentColor"/><path d="M56 38v-14" stroke="currentColor"/><path d="M64 38v-6" stroke="currentColor"/><path d="M72 38v-6" stroke="currentColor"/><path d="M80 38v-6" stroke="currentColor"/><path d="M88 38v-14" stroke="currentColor"/><path d="M96 38v-6" stroke="currentColor"/><path d="M104 38v-6" stroke="currentColor"/><path d="M112 38v-6" stroke="currentColor"/><path d="M120 38v-14" stroke="currentColor"/><path d="M128 38v-6" stroke="currentColor"/><path d="M136 38v-6" stroke="currentColor"/><path d="M144 38v-6" stroke="currentColor"/><path d="M152 38v-14" stroke="currentColor"/><path d="M160 38v-6" stroke="currentColor"/><path d="M168 38v-6" stroke="currentColor"/><path d="M176 38v-6" stroke="currentColor"/><path d="M184 38v-14" stroke="currentColor"/><path d="M192 38v-6" stroke="currentColor"/><path d="M200 38v-6" stroke="currentColor"/><path d="M208 38v-6" stroke="currentColor"/><path d="M216 38v-14" stroke="currentColor"/>
+    <rect class="fl-tone" x="84" y="56" width="72" height="48" rx="8"/>
+    <circle cx="120" cy="80" r="13" fill="var(--dark)"/>
+    <path class="fl-shift fl-jaw" d="M30 34h22v72l-12-10V48H30Z"/><path class="fl-shift fl-jaw2" d="M210 34h-22v72l12-10V48h10Z"/></svg>
+    <span role="status"><b class="fl-before">Mẫu · 24,0 ± 0,2 mm</b><b class="fl-after">24,1 mm · trong dung sai</b></span></label></div>
+</body></html>
