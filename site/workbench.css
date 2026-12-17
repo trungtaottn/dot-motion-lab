@@ -28,13 +28,7 @@
 .wb-mast, .wb-footer { justify-content: space-between; min-height: 5rem; }
 .wb-mast { border-bottom: 1px solid var(--wb-line); }
 .wb-brand { min-height: 44px; gap: .75rem; font: 800 1.25rem/1 var(--wb-font); letter-spacing: -.055em; white-space: nowrap; }
-.wb-brand i {
-  width: .48em; height: .48em; border-radius: 50%; margin: .43em; background: var(--wb-red);
-  box-shadow: 0 -.48em var(--wb-red), .34em -.34em var(--wb-red), .48em 0 var(--wb-red),
-    .34em .34em var(--wb-red), 0 .48em var(--wb-red), -.34em .34em var(--wb-red),
-    -.48em 0 var(--wb-red), -.34em -.34em var(--wb-red);
-}
-.wb-brand i::after { content: ""; display: block; margin: 25%; width: 50%; height: 50%; border-radius: 50%; background: var(--wb-paper); }
+.wb-brand img { width: 2.2em; height: 2.2em; flex: none; }
 .wb-meta { font: 700 .75rem/1.45 var(--wb-mono); text-transform: uppercase; letter-spacing: .085em; }
 .wb-mast .wb-meta, .wb-footer { color: var(--wb-muted); }
 .wb-footer { border-top: 1px solid var(--wb-line); }

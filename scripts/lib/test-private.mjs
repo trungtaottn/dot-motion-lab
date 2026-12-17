@@ -32,6 +32,8 @@ try {
   assert.match(lockedHtml, /Mở thư viện/);
   assert.match(lockedHtml, /--wb-red:/);
   assert.match(lockedHtml, /function drawBloom/);
+  assert.match(lockedHtml, /<img src="data:image\/svg\+xml;base64,/);
+  assert.match(lockedHtml, /href="data:image\/svg\+xml;base64,/);
   assert.match(await (await get('/gallery')).text(), /name="destination" value="\/gallery"/);
   const retry = await post('/unlock', 'bad-code', '/gallery#app-ui');
   assert.equal(retry.status, 401);
@@ -40,7 +42,7 @@ try {
   assert.equal(deepLink.headers.get('location'), '/gallery#app-ui');
   assert.equal((await post('/unlock', settings.passcode, 'https://example.com')).headers.get('location'), '/');
   for (const path of ['/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json',
-    '/site/workbench.css', '/site/landing.js', '/data/code/fx/halftone-wave.html']) {
+    '/site/logo.svg', '/site/favicon.svg', '/site/workbench.css', '/site/landing.js', '/data/code/fx/halftone-wave.html']) {
     assert.equal((await get(path)).status, 401);
   }
   assert.equal((await post('/unlock', 'bad-code')).status, 401);
@@ -68,6 +70,12 @@ try {
     assert.match(html, /href="#motion"/);
     assert.match(html, /id="gq"/);
     assert.match(html, /<form id="lab-logout"/);
+  }
+  for (const icon of ['site/logo.svg', 'site/favicon.svg']) {
+    assert.ok(landing.includes(icon));
+    const response = await get('/' + icon, cookie);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^image\/svg\+xml/);
   }
   assert.equal((await get('/site/workbench.css', cookie)).status, 200);
   assert.equal((await get('/site/landing.js', cookie)).status, 200);

@@ -4,7 +4,7 @@ const { extname, join } = require('node:path');
 
 const TTL = 6 * 60 * 60;
 const MIME = {
-  '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript',
+  '.html': 'text/html', '.css': 'text/css', '.svg': 'image/svg+xml', '.js': 'text/javascript',
   '.json': 'application/json', '.txt': 'text/plain', '.md': 'text/plain',
 };
 const hash = value => createHash('sha256').update(value).digest();

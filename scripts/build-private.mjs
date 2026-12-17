@@ -13,6 +13,10 @@ export async function buildPrivate(output = new URL('.vercel/output/', root)) {
     ],
   };
 
+  const inlineIcon = async name => {
+    const svg = await readFile(new URL('site/' + name + '.svg', root));
+    return 'data:image/svg+xml;base64,' + svg.toString('base64');
+  };
   await rm(output, { recursive: true, force: true });
   await mkdir(fn, { recursive: true });
   await mkdir(new URL('static/', output));
@@ -22,6 +26,8 @@ export async function buildPrivate(output = new URL('.vercel/output/', root)) {
     cp(new URL('lib/private-gateway.cjs', import.meta.url), new URL('serve.cjs', fn)),
     writeFile(new URL('gate.html', fn),
       (await readFile(new URL('lib/private-gate.html', import.meta.url), 'utf8'))
+        .replace('site/logo.svg', await inlineIcon('logo'))
+        .replace('site/favicon.svg', await inlineIcon('favicon'))
         .replace('/* bloom */', await readFile(new URL('site/bloom.js', root), 'utf8'))),
     writeFile(new URL('static/robots.txt', output), 'User-agent: *\nDisallow: /\n'),
     writeFile(new URL('config.json', output), JSON.stringify(config, null, 2)),
