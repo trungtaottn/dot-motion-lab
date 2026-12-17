@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đổi tuyến trên sơ đồ đêm · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đổi tuyến trên sơ đồ đêm — Dot Motion Lab · neon -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+
+.ms-lab{position:absolute;inset:0;display:grid;place-items:center;isolation:isolate;overflow:auto}
+:where(.ms-lab){
+  background:var(--dark);color:var(--paper);font:600 .875rem/1.35 system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);
+  --signal:color-mix(in oklab,var(--ink) 52%,var(--paper))}
+.ms-lab [role=status]{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.ms-lab *{box-sizing:border-box}
+.ms-lab button,.ms-lab input{font:inherit;cursor:pointer;min-block-size:44px;margin:0}
+.ms-lab button{border:1px solid var(--dark);border-radius:12px;background:var(--paper);color:var(--dark);padding:.5rem 1rem}
+.ms-lab button[aria-pressed=true]{background:var(--dark);color:var(--paper);border-color:currentColor}
+.ms-lab button:active{scale:.97}
+.ms-lab :focus-visible{outline:3px solid var(--paper);outline-offset:2px;box-shadow:0 0 0 7px var(--dark)}
+.ms-lab svg{display:block;width:100%;height:100%}
+.ms-sample{display:grid;justify-items:center;align-items:center;gap:12px;width:min(86%,260px);padding-block:12px}
+.ms-art{width:100%;aspect-ratio:5/3;position:relative;display:grid;place-items:center;pointer-events:none}
+.ms-control{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--paper);color:var(--dark);border-radius:12px;padding-inline:12px;font-variant-numeric:tabular-nums}
+.ms-control input{min-width:0;width:100%;accent-color:var(--dark)}
+.ms-control span{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.ms-lab *,.ms-lab *::before,.ms-lab *::after{animation:none!important;transition:none!important}.ms-lab button:active{scale:1}}
+
+.ms-neon-detour{--drop:.35s var(--ease)}
+@supports (transition-timing-function:linear(0,1)){.ms-neon-detour{--drop:.5s linear(0,.102,.302,.506,.677,.803,.889,.944,.976,.993,1.001,1.005,1)}}
+.ms-neon-detour .ms-art b{position:absolute;top:0;left:0}
+.ms-neon-detour .ms-art b+b,.ms-neon-detour .ms-on b:first-of-type{display:none}
+.ms-neon-detour .ms-on b+b{display:block}
+.ms-neon-detour path[pathLength]{stroke-dasharray:100 100;filter:drop-shadow(0 0 4px var(--ink));transition:stroke-dashoffset .45s var(--ease)}
+.ms-neon-detour .ms-long,.ms-neon-detour .ms-on .ms-direct{stroke-dashoffset:100}
+.ms-neon-detour .ms-on .ms-long{stroke-dashoffset:0}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ms-lab ms-neon-detour"><div class="ms-sample"><div class="ms-art" aria-hidden="true"><svg viewBox="0 0 240 144" aria-hidden="true"><g fill="none" stroke-linecap="round"><path d="M0 26L95 81 240 12M0 79l106-56 134 70M26 144 182 0M230 144 75 0M0 119l240-90" stroke="var(--paper)" opacity=".15" stroke-width="6"/>
+<path d="M105 0q57 36 16 76t11 68" stroke="var(--paper)" stroke-width="13" opacity=".3"/>
+<g stroke="var(--ink)" stroke-width="5"><path class="ms-direct" pathLength="100" d="M22 84 75 55 123 80 210 34"/><path class="ms-long" pathLength="100" d="M22 84 78 115 115 113 178 82 210 34"/></g></g>
+<g fill="var(--paper)" stroke="var(--dark)" stroke-width="3"><circle cx="22" cy="84" r="7"/><circle cx="210" cy="34" r="7"/></g></svg><b>Qua cầu</b><b>Ven sông</b></div><button type="button" aria-pressed="false">Đi đường vòng</button><span role="status" data-off="Qua cầu" data-on="Ven sông">Qua cầu</span></div></div></div>
+<script>
+(function toggle(stage){
+  const button=stage.querySelector('button');
+  const status=stage.querySelector('[role=status]');
+  button.onclick=()=>{
+    const on=button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(on));
+    stage.querySelector('.ms-art').classList.toggle('ms-on',on);
+    if(status)status.textContent=on?status.dataset.on:status.dataset.off;
+  };
+})(document.querySelector(".stage"));
+</script>
+</body></html>

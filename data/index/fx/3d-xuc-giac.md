@@ -1,4 +1,4 @@
-# Hiệu ứng & component · 3D & xúc giác (14)
+# Hiệu ứng & component · 3D & xúc giác (15)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -16,3 +16,4 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:thiep-giay-gap-doi | Thiệp giấy gấp đôi | grain · showpiece · cost thấp | Thiệp mời, lời cảm ơn, ưu đãi bất ngờ, mở quà
 - fx:duong-ham-neon | Đường hầm neon | neon · showpiece · cost thấp | Hero game, sự kiện âm nhạc, màn chờ tải lớn
 - fx:lang-kinh-xoay | Lăng kính xoay | holo · showpiece · cost thấp | Biểu tượng thương hiệu, màn chào, trang sản phẩm công nghệ
+- fx:glass-planes | Bản vẽ tách lớp kính | glass · showpiece · cost vừa | Sơ đồ cấu tạo sản phẩm, thuyết trình thiết kế

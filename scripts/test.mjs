@@ -190,6 +190,47 @@ L.run(`{
   Object.assign(globalThis,saved);
 }`, 'uLoop');
 
+// Kiểm tra tương tác trong bản sao độc lập, không dùng biến của thư viện.
+{
+  const studies=L.V("E.filter(e=>e.u?.html.includes('ms-lab ')).map(e=>({id:e.id,input:metaOf(e).input}))");
+  const gallery=L.run('uicCss()');
+  if(gallery.split('.ms-lab{').length!==2)throw Error('CSS chung của mẫu chất liệu phải xuất đúng một lần');
+  for(const e of studies){
+    const src=rd('data/code/fx/'+e.id+'.html');
+    if(!src.includes('.ms-lab{')||!src.includes('prefers-reduced-motion')||!gallery.includes('.ms-'+e.id+'{'))
+      throw Error(e.id+': thiếu CSS khi chép hoặc xem trong thư viện');
+    const element=()=>({
+      setAttribute(k,v){this[k]=String(v)},getAttribute(k){return this[k]},
+      style:{setProperty(k,v){this[k]=v}},classList:{toggle(k,on){this[k]=on}}
+    });
+    const fields={}, paths=Array.from({length:29},element);
+    const stage={querySelector:s=>fields[s]??=element(),querySelectorAll:()=>paths};
+    const input=stage.querySelector('input'),button=stage.querySelector('button');
+    const range=src.match(/type="range" min="(-?\d+)" max="(\d+)" value="(\d+)" data-unit="([^"]+)"/);
+    if(!e.input.includes(range?'phím mũi tên':'Enter'))
+      throw Error(e.id+': thiếu thông tin điều khiển bằng phím');
+    if(range)Object.assign(input,{value:range[3],dataset:{unit:range[4]}});
+    stage.querySelector('[role=status]').dataset={on:'bật',off:'tắt'};
+    vm.runInNewContext(src.match(/<script>([\s\S]+?)<\/script>/)[1],{document:{querySelector:()=>stage}});
+    if(range){
+      for(const v of [range[1],range[2]]){
+        input.value=v;
+        input.oninput();
+        if(fields['.ms-value'].textContent!==v+range[4]||!input['aria-valuetext'].startsWith(v+range[4]))
+          throw Error(e.id+': lệch số hiển thị và giá trị hỗ trợ đọc màn hình');
+        if(e.id==='liquid-bridge'&&Boolean(fields.path.d)!==(v==='0'))
+          throw Error('Cầu giọt không nối / tách ở hai đầu');
+      }
+    }else{
+      for(const pressed of [true,false]){
+        button.onclick();
+        if(button['aria-pressed']!==String(pressed)||fields['.ms-art'].classList['ms-on']!==pressed)
+          throw Error(e.id+': nút và hình không cùng trạng thái');
+      }
+    }
+  }
+}
+
 /* ---------- 2. Code chạy độc lập trong trình duyệt giả ---------- */
 /* Tên có sẵn trong trình duyệt. Code dùng tên ngoài danh sách này mà không tự khai báo là chưa tự đủ. */
 const BROWSER = `IntersectionObserver ResizeObserver MutationObserver PerformanceObserver requestAnimationFrame cancelAnimationFrame

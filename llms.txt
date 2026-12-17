@@ -1,6 +1,6 @@
 # Dot Motion Lab
 
-> Thư viện UI/UX để agent tra cứu khi làm app, website, landing page và video motion: 1124 mục, toàn bộ HTML, CSS, JS thuần, không dependency.
+> Thư viện UI/UX để agent tra cứu khi làm app, website, landing page và video motion: 1147 mục, toàn bộ HTML, CSS, JS thuần, không dependency.
 
 Cách đọc, từ nhẹ tới nặng:
 1. Đọc file này, rồi mở chỉ mục của loại cần dùng (mỗi mục một dòng, có id).
@@ -11,7 +11,7 @@ Không nạp cả `data/catalog.json` và `data/patterns.json` cùng lúc: hai f
 
 ## Chỉ mục theo loại
 
-- [Hiệu ứng & component](data/index/fx.md): 423 mục. Canvas, WebGL và DOM; 12 nhóm mục đích × 11 phong cách.
+- [Hiệu ứng & component](data/index/fx.md): 446 mục. Canvas, WebGL và DOM; 12 nhóm mục đích × 11 phong cách.
 - [Blocks](data/index/block.md): 50 mục. Section landing/website: header, hero, giá, CTA, FAQ, footer…
 - [Application UI](data/index/appui.md): 179 mục. Primitives, AI kit, bố cục theo khung, mẫu có script, dashboard.
 - [Bộ SME & doanh nghiệp](data/index/biz.md): 122 mục. Component tự chạy cho quán, tiệm, xưởng Việt Nam (tiền VND, VietQR, chứng từ…).

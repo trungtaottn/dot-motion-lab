@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Dữ liệu & interface (32)
+# Hiệu ứng & component · Dữ liệu & interface (35)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -34,3 +34,6 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:bieu-do-duong-neon | Biểu đồ đường neon | neon · dashboard · cost thấp | Dashboard chế độ tối, giám sát thời gian thực, crypto, game
 - fx:vong-kpi-ong-anh | Vòng KPI óng ánh | holo · dashboard · cost thấp | Điểm thưởng, hạng thành viên, mục tiêu doanh số chiến dịch
 - fx:mai-mood | Nụ cười bằng chấm | dot · dashboard · cost thấp | Đánh giá nhanh sau một lần dùng
+- fx:liquid-decant | San chất lỏng giữa hai bình | liquid · dashboard · cost thấp | Giải thích phân bổ một tổng cố định
+- fx:neon-detour | Đổi tuyến trên sơ đồ đêm | neon · dashboard · cost thấp | Minh hoạ tuyến thay thế trên bản đồ
+- fx:metal-mix | Núm kim loại chỉnh âm sắc | metal · dashboard · cost thấp | Bộ chỉnh âm, minh hoạ tăng giảm âm trầm

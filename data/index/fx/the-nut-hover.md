@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Thẻ, nút & hover (34)
+# Hiệu ứng & component · Thẻ, nút & hover (38)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -36,3 +36,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:the-vien-neon-bat-sang | Thẻ viền neon bật sáng | neon · card-hover,cta · cost thấp | Thẻ sự kiện, vé, gói game, thẻ sản phẩm công nghệ
 - fx:the-suu-tam-holo | Thẻ sưu tầm holo | holo · card-hover,cta · cost thấp | Thẻ thành viên, NFT, quà tặng số, thẻ nhân vật game
 - fx:mai-ticket | Cuống vé tách đôi | flow · card-hover,cta · cost thấp | Vé điện tử và xác nhận nhận quà
+- fx:dot-tear | Cuống vé tách theo hàng chấm | dot · card-hover,cta · cost thấp | Vé triển lãm, xem thử thao tác xé phiếu
+- fx:glass-prism | Lăng kính đổi tiêu cự | glass · card-hover,cta · cost thấp | Bìa tranh, minh hoạ quang học
+- fx:flow-fan | Quạt giấy bung theo nếp | flow · card-hover,cta · cost thấp | Thẻ mời sự kiện mùa hè, bộ sưu tập hoa văn
+- fx:grain-index | Lật thẻ mục lục giấy hạt | grain · card-hover,cta · cost thấp | Xem trước cẩm nang ngắn

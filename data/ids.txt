@@ -464,6 +464,7 @@ fx:chuyen-trang-giot-lan
 fx:chuyen-trang-soc-cheo
 fx:chuyen-trang-vet-quet
 fx:cipher-decode
+fx:clay-sprout
 fx:click-burst
 fx:clip-reveal-anh
 fx:comparison-slider
@@ -500,6 +501,7 @@ fx:donut-mem-co-tooltip
 fx:donut-phang
 fx:dot-bar-chart
 fx:dot-clock
+fx:dot-favorite
 fx:dot-field-builder
 fx:dot-field-nen
 fx:dot-gallery
@@ -507,11 +509,14 @@ fx:dot-helix
 fx:dot-morph
 fx:dot-orbit
 fx:dot-ring-cursor
+fx:dot-rosette
 fx:dot-scramble
 fx:dot-shift
 fx:dot-skeleton
+fx:dot-tear
 fx:dot-torus
 fx:dot-tunnel
+fx:dot-week
 fx:dotted-globe
 fx:dotted-waves
 fx:duong-dan-ve-theo-cuon
@@ -525,7 +530,11 @@ fx:expandable-card
 fx:fab-mo-menu
 fx:fade-through-mem
 fx:fading-stars
+fx:flow-echo
+fx:flow-fan
 fx:flow-field
+fx:flow-fingerprint
+fx:flow-loom
 fx:gach-chan-truot
 fx:gallery-vien-dat-set
 fx:gat-de-xac-nhan
@@ -535,6 +544,10 @@ fx:gio-thoi-tu-con-tro
 fx:giot-bien-thanh-dau-tich
 fx:giot-gooey-hop-nhat
 fx:glass-card
+fx:glass-pass
+fx:glass-planes
+fx:glass-prism
+fx:glass-shutter
 fx:glitch-cut
 fx:glitch-text
 fx:gon-nuoc-khi-cham
@@ -543,6 +556,8 @@ fx:gooey-liquid
 fx:gradient-chay-trong-chu
 fx:gradient-shimmer
 fx:grain-gradient
+fx:grain-index
+fx:graphic-envelope
 fx:gravity-letters
 fx:grid-mo-dan
 fx:grid-rise
@@ -562,6 +577,7 @@ fx:hex-field
 fx:highlight-ve-tay
 fx:hinh-khoi-bauhaus
 fx:hinh-khoi-bien-hinh
+fx:holo-widget
 fx:hoverdev-sliding-label
 fx:huy-hieu-sticker
 fx:huy-hieu-xong-viec-phong-len
@@ -603,8 +619,12 @@ fx:libraries-voice-glow
 fx:libraries-voice-position-preview
 fx:libraries-voice-ring
 fx:light-beams
+fx:liquid-bridge
 fx:liquid-chrome
+fx:liquid-decant
 fx:liquid-glass
+fx:liquid-seal
+fx:liquid-tide
 fx:live-sparkline
 fx:loader-giot-nhap
 fx:long-press-menu
@@ -630,10 +650,12 @@ fx:memphis-confetti
 fx:mesh-gradient
 fx:mesh-gradient-dong
 fx:metaball-halftone
+fx:metal-mix
 fx:mo-rong-tu-the
 fx:mosaic-flip
 fx:muc-loang-tren-giay
 fx:nen-gon-chat-long
+fx:neon-detour
 fx:nhieu-mem
 fx:nhip-tu-tam
 fx:noise-field
@@ -726,6 +748,7 @@ fx:so-chuong-khong-lo
 fx:so-sanh-truoc-sau-mem
 fx:so-tay-lat-trang
 fx:soc-cheo-chay
+fx:soft-access
 fx:soft-gradient-blobs
 fx:song-cheo
 fx:song-hat

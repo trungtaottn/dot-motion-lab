@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Nền & hero (81)
+# Hiệu ứng & component · Nền & hero (83)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -83,3 +83,5 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:giay-in-riso-hai-muc | Giấy in riso hai mực | grain · hero-bg · cost thấp | Poster sự kiện, quán cà phê, sách, thương hiệu thủ công
 - fx:ong-neon-uon | Ống neon uốn | neon · hero-bg · cost thấp | Hero quán bar, sự kiện đêm, game, âm nhạc
 - fx:la-holo-theo-con-tro | Lá holo theo con trỏ | holo · hero-bg · cost thấp | Hero mỹ phẩm, thời trang, vé sự kiện, sản phẩm phiên bản giới hạn
+- fx:dot-rosette | Hoa văn tram in hai lớp | dot · hero-bg · cost thấp | Nền bìa đĩa hoặc poster in thử
+- fx:flow-loom | Khung cửi đổi chiều sợi | flow · hero-bg · cost thấp | Hình nền nhận diện cho triển lãm dệt
