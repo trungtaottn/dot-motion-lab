@@ -204,7 +204,7 @@ body:has(#filter-dialog[open]) { overflow: hidden; }
 }
 .gallery .info .opts { padding: 0 0 12px; }
 .gallery .info .act { order: 3; border-top: 1px solid var(--line); padding-top: 12px; }
-.gallery :is(.act,.bh) button, .gallery .up { min-height: 44px; font-size: 14px; border-radius: 4px; }
+.gallery :is(.act,.bh) button, .gallery .hero-upload { min-height: 44px; font-size: 14px; border-radius: 4px; }
 .gallery :is(.act,.bh) button:not(.peek) { background: var(--wb-red); color: var(--wb-cream); }
 .gallery :is(.act,.bh) .peek { border: 1px solid var(--line); opacity: 1; color: var(--wb-text); }
 .gallery :is(.act,.bh) button:hover { background: var(--wb-deep); color: var(--wb-cream); }
@@ -240,7 +240,7 @@ body:has(#filter-dialog[open]) { overflow: hidden; }
   .agent p,.agent li,.gd header p,.gd h4,.gd small,.fd header p,.vp-bar label,.vcard code,.vcard small,.vrules p) {
   color: var(--wb-muted);
 }
-.custom-palette :is(.pgr b,.info .fit b,.gd a,.gd-c p,.gqr button,.up,.agent .ab a,.fd-r b) {
+.custom-palette :is(.pgr b,.info .fit b,.gd a,.gd-c p,.gqr button,.hero-upload,.agent .ab a,.fd-r b) {
   color: var(--wb-text); border-color: var(--line);
 }
 .custom-palette :is(.gqr button span,.gqr button:hover,.gqr button:focus,.ux-tg span,.pkg button,.vp-tl button,
