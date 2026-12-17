@@ -37,7 +37,7 @@ Workflow dùng `GITHUB_TOKEN` với `contents: write`. Nếu đặt chính sách
 
 | Phần | Số lượng | Nội dung |
 |---|---:|---|
-| Hiệu ứng / component | 423 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo |
+| Hiệu ứng / component | 427 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo. Tìm `Hybrid` để xem [4 mẫu kết hợp](docs/research/2026-12-hybrid.md). |
 | Blocks | 50 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
 | Application UI | 139 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…), AI kit, 5 bố cục theo khung (bento, masonry, breakout, sticky stack, auto-grid có trần cột), 4 mẫu có script (command palette tìm mờ, tree view, splitter, hàng đợi toast), bộ icon riêng 86 icon, và đợt 3: 17 mục tính năng web rất mới & hiệu ứng vui (corner-shape, sibling-index, view transition trong khung, scroll-state, ::scroll-marker, interestfor, base-select, commandfor, kích hoạt theo cuộn, contrast-color; mắt nhìn theo, mascot che mắt, nút than thở, sticker bóc, lịch xé, dây đèn, thanh cảm xúc), 6 biểu đồ SVG, 4 mục chat & cộng đồng, 4 mục game hoá, 3 mục màn hình lớn & kiosk (có andon SMT), 4 mục khả năng tiếp cận, 3 mục chủ đề màu & dark mode, và đợt 4: 47 mục cho 8 nhóm việc hằng ngày (biểu mẫu và thanh toán, lịch và đặt phòng, báo cáo và in A4, trình phát media, đa ngôn ngữ và RTL, tooltip, menu, hộp thoại, khối trang web, giao diện Tết và theo mùa có lịch âm tự tính) |
 | UX patterns | 194 | Section, component, layout, mobile — chung và theo 12 ngành |
