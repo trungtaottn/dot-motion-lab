@@ -12451,7 +12451,7 @@
   {
    "name": "Trail Bloom · Vệt nở hoa",
    "group": "Nền & hero",
-   "desc": "Dot + Flow + Graphic. Ba nét Spirograph lướt qua, vẽ từng dải chấm thành hoa xoáy, mờ dần rồi lặp lại.",
+   "desc": "Dot + Flow + Graphic. Ba nét Spirograph để lại những dải chấm kết thành hoa xoáy. Hoa mờ dần rồi nở lại sau mỗi 8 giây.",
    "fit": "Agency, sự kiện, giáo dục, thương hiệu trẻ",
    "avoid": "Ngân hàng, y tế, B2B trang trọng",
    "factory": "fxTrailBloom",
