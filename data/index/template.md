@@ -1,6 +1,6 @@
-# Page templates (27)
+# Page templates (43)
 
-> Bố cục cả trang, thứ tự section và lý do.
+> Sơ đồ máy tính/di động, thứ tự khối, chuyển động, câu chữ Việt – Anh.
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/template/<phần sau dấu :>.json`.
 
@@ -29,5 +29,21 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/template/<ph
 - template:tp-prod | Workspace làm việc | productivity | Tìm → soạn → tổ chức → lên lịch.
 - template:tp-dev | Dev tool | devtools | Code ngay → tài liệu → dashboard.
 - template:tp-mes | Hệ thống MES | mes | Xưởng → OEE → bảo trì → truy vết.
+- template:tp-press-book | Trang sách độc lập | ecommerce | Đọc thử trước, xem các bản cùng bộ rồi mới giải đáp chuyện giao sách.
+- template:tp-press-studio | Hồ sơ xưởng thiết kế | media | Cho thấy sản phẩm trước khi kể về người làm và cách liên hệ.
+- template:tp-press-museum | Hướng dẫn xem triển lãm | travel | Chọn phòng theo tầng rồi kiểm tra giờ vào và khả năng tiếp cận.
+- template:tp-press-fair | Liên hoan sáng tạo nhiều xưởng | media | Đọc ngày và nơi tổ chức trước, chọn nghệ sĩ, sau đó lên lịch theo ca.
+- template:tp-press-updates | Bản tin phát hành sản phẩm | devtools | Lọc theo chủ đề, đọc bản mới nhất rồi tra cứu các bản trước.
+- template:tp-press-foundry | Trang giới thiệu bộ chữ | media | So mặt chữ cùng nội dung, xem ứng dụng thực tế rồi kiểm tra giấy phép.
+- template:tp-press-news | Phòng tin và tư liệu báo chí | media | Ưu tiên thông báo đang có hiệu lực, sau đó tới kho lưu và đầu mối phá…
+- template:tp-press-class | Đăng ký lớp trải nghiệm tại xưởng | edu | Biết thành phẩm và mức độ, chọn ca học rồi kiểm tra vật liệu và đường…
 - template:tp-campaign-tet | Landing chiến dịch Tết / dịp lễ | ecommerce | Cảm xúc → ưu đãi → câu chuyện ngắn → khoảnh khắc → hành động. Ít chữ,…
 - template:tp-event | Landing sự kiện | media | Sự kiện gì, khi nào, ở đâu → vì sao nên tới → ai nói → lịch trình → v…
+- template:tp-tide | Lịch tham quan theo con nước | travel | Chọn giờ đi → so hai bến → kiểm tra điều kiện → lưu tuyến.
+- template:tp-slot | Đổi lịch hẹn tại phòng khám | health | Đọc lịch cũ → chọn giờ mới → so sánh → xác nhận riêng.
+- template:tp-fold | Phiếu ôn tập có lời giải trực quan | edu | Dự đoán trước khi mở đáp án, đối chiếu bằng hình rồi thử một câu tươn…
+- template:tp-pair | Chọn bộ trà theo số khách | ecommerce | Xem món lẻ → thử ghép bộ → đọc tổng giá → kiểm tra giỏ.
+- template:tp-split | Bảng chia chi phí chuyến đi | fintech | Chọn khoản chi → xem cách chia → sửa phần lẻ → gửi bản nháp cho nhóm.
+- template:tp-caption | Kho phỏng vấn có bản chép lời | media | Chọn đoạn theo chủ đề, nghe hoặc đọc, rồi lấy trích dẫn kèm mốc thời…
+- template:tp-diff | Đối chiếu cấu hình trước phát hành | devtools | Chọn hai phiên bản → khoanh dòng thay đổi → tra ý nghĩa → ghi quyết đ…
+- template:tp-gauge | Phiếu kiểm kích thước đầu ca | mes | Chọn lô → đọc dung sai → ghi giá trị đo → chuyển người phụ trách nếu…

@@ -3,9 +3,25 @@
 <body style="margin:0;padding:24px">
 <!-- Dynamic island pill — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-di .pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:28px;border-radius:16px;background:#111;color:#fff;display:flex;align-items:center;gap:8px;padding:0 10px;overflow:hidden;transition:width .45s cubic-bezier(.34,1.3,.64,1),height .45s cubic-bezier(.34,1.3,.64,1),border-radius .45s;cursor:pointer}.u-di .pill i{flex:none;width:10px;height:10px;border-radius:50%;background:#3ac46b}.u-di .pill span{white-space:nowrap;font-size:13px;opacity:0;transition:opacity .2s}.u-di .pill.open{width:180px;height:64px;border-radius:26px}.u-di .pill.open span{opacity:1;transition-delay:.2s}.u-di p{position:absolute;top:120px;width:100%;text-align:center;font-size:13px;color:#7a6c66}</style>
-<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-di"><div class="pill"><i></i><span>Đơn đang giao · 8 phút</span></div><p>Bấm vào viên ở trên</p></div></div>
+.u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}
+.u-di .pill{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:180px;height:64px;color:var(--paper);background:none;border:0;cursor:pointer;font:600 13px system-ui}
+.u-di .pill::before,.u-di .pill::after{content:"";position:absolute;inset:0;background:var(--dark);border-radius:32px;transform:scale(.5,.55);transition:transform .18s ease-out}
+.u-di .pill::after{margin:auto;width:10px;height:10px;background:var(--acc);transform:none}
+.u-di .pill[aria-expanded=true]::before{transform:none}
+.u-di .pill[aria-expanded=true]::after{transform:scale(0)}
+.u-di .pill:focus-visible{outline:2px solid var(--dark)}
+.u-di .pill span{position:relative;z-index:1}
+.u-di p{position:absolute;top:120px;width:100%;text-align:center;font-size:13px;color:var(--dark)}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-di"><button type="button" class="pill" aria-expanded="false" aria-label="Tình trạng giao hàng"><span hidden>Đơn đang giao · 8 phút</span></button><p>Bấm vào viên ở trên</p></div></div>
 <script>
-(function(s){const p=s.querySelector('.pill');p.onclick=()=>p.classList.toggle('open')})(document.querySelector(".stage"));
+(function(s){
+   const p=s.querySelector('.pill'),text=p.querySelector('span');
+   p.onclick=()=>{
+     text.hidden=!text.hidden;
+     p.setAttribute('aria-expanded',String(!text.hidden));
+     p.setAttribute('aria-label',text.hidden?'Tình trạng giao hàng':text.textContent);
+   };
+ })(document.querySelector(".stage"));
 </script>
 </body></html>

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdtemp, readdir, readFile, rm } from 'node:fs/promises';
 import { createServer } from 'node:http';
+import { Script } from 'node:vm';
 import { once } from 'node:events';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
@@ -20,8 +21,8 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const base = `http://127.0.0.1:${server.address().port}`;
 const get = (path, cookie) => fetch(base + path, { headers: cookie ? { cookie } : {} });
-const post = (path, passcode) => fetch(base + path, {
-  method: 'POST', redirect: 'manual', body: new URLSearchParams({ passcode }),
+const post = (path, passcode, destination = '/') => fetch(base + path, {
+  method: 'POST', redirect: 'manual', body: new URLSearchParams({ passcode, destination }),
 });
 
 try {
@@ -30,10 +31,19 @@ try {
   assert.match(locked.headers.get('x-robots-tag'), /noindex/);
   const lockedHtml = await locked.text();
   assert.match(lockedHtml, /Mở thư viện/);
-  assert.match(lockedHtml, /--wb-green:/);
-  assert.match(await (await get('/gallery')).text(), /Mở thư viện/);
-  for (const path of ['/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json',
-    '/site/workbench.css', '/site/landing.js', '/data/code/fx/halftone-wave.html']) {
+  assert.match(lockedHtml, /--wb-red:/);
+  assert.match(lockedHtml, /function drawBloom/);
+  assert.match(lockedHtml, /<img src="data:image\/svg\+xml;base64,/);
+  assert.match(lockedHtml, /href="data:image\/svg\+xml;base64,/);
+  assert.match(await (await get('/gallery')).text(), /name="destination" value="\/gallery"/);
+  const retry = await post('/unlock', 'bad-code', '/gallery#app-ui');
+  assert.equal(retry.status, 401);
+  assert.match(await retry.text(), /value="\/gallery#app-ui"/);
+  const deepLink = await post('/unlock', settings.passcode, '/gallery#app-ui');
+  assert.equal(deepLink.headers.get('location'), '/gallery#app-ui');
+  assert.equal((await post('/unlock', settings.passcode, 'https://example.com')).headers.get('location'), '/');
+  for (const path of ['/site/gallery-0.js', '/site/gallery-1.js', '/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json',
+    '/site/logo.svg', '/site/favicon.svg', '/site/workbench.css', '/site/landing.js', '/data/code/fx/halftone-wave.html']) {
     assert.equal((await get(path)).status, 401);
   }
   assert.equal((await post('/unlock', 'bad-code')).status, 401);
@@ -55,12 +65,38 @@ try {
     const response = await get(path, cookie);
     assert.equal(response.status, 200);
     const html = await response.text();
-    assert.match(html, /Thử chuyển động/);
+    assert.match(html, /data-default-palette="Tết"/);
+    assert.match(html, /href="landing.html"/);
+    assert.doesNotMatch(html, /href="\.\/"/);
+    assert.match(html, /href="#motion"/);
     assert.match(html, /id="gq"/);
+    assert.doesNotMatch(html, /<script src="lib\//);
+    assert.deepEqual([...html.matchAll(/<script defer src="(site\/gallery-\d.js)"/g)].map(m => m[1]),
+      ['site/gallery-0.js', 'site/gallery-1.js']);
     assert.match(html, /<form id="lab-logout"/);
+  }
+  for (const name of ['gallery-0', 'gallery-1']) {
+    const url = base + '/site/' + name + '.js';
+    const js = await fetch(url, { headers: { cookie, 'accept-encoding': 'gzip' } });
+    assert.equal(js.headers.get('content-encoding'), 'gzip');
+    const plain = await fetch(url, { headers: { cookie, 'accept-encoding': 'identity' } });
+    assert.equal(plain.headers.get('content-encoding'), null);
+    assert.equal(js.status, 200);
+    const source = await js.text();
+    assert.equal(await plain.text(), source);
+    new Script(source);
+    if (name === 'gallery-1') assert.match(source, /bootPage\(\[.*\]\)$/);
+  }
+  for (const icon of ['site/logo.svg', 'site/favicon.svg']) {
+    assert.ok(landing.includes(icon));
+    const response = await get('/' + icon, cookie);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /^image\/svg\+xml/);
   }
   assert.equal((await get('/site/workbench.css', cookie)).status, 200);
   assert.equal((await get('/site/landing.js', cookie)).status, 200);
+  assert.equal((await get('/site/gallery.css', cookie)).status, 200);
+  assert.equal((await get('/site/bloom.js', cookie)).status, 200);
   assert.equal((await get('/data/catalog.json', cookie)).status, 200);
   assert.equal((await get('/lib/core.js', cookie)).status, 200);
   assert.equal((await get('/data/catalog.json', cookie + 'a')).status, 401);

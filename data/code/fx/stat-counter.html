@@ -65,16 +65,16 @@ function run(cv,fx,opt){
   const gl=fx.gl?(cv.getContext('webgl',{antialias:true})||cv.getContext('experimental-webgl')):null,ctx=fx.gl?null:cv.getContext('2d');
   const st={ctx,gl,cv,fx,w:0,h:0,pal:opt.pal,speed:1,lspeed:1,shape:'circle',trail:0,t:1200,ptr:{x:-1e4,y:-1e4,in:false,vx:0,vy:0}};
   let last=performance.now(),vis=true,pc=null;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
   function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(r.width<2||r.height<2)return;cv.width=r.width*d;cv.height=r.height*d;if(ctx)ctx.setTransform(d,0,0,d,0,0);st.w=r.width;st.h=r.height;st.dpr=d;pc=null;st.fx.init(st)}
   const ro=new ResizeObserver(size);ro.observe(cv);
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
   const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;st.ptr.vx=x-st.ptr.x;st.ptr.vy=y-st.ptr.y;st.ptr.x=x;st.ptr.y=y};
   cv.addEventListener('pointermove',e=>{at(e);st.ptr.in=true});
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
-  cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
+  cv.addEventListener(fx.activateOnClick?'click':'pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -86,8 +86,8 @@ const EASE={out:easeOut,inout:easeInOut,linear:t=>t,back:t=>{const c=1.70158;ret
 function fxScrollCounter(){
   return {init(){},
     frame(st){const {ctx,w,h,pal}=st,p=easeOut(clamp01(scrollP(st)*1.6-.2)),dim=dimOf(pal),items=[[12400,'máy kết nối'],[98.7,'% uptime'],[36,'nhà máy']];ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);
-      items.forEach((it,i)=>{const x=w*(i+.5)/3,v=it[0]*p;ctx.fillStyle=pal[1];ctx.font='800 '+Math.round(Math.min(w/9,h*.2))+'px Archivo, sans-serif';ctx.textAlign='center';ctx.fillText(it[0]%1?v.toFixed(1):Math.round(v).toLocaleString('vi-VN'),x,h*.48);
-        ctx.font='600 13px Archivo, sans-serif';ctx.fillStyle=mix(pal[0],pal[1],.7);ctx.fillText(it[1],x,h*.48+22);for(let k=0;k<10;k++)circ(ctx,x-36+k*8,h*.72,2.4,k/10<p?pal[2]:dim)})}};
+      items.forEach((it,i)=>{const x=w*(i+.5)/3,v=it[0]*p;ctx.fillStyle=pal[1];ctx.font='800 '+Math.round(Math.min(w/9,h*.2))+'px Archivo, sans-serif';ctx.textAlign='center';ctx.fillText(it[0]%1?v.toFixed(1):Math.round(v).toLocaleString('vi-VN'),x,h*.48,w/3-12);
+        ctx.font='600 13px Archivo, sans-serif';ctx.fillStyle=mix(pal[0],pal[1],.7);ctx.fillText(it[1],x,h*.48+22,w/3-12);for(let k=0;k<10;k++)circ(ctx,x-36+k*8,h*.72,2.4,k/10<p?pal[2]:dim)})}};
 }
 
 const st = run(document.querySelector("canvas"), fxScrollCounter(), {pal:["#C81E16","#FFB800","#FFF1C9"]});

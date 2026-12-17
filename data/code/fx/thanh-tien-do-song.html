@@ -3,17 +3,52 @@
 <body style="margin:0;padding:24px">
 <!-- Thanh tiến độ sóng — Dot Motion Lab · liquid -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.u-lb{position:relative;z-index:1;font:800 22px Archivo,sans-serif;color:var(--dark);pointer-events:none}.u-st{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.u-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.u-lb{position:relative;z-index:1;font:800 22px Archivo,sans-serif;color:var(--dark);pointer-events:none}.u-st{position:absolute;inset:0;display:grid;grid-template:100% / 100%;place-items:center;overflow:hidden}
 .lq-sp{position:absolute;inset:0;overflow-y:auto;background:#fff}.lq-sp canvas{position:sticky;top:0;display:block;width:100%;height:16px;z-index:1}.lq-sp .in{padding:10px 24px}.lq-sp p{height:12px;border-radius:6px;background:#efe6e1;margin:0 0 14px}.lq-sp p:nth-child(3n){width:70%}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="lq-sp"><canvas></canvas><div class="in"><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p></div></div></div>
 <script>
 function uCol(){const r=getComputedStyle(document.documentElement),g=k=>(r.getPropertyValue(k)||'').trim();return {bg:g('--bg')||'#c81e16',ink:g('--ink')||'#ffb800',acc:g('--acc')||'#fff1c9',paper:g('--paper')||'#ffffff',dark:g('--dark')||'#1a1210'}}
-function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};let vis=true;
-  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;c.setTransform(d,0,0,d,0,0)};fit();new ResizeObserver(fit).observe(cv);
-  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
-  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});s.addEventListener('pointerleave',()=>{S.mx=S.my=-1});s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});s.addEventListener('pointerup',()=>S.down=0);
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
-  const tick=now=>{if(!cv.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(vis&&S.w>8&&S.h>8){if(S.f%60===0)S.col=uCol();S.t+=dt;S.f++;draw(c,S,dt)}if(!still)requestAnimationFrame(tick)};requestAnimationFrame(tick);return S}
+function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let vis=false,frame=null,last=0;
+  function schedule(){
+    if(vis&&S.w>8&&S.h>8&&frame===null)frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=null;
+    if(!cv.isConnected||!vis||S.w<=8||S.h<=8)return;
+    S.reduced=still.matches;
+    const dt=S.reduced||!last?0:Math.min(.05,(now-last)/1000);
+    last=now;
+    if(still.matches||S.f%60===0)S.col=uCol();
+    S.t+=dt;S.f++;draw(c,S,dt);S.resized=false;
+    if(!still.matches)schedule();
+  }
+  function fit(){
+    const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+    if(S.w!==r.width||S.h!==r.height)S.resized=true;
+    S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;
+    c.setTransform(d,0,0,d,0,0);schedule();
+  }
+  fit();new ResizeObserver(fit).observe(cv);
+  const onChange=()=>{last=0;schedule()};
+  new IntersectionObserver(entries=>{
+    vis=entries[entries.length-1].isIntersecting;last=0;
+    if(still.addEventListener){
+      if(vis)still.addEventListener('change',onChange);
+      else still.removeEventListener('change',onChange);
+    }else if(vis)still.addListener(onChange);
+    else still.removeListener(onChange);
+    if(!vis&&frame!==null){cancelAnimationFrame(frame);frame=null}
+    schedule();
+  }).observe(cv);
+  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});
+  s.addEventListener('pointerleave',()=>{S.mx=S.my=-1;S.down=0});
+  s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});
+  s.addEventListener('pointerup',()=>S.down=0);
+  s.addEventListener('pointercancel',()=>S.down=0);
+  return S;
+}
 function uRng(seed){let x=seed||1;return ()=>(x=(x*16807)%2147483647)/2147483647}
 (function(s){const b=s.querySelector('.lq-sp'),cv=b.querySelector('canvas'),c=cv.getContext('2d');let v=0,last=0,p=0,t=0;const go=()=>{if(!s.isConnected)return;const w=cv.clientWidth,h=16;if(cv.width!==w*2){cv.width=w*2;cv.height=h*2;c.setTransform(2,0,0,2,0,0)}const y=b.scrollTop;v+=(Math.abs(y-last)-v)*.1;last=y;p+=((y/(b.scrollHeight-b.clientHeight||1))-p)*.15;t+=.08;const col=uCol();c.clearRect(0,0,w,h);c.fillStyle=col.bg;c.beginPath();c.moveTo(0,0);const X=p*w;for(let k=0;k<=h;k++)c.lineTo(X+Math.sin(k/3+t)*(2+v*.4),k);c.lineTo(0,h);c.fill();requestAnimationFrame(go)};go()})(document.querySelector(".stage"));
 </script>

@@ -3,7 +3,8 @@
 <body style="margin:0;padding:24px">
 <!-- Magnetic button — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-mag{font:800 17px Archivo,sans-serif;padding:0 28px;min-height:52px;border:0;border-radius:26px;background:var(--dark);color:#fff;transition:transform .2s cubic-bezier(.2,0,0,1)}</style>
+.u-mag{font:800 17px Archivo,sans-serif;padding:0 28px;min-height:52px;border:0;border-radius:26px;background:var(--dark);color:#fff;transition:transform .2s cubic-bezier(.2,0,0,1)}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><button class="u-mag">Bắt đầu ngay</button></div>
 <script>
 (function(s){const b=s.querySelector('.u-mag');s.onpointermove=e=>{const r=b.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),d=Math.hypot(x,y);b.style.transform=d<140?'translate('+x*.25+'px,'+y*.3+'px)':'none'};s.onpointerleave=()=>b.style.transform='none'})(document.querySelector(".stage"));

@@ -1,46 +1,85 @@
 const canvas = document.getElementById('sample');
 const action = document.getElementById('sample-action');
 const choices = document.querySelectorAll('[data-demo]');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const themes = ['#1d2416', '#d9fb82', '#f0f1e9'];
-const sample = run(canvas, fxHalftoneWave(), { pal: themes });
-let mode = 'wave';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const palette = ['#a82218', '#ffcb56', '#fff1c9'];
+const effects = {
+  bloom: () => ({
+    init() {},
+    frame({ ctx, w, h, t }) {
+      const size = Math.min(w, h);
+      ctx.clearRect(0, 0, w, h);
+      ctx.save();
+      ctx.translate((w - size) / 2, (h - size) / 2);
+      drawBloom(ctx, size, t / 2400);
+      ctx.restore();
+    },
+  }),
+  wave: fxHalftoneWave,
+  spring: fxSpring,
+};
+let effect = effects.bloom();
+let paused = false;
+let needsFrame = true;
+
+// Spring integrates on every frame, even at speed zero. Freeze the drawing as well as the clock.
+const sample = run(canvas, {
+  init(st) {
+    effect.init(st);
+    needsFrame = true;
+  },
+  frame(st) {
+    if (st.speed || needsFrame) effect.frame(st);
+    needsFrame = false;
+  },
+  click(st) {
+    if (st.speed) effect.click?.(st);
+  },
+}, { pal: palette });
 
 function updateAction() {
-  action.textContent = mode === 'spring' ? 'Tạo nhịp' : sample.speed ? 'Tạm dừng' : 'Phát';
-  action.disabled = reduced;
+  sample.speed = paused || reduced.matches ? 0 : 1;
+  action.hidden = reduced.matches;
+  action.setAttribute('aria-label', paused ? 'Phát' : 'Tạm dừng');
+  action.innerHTML = DMI.svg(paused ? 'play' : 'pause', { size: 20, title: false });
 }
-
 choices.forEach(button => button.addEventListener('click', () => {
-  if (mode === button.dataset.demo) return;
-  mode = button.dataset.demo;
+  if (button.getAttribute('aria-pressed') === 'true') return;
   choices.forEach(choice => choice.setAttribute('aria-pressed', choice === button));
-  sample.fx = mode === 'spring' ? fxSpring() : fxHalftoneWave();
-  sample.speed = 1;
+  effect = effects[button.dataset.demo]();
   sample.t = 1200;
+  sample.ptr.in = false;
   if (sample.w) sample.fx.init(sample);
-  updateAction();
 }));
-
 action.addEventListener('click', () => {
-  if (mode === 'spring') {
-    sample.ptr.x = sample.w / 2;
-    sample.ptr.y = sample.h / 2;
-    sample.fx.click(sample);
-  } else {
-    sample.speed = sample.speed ? 0 : 1;
-  }
+  paused = !paused;
   updateAction();
 });
+reduced.addEventListener('change', updateAction);
 updateAction();
 
-fetch('data/catalog.json').then(response => {
-  if (!response.ok) throw new Error('Không tải được số mẫu');
-  return response.json();
-}).then(({ counts }) => {
-  const format = new Intl.NumberFormat('vi');
-  document.querySelectorAll('[data-count]').forEach(el => {
-    const count = counts[el.dataset.count];
-    if (Number.isInteger(count)) el.textContent = format.format(count);
-  });
-}).catch(() => {});
+document.querySelectorAll('[data-icon]').forEach(node => {
+  node.innerHTML = DMI.svg(node.dataset.icon, { size: 20, title: false });
+});
+const prints = {
+  dots: [fxHalftoneWave(), ['#a82218', '#ffcb56']],
+  motion: [fxDottedWaves(), ['#29201e', '#fff1c9', '#ffb800']],
+};
+document.querySelectorAll('[data-art]').forEach(cv => {
+  const [fx, pal] = prints[cv.dataset.art];
+  const state = { ctx: cv.getContext('2d'), w: cv.width, h: cv.height, t: 1500, pal };
+  fx.init(state);
+  fx.frame(state);
+});
+
+if (location.protocol === 'file:') {
+  document.querySelectorAll('a[href^="/gallery"]').forEach(a => a.href = 'index.html' + a.hash);
+} else {
+  fetch('data/catalog.json').then(response => response.json()).then(({ counts }) => {
+    const format = new Intl.NumberFormat('vi');
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const count = counts[el.dataset.count];
+      if (Number.isInteger(count)) el.textContent = format.format(count);
+    });
+  }).catch(() => {}); // Counts are optional when the catalog isn't available.
+}

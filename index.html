@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d9fb82'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="site/favicon.svg">
 <title>Thư viện thiết kế · Dot Motion Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&display=swap" rel="stylesheet">
@@ -15,9 +15,9 @@
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;transition:background .4s,color .4s}
 .wrap{max-width:1340px;margin:0 auto;padding:0 max(5vw,16px)}
 h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
-button,.up{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:0;cursor:pointer}
+button,.hero-upload{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-html{scroll-padding-top:120px}.scroll{overflow-x:auto}
+html{scroll-padding-top:var(--gallery-inset,120px)}.scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* industry + generator + diagrams */
@@ -66,8 +66,9 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 @keyframes bkf{to{background-position:14px 0}}@keyframes bkp{50%{opacity:.2}}@keyframes aptb{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}@keyframes apcm{50%{transform:translateY(-5px);opacity:.4}}
 </style>
 <link rel="stylesheet" href="lib/guide.css">
+<link rel="stylesheet" href="site/gallery.css">
 </head>
-<body>
+<body class="gallery">
 <style>
 .ctl{display:grid;gap:12px}.lbl{font-size:14px;opacity:.85}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -87,62 +88,68 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .spd output{font-variant-numeric:tabular-nums;width:3.5em;text-align:right}
 .spd select{min-height:44px;flex:1;font:inherit;border:1px solid color-mix(in srgb,var(--txt) 25%,transparent);border-radius:8px;background:var(--paper,#fff);color:var(--dark);padding:0 .5em}
 </style>
-<header class="gallery-shell" data-default-palette="Bàn thử">
-  <div class="wb-mast wrap">
-    <a class="wb-brand" href="./"><i aria-hidden="true"></i><span>DOT MOTION<span class="wb-brand-lab"> LAB</span></span></a>
-    <div class="wb-mast-actions">
-      <a class="wb-local" href="./">Giới thiệu</a>
-      <form hidden id="lab-logout" method="post" action="/lock"><button class="wb-button wb-outline" type="submit">Khóa thư viện</button></form>
+<header class="gallery-shell" data-default-palette="Tết">
+  <div class="wrap wb-mast">
+    <a class="wb-brand" href="landing.html"><img src="site/logo.svg" alt="" width="44" height="44">Dot Motion Lab</a>
+    <div class="gs">
+      <span data-icon="search"></span>
+      <input id="gq" type="search" aria-label="Tìm trong thư viện" placeholder="Tìm hiệu ứng, giao diện, mẫu UX…" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+      <div id="gqr" class="gqr" hidden></div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="gallery-intro">
-      <div>
-        <p class="wb-index"><span>01</span> / KHÔNG GIAN LÀM VIỆC</p>
-        <h1>Thư viện thiết kế</h1>
-        <p>Chọn mẫu, thử trực tiếp, rồi xem hoặc sao chép mã.</p>
-      </div>
-      <div class="gallery-search">
-        <label for="gq">Tìm trong thư viện</label>
-        <div class="gs"><input id="gq" type="search" placeholder="Ví dụ: loading, bottom sheet, pricing…" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd><div id="gqr" class="gqr" hidden></div></div>
-      </div>
-    </div>
-    <div class="gallery-meta">
-      <nav class="lab-jumps" aria-label="Khám phá nhanh">
-        <a href="#motion">Thử chuyển động <span aria-hidden="true">↗</span></a><a href="#app-ui">Xem mẫu UI <span aria-hidden="true">↗</span></a><a href="#guide">Chọn nhanh <span aria-hidden="true">↗</span></a>
-      </nav>
-      <p><b id="count">0</b> hiệu ứng · <b id="countB">0</b> khối trang · <b id="countA">0</b> mẫu UI</p>
-    </div>
+    <a class="wb-link" href="landing.html">Giới thiệu</a>
+    <form hidden id="lab-logout" method="post" action="/lock"><button type="submit" aria-label="Khóa thư viện" title="Khóa thư viện"><span data-icon="lock"></span></button></form>
   </div>
 </header>
-
-<div class="wrap">
-  <details class="gallery-controls">
-    <summary>Tùy chỉnh bản xem thử</summary>
-    <div class="ctl">
-    <span class="lbl">Bảng màu cho cả bộ</span>
-    <div class="pkw"><button id="pkBtn" class="pkb" aria-expanded="false" aria-controls="pk"></button><button id="pkRand" class="pkr" aria-label="Bảng màu ngẫu nhiên">Ngẫu nhiên</button>
-      <div id="pk" class="pk" hidden><input id="pkQ" class="pkq" placeholder="Tìm tên: Mint, Sumi, Cobalt…" aria-label="Tìm bảng màu"><div id="pkG" class="pkg scroll"></div><div id="pkGrid" class="pkgrid"></div></div></div>
-    <label class="spd"><span class="lbl">Cảm giác spring</span><select id="feel"><option value="dot">Dot · gọn, nảy nhẹ</option><option value="soft">Soft · chậm, gần như không nảy</option><option value="liquid">Liquid · nảy như giọt nước</option><option value="flow">Flow · trôi, không nảy</option><option value="graphic">Graphic · nhanh, dừng gắt</option></select></label>
-    <label class="spd"><span class="lbl">Tốc độ</span><input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><output id="spdOut">1.00×</output></label>
+<div class="wrap gallery-layout">
+  <aside class="gallery-index">
+    <button id="index-toggle" aria-label="Chuyên mục" aria-expanded="false" aria-controls="index-nav"><span data-icon="menu"></span>Chuyên mục</button>
+    <div id="index-nav">
+      <nav class="lab-jumps" aria-label="Chuyên mục thư viện"><a href="#components">Hiệu ứng</a><a href="#guide">Chọn nhanh</a><a href="#blocks">Khối trang</a><a href="#app-ui">Giao diện app</a><a href="#ux">Mẫu UX</a><a href="#templates">Mẫu trang</a><a href="#diagrams">Sơ đồ</a><a href="#foundations">Nền tảng</a><a href="#motion">Chuyển động</a><a href="#video">Video</a></nav>
     </div>
-  </details>
-</div>
-
-<style>
-.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid color-mix(in srgb,var(--txt) 20%,transparent)}
-.tabs{display:flex;gap:2px}
-.tabs>*{flex:none}
-.tabs a{color:var(--txt);text-decoration:none;font-weight:800;font-size:17px;padding:0 16px;min-height:52px;display:inline-flex;align-items:center;border-bottom:4px solid transparent;white-space:nowrap}
-.tabs a[aria-current=page]{border-color:var(--ink);color:var(--ink)}
-.subn{display:flex;gap:2px;padding-bottom:6px}
-.subn button{flex:none;background:transparent;border:0;color:var(--txt);opacity:.85;white-space:nowrap;padding:0 12px;min-height:40px}
-.subn[hidden]{display:none}.subn button:hover{opacity:1;color:var(--ink)}
-</style>
-<div class="bar gallery-bar"><div class="wrap">
-  <nav class="tabs scroll" aria-label="Chuyên mục thư viện"><a href="#components">Hiệu ứng</a><a href="#guide">Chọn nhanh</a><a href="#blocks">Khối trang</a><a href="#app-ui">Application UI</a><a href="#ux">Mẫu UX</a><a href="#templates">Mẫu trang</a><a href="#diagrams">Sơ đồ</a><a href="#foundations">Nền tảng</a><a href="#motion">Motion</a><a href="#video">Video</a></nav>
-  <div class="subn scroll" id="sub"></div>
-</div></div>
+  </aside>
+  <main id="library">
+    <div class="gallery-tools">
+      <h1 id="view-title">Hiệu ứng</h1>
+      <div class="gallery-menus">
+        <details class="gallery-menu" id="jump-menu">
+          <summary><span data-icon="list"></span><span id="jump-label">Đến nhóm</span></summary>
+          <div class="subn" id="sub"></div>
+        </details>
+        <button id="filter-menu" aria-haspopup="dialog" aria-controls="filter-dialog"><span data-icon="filter"></span>Bộ lọc<span id="filter-count"></span></button>
+        <details class="gallery-menu gallery-controls">
+          <summary><span data-icon="settings"></span>Tùy chỉnh</summary>
+          <div class="ctl">
+            <div class="palette-heading"><span class="lbl">Bảng màu thư viện</span><button id="pkReset" hidden>Về màu Tết</button></div>
+            <div class="pkw"><button id="pkBtn" class="pkb" aria-label="Chọn bảng màu" aria-expanded="false" aria-controls="pk"></button><button id="pkRand" class="pkr" aria-label="Bảng màu ngẫu nhiên">Ngẫu nhiên</button>
+              <div id="pk" class="pk" hidden><input id="pkQ" class="pkq" placeholder="Tìm tên: Mint, Sumi, Cobalt…" aria-label="Tìm bảng màu"><div id="pkG" class="pkg scroll"></div><div id="pkGrid" class="pkgrid"></div></div></div>
+            <label class="spd"><span class="lbl">Cảm giác spring</span><select id="feel"><option value="dot">Dot · gọn, nảy nhẹ</option><option value="soft">Soft · chậm, gần như không nảy</option><option value="liquid">Liquid · nảy như giọt nước</option><option value="flow">Flow · trôi, không nảy</option><option value="graphic">Graphic · nhanh, dừng gắt</option></select></label>
+            <label class="spd"><span class="lbl">Tốc độ</span><input id="speed" type="range" min="0.25" max="2" step="0.05" value="1"><output id="spdOut">1.00×</output></label>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div id="filter-state">
+      <output id="filter-total" aria-live="polite"></output>
+      <div id="filter-picks" role="group" aria-label="Lọc nhanh"></div>
+      <button id="filter-clear" hidden>Xóa tất cả</button>
+    </div>
+    <div id="filter-empty" hidden>Không có mẫu phù hợp. Hãy bỏ bớt điều kiện hoặc đổi từ khóa.</div>
+    <dialog id="filter-dialog" aria-labelledby="filter-title">
+      <header>
+        <h2 id="filter-title"></h2>
+        <button id="filter-close" aria-label="Đóng và bỏ thay đổi" autofocus><span data-icon="close"></span></button>
+      </header>
+      <label class="filter-find"><span data-icon="search"></span><input type="search" id="filter-query" aria-label="Tìm mẫu trong chuyên mục"></label>
+      <div class="filter-body">
+        <div id="filter-groups" role="group" aria-label="Nhóm bộ lọc"></div>
+        <div id="filter-options" role="group"></div>
+      </div>
+      <footer>
+        <button id="filter-reset">Xóa tất cả</button>
+        <button id="filter-apply" aria-live="polite"></button>
+      </footer>
+    </dialog>
 
 <style>
 .view{padding-top:28px;padding-bottom:40px}
@@ -158,6 +165,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .fig{position:relative;height:260px;background:var(--bg);touch-action:pan-y;overflow:hidden}
 .hero .fig{height:clamp(320px,42vw,520px)}
 .small .fig{height:140px}
+.small .fig.ust{height:auto;min-height:190px}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
 .wide .fig{height:clamp(300px,34vw,420px)}
 .opts{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px 14px 0}
@@ -169,14 +177,14 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 14px 14px;align-items:start}
 .info h3{font-size:17px;font-weight:800}
 .info p{margin:0;font-size:14px;color:#4a3d39;grid-column:1}
-.ust{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:#f3ece7}.ust.mob{height:380px}.ust .u-again{font:700 14px Archivo,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2}
+.ust{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:#f3ece7}.ust.mob{height:380px}:where(.ust) .u-again{font:700 14px Archivo,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2}
 .stf{display:flex;gap:6px;margin:4px 0 6px;position:sticky;top:96px;z-index:6;background:var(--bg);padding:6px 0}.stf button{flex:none;background:transparent;color:var(--txt);border:1.5px solid color-mix(in srgb,var(--txt) 35%,transparent);min-height:38px;padding:0 14px;font-size:14px;border-radius:19px}.stf button span{opacity:.6;font-size:12px}.stf button[aria-pressed=true]{background:var(--txt);color:var(--bg)}
 .stag{font-style:normal;font-size:11px;font-weight:700;padding:2px 7px;border-radius:9px;vertical-align:middle;margin-left:4px;background:#f1e9e4;color:#6b5c57}.s-soft{background:#e3f2e8;color:#2e7d4f}.s-liquid{background:#e4ecfb;color:#2c5bb8}.s-flow{background:#efe6fb;color:#6a3fb5}.s-graphic{background:#fdeedd;color:#b5651d}
 .info .fit{font-size:13px;color:#6b5c57;grid-column:1/-1;margin-top:4px}.info .fit b{color:var(--dark)}
 .act{grid-column:2;grid-row:1/span 2;display:flex;gap:8px}
-.act button,.up{background:var(--dark);color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;position:relative;min-height:40px;padding:0 14px}
-.up{background:transparent;color:var(--dark);border:2px solid var(--dark)}
-.up input{position:absolute;width:1px;height:1px;opacity:0}
+.act button,.hero-upload{background:var(--dark);color:#fff;border:0;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;position:relative;min-height:40px;padding:0 14px}
+.hero-upload{background:transparent;color:var(--dark);border:2px solid var(--dark)}
+.hero-upload input{position:absolute;width:1px;height:1px;opacity:0}
 .small .info{grid-template-columns:1fr auto;padding:8px 10px 10px;align-items:center}.small .info h3{font-size:13px}
 .small .act{grid-row:auto}.small .act button{min-height:32px;font-size:12px;padding:0 8px}
 .pages{position:absolute;inset:0}
@@ -204,12 +212,12 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .note{font-size:14px;opacity:.8;margin:-6px 0 18px}
 </style>
 
-<main class="wrap">
+
 <section id="components" class="view"><div id="comp"></div></section>
 
 <!-- ================= BLOCKS ================= -->
 <section id="guide" class="view" hidden>
-  <div class="sh"><h2>Chọn nhanh theo mục đích</h2><p>Chọn thứ cần làm (landing, website, app, mobile, video), rồi xem mỗi mục đích nên dùng hiệu ứng nào, chuyển động nào, bố cục nào và quy tắc gì. Đây cũng là phần agent đọc đầu tiên trong patterns.json.</p></div>
+  <div class="sh"><h2>Chọn nhanh theo mục đích</h2><p>Chọn loại dự án để xem hiệu ứng, mẫu bố cục và quy tắc phù hợp với từng mục đích.</p></div>
   <div id="gdBody"></div>
 </section>
 <section id="blocks" class="view" hidden>
@@ -493,9 +501,6 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .agent .ab{display:flex;flex-direction:column;gap:8px;justify-content:center}.agent .ab button,.agent .ab a{background:var(--dark);color:#fff;border:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700}
 .agent .ab a{background:transparent;color:var(--dark);border:2px solid var(--dark)}
 @media(max-width:760px){.agent{grid-template-columns:1fr}}
-.uxbar{display:grid;gap:10px;margin-bottom:8px}.uxq{font:500 16px Archivo,sans-serif;min-height:48px;padding:0 14px;border:0;width:100%}
-.uxf2{display:flex;gap:6px}.uxf2 button{flex:none;background:transparent;color:var(--txt);border:1.5px solid color-mix(in srgb,var(--txt) 35%,transparent);min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}
-.uxf2 button[aria-pressed=true]{background:var(--txt);color:var(--bg);border-color:var(--txt)}
 .uxh{font-size:22px;font-weight:800;color:var(--ink);margin:26px 0 12px}.uxh span{font-size:14px;color:var(--txt);opacity:.7}
 .uxg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}.uxg.one{grid-template-columns:1fr}.uxg.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
 .ux{background:var(--paper);color:var(--dark);display:flex;flex-direction:column}
@@ -547,11 +552,9 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .k-code{background:#2b2422}
 </style>
 <section id="ux" class="view" hidden>
-  <div class="sh"><h2>UX Patterns</h2><p id="uxCount"></p></div>
-  <div class="agent"><div><h3>Kho cho agent</h3><p>Mỗi mẫu có wireframe, khi nào dùng, quy tắc UX, điều cần tránh, tag và hiệu ứng gợi ý trong thư viện. Flow nối các màn hình theo thứ tự; page template sắp xếp section cho cả trang kèm lý do.</p>
+  <details class="agent-notes"><summary>Hướng dẫn và dữ liệu cho agent</summary><div class="agent"><div><p>Mỗi mẫu có wireframe, khi nào dùng, quy tắc UX, điều cần tránh, tag và hiệu ứng gợi ý trong thư viện. Flow nối các màn hình theo thứ tự; page template sắp xếp section cho cả trang kèm lý do.</p>
     <ol><li>Agent đọc <b>llms.txt</b> rồi mở chỉ mục và chi tiết từng mục trong <b>data/</b> (hoặc bấm Copy JSON rồi dán vào chat).</li><li>Chọn flow → lấy pattern từng bước → ghép page template.</li><li>Trả về sitemap, bố cục từng trang, component dùng lại và checklist UX.</li></ol></div>
-    <div class="ab"><button data-uxall="json">Copy toàn bộ JSON</button><button data-uxall="prompt">Copy prompt cho agent</button><a href="llms.txt">Mở llms.txt</a> <a href="data/patterns.json">Mở patterns.json</a></div></div>
-  <div class="uxbar"><input id="uxQ" class="uxq" placeholder="Tìm: blog, pricing, onboarding, mobile, mes, header…" aria-label="Tìm mẫu UX"><div class="uxf2 scroll" id="uxI"></div><div class="uxf2 scroll" id="uxT"></div><div class="uxf2 scroll" id="uxC"></div></div>
+    <div class="ab"><button data-uxall="json">Copy toàn bộ JSON</button><button data-uxall="prompt">Copy prompt cho agent</button><a href="llms.txt">Mở llms.txt</a> <a href="data/patterns.json">Mở patterns.json</a></div></div></details>
   <div id="uxRes"></div>
 </section>
 <!-- ================= FOUNDATIONS ================= -->
@@ -619,7 +622,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 .mpr i{position:sticky;top:-14px;display:block;height:4px;background:var(--bg);margin:-14px -14px 10px;width:0}.mpr p{background:#fff;padding:20px;border-radius:8px;margin:0 0 10px;font-size:14px}
 </style>
 <section id="templates" class="view" hidden>
-  <div class="sh"><h2>Templates</h2><p>Bố cục cả trang/app theo ngành: thứ tự section, lý do, chuyển cảnh, responsive; kèm token gợi ý theo phong cách và nền tảng.</p></div>
+  <div class="sh"><h2>Templates</h2><p>So sánh bố cục máy tính và di động. Mở từng mẫu để xem lý do đặt khối, câu chữ Việt – Anh và cách dùng chuyển động. Các mẫu có hiệu ứng thử được xếp trước.</p></div>
   <div id="genBody"></div>
 </section>
 <section id="diagrams" class="view" hidden>
@@ -640,6 +643,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
   <div id="moBody"></div>
 </section>
 </main>
+</div>
 
 <style>
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 18px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
@@ -651,11 +655,13 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <!-- build:scripts · sinh từ manifest.json bằng node scripts/build.mjs, đừng sửa tay -->
 <script src="lib/core.js"></script>
 <script src="lib/palettes.js"></script>
+<script src="lib/pal-viet.js"></script>
 <script src="lib/fx-bg.js"></script>
 <script src="lib/fx-text.js"></script>
 <script src="lib/fx-image.js"></script>
 <script src="lib/fx-ui.js"></script>
 <script src="lib/fx-flow.js"></script>
+<script src="lib/fx-hybrid.js"></script>
 <script src="lib/fx-gl.js"></script>
 <script src="lib/uic.js"></script>
 <script src="lib/uic2.js"></script>
@@ -673,9 +679,16 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/mat-neon.js"></script>
 <script src="lib/mat-holo.js"></script>
 <script src="lib/patterns.js"></script>
+<script src="lib/uic-mai.js"></script>
+<script src="lib/uic-studies.js"></script>
 <script src="lib/industry.js"></script>
+<script src="lib/uic-press.js"></script>
+<script src="lib/press-layouts.js"></script>
+<script src="lib/uic-folio.js"></script>
 <script src="lib/fit.js"></script>
 <script src="lib/meta.js"></script>
+<script src="site/bloom.js"></script>
+<script src="lib/spiro-logo.js"></script>
 <script src="lib/app.js"></script>
 <script src="lib/ux.js"></script>
 <script src="lib/found.js"></script>
@@ -839,6 +852,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/appui/x5-css26/05-movebefore.js"></script>
 <script src="lib/appx.js"></script>
 <script src="lib/blocks2.js"></script>
+<script src="lib/pal-blocks.js"></script>
 <script src="lib/guide.js"></script>
 <script src="lib/biz-format.js"></script>
 <script src="lib/biz-ui.js"></script>
@@ -852,6 +866,7 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/biz-gallery.js"></script>
 <script src="lib/found2.js"></script>
 <script src="lib/found3.js"></script>
+<script src="lib/page-studies.js"></script>
 <script src="lib/video.js"></script>
 <script src="lib/akstyles.js"></script>
 <script src="lib/akvideo.js"></script>
@@ -859,6 +874,6 @@ html{scroll-padding-top:120px}.scroll{overflow-x:auto}
 <script src="lib/boot.js"></script>
 <script>bootPage(["oldMeta","plannedBuild","uxInit","fdBuild","fdBuild2","fd3Build","moBuild","moBuild2","genBuild","dgBuild","guideBuild","vidBuild","akvBuild","searchInit"])</script>
 <!-- /build:scripts -->
-<dialog id="cd" class="cd"><div class="cd-h"><h3></h3><button data-cdcopy>Copy</button><button type="button" data-cdclose>Đóng</button></div><pre></pre></dialog>
+<dialog id="cd" class="cd" aria-labelledby="cd-title"><div class="cd-h"><h3 id="cd-title"></h3><button data-cdcopy>Copy</button><button type="button" data-cdclose>Đóng</button></div><pre></pre></dialog>
 </body>
 </html>

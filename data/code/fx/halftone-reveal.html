@@ -65,16 +65,16 @@ function run(cv,fx,opt){
   const gl=fx.gl?(cv.getContext('webgl',{antialias:true})||cv.getContext('experimental-webgl')):null,ctx=fx.gl?null:cv.getContext('2d');
   const st={ctx,gl,cv,fx,w:0,h:0,pal:opt.pal,speed:1,lspeed:1,shape:'circle',trail:0,t:1200,ptr:{x:-1e4,y:-1e4,in:false,vx:0,vy:0}};
   let last=performance.now(),vis=true,pc=null;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
   function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(r.width<2||r.height<2)return;cv.width=r.width*d;cv.height=r.height*d;if(ctx)ctx.setTransform(d,0,0,d,0,0);st.w=r.width;st.h=r.height;st.dpr=d;pc=null;st.fx.init(st)}
   const ro=new ResizeObserver(size);ro.observe(cv);
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
   const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;st.ptr.vx=x-st.ptr.x;st.ptr.vy=y-st.ptr.y;st.ptr.x=x;st.ptr.y=y};
   cv.addEventListener('pointermove',e=>{at(e);st.ptr.in=true});
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
-  cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
+  cv.addEventListener(fx.activateOnClick?'click':'pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -87,7 +87,7 @@ function fxHalftoneText(word){
   let cell=7,cols=0,rows=0,M=new Float32Array(0);
   return {init(st){cell=Math.max(5,Math.round(Math.min(st.w,st.h)/40));cols=Math.ceil(st.w/cell);rows=Math.ceil(st.h/cell);const m=textMask(st.w,st.h,word,.7);M=new Float32Array(cols*rows);
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){let s=0;for(let q=0;q<4;q++)s+=m.at(i*cell+(q%2?cell*.75:cell*.25),j*cell+(q>1?cell*.75:cell*.25));M[j*cols+i]=s/1020}},
-    frame(st){const {ctx,w,h,pal}=st,p=(st.t%3400)/3400,front=-.2+p*1.7,out=clamp01((p-.8)/.2),dim=dimOf(pal);ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);
+    frame(st){const {ctx,w,h,pal}=st,p=st.reduced?.8:(st.t%3400)/3400,front=-.2+p*1.7,out=clamp01((p-.8)/.2),dim=dimOf(pal);ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);
       for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const a=M[j*cols+i];if(a<.05)continue;const x=(i+.5)*cell,y=(j+.5)*cell,l=clamp01((front-x/w-y/h*.15)*4);
         circ(ctx,x,y,cell*.12,dim);const r=cell*.56*Math.sqrt(a)*easeOut(l)*(1-out);if(r>.3)circ(ctx,x,y,r,l<1?pal[2]:pal[1])}}};
 }

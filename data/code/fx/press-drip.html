@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mực ướt đọng dưới nhãn · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Mực ướt đọng dưới nhãn — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+
+.pr-demo{--pr-night:color-mix(in srgb,var(--bg) 14%,var(--dark));
+    --pr-page:color-mix(in srgb,var(--acc) 36%,var(--paper));
+    --pr-gold:color-mix(in srgb,var(--ink) 36%,var(--paper));
+    --pr-red:var(--bg);--pr-faint:color-mix(in srgb,currentColor 24%,transparent);
+    --pr-serif:Georgia,'Times New Roman',serif;--pr-ease:cubic-bezier(.2,.8,.2,1);
+    --pr-fast:180ms;--pr-move:360ms;--pr-slow:620ms}
+  @supports (color:oklch(from red max(.79, l) c h)){
+    .pr-demo{--pr-gold:oklch(from color-mix(in srgb,var(--ink) 72%,var(--paper)) max(.79, l) c h)}
+  }
+.pr-demo{position:absolute;inset:0;container-type:size;display:grid;place-items:center;isolation:isolate;
+  background:var(--pr-page);color:var(--pr-night);font:600 14px/1.3 system-ui,sans-serif}
+.pr-demo *{box-sizing:border-box}
+.pr-demo svg{display:block;width:100%;height:100%}
+.pr-demo [role=status]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
+.pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.pr-demo button:active{translate:0 1px}
+.pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
+.pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
+.pr-demo [aria-pressed=true]>small:before{background:currentColor}
+@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-demo.pr-drip{background:var(--pr-night);color:var(--pr-page)}
+.pr-demo.pr-drip span{position:relative;background:var(--pr-page);color:var(--pr-night);padding:14px 35px;font:700 22px/1 var(--pr-serif);margin-bottom:24px}
+.pr-demo.pr-drip i{position:absolute;top:98%;left:10%;width:8px;height:20px;background:inherit;border-radius:0 0 10px 10px;
+  transform:scaleY(0);transform-origin:top;transition:transform var(--pr-move) var(--pr-ease)}
+.pr-demo.pr-drip i+i{left:27%;height:11px;transition-delay:70ms}.pr-demo.pr-drip i:last-child{left:78%;height:25px;transition-delay:130ms}
+.pr-demo.pr-drip [aria-pressed=true] span{background:var(--pr-gold)}.pr-demo.pr-drip [aria-pressed=true] i{transform:none}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-drip"><button type="button" aria-pressed="false"><span aria-hidden="true">Mực in<i></i><i></i><i></i></span><small>Tô nền</small></button></div></div>
+<script>
+(function toggle(stage) {
+  const button=stage.querySelector('button');
+  const reveal=button.querySelector('[data-reveal]');
+  if(reveal)button.insertAdjacentHTML('afterend','<div role="status"></div>');
+  button.onclick=()=>{
+    const pressed=button.getAttribute('aria-pressed')!=='true';
+    button.setAttribute('aria-pressed',String(pressed));
+    if(reveal)button.nextElementSibling.textContent=pressed?reveal.dataset.reveal+' '+reveal.textContent:'';
+  };
+})(document.querySelector(".stage"));
+</script>
+</body></html>

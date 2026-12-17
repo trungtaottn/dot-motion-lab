@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Nền & hero (81)
+# Hiệu ứng & component · Nền & hero (85)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -48,9 +48,11 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:truchet | Truchet | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:op-art-stripes | Op-art stripes | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:spirograph | Spirograph | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:trail-bloom-vet-no-hoa | Trail Bloom · Vệt nở hoa | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:organic-blobs | Organic blobs | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:rubber-grid | Rubber grid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:gooey-liquid | Gooey liquid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
+- fx:hybrid-rosette | Hybrid · Hoa chỉ | flow · hero-bg · cost vừa | Dấu hiệu thương hiệu, bìa nhạc, tâm poster
 - fx:soft-gradient-blobs | Soft gradient blobs | soft · hero-bg · cost thấp | Hero SaaS, app tiêu dùng, màn đăng nhập
 - fx:aurora-css | Aurora CSS | soft · hero-bg · cost thấp | Hero AI, fintech, sản phẩm đêm
 - fx:grain-gradient | Grain gradient | soft · hero-bg · cost thấp | Thương hiệu cao cấp, editorial, portfolio
@@ -83,3 +85,5 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:giay-in-riso-hai-muc | Giấy in riso hai mực | grain · hero-bg · cost thấp | Poster sự kiện, quán cà phê, sách, thương hiệu thủ công
 - fx:ong-neon-uon | Ống neon uốn | neon · hero-bg · cost thấp | Hero quán bar, sự kiện đêm, game, âm nhạc
 - fx:la-holo-theo-con-tro | Lá holo theo con trỏ | holo · hero-bg · cost thấp | Hero mỹ phẩm, thời trang, vé sự kiện, sản phẩm phiên bản giới hạn
+- fx:dot-rosette | Hoa văn tram in hai lớp | dot · hero-bg · cost thấp | Nền bìa đĩa hoặc poster in thử
+- fx:flow-loom | Khung cửi đổi chiều sợi | flow · hero-bg · cost thấp | Hình nền nhận diện cho triển lãm dệt
