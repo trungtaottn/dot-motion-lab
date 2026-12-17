@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Viền quét ánh sáng · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Viền quét ánh sáng — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}
+:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}
+.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}
+@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-beam-box{position:relative;isolation:isolate;display:grid;gap:7px;overflow:hidden;padding:15px;border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);width:min(78%,290px);border-radius:20px;transform:translateY(-12px)}
+.ld-beam-box::before{content:"";position:absolute;z-index:-2;inset:-180%;background:conic-gradient(from 90deg,transparent 59%,var(--bg) 76%,var(--ink) 88%,var(--acc) 95%,transparent);animation:ld-beam-spin 4s linear infinite}
+.ld-beam-box::after{content:"";position:absolute;z-index:-1;inset:2px;border-radius:17px;background:color-mix(in srgb,var(--dark) 91%,var(--paper))}
+.ld-beam-box input{box-sizing:border-box;width:100%;border:0;border-radius:4px;padding:4px;color:inherit;background:none;font:inherit}
+.ld-beam[data-mode=pulse] .ld-beam-box::before{animation:ld-beam-pulse 2.4s ease-in-out infinite alternate}
+.ld-beam[data-mode=line] .ld-beam-box::after{inset:1px}.ld-beam[data-mode=mono] .ld-beam-box::before{filter:grayscale(1)}
+.ld-beam[data-mode=dither] .ld-beam-box::before{mask:radial-gradient(circle,var(--paper) 1px,transparent 1.5px) 0 0/4px 4px}.ld-beam[data-paused] .ld-beam-box::before{animation-play-state:paused}
+@keyframes ld-beam-spin{to{transform:rotate(1turn)}}@keyframes ld-beam-pulse{from{opacity:.18}to{opacity:1}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ld-panel ld-beam" data-mode="rotate"><label class="ld-beam-box"><span>Prompt</span><input placeholder="Vẽ một khu vườn…" /></label><div class="ld-controls"><select aria-label="Kiểu viền"><option value="rotate">Quay</option><option value="pulse">Nhịp</option><option value="line">Tia mảnh</option><option value="dither">Dither</option><option value="mono">Đơn sắc</option></select><button type="button" aria-pressed="false">Dừng</button></div></div></div>
+<script>
+(function(s){const root=s.querySelector('.ld-beam'), select=root.querySelector('select'), pause=root.querySelector('button');select.onchange=()=>root.dataset.mode=select.value;pause.onclick=()=>{const stopped=root.toggleAttribute('data-paused');pause.textContent=stopped?'Chạy':'Dừng';pause.setAttribute('aria-pressed',String(stopped))}})(document.querySelector(".stage"));
+</script>
+</body></html>

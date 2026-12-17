@@ -16,6 +16,7 @@
     "lib/uic3-flow.js",
     "lib/uic3-graphic.js",
     "lib/uic4.js",
+    "lib/uic-libraries.js",
     "lib/mat-glass.js",
     "lib/mat-clay.js",
     "lib/mat-metal.js",

@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Ảnh & gallery (21)
+# Hiệu ứng & component · Ảnh & gallery (22)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -17,6 +17,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:luoi-poster-cat-o | Lưới poster cắt ô | graphic · gallery · cost thấp | Hero portfolio, ra mắt sản phẩm, poster
 - fx:ken-burns-nhe | Ken Burns nhẹ | soft · gallery · cost thấp | Hero du lịch, bất động sản, câu chuyện thương hiệu
 - fx:so-sanh-truoc-sau-mem | So sánh trước/sau mềm | soft · gallery · cost thấp | Trước/sau chỉnh ảnh, cải tạo nhà, làm đẹp
+- fx:libraries-image-reveal | Khảm ảnh rồi hiện nét | graphic · gallery · cost thấp | Chờ sinh ảnh, dựng ảnh bìa dần
 - fx:kinh-soc-truoc-anh | Kính sọc trước ảnh | glass · gallery · cost vừa | Ảnh hero thương hiệu, nội thất, mỹ phẩm, bìa bài viết
 - fx:gallery-vien-dat-set | Gallery viên đất sét | clay · gallery · cost thấp | Chọn màu sản phẩm, avatar, chủ đề
 - fx:anh-ma-chrome | Ảnh mạ chrome | metal · gallery · cost thấp | Poster nhạc, thời trang, ra mắt sản phẩm công nghệ

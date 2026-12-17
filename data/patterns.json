@@ -18841,6 +18841,371 @@
    "css": ".u4is{position:absolute;inset:0;display:grid;place-items:center;background:var(--paper,#fff);overflow:hidden}.u4ig{display:grid;grid-template-columns:repeat(3,52px);gap:14px 22px;transform:rotateX(55deg) rotateZ(-45deg);transform-style:preserve-3d;margin-top:30px}.u4ib{position:relative;width:52px;height:52px;padding:0;border:0;background:none;transform-style:preserve-3d;transform:translateZ(calc(var(--h,10) * 1px));transition:transform .35s cubic-bezier(.2,.9,.3,1.2);cursor:pointer}.u4ib .t{position:absolute;inset:0;background:var(--c,var(--ink));outline:2px solid var(--dark)}.u4ib .l,.u4ib .r{position:absolute;background:var(--dark)}.u4ib .l{left:0;top:100%;width:100%;height:calc(var(--h,10) * 1px);transform-origin:top;transform:rotateX(-90deg)}.u4ib .r{top:0;left:100%;height:100%;width:calc(var(--h,10) * 1px);transform-origin:left;transform:rotateY(90deg);background:color-mix(in oklab,var(--dark),white 25%)}.u4ib:nth-child(3n+2){--c:var(--bg)}.u4ib:nth-child(3n){--c:var(--acc)}.u4ib em{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateZ(45deg) rotateX(-55deg) translateY(-34px);font:700 .6875rem Archivo,sans-serif;font-style:normal;color:var(--dark);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}.u4ib em b{display:block;font-size:.875rem;font-variant-numeric:tabular-nums}.u4ib:hover,.u4ib:focus-visible{--h:34}.u4ib:hover em,.u4ib:focus-visible em{opacity:1}.u4ib:focus-visible .t{outline:3px solid var(--bg)}@media (prefers-reduced-motion:reduce){.u4ib{transition:none}}"
   },
   {
+   "name": "Viền quét ánh sáng",
+   "group": "Thẻ, nút & hover",
+   "desc": "Vệt cầu vồng lướt dọc viền khung nhập. Có vòng quay, nhịp thở, tia mảnh, hạt dither và chế độ đơn sắc.",
+   "fit": "Nhấn khung lệnh hoặc trạng thái chờ AI",
+   "avoid": "Đường viền trên mọi trường của biểu mẫu",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-beam\" data-mode=\"rotate\"><label class=\"ld-beam-box\"><span>Prompt</span><input placeholder=\"Vẽ một khu vườn…\" /></label><div class=\"ld-controls\"><select aria-label=\"Kiểu viền\"><option value=\"rotate\">Quay</option><option value=\"pulse\">Nhịp</option><option value=\"line\">Tia mảnh</option><option value=\"dither\">Dither</option><option value=\"mono\">Đơn sắc</option></select><button type=\"button\" aria-pressed=\"false\">Dừng</button></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-beam-box{position:relative;isolation:isolate;display:grid;gap:7px;overflow:hidden;padding:15px;border:1px solid color-mix(in srgb,var(--paper) 22%,transparent);width:min(78%,290px);border-radius:20px;transform:translateY(-12px)}\n.ld-beam-box::before{content:\"\";position:absolute;z-index:-2;inset:-180%;background:conic-gradient(from 90deg,transparent 59%,var(--bg) 76%,var(--ink) 88%,var(--acc) 95%,transparent);animation:ld-beam-spin 4s linear infinite}\n.ld-beam-box::after{content:\"\";position:absolute;z-index:-1;inset:2px;border-radius:17px;background:color-mix(in srgb,var(--dark) 91%,var(--paper))}\n.ld-beam-box input{box-sizing:border-box;width:100%;border:0;border-radius:4px;padding:4px;color:inherit;background:none;font:inherit}\n.ld-beam[data-mode=pulse] .ld-beam-box::before{animation:ld-beam-pulse 2.4s ease-in-out infinite alternate}\n.ld-beam[data-mode=line] .ld-beam-box::after{inset:1px}.ld-beam[data-mode=mono] .ld-beam-box::before{filter:grayscale(1)}\n.ld-beam[data-mode=dither] .ld-beam-box::before{mask:radial-gradient(circle,var(--paper) 1px,transparent 1.5px) 0 0/4px 4px}.ld-beam[data-paused] .ld-beam-box::before{animation-play-state:paused}\n@keyframes ld-beam-spin{to{transform:rotate(1turn)}}@keyframes ld-beam-pulse{from{opacity:.18}to{opacity:1}}"
+  },
+  {
+   "name": "Nút biến hình gooey",
+   "group": "Thẻ, nút & hover",
+   "desc": "Các nút liền thành một khối khi mở; giãn ra, uốn, trượt hoặc tan vào nhau trong khi biểu tượng vẫn sắc nét.",
+   "fit": "Menu hành động ngắn hoặc nút đính kèm",
+   "avoid": "Menu phải mở nhiều tầng",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-goo\" data-mode=\"morph\"><svg width=\"0\" height=\"0\" aria-hidden=\"true\" style=\"position:absolute\"><filter id=\"ld-goo-filter\"><feGaussianBlur stdDeviation=\"5\"/><feColorMatrix type=\"matrix\" values=\"1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 18 -7\"/></filter></svg><div class=\"ld-goo-row\"><div class=\"ld-goo-ink\" aria-hidden=\"true\"><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i></div><button type=\"button\" aria-label=\"Mở hành động\" aria-expanded=\"false\">+</button><button type=\"button\" hidden aria-label=\"Đính kèm\">↗</button><button type=\"button\" hidden aria-label=\"Ghi chú\">✎</button></div><output aria-live=\"polite\"></output><div class=\"ld-controls\"><select aria-label=\"Kiểu giọt\"><option value=\"morph\">Biến hình</option><option value=\"move\">Trượt</option><option value=\"bend\">Uốn</option><option value=\"melt\">Tan</option></select></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-goo-row{position:relative;display:flex;transform:translateY(-12px)}.ld-goo-row button{position:relative;display:grid;place-items:center;inline-size:44px;block-size:44px;padding:0;border:none;background:transparent;color:var(--dark);font-size:22px;transition:translate .44s cubic-bezier(.22,.8,.28,1.16)}.ld-goo-row button[hidden]{visibility:hidden}\n.ld-goo-ink{position:absolute;inset:-15px;filter:url(#ld-goo-filter);pointer-events:none}.ld-goo-ink i{position:absolute;left:15px;top:15px;width:44px;height:44px;border-radius:50%;background:var(--acc);transition:transform .44s cubic-bezier(.22,.8,.28,1.16)}.ld-goo:not([data-open]) .ld-goo-ink i:not(:first-child){transform:scale(.55)}\n.ld-goo[data-open] .ld-goo-ink i:nth-child(2){transform:translateX(44px) rotate(1turn)}.ld-goo[data-open] .ld-goo-ink i:nth-child(3){transform:translateX(88px) rotate(1turn)}\n.ld-goo[data-mode=move] .ld-goo-ink i,.ld-goo[data-mode=move] .ld-goo-row button{transition-timing-function:ease-in-out}\n.ld-goo[data-mode=bend][data-open] .ld-goo-ink i:nth-child(2){transform:translate(44px,-12px)}.ld-goo[data-mode=bend][data-open] .ld-goo-row button:nth-of-type(2){translate:0 -12px}\n.ld-goo[data-mode=melt] .ld-goo-ink i{transition-duration:.72s}.ld-goo output{position:absolute;bottom:50px}"
+  },
+  {
+   "name": "Quả cầu chấm suy nghĩ",
+   "group": "Loading",
+   "desc": "Hạt xoay thành mặt cầu, gom thành xoắn ốc hoặc tản ra theo bảy hoạt động của trợ lý.",
+   "fit": "Báo rõ trợ lý đang tìm, nghe hay xử lý",
+   "avoid": "Dùng để thay thanh tiến độ định lượng",
+   "factory": "dom",
+   "style": "dot",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"ld-panel ld-orbs\"><canvas aria-hidden=\"true\"></canvas><output aria-live=\"polite\">Đang làm việc</output><div class=\"ld-controls\"><select aria-label=\"Hoạt động\"><option value=\"work\">Làm việc</option><option value=\"search\">Tìm kiếm</option><option value=\"solve\">Giải bài</option><option value=\"listen\">Lắng nghe</option><option value=\"connect\">Kết nối</option><option value=\"compose\">Soạn thảo</option><option value=\"breathe\">Thở</option></select><button type=\"button\" aria-pressed=\"false\">Dừng</button></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-orbs output{position:absolute;inset:auto 0 47px;text-align:center;pointer-events:none}\n.small .card:has(.ld-orbs) .info{grid-template-columns:1fr}.small .card:has(.ld-orbs) .act{grid-column:1}"
+  },
+  {
+   "name": "Sóng khúc xạ lúc xác nhận",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Khung rút nhẹ vào nút trước khi một dải màu lan qua, bẻ cong phần nền. Chọn sóng dọc hoặc lan từ nút.",
+   "fit": "Mốc hoàn tất đáng chú ý hoặc xác nhận mô phỏng",
+   "avoid": "Xác nhận lặp nhiều lần trong bảng",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "canvas",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có",
+    "reduced": "engine vẽ một khung tĩnh"
+   },
+   "html": "<div class=\"ld-panel ld-wave\"><div class=\"ld-wave-card\"><span>Thanh toán mẫu</span><strong>250.000 ₫</strong><button type=\"button\">Xác nhận</button><output aria-live=\"polite\"></output></div><canvas aria-hidden=\"true\"></canvas><div class=\"ld-controls\"><select aria-label=\"Hướng sóng\"><option value=\"vertical\">Dọc</option><option value=\"center\">Từ nút</option><option value=\"horizontal\">Ngang</option><option value=\"diagonal\">Chéo</option></select></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-wave-card{width:min(71%,240px);box-sizing:border-box;padding:14px 19px;transform:translateY(-10px);display:grid;gap:6px;border-radius:18px;background:color-mix(in srgb,var(--paper) 12%,var(--dark));box-shadow:0 14px 35px #0005;text-align:center}\n.ld-wave-card strong{font-size:22px}.ld-wave-card output{min-height:1.4em}.ld-wave-card button{background:var(--paper);color:var(--dark)}.ld-wave canvas{pointer-events:none;mix-blend-mode:screen}"
+  },
+  {
+   "name": "Kim loại lỏng theo con trỏ",
+   "group": "Thẻ, nút & hover",
+   "desc": "Vân phản chiếu bạc đổi vị trí khi rê hoặc chạm, có dạng nút, chữ và huy hiệu.",
+   "fit": "CTA trưng bày, huy hiệu hoặc điểm nhấn sản phẩm",
+   "avoid": "Nền chữ dài hoặc giao diện cần tương phản nghiêm ngặt",
+   "factory": "dom",
+   "style": "metal",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-metal\" data-shape=\"round\" data-reflect=\"cursor\"><button type=\"button\" class=\"ld-metal-face\" aria-label=\"Thử chất liệu kim loại\"><span>✦</span></button><div class=\"ld-controls\"><select aria-label=\"Dạng kim loại\"><option value=\"round\">Nút tròn</option><option value=\"text\">Chữ</option><option value=\"pill\">Nút dài</option><option value=\"badge\">Huy hiệu</option></select><select aria-label=\"Phản chiếu\"><option value=\"cursor\">Theo tay</option><option value=\"no-glow\">Không hào quang</option><option value=\"static\">Tĩnh</option></select></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-metal .ld-metal-face{--metal:radial-gradient(ellipse at var(--ld-x,32%) var(--ld-y,24%),white 0%,#bfc3ce 12%,transparent 42%),repeating-conic-gradient(from 28deg at 50% 62%,#dadddf 0deg,#454852 34deg,#fcfcff 57deg,#5b5c65 88deg,#dadddf 115deg);isolation:isolate;position:relative;color:#22232c;display:grid;place-items:center;min-width:74px;height:74px;padding:0 15px;transform:translateY(-12px);font-size:25px;font-weight:850;border:1px solid #b8bac0;background:var(--metal);box-shadow:inset 0 1px 3px #fff,inset 0 -3px 6px #292a32,0 0 25px color-mix(in srgb,var(--acc) 23%,transparent);transition:transform .22s}\n.ld-metal .ld-metal-face:active{transform:translateY(-12px) scale(.94)}.ld-metal[data-shape=text] .ld-metal-face{color:transparent;background-clip:text;box-shadow:none;border-color:transparent;font-size:clamp(29px,7vw,53px);letter-spacing:-.08em}.ld-metal[data-shape=pill] .ld-metal-face{height:47px;font-size:17px}.ld-metal[data-shape=badge] .ld-metal-face{border-radius:20% 42%;height:60px;font-size:17px}\n.ld-metal[data-reflect=no-glow] .ld-metal-face{box-shadow:inset 0 1px 3px #fff,inset 0 -3px 6px #292a32}.ld-metal[data-reflect=static] .ld-metal-face{--ld-x:32%;--ld-y:24%}"
+  },
+  {
+   "name": "Avatar bot có nét mặt",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Đổi hình, lớp phủ và trạng thái của bot: nhìn quanh, nhún khi làm việc và lim dim lúc ngủ.",
+   "fit": "Trợ lý nhiều vai, nhận diện bot trong hội thoại",
+   "avoid": "Trạng thái quan trọng mà không có nhãn chữ",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-bot\" data-shape=\"clover\" data-state=\"idle\" data-surface=\"fabric\"><div class=\"ld-bot-head\" aria-hidden=\"true\"><b><i></i><i></i></b></div><output aria-live=\"polite\">Đang chờ</output><div class=\"ld-controls\"><select aria-label=\"Dáng bot\"><option value=\"clover\">Cỏ bốn lá</option><option value=\"flower\">Hoa</option><option value=\"star\">Sao</option><option value=\"ghost\">Ma</option><option value=\"mech\">Máy</option><option value=\"circle\">Tròn</option><option value=\"hex\">Lục giác</option><option value=\"square\">Vuông</option></select><select aria-label=\"Hoạt động\"><option value=\"idle\">Đang chờ</option><option value=\"work\">Đang làm</option><option value=\"sleep\">Đang ngủ</option></select><select aria-label=\"Bề mặt\"><option value=\"fabric\">Vải</option><option value=\"plastic\">Nhựa</option></select><button type=\"button\" aria-pressed=\"false\">Dừng</button></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-bot-head{display:grid;place-items:center;position:relative;width:79px;height:79px;margin-bottom:26px;background:radial-gradient(circle at 34% 26%,var(--acc),var(--bg) 76%);border-radius:50%;box-shadow:inset -7px -10px 18px #0004,inset 4px 6px 13px #fff5;animation:ld-bot-float 3.8s ease-in-out infinite}\n.ld-bot[data-surface=fabric] .ld-bot-head{background:repeating-radial-gradient(circle at 33% 40%,#0000 0 1px,#0002 1px 2px),radial-gradient(circle at 34% 26%,var(--acc),var(--bg) 76%)}\n.ld-bot[data-shape=clover] .ld-bot-head{clip-path:path(\"M39 13C51 -7 81 10 67 29C90 40 75 67 58 63C55 85 22 85 19 64C-2 65 -7 36 13 28C4 7 31 -4 39 13Z\")}\n.ld-bot[data-shape=flower] .ld-bot-head{border-radius:38% 56% 38% 56%;transform:rotate(12deg)}.ld-bot[data-shape=star] .ld-bot-head{clip-path:polygon(50% 0,65% 30%,100% 36%,75% 61%,81% 96%,50% 81%,19% 96%,25% 61%,0 36%,35% 30%)}\n.ld-bot[data-shape=ghost] .ld-bot-head{border-radius:48% 48% 20% 20%}.ld-bot[data-shape=mech] .ld-bot-head{border-radius:36% 36% 22% 22%;border-inline:5px solid color-mix(in srgb,var(--dark) 50%,var(--acc))}\n.ld-bot[data-shape=hex] .ld-bot-head{clip-path:polygon(25% 8%,75% 8%,100% 50%,75% 92%,25% 92%,0 50%)}.ld-bot[data-shape=square] .ld-bot-head{border-radius:25%}\n.ld-bot-head b{display:flex;gap:9px;animation:ld-bot-look 3.8s ease-in-out infinite}.ld-bot-head i{width:8px;height:13px;border-radius:50%;background:var(--dark);animation:ld-bot-blink 4.5s infinite}\n.ld-bot[data-state=work] .ld-bot-head{animation-duration:.65s}.ld-bot[data-state=sleep] .ld-bot-head{animation-duration:4.8s}.ld-bot[data-state=sleep] .ld-bot-head i{animation:none;transform:scaleY(.19)}\n.ld-bot output{position:absolute;bottom:80px}.ld-bot[data-paused] .ld-bot-head,.ld-bot[data-paused] .ld-bot-head *{animation-play-state:paused}\n@keyframes ld-bot-float{50%{translate:0 -6px}}@keyframes ld-bot-look{35%{translate:5px 1px}65%{translate:-4px 2px}}@keyframes ld-bot-blink{91%,97%{scale:1 1}94%{scale:1 .1}}"
+  },
+  {
+   "name": "Ánh giọng nói dưới ô chat",
+   "group": "Mobile & cử chỉ",
+   "desc": "Ánh màu dâng theo mức âm lượng, trôi ngang khi xử lý. Thử tín hiệu mẫu với kiểu glow, dither hoặc vạch.",
+   "fit": "Ô nhập thoại, màn nghe và trạng thái xử lý",
+   "avoid": "Thay chỉ báo ghi âm hoặc permission thật",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "chạm, vuốt",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "mobile-gesture"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-voice\" data-look=\"glow\" data-layout=\"chat\" data-live=\"quiet\"><div class=\"ld-voice-phone\"><div class=\"ld-voice-glo\" aria-hidden=\"true\"><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i></div><output aria-live=\"polite\">Chưa thu âm</output></div><div class=\"ld-controls\"><select aria-label=\"Dạng ánh sáng\"><option value=\"glow\">Glow</option><option value=\"dither\">Dither</option><option value=\"lines\">Vạch</option></select><select aria-label=\"Khung thoại\"><option value=\"chat\">Ô chat</option><option value=\"phone\">Điện thoại</option><option value=\"pill\">Viên thu âm</option></select><button type=\"button\" aria-pressed=\"false\">Giọng mẫu</button></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-voice-phone{position:relative;overflow:hidden;isolation:isolate;display:grid;place-items:center;width:min(78%,290px);height:76px;transform:translateY(-12px);border:1px solid #fff3;border-radius:22px;background:color-mix(in srgb,var(--dark) 88%,var(--paper))}.ld-voice[data-layout=phone] .ld-voice-phone{width:125px;height:130px;border-radius:21px}.ld-voice[data-layout=pill] .ld-voice-phone{width:min(76%,195px);height:44px;border-radius:99px}\n.ld-voice-glo{position:absolute;z-index:-1;inset:auto 0 -37px;height:75px;filter:blur(9px);opacity:.5}.ld-voice-glo i{position:absolute;width:58%;height:100%;bottom:0;left:4%;border-radius:50%;background:radial-gradient(ellipse,var(--ink),transparent 70%);transform:scaleY(var(--ld-level,.44));transform-origin:bottom;transition:transform .14s,opacity .2s}.ld-voice-glo i:nth-child(2){left:31%;background:radial-gradient(ellipse,var(--bg),transparent 70%)}.ld-voice-glo i:nth-child(3){left:55%;background:radial-gradient(ellipse,var(--acc),transparent 70%)}\n.ld-voice[data-look=dither] .ld-voice-glo{filter:none;mask:radial-gradient(circle,white .8px,transparent 1.3px) 0 0/4px 4px}.ld-voice[data-look=lines] .ld-voice-glo{filter:none;mask:repeating-linear-gradient(90deg,white 0 2px,transparent 2px 5px)}\n.ld-voice[data-live=active] .ld-voice-glo{opacity:1;animation:ld-voice-glow .9s ease-in-out infinite alternate}.ld-voice[data-live=listen] .ld-voice-glo{opacity:1}.ld-voice[data-live=listen] .ld-voice-glo i{animation:ld-voice-beat 1.28s ease-in-out infinite alternate}.ld-voice[data-live=listen] .ld-voice-glo i:nth-child(2){animation-delay:-.52s}.ld-voice[data-live=listen] .ld-voice-glo i:nth-child(3){animation-delay:-.89s}\n@keyframes ld-voice-glow{to{translate:-10% -10px}}@keyframes ld-voice-beat{0%,100%{transform:scaleY(.82)}34%{transform:scaleY(1.87)}67%{transform:scaleY(1.21)}}"
+  },
+  {
+   "name": "Vòng sáng hội thoại",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Viền đổi nhịp giữa chờ, nghe, nói, xử lý; bản đơn sắc nhẹ hơn và có thanh tín hiệu mẫu.",
+   "fit": "Chỉ báo trạng thái thoại, giao diện rảnh tay",
+   "avoid": "Dùng màu một mình để báo đang thu âm",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-ring\" data-mode=\"ring\" data-state=\"idle\"><div class=\"ld-ring-core\" aria-hidden=\"true\"></div><output aria-live=\"polite\">Đang chờ</output><div class=\"ld-controls\"><select aria-label=\"Kiểu vòng\"><option value=\"ring\">Vòng màu</option><option value=\"mono\">Đơn sắc</option></select><select aria-label=\"Trạng thái thoại\"><option value=\"idle\">Đang chờ</option><option value=\"listen\">Đang nghe</option><option value=\"speak\">Đang nói</option><option value=\"process\">Đang xử lý</option></select><input type=\"range\" min=\"0\" max=\"100\" value=\"30\" aria-label=\"Mức tín hiệu mẫu\"></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-ring-core{position:relative;isolation:isolate;width:77px;height:77px;margin-bottom:34px;border-radius:50%;display:grid;place-items:center}.ld-ring-core::before,.ld-ring-core::after{content:\"\";position:absolute;border-radius:inherit;inset:0}.ld-ring-core::before{background:conic-gradient(var(--acc),var(--bg),var(--ink),var(--acc));box-shadow:0 0 calc(7px + 16px * var(--ld-level,.3)) color-mix(in srgb,var(--bg) 62%,transparent);opacity:.4}.ld-ring-core::after{inset:3px;background:color-mix(in srgb,var(--dark) 93%,var(--bg))}\n.ld-ring[data-mode=mono] .ld-ring-core::before{background:var(--paper);box-shadow:none}.ld-ring[data-state=listen] .ld-ring-core::before{animation:ld-ring-breathe 1.8s ease-in-out infinite alternate}.ld-ring[data-state=speak] .ld-ring-core::before{animation:ld-ring-breathe .42s ease-in-out infinite alternate}.ld-ring[data-state=process] .ld-ring-core::before{opacity:.92;background:conic-gradient(transparent 12%,var(--bg),var(--ink),var(--acc),transparent 96%);animation:ld-ring-turn 2.2s linear infinite}.ld-ring[data-mode=mono][data-state=process] .ld-ring-core::before{background:conic-gradient(transparent,var(--paper),transparent)}\n.ld-ring[data-mode=mono]:is([data-state=idle],[data-state=process]) .ld-ring-core::before{opacity:calc(.25 + .75 * var(--ld-level,.3))}\n.ld-ring output{position:absolute;bottom:76px}.ld-ring input{width:64px;accent-color:var(--ink)}\n@keyframes ld-ring-breathe{to{opacity:1;transform:scale(calc(1.03 + .13 * var(--ld-level,.3)))}}@keyframes ld-ring-turn{to{transform:rotate(1turn)}}"
+  },
+  {
+   "name": "Khảm ảnh rồi hiện nét",
+   "group": "Ảnh & gallery",
+   "desc": "Ô màu nhúc nhích, sau đó rã để lộ hình; chọn khảm hữu cơ, hàng cơ học hoặc vệt quét.",
+   "fit": "Chờ sinh ảnh, dựng ảnh bìa dần",
+   "avoid": "Hiện ảnh đã tải sẵn mà không có lý do chờ",
+   "factory": "dom",
+   "style": "graphic",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "landing"
+    ],
+    "purposes": [
+     "gallery"
+    ],
+    "mood": "táo bạo, poster",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-image\" data-mode=\"organic\"><div class=\"ld-image-scene\" role=\"img\" aria-label=\"Đồi, mặt trời và sóng màu\"><div class=\"ld-image-mosaic\" aria-hidden=\"true\"><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i></div></div><div class=\"ld-controls\"><select aria-label=\"Kiểu hiện hình\"><option value=\"organic\">Hữu cơ</option><option value=\"mechanic\">Cơ học</option><option value=\"sweep\">Vệt quét</option></select><button type=\"button\" aria-pressed=\"false\">Hiện ảnh</button></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-image-scene{position:relative;overflow:hidden;width:min(76%,250px);height:134px;transform:translateY(-12px);border-radius:16px;background:radial-gradient(circle at 64% 33%,var(--ink) 0 12%,transparent 13%),radial-gradient(ellipse 69% 80% at 22% 100%,var(--bg) 62%,transparent 63%),radial-gradient(ellipse 72% 75% at 86% 116%,var(--dark) 67%,transparent 68%),linear-gradient(128deg,var(--dark),var(--bg) 56%,var(--acc))}\n.ld-image-mosaic{position:absolute;inset:0;display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(8,1fr)}.ld-image-mosaic i{background:color-mix(in srgb,var(--bg) var(--ld-mix,65%),var(--dark));animation:ld-image-shimmer 1.6s var(--ld-delay,0s) ease-in-out infinite alternate;transition:opacity .52s var(--ld-cut,0s)}.ld-image-mosaic i:nth-child(3n){background:color-mix(in srgb,var(--ink) var(--ld-mix,65%),var(--dark))}\n.ld-image[data-revealed] .ld-image-mosaic i{animation:none;opacity:0}.ld-image[data-mode=mechanic] .ld-image-mosaic i{transition-delay:var(--ld-row,0s);animation-timing-function:steps(2,end)}.ld-image[data-mode=sweep] .ld-image-mosaic i{transition-delay:var(--ld-col,0s)}\n@keyframes ld-image-shimmer{from{filter:brightness(.72)}to{filter:brightness(1.28)}}"
+  },
+  {
+   "name": "Bảng vị trí nam châm mô phỏng",
+   "group": "Dữ liệu & interface",
+   "desc": "Điểm sáng bám theo vị trí giả lập, thay đổi kích thước theo khoảng cách. Không đọc cảm biến hay nhận dạng cử chỉ thật.",
+   "fit": "Thiết kế UI thử nghiệm cho phụ kiện từ tính",
+   "avoid": "Dùng số liệu mẫu để điều khiển thiết bị thật",
+   "factory": "dom",
+   "style": "dot",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-magnet\"><div class=\"ld-magnet-board\" aria-hidden=\"true\"><i></i></div><div class=\"ld-controls\"><input type=\"range\" min=\"0\" max=\"100\" value=\"50\" aria-label=\"Vị trí ngang mô phỏng\"><input type=\"range\" min=\"0\" max=\"100\" value=\"35\" aria-label=\"Khoảng cách mô phỏng\"></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-magnet-board{position:relative;overflow:hidden;width:min(76%,260px);height:123px;transform:translateY(-12px);border:1px solid #fff4;border-radius:18px;background:radial-gradient(circle,#fff4 1px,transparent 1.5px) 0 0/12px 12px}.ld-magnet-board i{position:absolute;top:50%;left:var(--ld-x,50%);width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:0 0 20px var(--ink);transform:translate(-50%,-50%) scale(var(--ld-zoom,1));transition:transform .16s}.ld-magnet input{width:min(29%,95px);accent-color:var(--ink)}"
+  },
+  {
+   "name": "Vòng chỉ hướng giọng mô phỏng",
+   "group": "Dữ liệu & interface",
+   "desc": "Vệt màu nghiêng về phía người nói; độ mở và cường độ chỉnh bằng nguồn tín hiệu mẫu, không bật mic.",
+   "fit": "Thiết kế chỉ báo hướng thoại",
+   "avoid": "Định vị người thật hoặc dùng cho mục đích an toàn",
+   "factory": "dom",
+   "style": "liquid",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp"
+    ],
+    "purposes": [
+     "dashboard"
+    ],
+    "mood": "cao cấp, kiểu Apple",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-position\"><div class=\"ld-position-core\" aria-hidden=\"true\"></div><output aria-live=\"polite\">Giữa</output><div class=\"ld-controls\"><select aria-label=\"Hướng giọng mẫu\"><option value=\"0\">Giữa</option><option value=\"-95\">Trái</option><option value=\"95\">Phải</option></select><input type=\"range\" value=\"70\" min=\"10\" max=\"100\" aria-label=\"Cường độ giọng mẫu\"></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-position-core{position:relative;width:76px;height:76px;margin-bottom:35px;border-radius:50%;background:conic-gradient(from calc(var(--ld-angle,0deg) - 85deg),transparent 5deg,var(--bg) 50deg,var(--acc) 85deg,var(--ink) 121deg,transparent 166deg);box-shadow:0 0 16px color-mix(in srgb,var(--ink) 32%,transparent);opacity:var(--ld-signal,.7)}.ld-position-core::after{position:absolute;inset:4px;border-radius:50%;content:\"\";background:var(--dark)}.ld-position output{position:absolute;bottom:74px}.ld-position input{width:90px;accent-color:var(--ink)}"
+  },
+  {
+   "name": "Trợ giúp theo trạng thái mẫu",
+   "group": "Phản hồi & trạng thái",
+   "desc": "Chọn bình thường, bối rối hoặc vướng mắc để thấy gợi ý đúng lúc; không suy luận cảm xúc và không theo dõi hành vi.",
+   "fit": "Duyệt thiết kế trợ giúp theo ngữ cảnh",
+   "avoid": "Tự gán nhãn cảm xúc hay ra quyết định về người dùng",
+   "factory": "dom",
+   "style": "soft",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "feedback"
+    ],
+    "mood": "dễ chịu, hiện đại",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-mood\"><div class=\"ld-mood-card\"><strong>Hoàn tất đơn mẫu</strong><p aria-live=\"polite\">Xem lại thông tin trước khi tiếp tục.</p></div><div class=\"ld-controls\"><select aria-label=\"Trạng thái mô phỏng\"><option value=\"neutral\">Bình thường</option><option value=\"confused\">Bối rối</option><option value=\"blocked\">Vướng mắc</option></select></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-mood-card{box-sizing:border-box;width:min(83%,260px);min-height:106px;padding:15px;border:1px solid #fff4;border-radius:18px;background:color-mix(in srgb,var(--dark) 80%,var(--paper));transform:translateY(-11px)}.ld-mood-card p{margin:7px 0 0}.ld-mood[data-help=true] .ld-mood-card{border-color:var(--ink)}"
+  },
+  {
+   "name": "Chấm tải đan qua nhau",
+   "group": "Loading",
+   "desc": "Hai chấm đổi vị trí bằng hai nửa vòng, to nhỏ lệch nhịp, không dịch bố cục.",
+   "fit": "Chờ dữ liệu trong vùng nhỏ",
+   "avoid": "Tác vụ dài cần phần trăm hoặc thời gian dự kiến",
+   "factory": "dom",
+   "style": "dot",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "tự chạy",
+    "platforms": [
+     "webapp",
+     "mobile"
+    ],
+    "purposes": [
+     "loading"
+    ],
+    "mood": "kỹ thuật, in ấn, retro",
+    "touch": "có",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-braid\"><span role=\"status\">Đang tải</span><div aria-hidden=\"true\"><i aria-hidden=\"true\"></i><i aria-hidden=\"true\"></i></div><div class=\"ld-controls\"><button type=\"button\" aria-pressed=\"false\">Dừng</button></div></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-braid>div:not(.ld-controls){position:absolute;inset:25% auto auto;width:86px;height:54px}.ld-braid i{position:absolute;top:19px;left:35px;width:16px;height:16px;border-radius:50%;background:var(--acc);animation:ld-braid-loop 1.25s ease-in-out infinite}.ld-braid i+i{background:var(--ink);animation-delay:-.625s}.ld-braid[data-paused] i{animation-play-state:paused}.ld-braid [role=status]{margin-top:31px}\n.small .card:has(.ld-braid) .info{grid-template-columns:1fr}.small .card:has(.ld-braid) .act{grid-column:1}\n@keyframes ld-braid-loop{0%,100%{transform:translateX(-23px) scale(.72)}25%{transform:translateY(-13px)}50%{transform:translateX(23px) scale(.72)}75%{transform:translateY(13px)}}"
+  },
+  {
+   "name": "Nút lật nhãn theo chiều dọc",
+   "group": "Thẻ, nút & hover",
+   "desc": "Nhãn thứ hai trượt lên khi rê chuột hoặc đưa focus vào nút; chạm vẫn dùng cùng một thao tác.",
+   "fit": "CTA ngắn, nhãn thay thế cùng nghĩa",
+   "avoid": "Nhãn dài hoặc hành động quan trọng cần giữ nguyên chữ",
+   "factory": "dom",
+   "style": "flow",
+   "meta": {
+    "engine": "css+js",
+    "cost": "thấp",
+    "input": "hover / chạm",
+    "platforms": [
+     "landing",
+     "webapp"
+    ],
+    "purposes": [
+     "card-hover",
+     "cta"
+    ],
+    "mood": "hữu cơ, mềm mại",
+    "touch": "có, chạm thay hover",
+    "reduced": "tắt animation, giữ trạng thái cuối"
+   },
+   "html": "<div class=\"ld-panel ld-flip\"><button type=\"button\" class=\"ld-flip-btn\"><span>Khám phá</span><span aria-hidden=\"true\">Khám phá ↗</span></button><output aria-live=\"polite\"></output></div>",
+   "css": ".ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}\n:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}\n.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}\n.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}\n@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-flip .ld-flip-btn{position:relative;overflow:hidden;width:128px;height:42px;padding:0;background:var(--acc);color:var(--dark);font-weight:700}.ld-flip-btn span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .26s cubic-bezier(.2,.7,.2,1)}.ld-flip-btn span+span{transform:translateY(100%)}.ld-flip-btn:is(:hover,:focus-visible) span{transform:translateY(-100%)}.ld-flip-btn:is(:hover,:focus-visible) span+span{transform:translateY(0)}.ld-flip output{position:absolute;top:calc(50% + 36px)}"
+  },
+  {
    "name": "Kính mờ trên khối màu",
    "group": "Nền & hero",
    "desc": "Các khối màu của bảng trôi rất chậm phía sau một tấm kính mờ; tiêu đề nằm trên vùng đục hơn nên luôn đọc được.",
