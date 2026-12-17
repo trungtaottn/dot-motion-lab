@@ -30,7 +30,15 @@
 .wb-brand { min-height: 44px; gap: .75rem; font: 800 1.25rem/1 var(--wb-font); letter-spacing: -.055em; white-space: nowrap; }
 .wb-brand img { width: 2.2em; height: 2.2em; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .wb-brand img { transition: transform .75s cubic-bezier(.2,.7,.25,1); }
+  @keyframes mai-unfurl {
+    from { rotate: -144deg; scale: .65; }
+    58% { scale: 1.05; }
+    to { rotate: 0deg; scale: 1; }
+  }
+  .wb-brand img {
+    animation: mai-unfurl 3.8s cubic-bezier(.18,.7,.25,1);
+    transition: transform .75s cubic-bezier(.2,.7,.25,1);
+  }
   .wb-brand:is(:hover,:focus-visible) img { transform: rotate(60deg) scale(1.08); }
   .wb-brand:active img { transform: rotate(75deg) scale(.94); transition-duration: .14s; }
 }

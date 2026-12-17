@@ -1,15 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-29 -29 58 58" fill="#c81e16">
-  <circle r="4.5" fill="#e69310"/>
-  <g id="ray">
-    <circle cx="-4" cy="-11" r="3"/>
-    <circle cx="-2" cy="-18" r="4.7"/>
-    <circle cx="3" cy="-24" r="3.2" fill="#e69310"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-100 -103 200 200" fill="#ad2315">
+  <title>Dot Motion Lab · Hoa mai</title>
+  <defs>
+    <linearGradient id="mai" x1="25%" y1="0%" x2="74%" y2="95%">
+      <stop stop-color="#ffce28"/>
+      <stop offset=".54" stop-color="#ffb000"/>
+      <stop offset="1" stop-color="#ef7200"/>
+    </linearGradient>
+  </defs>
+  <g id="bloom">
+    <g id="petal">
+      <path fill="url(#mai)" d="M-4 -8C-32 -27 -55 -66 -30 -91Q-17 -103 0 -95C18 -104 43 -94 43 -67C43 -39 24 -23 4 -8Z"/>
+    </g>
+    <use xlink:href="#petal" transform="rotate(72)"/>
+    <use xlink:href="#petal" transform="rotate(144)"/>
+    <use xlink:href="#petal" transform="rotate(216)"/>
+    <use xlink:href="#petal" transform="rotate(288)"/>
   </g>
-  <use xlink:href="#ray" transform="rotate(45)"/>
-  <use xlink:href="#ray" transform="rotate(90)"/>
-  <use xlink:href="#ray" transform="rotate(135)"/>
-  <use xlink:href="#ray" transform="rotate(180)"/>
-  <use xlink:href="#ray" transform="rotate(225)"/>
-  <use xlink:href="#ray" transform="rotate(270)"/>
-  <use xlink:href="#ray" transform="rotate(315)"/>
+  <circle r="23" fill="#ac1c12"/>
+  <circle r="10" fill="#ffdd58"/>
 </svg>
