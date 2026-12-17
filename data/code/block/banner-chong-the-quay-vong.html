@@ -73,8 +73,14 @@ if(W.IntersectionObserver)new W.IntersectionObserver(es=>{visible=es[0].isInters
 const syncReduce=()=>{btn.hidden=reduce.matches;tick()};reduce.addEventListener?.('change',syncReduce);btn.hidden=reduce.matches;
 if(W.ResizeObserver)new W.ResizeObserver(()=>{layout();drawAll()}).observe(stage);
 // API: phần tử .bnx có hàm bnxSet(cards), cards là mảng {bg,ink,acc}, ví dụ PAL_VIET[i].cards đổi thành {bg,ink,acc}
-root.bnxSet=deck=>applyDeck(deck&&deck.length?deck:fallbackDeck());
-applyDeck(W.BNX_DECK||fallbackDeck());layout();tick();
+root.bnxSet=deck=>{
+  const colors=deck?.length?deck:fallbackDeck();
+  root.dataset.deck=JSON.stringify(colors);
+  applyDeck(colors);
+};
+let savedDeck;
+try{savedDeck=JSON.parse(root.dataset.deck||'null')}catch(e){}
+root.bnxSet(W.BNX_DECK||savedDeck);layout();tick();
 })(document.querySelector('[data-js="bnxdrum"]'));
 </script>
 </body></html>

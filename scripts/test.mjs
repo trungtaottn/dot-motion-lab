@@ -82,6 +82,29 @@ L.run(`{
     for(const [k,v] of props)if(k.startsWith('--wb-')&&v)throw Error('Chưa khôi phục màu Tết '+k);
   }finally{brandMarks.pop();document=original}
 }`, 'gallery palettes');
+{
+  const palette=L.V("PAL_VIET.find(p=>p.f==='triad')");
+  const deck=palette.cards.map(([,bg,ink,acc])=>({bg,ink,acc}));
+  function mount(id,dataset={}){
+    const src=rd('data/code/block/'+id+'.html');
+    const card={style:{setProperty(k,v){this[k]=v}},setAttribute(){}};
+    const stage={children:[card],addEventListener(){}};
+    const root={dataset:{...dataset},setAttribute(){},querySelector:()=>stage};
+    const document={querySelector:()=>root,addEventListener(){}};
+    vm.runInNewContext(src.match(/<script>([\s\S]+?)<\/script>/)[1],{
+      document,window:{matchMedia:()=>({matches:true})},clearTimeout(){},setTimeout(){}
+    });
+    return {root,card};
+  }
+  const banner='banner-chong-the-quay-vong',poster='poster-cap-mau-chat-lieu';
+  const a=mount(banner).root,b=mount(poster).root;
+  a.bnxSet(deck);
+  b.pcmSet({name:palette.n,idx:'23',cols:palette.cols});
+  const copied=mount(poster,b.dataset).root;
+  if(mount(banner,a.dataset).card.style['--c-bg']!==deck[0].bg||
+     copied.dataset.name!==palette.n||copied.dataset.idx!=='23'||copied.dataset.cols!==JSON.stringify(palette.cols))
+    throw Error('Bản sao banner hoặc poster không giữ bộ màu đã chọn');
+}
 L.run(`{
   const active=(tops,end=false,target=-1)=>navActiveIndex(tops,220,812,end,target);
   if(active([240,700])!==0||active([-600,240,700])!==1||active([-600,520],true)!==1||
