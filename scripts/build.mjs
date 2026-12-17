@@ -71,6 +71,8 @@ out.set('index.html', html);
 const L = loadLib({ html, scripts: SCRIPTS, read: rd });
 const ctx = L.ctx, V = L.V;
 const loadErr = L.errors;
+out.set('site/logo.svg', L.run('spiroLogo()'));
+out.set('site/favicon.svg', L.run('spiroLogo(true)'));
 for (const n of MAN.init) {
   if (V('typeof ' + n) !== 'function') { errors.push('manifest.json init: ' + n + ' không phải hàm'); continue; }
   try { L.run(n + '()', 'init:' + n); } catch (e) { errors.push('hàm dựng ' + n + '() lỗi khi xuất dữ liệu: ' + e.message); }
