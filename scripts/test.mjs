@@ -68,26 +68,34 @@ L.run(`{
     addEventListener(type, fn) { this.select = fn; },
     getAttribute() { return 'false'; }, setAttribute() {},
   };
-  let draws = 0, state;
-  vm.runInNewContext(rd('site/landing.js'), {
+  let frame;
+  const times = [];
+  const canvas = {
+    addEventListener() {}, getContext: () => ({ setTransform() {} }),
+    getBoundingClientRect: () => ({width: 320, height: 320}),
+  };
+  vm.runInNewContext(rd('lib/core.js') + '\n' + rd('site/landing.js'), {
+    devicePixelRatio: 1, performance: { now: () => 0 },
+    requestAnimationFrame(fn) { frame = fn; },
+    ResizeObserver: class { constructor(fn) { this.observe = fn; } },
+    IntersectionObserver: class { observe() {} },
     document: {
-      getElementById: () => ({ addEventListener() {}, setAttribute() {} }),
+      getElementById: id => id === 'sample' ? canvas : ({ addEventListener() {}, setAttribute() {} }),
       querySelectorAll: selector => selector === '[data-demo]' ? [button] : selector.startsWith('a[') ? [link] : [],
     },
     location: { protocol: 'file:' }, matchMedia: () => reduced,
     DMI: { svg() {} }, fxHalftoneWave() {}, fxDottedWaves() {},
-    fxSpring: () => ({ init() {}, frame() { draws++; } }),
-    run: (_, fx) => (state = { fx, w: 320, ptr: {} }),
+    fxSpring: () => ({ init() {}, frame(st) { times.push(st.t); } }),
   });
   if (link.href !== 'index.html#app-ui') throw Error('Liên kết ngoại tuyến không đến đúng chuyên mục');
   button.select();
-  state.fx.frame(state);
-  state.fx.frame(state);
-  if (draws !== 1) throw Error('Spring phải vẽ đúng một khung khi giảm chuyển động');
+  frame(16);
+  frame(32);
+  if (times.length !== 1) throw Error('Spring phải vẽ đúng một khung khi giảm chuyển động');
   reduced.matches = false;
   reduced.change();
-  state.fx.frame(state);
-  if (draws !== 2) throw Error('Spring không chạy lại sau khi tắt giảm chuyển động');
+  frame(48);
+  if (!(times[1] > times[0])) throw Error('Đồng hồ không chạy lại sau khi tắt giảm chuyển động');
 }
 const APPX = L.V('APPX') || [];
 const SEC = new Set(['primitive', 'ai', 'layout', 'script', 'icon', ...(L.V('typeof X3SEC!=="undefined"?X3SEC:[]') || []).map(x => x[0])]);
