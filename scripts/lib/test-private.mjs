@@ -28,8 +28,12 @@ try {
   const locked = await get('/');
   assert.equal(locked.status, 200);
   assert.match(locked.headers.get('x-robots-tag'), /noindex/);
-  assert.match(await locked.text(), /Mở thư viện/);
-  for (const path of ['/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json']) {
+  const lockedHtml = await locked.text();
+  assert.match(lockedHtml, /Mở thư viện/);
+  assert.match(lockedHtml, /--wb-green:/);
+  assert.match(await (await get('/gallery')).text(), /Mở thư viện/);
+  for (const path of ['/lib/core.js', '/data/catalog.json', '/library?asset=data/catalog.json',
+    '/site/workbench.css', '/site/landing.js', '/data/code/fx/halftone-wave.html']) {
     assert.equal((await get(path)).status, 401);
   }
   assert.equal((await post('/unlock', 'bad-code')).status, 401);
@@ -42,7 +46,21 @@ try {
   const page = await get('/', cookie);
   assert.equal(page.status, 200);
   assert.match(page.headers.get('cache-control'), /private, no-store/);
-  assert.match(await page.text(), /Thử chuyển động/);
+  const landing = await page.text();
+  for (const kind of ['effect', 'app-ui', 'block', 'motion']) assert.ok(landing.includes(`data-count="${kind}"`));
+  for (const section of ['motion', 'app-ui', 'blocks', 'ux']) assert.ok(landing.includes(`href="/gallery#${section}"`));
+  assert.match(landing, /data-demo="wave".*Halftone wave/);
+  assert.match(landing, /data-demo="spring".*Spring grid/);
+  for (const path of ['/gallery', '/library?asset=gallery', '/index.html']) {
+    const response = await get(path, cookie);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.match(html, /Thử chuyển động/);
+    assert.match(html, /id="gq"/);
+    assert.match(html, /<form id="lab-logout"/);
+  }
+  assert.equal((await get('/site/workbench.css', cookie)).status, 200);
+  assert.equal((await get('/site/landing.js', cookie)).status, 200);
   assert.equal((await get('/data/catalog.json', cookie)).status, 200);
   assert.equal((await get('/lib/core.js', cookie)).status, 200);
   assert.equal((await get('/data/catalog.json', cookie + 'a')).status, 401);

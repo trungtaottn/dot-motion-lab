@@ -17,7 +17,7 @@ export async function buildPrivate(output = new URL('.vercel/output/', root)) {
   await mkdir(fn, { recursive: true });
   await mkdir(new URL('static/', output));
   await Promise.all([
-    ...['index.html', 'llms.txt', 'data', 'lib', 'docs'].map(asset =>
+    ...['landing.html', 'index.html', 'llms.txt', 'data', 'lib', 'docs', 'site'].map(asset =>
       cp(new URL(asset, root), new URL(asset, fn), { recursive: true })),
     cp(new URL('lib/private-gateway.cjs', import.meta.url), new URL('serve.cjs', fn)),
     cp(new URL('lib/private-gate.html', import.meta.url), new URL('gate.html', fn)),

@@ -11,7 +11,7 @@ node scripts/build-private.mjs
 node scripts/serve-private.mjs
 ```
 
-Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định khi chạy trên máy). Có thể đặt `PORT` và `DOT_MOTION_PASSCODE` khi khởi động. Mở trực tiếp `index.html` vẫn chạy bản gốc không khóa; không dùng cách đó để chia sẻ thư viện.
+Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định khi chạy trên máy). Sau khi mở khóa, `/` là trang giới thiệu tương tác và `/gallery` là thư viện mẫu. Có thể đặt `PORT` và `DOT_MOTION_PASSCODE` khi khởi động. Mở trực tiếp `index.html` vẫn chạy thư viện không khóa; không dùng cách đó để chia sẻ.
 
 ### Triển khai riêng trên Vercel
 

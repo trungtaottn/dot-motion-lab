@@ -33,11 +33,13 @@ function assetName(url) {
   const path = url.pathname === '/library' && url.searchParams.has('asset')
     ? '/' + url.searchParams.get('asset')
     : decodeURIComponent(url.pathname);
-  return path === '/' ? 'index.html' : path.slice(1);
+  if (path === '/') return 'landing.html';
+  if (path === '/gallery' || path === '/library') return 'index.html';
+  return path.slice(1);
 }
 
 function isLibraryAsset(asset) {
-  return /^(?:index\.html|llms\.txt|(?:lib|data|docs)\/(?:[\w-]+\/)*[\w.-]+)$/.test(asset) &&
+  return /^(?:landing\.html|index\.html|llms\.txt|(?:lib|data|docs|site)\/(?:[\w-]+\/)*[\w.-]+)$/.test(asset) &&
     Object.hasOwn(MIME, extname(asset));
 }
 
@@ -52,8 +54,11 @@ function makeGateway({ passcode, secure = true }) {
     };
     const redirect = () => { res.writeHead(303, { Location: '/' }); res.end(); };
     const gate = async (status, message = '') => {
-      const html = await readFile(join(__dirname, 'gate.html'), 'utf8');
-      send(status, html.replace('<!-- access-error -->', message), 'text/html');
+      const [html, styles] = await Promise.all([
+        readFile(join(__dirname, 'gate.html'), 'utf8'),
+        readFile(join(__dirname, 'site/workbench.css'), 'utf8'),
+      ]);
+      send(status, html.replace('/* workbench */', () => styles).replace('<!-- access-error -->', message), 'text/html');
     };
 
     res.setHeader('Cache-Control', 'private, no-store');
@@ -82,7 +87,7 @@ function makeGateway({ passcode, secure = true }) {
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'Phương thức không được hỗ trợ.');
       const hasSession = sessionIsValid(req.headers.cookie, key);
-      if (asset === 'index.html' && !hasSession) return await gate(200);
+      if ((asset === 'index.html' || asset === 'landing.html') && !hasSession) return await gate(200);
       if (!isLibraryAsset(asset)) return send(404, 'Không tìm thấy.');
       if (!hasSession) return send(401, 'Cần mã truy cập để xem nội dung này.');
 

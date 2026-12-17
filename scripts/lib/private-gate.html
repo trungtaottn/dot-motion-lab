@@ -4,70 +4,34 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d9fb82'/%3E%3C/svg%3E">
   <title>Truy cập thư viện · Dot Motion Lab</title>
-  <style>
-    :root{color-scheme:light;--paper:#f6f1e7;--ink:#201815;--red:#a82218;--line:#cfc2b5;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-    .wrap{width:min(1120px,calc(100% - 48px));min-height:100svh;margin:auto;display:flex;flex-direction:column}
-    .mast,.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0;font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .mast{border-bottom:1px solid var(--line)}
-    .brand{display:flex;align-items:center;gap:10px}
-    .brand::before{content:"";width:10px;height:10px;border-radius:100%;background:var(--red)}
-    .edition{color:#5d504a;text-align:right}
-    main{display:grid;grid-template-columns:1.15fr 1fr;flex:1;align-content:center;padding:46px 0}
-    .art{position:relative;isolation:isolate;overflow:hidden;background:#a82218;color:#fff1c9;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(26px,5vw,58px)}
-    .art svg{position:absolute;z-index:-1;width:128%;height:auto;bottom:-42%;right:-46%}
-    .en{color:#ffcb56}
-    .meta{font:700 12px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .art strong{font-size:clamp(40px,6vw,85px);line-height:.91;letter-spacing:-.065em}
-    .access{display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);border-left:0;background:#fffaf2;padding:clamp(24px,5vw,64px)}
-    .access .meta{margin:0 0 12px;color:var(--red)}
-    h1{margin:0;font-size:clamp(28px,4.25vw,52px);line-height:1.06;letter-spacing:-.055em}
-    .intro{margin:16px 0 28px;color:#5d504a;max-width:36ch}
-    label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
-    input,button{display:block;width:100%;min-height:48px;border-radius:0;font:inherit;padding:10px 13px}
-    input{border:1px solid #8d7f77;background:white;color:var(--ink)}
-    button{display:flex;justify-content:space-between;border:0;background:var(--red);color:white;font-weight:700;margin-top:12px;cursor:pointer}
-    button:hover{background:#841910}
-    :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-    .error{color:var(--red);font-weight:700;margin:8px 0 0;font-size:14px}
-    .foot{border-top:1px solid var(--line);color:#5d504a}
-    @media(max-width:700px){
-      .wrap{width:calc(100% - 32px)}main{grid-template-columns:1fr;padding:24px 0}
-      .art{min-height:200px;gap:22px}.art svg{width:80%;bottom:-85%;right:-24%}
-      .access{border:1px solid var(--line);border-top:0}.mast,.foot{font-size:10px}
-    }
-  </style>
+  <style>/* workbench */</style>
 </head>
-<body>
-  <div class="wrap">
-    <header class="mast"><span class="brand">Dot Motion Lab</span><span class="edition">Thư viện nội bộ</span></header>
-    <main>
-      <div class="art" aria-hidden="true">
-        <span class="meta en">Motion / Interface / Design</span>
-        <strong>Dot<br>Motion<br>Lab<span class="en">.</span></strong>
-        <svg viewBox="0 0 360 360" fill="none">
-          <defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.6" fill="#ffce65"/></pattern></defs>
-          <circle cx="180" cy="180" r="153" stroke="#ffce65" stroke-opacity=".55"/>
-          <circle cx="180" cy="180" r="140" fill="url(#dots)"/>
-          <path d="M26 180h308M180 26v308" stroke="#fff1c9" stroke-opacity=".5"/>
-          <circle cx="180" cy="180" r="54" stroke="#fff1c9" stroke-opacity=".65"/>
-        </svg>
-      </div>
-      <section class="access" aria-labelledby="title">
-        <p class="meta">Dành cho thành viên</p>
-        <h1 id="title">Mở thư viện</h1>
-        <p class="intro">Khám phá hiệu ứng chuyển động, thử UI tương tác và tìm mẫu thiết kế cho dự án của bạn.</p>
-        <form method="post" action="/unlock">
-          <label for="passcode">Mã truy cập</label>
+<body class="workbench wb-gate">
+  <header class="wb-mast wb-wrap">
+    <span class="wb-brand"><i aria-hidden="true"></i><span>DOT MOTION<span class="wb-brand-lab"> LAB</span></span></span>
+    <span class="wb-index">TRUY CẬP RIÊNG</span>
+  </header>
+  <main class="wb-gate-grid wb-wrap">
+    <div class="wb-gate-copy">
+      <p class="wb-index"><span>00</span> / CỔNG THÀNH VIÊN</p>
+      <h1>Thiết kế để<br><em>chuyển động.</em></h1>
+      <p>Bàn thử chuyển động và giao diện dành cho nhóm thiết kế, phát triển và cộng đồng riêng.</p>
+      <div class="wb-gate-art" aria-hidden="true"></div>
+    </div>
+    <section class="wb-gate-form" aria-labelledby="title">
+      <p class="wb-index"><span>●</span> PHIÊN RIÊNG TƯ</p>
+      <h2 id="title">Mở thư viện</h2>
+      <form method="post" action="/unlock">
+        <label for="passcode">Mã truy cập
           <input id="passcode" name="passcode" type="password" placeholder="Nhập mã được chia sẻ" required>
-          <!-- access-error -->
-          <button type="submit">Vào thư viện <span aria-hidden="true">→</span></button>
-        </form>
-      </section>
-    </main>
-    <footer class="foot"><span>Dot Motion Lab</span><span class="edition">Kho mẫu thiết kế tương tác</span></footer>
-  </div>
+        </label>
+        <!-- access-error -->
+        <button class="wb-button" type="submit">Vào thư viện <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
+  </main>
+  <footer class="wb-footer wb-wrap">DOT MOTION LAB / THƯ VIỆN RIÊNG</footer>
 </body>
 </html>
