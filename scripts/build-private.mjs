@@ -1,0 +1,37 @@
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+
+const root = new URL('../', import.meta.url);
+
+export async function buildPrivate(output = new URL('.vercel/output/', root)) {
+  const fn = new URL('functions/library.func/', output);
+  const config = {
+    version: 3,
+    routes: [
+      { handle: 'filesystem' },
+      { src: '/(.*)', dest: '/library?asset=$1' },
+    ],
+  };
+
+  await rm(output, { recursive: true, force: true });
+  await mkdir(fn, { recursive: true });
+  await mkdir(new URL('static/', output));
+  await Promise.all([
+    ...['index.html', 'llms.txt', 'data', 'lib', 'docs'].map(asset =>
+      cp(new URL(asset, root), new URL(asset, fn), { recursive: true })),
+    cp(new URL('lib/private-gateway.cjs', import.meta.url), new URL('serve.cjs', fn)),
+    cp(new URL('lib/private-gate.html', import.meta.url), new URL('gate.html', fn)),
+    writeFile(new URL('static/robots.txt', output), 'User-agent: *\nDisallow: /\n'),
+    writeFile(new URL('config.json', output), JSON.stringify(config, null, 2)),
+    writeFile(new URL('.vc-config.json', fn), JSON.stringify({
+      runtime: 'nodejs22.x',
+      handler: 'serve.cjs',
+      launcherType: 'Nodejs',
+    }, null, 2)),
+  ]);
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  await buildPrivate();
+  console.log('OK: gói Vercel (.vercel/output) · thư viện nằm trong function, chỉ robots.txt công khai');
+}

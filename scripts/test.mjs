@@ -115,3 +115,4 @@ for (const f of files) {
 console.log(`${APPX.length} mục Application UI · ${files.length} file code, ${scripts} script, gọi thử ${handlers} hàm xử lý · ${((Date.now() - t0) / 1000).toFixed(1)} giây`);
 if (errors.length) { console.error('LỖI:\n- ' + errors.slice(0, 60).join('\n- ') + (errors.length > 60 ? `\n… và ${errors.length - 60} lỗi khác` : '')); process.exit(1); }
 console.log('OK: mục đúng hình dạng, code chạy độc lập tự đủ, đúng quy tắc viết');
+await import('./lib/test-private.mjs');

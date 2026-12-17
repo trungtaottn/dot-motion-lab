@@ -2,7 +2,24 @@
 
 Thư viện thiết kế để **agent** (và người) tra cứu khi làm app, website, landing page và video motion: hiệu ứng, component, block, application UI, UX pattern theo 12 ngành, template trang, sơ đồ UX, foundations, motion và dữ liệu video. Toàn bộ là **HTML, CSS, JS thuần**, không build, không dependency.
 
-Mở `index.html` bằng trình duyệt là chạy.
+## Xem và thử thư viện
+
+Dùng Node.js 22 để chạy bản có mã truy cập trên máy:
+
+```sh
+node scripts/build-private.mjs
+node scripts/serve-private.mjs
+```
+
+Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định khi chạy trên máy). Có thể đặt `PORT` và `DOT_MOTION_PASSCODE` khi khởi động. Mở trực tiếp `index.html` vẫn chạy bản gốc không khóa; không dùng cách đó để chia sẻ thư viện.
+
+### Triển khai riêng trên Vercel
+
+1. Import repo GitHub này vào Vercel (framework **Other**, thư mục gốc của repo). Giữ lệnh build trong `vercel.json` và không ghi đè Output Directory.
+2. Trong **Settings → Environment Variables**, đặt `DOT_MOTION_PASSCODE` cho Preview và Production theo nhu cầu. Dùng một mã dài, ngẫu nhiên; không đưa mã vào Git. Triển khai lại sau khi đổi mã để vô hiệu hóa các phiên cũ.
+3. Chia sẻ URL và mã với nhóm. Nếu Vercel yêu cầu đăng nhập trên URL Preview, cấp quyền Preview cho các thành viên cần thử. Bản triển khai thiếu mã sẽ không mở thư viện.
+
+Mã chung được kiểm tra trên máy chủ; phiên truy cập hết hạn sau 6 giờ hoặc có thể kết thúc bằng **Khóa thư viện**. HTML, dữ liệu và demo đều đi qua cổng kiểm tra, không được xuất thành tài nguyên tĩnh công khai trên Vercel. `robots.txt` và `noindex` hỗ trợ tránh lập chỉ mục; quyền xem mã nguồn GitHub vẫn do cài đặt của repo quyết định.
 
 ## Có gì trong kho
 
