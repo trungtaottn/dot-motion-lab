@@ -9,14 +9,15 @@
 .u-story .bars i{flex:1;height:4px;background:rgba(255,255,255,.35)}
 .u-story .bars b{display:block;height:100%;transform-origin:left;transform:scaleX(0);background:var(--paper)}
 .u-story .done b,.u-story .current b{transform:scaleX(1)}
-.u-story.playing .current b{animation:uStoryRead 2.5s linear both}
-.u-story.playing.away .current b{animation-play-state:paused}
+.u-story .bars .current{background:rgba(255,255,255,.6)}
+.u-story .current b{animation:uStoryRead 2.5s linear both paused}
+.u-story.playing:not(.away) .current b{animation-play-state:running}
 @keyframes uStoryRead{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .u-story .ct{position:absolute;inset:0;display:grid;place-items:center;font:800 32px system-ui;pointer-events:none}
 .u-story button{height:78%;width:48px;border:0;background:transparent;color:inherit;font-size:28px;padding:0;cursor:pointer}
 .u-story button:focus-visible{outline:2px solid;outline-offset:-4px}
 .u-story .play{position:absolute;bottom:12px;left:25%;height:44px;width:50%;font-size:14px;border:1px solid;border-radius:22px}
-@media(prefers-reduced-motion:reduce){.u-story .play{display:none}.u-story.playing .current b{animation:none}}</style>
+@media(prefers-reduced-motion:reduce){.u-story .play{display:none}.u-story .current b{animation:none}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph u-story"><div class="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><span class="ct" role="status">1 / 4</span><button type="button" aria-label="Mục trước">‹</button><button type="button" aria-label="Mục sau">›</button><button type="button" class="play">Tự phát</button></div></div>
 <script>
 (function(s){
