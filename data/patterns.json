@@ -9381,7 +9381,7 @@
      "edu",
      "factory"
     ],
-    "css": ".pcm{position:relative;aspect-ratio:4/5;overflow:hidden;container-type:inline-size;margin:0;background:#888;--cl:19.5%;--cw:61%;--ct:34.5%;--ch:31%;--fn:clamp(14px,3.4cqw,46px);--fm:clamp(9px,1.3cqw,16px);--pad:clamp(8px,2.6cqw,30px)}.pcm[data-n=\"3\"]{--ct:29%;--ch:42%;--fn:clamp(12px,2.5cqw,34px)}.pcm--wide{aspect-ratio:21/9;--cl:22%;--cw:56%;--ct:20%;--ch:60%;--fn:clamp(14px,2.6cqw,40px);--fm:clamp(9px,1.05cqw,15px);--pad:clamp(8px,2cqw,26px)}.pcm--wide[data-n=\"3\"]{--fn:clamp(12px,2cqw,30px)}.pcm--strip{aspect-ratio:3/1;--cl:6%;--cw:54%;--ct:14%;--ch:72%;--fn:clamp(12px,2.5cqw,32px);--fm:clamp(8px,1cqw,13px);--pad:clamp(6px,1.8cqw,20px)}.pcm--strip[data-n=\"3\"]{--cw:62%;--fn:clamp(11px,1.9cqw,26px)}.pcm canvas{position:absolute;left:0;width:100%;display:block}.pcm-card{position:absolute;left:var(--cl);top:var(--ct);width:var(--cw);height:var(--ch);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-shadow:0 1.4cqw 3.4cqw -1cqw rgba(0,0,0,.5)}.pcm-card>div{padding:var(--pad);display:flex;flex-direction:column;min-width:0;overflow:hidden}.pcm .pcm-i{font:500 var(--fm)/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;opacity:.85}.pcm .pcm-n{margin-top:auto;font:800 var(--fn)/1.02 \"Be Vietnam Pro\",system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}.pcm .pcm-s{font:700 calc(var(--fm)*1.15)/1.3 \"Be Vietnam Pro\",system-ui,sans-serif;margin-top:.45em}.pcm dl{display:grid;grid-template-columns:auto 1fr;gap:.2em 1.2em;margin:1em 0 0;font:400 var(--fm)/1.35 ui-monospace,Menlo,monospace}.pcm dd{margin:0;white-space:nowrap}",
+    "css": ".pcm{position:relative;aspect-ratio:4/5;overflow:hidden;container-type:inline-size;margin:0;background:#888;--cl:19.5%;--cw:61%;--ct:34.5%;--ch:31%;--fn:clamp(14px,3.4cqw,46px);--fm:clamp(9px,1.3cqw,16px);--pad:clamp(8px,2.6cqw,30px)}.pcm[data-n=\"3\"]{--ct:29%;--ch:42%;--fn:clamp(12px,2.5cqw,34px)}.pcm--wide{aspect-ratio:21/9;--cl:22%;--cw:56%;--ct:20%;--ch:60%;--fn:clamp(14px,2.6cqw,40px);--fm:clamp(9px,1.05cqw,15px);--pad:clamp(8px,2cqw,26px)}.pcm--wide[data-n=\"3\"]{--fn:clamp(12px,2cqw,30px)}.pcm--strip{aspect-ratio:3/1;--cl:6%;--cw:54%;--ct:14%;--ch:72%;--fn:clamp(12px,2.5cqw,32px);--fm:clamp(8px,1cqw,13px);--pad:clamp(6px,1.8cqw,20px)}.pcm--strip[data-n=\"3\"]{--cw:62%;--fn:clamp(11px,1.9cqw,26px)}.pcm canvas{position:absolute;left:0;width:100%;display:block}.pcm-card{position:absolute;left:var(--cl);top:var(--ct);width:var(--cw);height:var(--ch);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);box-shadow:0 1.4cqw 3.4cqw -1cqw rgba(0,0,0,.5)}.pcm-card>div{padding:var(--pad);display:flex;flex-direction:column;min-width:0;overflow:hidden}.pcm .pcm-i{font:500 var(--fm)/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;opacity:.85}.pcm .pcm-n{margin-top:auto;font:800 var(--fn)/1.02 \"Be Vietnam Pro\",system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}.pcm .pcm-s{font:700 calc(var(--fm)*1.15)/1.3 \"Be Vietnam Pro\",system-ui,sans-serif;margin-top:.45em}.pcm dl{display:grid;grid-template-columns:auto 1fr;gap:.2em 1.2em;margin:1em 0 0;font:400 var(--fm)/1.35 ui-monospace,Menlo,monospace}.pcm dd{margin:0;white-space:nowrap}@container (max-width:480px){.pcm-card{left:5%;width:90%}.pcm dl{grid-template-columns:minmax(0,1fr);gap:0}.pcm dt{margin-top:.35em}.pcm dd{white-space:normal;overflow-wrap:anywhere}}@container (max-width:640px){.pcm--strip dl{display:none}}",
     "html": "<div style=\"max-width:560px;margin:0 auto\"><figure class=\"pcm\" data-js=\"palposter\" data-idx=\"01\" data-name=\"Men lam · Nếp\" data-cols='[[\"Men lam\",\"#1F3F8F\"],[\"Nếp ngà\",\"#F2E7C9\"]]'></figure></div>"
    },
    {
@@ -22246,26 +22246,30 @@
       "#1E3E8E"
      ],
      "cards": [
-      [
-       "Men lam",
-       "#1F3F8F",
-       "#FFFFFF"
-      ],
-      [
-       "Nếp ngà",
-       "#F2E7C9",
-       "#0D0F15"
-      ],
-      [
-       "Nền tối",
-       "#0D0F15",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3F7FF",
-       "#0D0F15"
-      ]
+      {
+       "role": "Men lam",
+       "bg": "#1F3F8F",
+       "ink": "#FFFFFF",
+       "acc": "#F2E7C9"
+      },
+      {
+       "role": "Nếp ngà",
+       "bg": "#F2E7C9",
+       "ink": "#0D0F15",
+       "acc": "#1F3F8F"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0D0F15",
+       "ink": "#FFFFFF",
+       "acc": "#F2E7C9"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3F7FF",
+       "ink": "#0D0F15",
+       "acc": "#1F3F8F"
+      }
      ]
     },
     {
@@ -22290,26 +22294,30 @@
       "#B0882F"
      ],
      "cards": [
-      [
-       "Sơn then",
-       "#1E1714",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng quỳ",
-       "#C9A04A",
-       "#140E0B"
-      ],
-      [
-       "Nền tối",
-       "#140E0B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FEF4F0",
-       "#140E0B"
-      ]
+      {
+       "role": "Sơn then",
+       "bg": "#1E1714",
+       "ink": "#FFFFFF",
+       "acc": "#C9A04A"
+      },
+      {
+       "role": "Vàng quỳ",
+       "bg": "#C9A04A",
+       "ink": "#140E0B",
+       "acc": "#1E1714"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140E0B",
+       "ink": "#FFFFFF",
+       "acc": "#C9A04A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FEF4F0",
+       "ink": "#140E0B",
+       "acc": "#1E1714"
+      }
      ]
     },
     {
@@ -22334,26 +22342,30 @@
       "#3C2519"
      ],
      "cards": [
-      [
-       "Cà phê phin",
-       "#3B2418",
-       "#FFFFFF"
-      ],
-      [
-       "Men ngọc",
-       "#A9C9B5",
-       "#140E0B"
-      ],
-      [
-       "Nền tối",
-       "#140E0B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FEF5F0",
-       "#140E0B"
-      ]
+      {
+       "role": "Cà phê phin",
+       "bg": "#3B2418",
+       "ink": "#FFFFFF",
+       "acc": "#A9C9B5"
+      },
+      {
+       "role": "Men ngọc",
+       "bg": "#A9C9B5",
+       "ink": "#140E0B",
+       "acc": "#3B2418"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140E0B",
+       "ink": "#FFFFFF",
+       "acc": "#A9C9B5"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FEF5F0",
+       "ink": "#140E0B",
+       "acc": "#3B2418"
+      }
      ]
     },
     {
@@ -22378,26 +22390,30 @@
       "#C18000"
      ],
      "cards": [
-      [
-       "Vải chàm",
-       "#1E2347",
-       "#FFFFFF"
-      ],
-      [
-       "Đèn lồng",
-       "#E8A33B",
-       "#0E0F15"
-      ],
-      [
-       "Nền tối",
-       "#0E0F15",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F4F6FF",
-       "#0E0F15"
-      ]
+      {
+       "role": "Vải chàm",
+       "bg": "#1E2347",
+       "ink": "#FFFFFF",
+       "acc": "#E8A33B"
+      },
+      {
+       "role": "Đèn lồng",
+       "bg": "#E8A33B",
+       "ink": "#0E0F15",
+       "acc": "#1E2347"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0E0F15",
+       "ink": "#FFFFFF",
+       "acc": "#E8A33B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F4F6FF",
+       "ink": "#0E0F15",
+       "acc": "#1E2347"
+      }
      ]
     },
     {
@@ -22422,26 +22438,30 @@
       "#2A7234"
      ],
      "cards": [
-      [
-       "Lá dứa",
-       "#2A7234",
-       "#FFFFFF"
-      ],
-      [
-       "Cốt dừa",
-       "#F5EEDD",
-       "#0C110C"
-      ],
-      [
-       "Nền tối",
-       "#0C110C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2F9F2",
-       "#0C110C"
-      ]
+      {
+       "role": "Lá dứa",
+       "bg": "#2A7234",
+       "ink": "#FFFFFF",
+       "acc": "#F5EEDD"
+      },
+      {
+       "role": "Cốt dừa",
+       "bg": "#F5EEDD",
+       "ink": "#0C110C",
+       "acc": "#2A7234"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C110C",
+       "ink": "#FFFFFF",
+       "acc": "#2A7234"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2F9F2",
+       "ink": "#0C110C",
+       "acc": "#2A7234"
+      }
      ]
     },
     {
@@ -22466,26 +22486,30 @@
       "#D67614"
      ],
      "cards": [
-      [
-       "Khoai tím",
-       "#48205C",
-       "#FFFFFF"
-      ],
-      [
-       "Bí đỏ",
-       "#E8862E",
-       "#110E13"
-      ],
-      [
-       "Nền tối",
-       "#110E13",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FAF5FD",
-       "#110E13"
-      ]
+      {
+       "role": "Khoai tím",
+       "bg": "#48205C",
+       "ink": "#FFFFFF",
+       "acc": "#E8862E"
+      },
+      {
+       "role": "Bí đỏ",
+       "bg": "#E8862E",
+       "ink": "#110E13",
+       "acc": "#48205C"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#110E13",
+       "ink": "#FFFFFF",
+       "acc": "#E8862E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FAF5FD",
+       "ink": "#110E13",
+       "acc": "#48205C"
+      }
      ]
     },
     {
@@ -22510,26 +22534,30 @@
       "#694AA7"
      ],
      "cards": [
-      [
-       "Bằng lăng",
-       "#6A4BA8",
-       "#FFFFFF"
-      ],
-      [
-       "Hoa cải",
-       "#F2D23C",
-       "#100E14"
-      ],
-      [
-       "Nền tối",
-       "#100E14",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7F5FE",
-       "#100E14"
-      ]
+      {
+       "role": "Bằng lăng",
+       "bg": "#6A4BA8",
+       "ink": "#FFFFFF",
+       "acc": "#F2D23C"
+      },
+      {
+       "role": "Hoa cải",
+       "bg": "#F2D23C",
+       "ink": "#100E14",
+       "acc": "#6A4BA8"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#100E14",
+       "ink": "#FFFFFF",
+       "acc": "#F2D23C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7F5FE",
+       "ink": "#100E14",
+       "acc": "#6A4BA8"
+      }
      ]
     },
     {
@@ -22554,26 +22582,30 @@
       "#3A6430"
      ],
      "cards": [
-      [
-       "Vỏ bưởi",
-       "#3A6430",
-       "#FFFFFF"
-      ],
-      [
-       "Bưởi hồng",
-       "#F29C8F",
-       "#0D110C"
-      ],
-      [
-       "Nền tối",
-       "#0D110C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3F9F1",
-       "#0D110C"
-      ]
+      {
+       "role": "Vỏ bưởi",
+       "bg": "#3A6430",
+       "ink": "#FFFFFF",
+       "acc": "#F29C8F"
+      },
+      {
+       "role": "Bưởi hồng",
+       "bg": "#F29C8F",
+       "ink": "#0D110C",
+       "acc": "#3A6430"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0D110C",
+       "ink": "#FFFFFF",
+       "acc": "#F29C8F"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3F9F1",
+       "ink": "#0D110C",
+       "acc": "#3A6430"
+      }
      ]
     },
     {
@@ -22598,26 +22630,30 @@
       "#D2402A"
      ],
      "cards": [
-      [
-       "Gấc",
-       "#D2402A",
-       "#FFFFFF"
-      ],
-      [
-       "Lá chuối",
-       "#7FAE52",
-       "#140E0C"
-      ],
-      [
-       "Nền tối",
-       "#140E0C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F2",
-       "#140E0C"
-      ]
+      {
+       "role": "Gấc",
+       "bg": "#D2402A",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Lá chuối",
+       "bg": "#7FAE52",
+       "ink": "#140E0C",
+       "acc": "#140E0C"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140E0C",
+       "ink": "#FFFFFF",
+       "acc": "#D2402A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F2",
+       "ink": "#140E0C",
+       "acc": "#D2402A"
+      }
      ]
     },
     {
@@ -22642,26 +22678,30 @@
       "#D26D8E"
      ],
      "cards": [
-      [
-       "Hồng sen",
-       "#E07A9B",
-       "#0F100A"
-      ],
-      [
-       "Gương sen",
-       "#4F5A2A",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#0F100A",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F5F8EF",
-       "#0F100A"
-      ]
+      {
+       "role": "Hồng sen",
+       "bg": "#E07A9B",
+       "ink": "#0F100A",
+       "acc": "#0F100A"
+      },
+      {
+       "role": "Gương sen",
+       "bg": "#4F5A2A",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0F100A",
+       "ink": "#FFFFFF",
+       "acc": "#E07A9B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F5F8EF",
+       "ink": "#0F100A",
+       "acc": "#4F5A2A"
+      }
      ]
     },
     {
@@ -22686,26 +22726,30 @@
       "#B4482A"
      ],
      "cards": [
-      [
-       "Gạch bông",
-       "#2E7C7A",
-       "#FFFFFF"
-      ],
-      [
-       "Ngói",
-       "#B4482A",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#091111",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EEFAF9",
-       "#091111"
-      ]
+      {
+       "role": "Gạch bông",
+       "bg": "#2E7C7A",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Ngói",
+       "bg": "#B4482A",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#091111",
+       "ink": "#FFFFFF",
+       "acc": "#2E7C7A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EEFAF9",
+       "ink": "#091111",
+       "acc": "#2E7C7A"
+      }
      ]
     },
     {
@@ -22730,26 +22774,30 @@
       "#E76857"
      ],
      "cards": [
-      [
-       "Nước biển",
-       "#16A3A3",
-       "#091111"
-      ],
-      [
-       "San hô",
-       "#F0705E",
-       "#091111"
-      ],
-      [
-       "Nền tối",
-       "#091111",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EEF9F9",
-       "#091111"
-      ]
+      {
+       "role": "Nước biển",
+       "bg": "#16A3A3",
+       "ink": "#091111",
+       "acc": "#091111"
+      },
+      {
+       "role": "San hô",
+       "bg": "#F0705E",
+       "ink": "#091111",
+       "acc": "#091111"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#091111",
+       "ink": "#FFFFFF",
+       "acc": "#16A3A3"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EEF9F9",
+       "ink": "#091111",
+       "acc": "#091111"
+      }
      ]
     },
     {
@@ -22774,26 +22822,30 @@
       "#3F6B2E"
      ],
      "cards": [
-      [
-       "Trà xanh",
-       "#3F6B2E",
-       "#FFFFFF"
-      ],
-      [
-       "Gạo rang",
-       "#EAD8B1",
-       "#0D110C"
-      ],
-      [
-       "Nền tối",
-       "#0D110C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3F9F1",
-       "#0D110C"
-      ]
+      {
+       "role": "Trà xanh",
+       "bg": "#3F6B2E",
+       "ink": "#FFFFFF",
+       "acc": "#EAD8B1"
+      },
+      {
+       "role": "Gạo rang",
+       "bg": "#EAD8B1",
+       "ink": "#0D110C",
+       "acc": "#3F6B2E"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0D110C",
+       "ink": "#FFFFFF",
+       "acc": "#3F6B2E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3F9F1",
+       "ink": "#0D110C",
+       "acc": "#3F6B2E"
+      }
      ]
     },
     {
@@ -22818,26 +22870,30 @@
       "#C8242B"
      ],
      "cards": [
-      [
-       "Mực tàu",
-       "#17161A",
-       "#FFFFFF"
-      ],
-      [
-       "Giấy đỏ",
-       "#C8242B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#100E14",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7F5FE",
-       "#100E14"
-      ]
+      {
+       "role": "Mực tàu",
+       "bg": "#17161A",
+       "ink": "#FFFFFF",
+       "acc": "#C8242B"
+      },
+      {
+       "role": "Giấy đỏ",
+       "bg": "#C8242B",
+       "ink": "#FFFFFF",
+       "acc": "#17161A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#100E14",
+       "ink": "#FFFFFF",
+       "acc": "#C8242B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7F5FE",
+       "ink": "#100E14",
+       "acc": "#17161A"
+      }
      ]
     },
     {
@@ -22862,26 +22918,30 @@
       "#0E6B86"
      ],
      "cards": [
-      [
-       "Biển",
-       "#0D6A85",
-       "#FFFFFF"
-      ],
-      [
-       "Cát trắng",
-       "#F3EBDD",
-       "#0A1113"
-      ],
-      [
-       "Nền tối",
-       "#0A1113",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EFF9FD",
-       "#0A1113"
-      ]
+      {
+       "role": "Biển",
+       "bg": "#0D6A85",
+       "ink": "#FFFFFF",
+       "acc": "#F3EBDD"
+      },
+      {
+       "role": "Cát trắng",
+       "bg": "#F3EBDD",
+       "ink": "#0A1113",
+       "acc": "#0D6A85"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0A1113",
+       "ink": "#FFFFFF",
+       "acc": "#0D6A85"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EFF9FD",
+       "ink": "#0A1113",
+       "acc": "#0D6A85"
+      }
      ]
     },
     {
@@ -22906,26 +22966,30 @@
       "#A6482F"
      ],
      "cards": [
-      [
-       "Ngói",
-       "#A4472E",
-       "#FFFFFF"
-      ],
-      [
-       "Rêu",
-       "#55703C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#0E110B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F4F9F0",
-       "#0E110B"
-      ]
+      {
+       "role": "Ngói",
+       "bg": "#A4472E",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Rêu",
+       "bg": "#55703C",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0E110B",
+       "ink": "#FFFFFF",
+       "acc": "#A4472E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F4F9F0",
+       "ink": "#0E110B",
+       "acc": "#A4472E"
+      }
      ]
     },
     {
@@ -22950,26 +23014,30 @@
       "#AD8B12"
      ],
      "cards": [
-      [
-       "Lụa tím",
-       "#4F2462",
-       "#FFFFFF"
-      ],
-      [
-       "Chỉ vàng",
-       "#E5C25A",
-       "#110E13"
-      ],
-      [
-       "Nền tối",
-       "#110E13",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FAF5FD",
-       "#110E13"
-      ]
+      {
+       "role": "Lụa tím",
+       "bg": "#4F2462",
+       "ink": "#FFFFFF",
+       "acc": "#E5C25A"
+      },
+      {
+       "role": "Chỉ vàng",
+       "bg": "#E5C25A",
+       "ink": "#110E13",
+       "acc": "#4F2462"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#110E13",
+       "ink": "#FFFFFF",
+       "acc": "#E5C25A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FAF5FD",
+       "ink": "#110E13",
+       "acc": "#4F2462"
+      }
      ]
     },
     {
@@ -22994,26 +23062,30 @@
       "#7A4B2E"
      ],
      "cards": [
-      [
-       "Cà phê sữa",
-       "#7A4B2E",
-       "#FFFFFF"
-      ],
-      [
-       "Đá",
-       "#E6EEF0",
-       "#140E0B"
-      ],
-      [
-       "Nền tối",
-       "#140E0B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FEF5F0",
-       "#140E0B"
-      ]
+      {
+       "role": "Cà phê sữa",
+       "bg": "#7A4B2E",
+       "ink": "#FFFFFF",
+       "acc": "#E6EEF0"
+      },
+      {
+       "role": "Đá",
+       "bg": "#E6EEF0",
+       "ink": "#140E0B",
+       "acc": "#7A4B2E"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140E0B",
+       "ink": "#FFFFFF",
+       "acc": "#E6EEF0"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FEF5F0",
+       "ink": "#140E0B",
+       "acc": "#7A4B2E"
+      }
      ]
     },
     {
@@ -23038,26 +23110,30 @@
       "#D2326D"
      ],
      "cards": [
-      [
-       "Vỏ thanh long",
-       "#D0306C",
-       "#FFFFFF"
-      ],
-      [
-       "Tai lá",
-       "#5E8E3D",
-       "#140D0F"
-      ],
-      [
-       "Nền tối",
-       "#140D0F",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FEF4F6",
-       "#140D0F"
-      ]
+      {
+       "role": "Vỏ thanh long",
+       "bg": "#D0306C",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Tai lá",
+       "bg": "#5E8E3D",
+       "ink": "#140D0F",
+       "acc": "#140D0F"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0F",
+       "ink": "#FFFFFF",
+       "acc": "#D0306C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FEF4F6",
+       "ink": "#140D0F",
+       "acc": "#D0306C"
+      }
      ]
     },
     {
@@ -23082,26 +23158,30 @@
       "#6F3547"
      ],
      "cards": [
-      [
-       "Xoài chín",
-       "#F2B233",
-       "#140D0F"
-      ],
-      [
-       "Lá xoài non",
-       "#6E3446",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#140D0F",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FEF4F6",
-       "#140D0F"
-      ]
+      {
+       "role": "Xoài chín",
+       "bg": "#F2B233",
+       "ink": "#140D0F",
+       "acc": "#6E3446"
+      },
+      {
+       "role": "Lá xoài non",
+       "bg": "#6E3446",
+       "ink": "#FFFFFF",
+       "acc": "#F2B233"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0F",
+       "ink": "#FFFFFF",
+       "acc": "#F2B233"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FEF4F6",
+       "ink": "#140D0F",
+       "acc": "#6E3446"
+      }
      ]
     },
     {
@@ -23126,26 +23206,30 @@
       "#B48139"
      ],
      "cards": [
-      [
-       "Đồng ten",
-       "#3F8273",
-       "#FFFFFF"
-      ],
-      [
-       "Đồng thau",
-       "#B5823A",
-       "#0A110F"
-      ],
-      [
-       "Nền tối",
-       "#0A110F",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EFFAF6",
-       "#0A110F"
-      ]
+      {
+       "role": "Đồng ten",
+       "bg": "#3F8273",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Đồng thau",
+       "bg": "#B5823A",
+       "ink": "#0A110F",
+       "acc": "#0A110F"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0A110F",
+       "ink": "#FFFFFF",
+       "acc": "#3F8273"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EFFAF6",
+       "ink": "#0A110F",
+       "acc": "#3F8273"
+      }
      ]
     },
     {
@@ -23170,26 +23254,30 @@
       "#AF8A00"
      ],
      "cards": [
-      [
-       "Điên điển",
-       "#F4C430",
-       "#120F09"
-      ],
-      [
-       "Nước nổi",
-       "#5E4F31",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#120F09",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF6EE",
-       "#120F09"
-      ]
+      {
+       "role": "Điên điển",
+       "bg": "#F4C430",
+       "ink": "#120F09",
+       "acc": "#5E4F31"
+      },
+      {
+       "role": "Nước nổi",
+       "bg": "#5E4F31",
+       "ink": "#FFFFFF",
+       "acc": "#F4C430"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#120F09",
+       "ink": "#FFFFFF",
+       "acc": "#F4C430"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF6EE",
+       "ink": "#120F09",
+       "acc": "#5E4F31"
+      }
      ]
     },
     {
@@ -23214,26 +23302,30 @@
       "#908D7B"
      ],
      "cards": [
-      [
-       "Đêm Hà Nội",
-       "#1E2939",
-       "#FFFFFF"
-      ],
-      [
-       "Hoa sữa",
-       "#EFEBD8",
-       "#0C1015"
-      ],
-      [
-       "Nền tối",
-       "#0C1015",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2F7FF",
-       "#0C1015"
-      ]
+      {
+       "role": "Đêm Hà Nội",
+       "bg": "#1E2939",
+       "ink": "#FFFFFF",
+       "acc": "#EFEBD8"
+      },
+      {
+       "role": "Hoa sữa",
+       "bg": "#EFEBD8",
+       "ink": "#0C1015",
+       "acc": "#1E2939"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C1015",
+       "ink": "#FFFFFF",
+       "acc": "#EFEBD8"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2F7FF",
+       "ink": "#0C1015",
+       "acc": "#1E2939"
+      }
      ]
     },
     {
@@ -23258,26 +23350,30 @@
       "#D8352A"
      ],
      "cards": [
-      [
-       "Phượng",
-       "#D8352A",
-       "#FFFFFF"
-      ],
-      [
-       "Áo trắng",
-       "#FAFAF7",
-       "#140D0C"
-      ],
-      [
-       "Nền tối",
-       "#140D0C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F2",
-       "#140D0C"
-      ]
+      {
+       "role": "Phượng",
+       "bg": "#D8352A",
+       "ink": "#FFFFFF",
+       "acc": "#FAFAF7"
+      },
+      {
+       "role": "Áo trắng",
+       "bg": "#FAFAF7",
+       "ink": "#140D0C",
+       "acc": "#D8352A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0C",
+       "ink": "#FFFFFF",
+       "acc": "#D8352A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F2",
+       "ink": "#140D0C",
+       "acc": "#D8352A"
+      }
      ]
     },
     {
@@ -23302,26 +23398,30 @@
       "#C62A2A"
      ],
      "cards": [
-      [
-       "Ớt",
-       "#C62A2A",
-       "#FFFFFF"
-      ],
-      [
-       "Chanh",
-       "#9BC53D",
-       "#140D0D"
-      ],
-      [
-       "Nền tối",
-       "#140D0D",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F2",
-       "#140D0D"
-      ]
+      {
+       "role": "Ớt",
+       "bg": "#C62A2A",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Chanh",
+       "bg": "#9BC53D",
+       "ink": "#140D0D",
+       "acc": "#140D0D"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0D",
+       "ink": "#FFFFFF",
+       "acc": "#C62A2A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F2",
+       "ink": "#140D0D",
+       "acc": "#C62A2A"
+      }
      ]
     },
     {
@@ -23346,26 +23446,30 @@
       "#305E3B"
      ],
      "cards": [
-      [
-       "Lá sen",
-       "#2F5D3A",
-       "#FFFFFF"
-      ],
-      [
-       "Sen trắng",
-       "#F4F1EA",
-       "#0C110D"
-      ],
-      [
-       "Nền tối",
-       "#0C110D",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F1F9F3",
-       "#0C110D"
-      ]
+      {
+       "role": "Lá sen",
+       "bg": "#2F5D3A",
+       "ink": "#FFFFFF",
+       "acc": "#F4F1EA"
+      },
+      {
+       "role": "Sen trắng",
+       "bg": "#F4F1EA",
+       "ink": "#0C110D",
+       "acc": "#2F5D3A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C110D",
+       "ink": "#FFFFFF",
+       "acc": "#F4F1EA"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F1F9F3",
+       "ink": "#0C110D",
+       "acc": "#2F5D3A"
+      }
      ]
     },
     {
@@ -23390,26 +23494,30 @@
       "#255A69"
      ],
      "cards": [
-      [
-       "Cửa gỗ",
-       "#265B6A",
-       "#FFFFFF"
-      ],
-      [
-       "Tường vàng",
-       "#E8B83C",
-       "#0A1113"
-      ],
-      [
-       "Nền tối",
-       "#0A1113",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EEF9FC",
-       "#0A1113"
-      ]
+      {
+       "role": "Cửa gỗ",
+       "bg": "#265B6A",
+       "ink": "#FFFFFF",
+       "acc": "#E8B83C"
+      },
+      {
+       "role": "Tường vàng",
+       "bg": "#E8B83C",
+       "ink": "#0A1113",
+       "acc": "#265B6A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0A1113",
+       "ink": "#FFFFFF",
+       "acc": "#E8B83C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EEF9FC",
+       "ink": "#0A1113",
+       "acc": "#265B6A"
+      }
      ]
     },
     {
@@ -23434,26 +23542,30 @@
       "#B58700"
      ],
      "cards": [
-      [
-       "Lúa chín",
-       "#D8A62C",
-       "#120F09"
-      ],
-      [
-       "Mây núi",
-       "#C5D0D8",
-       "#120F09"
-      ],
-      [
-       "Nền tối",
-       "#120F09",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF6EE",
-       "#120F09"
-      ]
+      {
+       "role": "Lúa chín",
+       "bg": "#D8A62C",
+       "ink": "#120F09",
+       "acc": "#120F09"
+      },
+      {
+       "role": "Mây núi",
+       "bg": "#C5D0D8",
+       "ink": "#120F09",
+       "acc": "#120F09"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#120F09",
+       "ink": "#FFFFFF",
+       "acc": "#D8A62C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF6EE",
+       "ink": "#120F09",
+       "acc": "#120F09"
+      }
      ]
     },
     {
@@ -23478,26 +23590,30 @@
       "#009CA1"
      ],
      "cards": [
-      [
-       "Mực đêm",
-       "#0F2339",
-       "#FFFFFF"
-      ],
-      [
-       "Nước dâng",
-       "#3CC4C9",
-       "#0C1015"
-      ],
-      [
-       "Nền tối",
-       "#0C1015",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F1F7FF",
-       "#0C1015"
-      ]
+      {
+       "role": "Mực đêm",
+       "bg": "#0F2339",
+       "ink": "#FFFFFF",
+       "acc": "#3CC4C9"
+      },
+      {
+       "role": "Nước dâng",
+       "bg": "#3CC4C9",
+       "ink": "#0C1015",
+       "acc": "#0F2339"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C1015",
+       "ink": "#FFFFFF",
+       "acc": "#3CC4C9"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F1F7FF",
+       "ink": "#0C1015",
+       "acc": "#0F2339"
+      }
      ]
     },
     {
@@ -23522,26 +23638,30 @@
       "#2D5BFF"
      ],
      "cards": [
-      [
-       "Xanh điện",
-       "#2D5BFF",
-       "#FFFFFF"
-      ],
-      [
-       "Kem",
-       "#F6F1E7",
-       "#0D0F15"
-      ],
-      [
-       "Nền tối",
-       "#0D0F15",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3F7FF",
-       "#0D0F15"
-      ]
+      {
+       "role": "Xanh điện",
+       "bg": "#2D5BFF",
+       "ink": "#FFFFFF",
+       "acc": "#F6F1E7"
+      },
+      {
+       "role": "Kem",
+       "bg": "#F6F1E7",
+       "ink": "#0D0F15",
+       "acc": "#2D5BFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0D0F15",
+       "ink": "#FFFFFF",
+       "acc": "#2D5BFF"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3F7FF",
+       "ink": "#0D0F15",
+       "acc": "#2D5BFF"
+      }
      ]
     },
     {
@@ -23566,26 +23686,30 @@
       "#F35F1C"
      ],
      "cards": [
-      [
-       "Than",
-       "#1C1B1F",
-       "#FFFFFF"
-      ],
-      [
-       "Cam năng lượng",
-       "#FF6A2B",
-       "#100E14"
-      ],
-      [
-       "Nền tối",
-       "#100E14",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7F5FE",
-       "#100E14"
-      ]
+      {
+       "role": "Than",
+       "bg": "#1C1B1F",
+       "ink": "#FFFFFF",
+       "acc": "#FF6A2B"
+      },
+      {
+       "role": "Cam năng lượng",
+       "bg": "#FF6A2B",
+       "ink": "#100E14",
+       "acc": "#1C1B1F"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#100E14",
+       "ink": "#FFFFFF",
+       "acc": "#FF6A2B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7F5FE",
+       "ink": "#100E14",
+       "acc": "#1C1B1F"
+      }
      ]
     },
     {
@@ -23610,26 +23734,30 @@
       "#EF509B"
      ],
      "cards": [
-      [
-       "Đêm tím",
-       "#241338",
-       "#FFFFFF"
-      ],
-      [
-       "Hồng pop",
-       "#FF5FA8",
-       "#100E14"
-      ],
-      [
-       "Nền tối",
-       "#100E14",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F8F5FE",
-       "#100E14"
-      ]
+      {
+       "role": "Đêm tím",
+       "bg": "#241338",
+       "ink": "#FFFFFF",
+       "acc": "#FF5FA8"
+      },
+      {
+       "role": "Hồng pop",
+       "bg": "#FF5FA8",
+       "ink": "#100E14",
+       "acc": "#241338"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#100E14",
+       "ink": "#FFFFFF",
+       "acc": "#FF5FA8"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F8F5FE",
+       "ink": "#100E14",
+       "acc": "#241338"
+      }
      ]
     },
     {
@@ -23654,26 +23782,30 @@
       "#69994C"
      ],
      "cards": [
-      [
-       "Đất sét",
-       "#A9644C",
-       "#FFFFFF"
-      ],
-      [
-       "Cỏ non",
-       "#86B86A",
-       "#140E0B"
-      ],
-      [
-       "Nền tối",
-       "#140E0B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F1",
-       "#140E0B"
-      ]
+      {
+       "role": "Đất sét",
+       "bg": "#A9644C",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Cỏ non",
+       "bg": "#86B86A",
+       "ink": "#140E0B",
+       "acc": "#140E0B"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140E0B",
+       "ink": "#FFFFFF",
+       "acc": "#A9644C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F1",
+       "ink": "#140E0B",
+       "acc": "#A9644C"
+      }
      ]
     },
     {
@@ -23702,31 +23834,36 @@
       "#F3489F"
      ],
      "cards": [
-      [
-       "Hồng mực",
-       "#F2479E",
-       "#14191E"
-      ],
-      [
-       "Xanh mực",
-       "#0A74B8",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng mực",
-       "#FFDD1F",
-       "#14191E"
-      ],
-      [
-       "Nền tối",
-       "#1A1A1A",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7F3EA",
-       "#14191E"
-      ]
+      {
+       "role": "Hồng mực",
+       "bg": "#F2479E",
+       "ink": "#14191E",
+       "acc": "#14191E"
+      },
+      {
+       "role": "Xanh mực",
+       "bg": "#0A74B8",
+       "ink": "#FFFFFF",
+       "acc": "#FFDD1F"
+      },
+      {
+       "role": "Vàng mực",
+       "bg": "#FFDD1F",
+       "ink": "#14191E",
+       "acc": "#0A74B8"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1A1A1A",
+       "ink": "#FFFFFF",
+       "acc": "#F2479E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7F3EA",
+       "ink": "#14191E",
+       "acc": "#F2479E"
+      }
      ]
     },
     {
@@ -23755,31 +23892,36 @@
       "#2241C7"
      ],
      "cards": [
-      [
-       "San hô",
-       "#FF6B4A",
-       "#0E0E10"
-      ],
-      [
-       "Coban",
-       "#2342C8",
-       "#FFFFFF"
-      ],
-      [
-       "Tím điện",
-       "#7B3FF2",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#0E0E10",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2EEE6",
-       "#0E0E10"
-      ]
+      {
+       "role": "San hô",
+       "bg": "#FF6B4A",
+       "ink": "#0E0E10",
+       "acc": "#0E0E10"
+      },
+      {
+       "role": "Coban",
+       "bg": "#2342C8",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Tím điện",
+       "bg": "#7B3FF2",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0E0E10",
+       "ink": "#FFFFFF",
+       "acc": "#FF6B4A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2EEE6",
+       "ink": "#0E0E10",
+       "acc": "#2342C8"
+      }
      ]
     },
     {
@@ -23808,31 +23950,36 @@
       "#E06D11"
      ],
      "cards": [
-      [
-       "Cam",
-       "#EE7A27",
-       "#13191D"
-      ],
-      [
-       "Xanh ghe",
-       "#1F6E8C",
-       "#FFFFFF"
-      ],
-      [
-       "Lá chuối",
-       "#6FA83A",
-       "#13191D"
-      ],
-      [
-       "Nền tối",
-       "#2A1F17",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F6EFE3",
-       "#13191D"
-      ]
+      {
+       "role": "Cam",
+       "bg": "#EE7A27",
+       "ink": "#13191D",
+       "acc": "#13191D"
+      },
+      {
+       "role": "Xanh ghe",
+       "bg": "#1F6E8C",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Lá chuối",
+       "bg": "#6FA83A",
+       "ink": "#13191D",
+       "acc": "#13191D"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#2A1F17",
+       "ink": "#FFFFFF",
+       "acc": "#EE7A27"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F6EFE3",
+       "ink": "#13191D",
+       "acc": "#1F6E8C"
+      }
      ]
     },
     {
@@ -23861,31 +24008,36 @@
       "#D2352A"
      ],
      "cards": [
-      [
-       "Đỏ thúng",
-       "#D3362B",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng nón",
-       "#F2C230",
-       "#1E1615"
-      ],
-      [
-       "Xanh áo",
-       "#2F5DA8",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#1B1A17",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F8F3E8",
-       "#1E1615"
-      ]
+      {
+       "role": "Đỏ thúng",
+       "bg": "#D3362B",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Vàng nón",
+       "bg": "#F2C230",
+       "ink": "#1E1615",
+       "acc": "#2F5DA8"
+      },
+      {
+       "role": "Xanh áo",
+       "bg": "#2F5DA8",
+       "ink": "#FFFFFF",
+       "acc": "#F2C230"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1B1A17",
+       "ink": "#FFFFFF",
+       "acc": "#D3362B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F8F3E8",
+       "ink": "#1E1615",
+       "acc": "#D3362B"
+      }
      ]
     },
     {
@@ -23914,31 +24066,36 @@
       "#B88502"
      ],
      "cards": [
-      [
-       "Lam",
-       "#23599E",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng đất",
-       "#D9A43A",
-       "#15191E"
-      ],
-      [
-       "Đỏ gạch",
-       "#B5402E",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#1D1B19",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3ECDF",
-       "#15191E"
-      ]
+      {
+       "role": "Lam",
+       "bg": "#23599E",
+       "ink": "#FFFFFF",
+       "acc": "#D9A43A"
+      },
+      {
+       "role": "Vàng đất",
+       "bg": "#D9A43A",
+       "ink": "#15191E",
+       "acc": "#23599E"
+      },
+      {
+       "role": "Đỏ gạch",
+       "bg": "#B5402E",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1D1B19",
+       "ink": "#FFFFFF",
+       "acc": "#D9A43A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3ECDF",
+       "ink": "#15191E",
+       "acc": "#23599E"
+      }
      ]
     },
     {
@@ -23967,31 +24124,36 @@
       "#FE2D87"
      ],
      "cards": [
-      [
-       "Hồng neon",
-       "#FF2E88",
-       "#0B0B12"
-      ],
-      [
-       "Ngọc neon",
-       "#00D1C1",
-       "#0B0B12"
-      ],
-      [
-       "Chanh neon",
-       "#E8FF3C",
-       "#0B0B12"
-      ],
-      [
-       "Nền tối",
-       "#0B0B12",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F4F4F0",
-       "#0B0B12"
-      ]
+      {
+       "role": "Hồng neon",
+       "bg": "#FF2E88",
+       "ink": "#0B0B12",
+       "acc": "#E8FF3C"
+      },
+      {
+       "role": "Ngọc neon",
+       "bg": "#00D1C1",
+       "ink": "#0B0B12",
+       "acc": "#0B0B12"
+      },
+      {
+       "role": "Chanh neon",
+       "bg": "#E8FF3C",
+       "ink": "#0B0B12",
+       "acc": "#FF2E88"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0B0B12",
+       "ink": "#FFFFFF",
+       "acc": "#FF2E88"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F4F4F0",
+       "ink": "#0B0B12",
+       "acc": "#FF2E88"
+      }
      ]
     },
     {
@@ -24020,31 +24182,36 @@
       "#C87939"
      ],
      "cards": [
-      [
-       "Xanh mạch",
-       "#0F5A44",
-       "#FFFFFF"
-      ],
-      [
-       "Đồng",
-       "#C97A3A",
-       "#0C1512"
-      ],
-      [
-       "Đèn lục",
-       "#57E38E",
-       "#0C1512"
-      ],
-      [
-       "Nền tối",
-       "#0C1512",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EEF2EE",
-       "#0C1512"
-      ]
+      {
+       "role": "Xanh mạch",
+       "bg": "#0F5A44",
+       "ink": "#FFFFFF",
+       "acc": "#57E38E"
+      },
+      {
+       "role": "Đồng",
+       "bg": "#C97A3A",
+       "ink": "#0C1512",
+       "acc": "#0C1512"
+      },
+      {
+       "role": "Đèn lục",
+       "bg": "#57E38E",
+       "ink": "#0C1512",
+       "acc": "#0F5A44"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C1512",
+       "ink": "#FFFFFF",
+       "acc": "#C97A3A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EEF2EE",
+       "ink": "#0C1512",
+       "acc": "#0F5A44"
+      }
      ]
     },
     {
@@ -24073,31 +24240,36 @@
       "#E76282"
      ],
      "cards": [
-      [
-       "Hồng kẹo",
-       "#F06A8A",
-       "#1D1617"
-      ],
-      [
-       "Bạc hà",
-       "#5FC7A9",
-       "#1D1617"
-      ],
-      [
-       "Vàng kẹo",
-       "#F5C842",
-       "#1D1617"
-      ],
-      [
-       "Nền tối",
-       "#2A1E22",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF4EC",
-       "#1D1617"
-      ]
+      {
+       "role": "Hồng kẹo",
+       "bg": "#F06A8A",
+       "ink": "#1D1617",
+       "acc": "#1D1617"
+      },
+      {
+       "role": "Bạc hà",
+       "bg": "#5FC7A9",
+       "ink": "#1D1617",
+       "acc": "#1D1617"
+      },
+      {
+       "role": "Vàng kẹo",
+       "bg": "#F5C842",
+       "ink": "#1D1617",
+       "acc": "#1D1617"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#2A1E22",
+       "ink": "#FFFFFF",
+       "acc": "#F06A8A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF4EC",
+       "ink": "#1D1617",
+       "acc": "#1D1617"
+      }
      ]
     },
     {
@@ -24126,31 +24298,36 @@
       "#7B4B2B"
      ],
      "cards": [
-      [
-       "Xanh đồng",
-       "#2E7F86",
-       "#FFFFFF"
-      ],
-      [
-       "Men nâu",
-       "#7A4A2A",
-       "#FFFFFF"
-      ],
-      [
-       "Men ngà",
-       "#E3D3B4",
-       "#1D1713"
-      ],
-      [
-       "Nền tối",
-       "#1E1A17",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F6F0E4",
-       "#1D1713"
-      ]
+      {
+       "role": "Xanh đồng",
+       "bg": "#2E7F86",
+       "ink": "#FFFFFF",
+       "acc": "#E3D3B4"
+      },
+      {
+       "role": "Men nâu",
+       "bg": "#7A4A2A",
+       "ink": "#FFFFFF",
+       "acc": "#E3D3B4"
+      },
+      {
+       "role": "Men ngà",
+       "bg": "#E3D3B4",
+       "ink": "#1D1713",
+       "acc": "#2E7F86"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1E1A17",
+       "ink": "#FFFFFF",
+       "acc": "#2E7F86"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F6F0E4",
+       "ink": "#1D1713",
+       "acc": "#2E7F86"
+      }
      ]
     },
     {
@@ -24179,31 +24356,36 @@
       "#CE785A"
      ],
      "cards": [
-      [
-       "Hồng đào",
-       "#F49B7C",
-       "#14191D"
-      ],
-      [
-       "Trời",
-       "#6FAEE0",
-       "#14191D"
-      ],
-      [
-       "Nắng",
-       "#F6D55C",
-       "#14191D"
-      ],
-      [
-       "Nền tối",
-       "#1E2633",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FDF7F0",
-       "#14191D"
-      ]
+      {
+       "role": "Hồng đào",
+       "bg": "#F49B7C",
+       "ink": "#14191D",
+       "acc": "#14191D"
+      },
+      {
+       "role": "Trời",
+       "bg": "#6FAEE0",
+       "ink": "#14191D",
+       "acc": "#14191D"
+      },
+      {
+       "role": "Nắng",
+       "bg": "#F6D55C",
+       "ink": "#14191D",
+       "acc": "#14191D"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1E2633",
+       "ink": "#FFFFFF",
+       "acc": "#F49B7C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FDF7F0",
+       "ink": "#14191D",
+       "acc": "#14191D"
+      }
      ]
     },
     {
@@ -24232,31 +24414,36 @@
       "#FA5618"
      ],
      "cards": [
-      [
-       "Cam an toàn",
-       "#FF5A1F",
-       "#151719"
-      ],
-      [
-       "Vàng vạch",
-       "#FFC727",
-       "#151719"
-      ],
-      [
-       "Xám máy",
-       "#5B6470",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#151719",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2F2EF",
-       "#151719"
-      ]
+      {
+       "role": "Cam an toàn",
+       "bg": "#FF5A1F",
+       "ink": "#151719",
+       "acc": "#151719"
+      },
+      {
+       "role": "Vàng vạch",
+       "bg": "#FFC727",
+       "ink": "#151719",
+       "acc": "#5B6470"
+      },
+      {
+       "role": "Xám máy",
+       "bg": "#5B6470",
+       "ink": "#FFFFFF",
+       "acc": "#FFC727"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#151719",
+       "ink": "#FFFFFF",
+       "acc": "#FF5A1F"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2F2EF",
+       "ink": "#151719",
+       "acc": "#5B6470"
+      }
      ]
     },
     {
@@ -24285,31 +24472,36 @@
       "#CF386C"
      ],
      "cards": [
-      [
-       "Lá rừng",
-       "#1E5B3A",
-       "#FFFFFF"
-      ],
-      [
-       "Mỏ két",
-       "#CF386C",
-       "#FFFFFF"
-      ],
-      [
-       "Nắng rừng",
-       "#F2C14E",
-       "#141A16"
-      ],
-      [
-       "Nền tối",
-       "#0F1C15",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F5F1E6",
-       "#141A16"
-      ]
+      {
+       "role": "Lá rừng",
+       "bg": "#1E5B3A",
+       "ink": "#FFFFFF",
+       "acc": "#F2C14E"
+      },
+      {
+       "role": "Mỏ két",
+       "bg": "#CF386C",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nắng rừng",
+       "bg": "#F2C14E",
+       "ink": "#141A16",
+       "acc": "#1E5B3A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0F1C15",
+       "ink": "#FFFFFF",
+       "acc": "#CF386C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F5F1E6",
+       "ink": "#141A16",
+       "acc": "#1E5B3A"
+      }
      ]
     },
     {
@@ -24338,31 +24530,36 @@
       "#C8102E"
      ],
      "cards": [
-      [
-       "Đỏ Tết",
-       "#C8102E",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng mai",
-       "#F2C14E",
-       "#1F1012"
-      ],
-      [
-       "Lá dong",
-       "#2E6B3A",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#1F1012",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF3E4",
-       "#1F1012"
-      ]
+      {
+       "role": "Đỏ Tết",
+       "bg": "#C8102E",
+       "ink": "#FFFFFF",
+       "acc": "#F2C14E"
+      },
+      {
+       "role": "Vàng mai",
+       "bg": "#F2C14E",
+       "ink": "#1F1012",
+       "acc": "#C8102E"
+      },
+      {
+       "role": "Lá dong",
+       "bg": "#2E6B3A",
+       "ink": "#FFFFFF",
+       "acc": "#F2C14E"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1F1012",
+       "ink": "#FFFFFF",
+       "acc": "#C8102E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF3E4",
+       "ink": "#1F1012",
+       "acc": "#C8102E"
+      }
      ]
     },
     {
@@ -24387,26 +24584,30 @@
       "#C2175B"
      ],
      "cards": [
-      [
-       "Đỏ hồng",
-       "#C2185B",
-       "#FFFFFF"
-      ],
-      [
-       "Kem",
-       "#FBEFEA",
-       "#140D0F"
-      ],
-      [
-       "Nền tối",
-       "#140D0F",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F5",
-       "#140D0F"
-      ]
+      {
+       "role": "Đỏ hồng",
+       "bg": "#C2185B",
+       "ink": "#FFFFFF",
+       "acc": "#FBEFEA"
+      },
+      {
+       "role": "Kem",
+       "bg": "#FBEFEA",
+       "ink": "#140D0F",
+       "acc": "#C2185B"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0F",
+       "ink": "#FFFFFF",
+       "acc": "#C2185B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F5",
+       "ink": "#140D0F",
+       "acc": "#C2185B"
+      }
      ]
     },
     {
@@ -24431,26 +24632,30 @@
       "#6B409F"
      ],
      "cards": [
-      [
-       "Tím hoa",
-       "#6A3F9E",
-       "#FFFFFF"
-      ],
-      [
-       "Hồng cẩm chướng",
-       "#F4A3B8",
-       "#100E14"
-      ],
-      [
-       "Nền tối",
-       "#100E14",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F8F5FE",
-       "#100E14"
-      ]
+      {
+       "role": "Tím hoa",
+       "bg": "#6A3F9E",
+       "ink": "#FFFFFF",
+       "acc": "#F4A3B8"
+      },
+      {
+       "role": "Hồng cẩm chướng",
+       "bg": "#F4A3B8",
+       "ink": "#100E14",
+       "acc": "#6A3F9E"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#100E14",
+       "ink": "#FFFFFF",
+       "acc": "#F4A3B8"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F8F5FE",
+       "ink": "#100E14",
+       "acc": "#6A3F9E"
+      }
      ]
     },
     {
@@ -24479,31 +24684,36 @@
       "#DF6D15"
      ],
      "cards": [
-      [
-       "Nước hồ",
-       "#14A3C7",
-       "#121A1C"
-      ],
-      [
-       "Phao cam",
-       "#FF8A3D",
-       "#121A1C"
-      ],
-      [
-       "Kem nắng",
-       "#FFF1D6",
-       "#121A1C"
-      ],
-      [
-       "Nền tối",
-       "#0E2430",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF9EE",
-       "#121A1C"
-      ]
+      {
+       "role": "Nước hồ",
+       "bg": "#14A3C7",
+       "ink": "#121A1C",
+       "acc": "#121A1C"
+      },
+      {
+       "role": "Phao cam",
+       "bg": "#FF8A3D",
+       "ink": "#121A1C",
+       "acc": "#121A1C"
+      },
+      {
+       "role": "Kem nắng",
+       "bg": "#FFF1D6",
+       "ink": "#121A1C",
+       "acc": "#121A1C"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0E2430",
+       "ink": "#FFFFFF",
+       "acc": "#14A3C7"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF9EE",
+       "ink": "#121A1C",
+       "acc": "#121A1C"
+      }
      ]
     },
     {
@@ -24528,26 +24738,30 @@
       "#AE8A00"
      ],
      "cards": [
-      [
-       "Phố mưa",
-       "#3E4A56",
-       "#FFFFFF"
-      ],
-      [
-       "Áo mưa",
-       "#F5C518",
-       "#0B1014"
-      ],
-      [
-       "Nền tối",
-       "#0B1014",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F1F8FF",
-       "#0B1014"
-      ]
+      {
+       "role": "Phố mưa",
+       "bg": "#3E4A56",
+       "ink": "#FFFFFF",
+       "acc": "#F5C518"
+      },
+      {
+       "role": "Áo mưa",
+       "bg": "#F5C518",
+       "ink": "#0B1014",
+       "acc": "#3E4A56"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0B1014",
+       "ink": "#FFFFFF",
+       "acc": "#F5C518"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F1F8FF",
+       "ink": "#0B1014",
+       "acc": "#3E4A56"
+      }
      ]
     },
     {
@@ -24576,31 +24790,36 @@
       "#E36A1A"
      ],
      "cards": [
-      [
-       "Đèn cam",
-       "#F0752B",
-       "#16102B"
-      ],
-      [
-       "Trời tím",
-       "#3A2A6B",
-       "#FFFFFF"
-      ],
-      [
-       "Trăng",
-       "#F7D774",
-       "#16102B"
-      ],
-      [
-       "Nền tối",
-       "#16102B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF5E6",
-       "#16102B"
-      ]
+      {
+       "role": "Đèn cam",
+       "bg": "#F0752B",
+       "ink": "#16102B",
+       "acc": "#3A2A6B"
+      },
+      {
+       "role": "Trời tím",
+       "bg": "#3A2A6B",
+       "ink": "#FFFFFF",
+       "acc": "#F0752B"
+      },
+      {
+       "role": "Trăng",
+       "bg": "#F7D774",
+       "ink": "#16102B",
+       "acc": "#3A2A6B"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#16102B",
+       "ink": "#FFFFFF",
+       "acc": "#F0752B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF5E6",
+       "ink": "#16102B",
+       "acc": "#3A2A6B"
+      }
      ]
     },
     {
@@ -24629,31 +24848,36 @@
       "#7D992E"
      ],
      "cards": [
-      [
-       "Lá vàng",
-       "#D9A13B",
-       "#171913"
-      ],
-      [
-       "Cốm",
-       "#8BA83F",
-       "#171913"
-      ],
-      [
-       "Hồng giòn",
-       "#E46B3A",
-       "#171913"
-      ],
-      [
-       "Nền tối",
-       "#231C14",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F8F2E4",
-       "#171913"
-      ]
+      {
+       "role": "Lá vàng",
+       "bg": "#D9A13B",
+       "ink": "#171913",
+       "acc": "#171913"
+      },
+      {
+       "role": "Cốm",
+       "bg": "#8BA83F",
+       "ink": "#171913",
+       "acc": "#171913"
+      },
+      {
+       "role": "Hồng giòn",
+       "bg": "#E46B3A",
+       "ink": "#171913",
+       "acc": "#171913"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#231C14",
+       "ink": "#FFFFFF",
+       "acc": "#D9A13B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F8F2E4",
+       "ink": "#171913",
+       "acc": "#171913"
+      }
      ]
     },
     {
@@ -24678,26 +24902,30 @@
       "#204F44"
      ],
      "cards": [
-      [
-       "Bảng xanh",
-       "#1F4E43",
-       "#FFFFFF"
-      ],
-      [
-       "Phấn",
-       "#F3F0E6",
-       "#0A110F"
-      ],
-      [
-       "Nền tối",
-       "#0A110F",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EFFAF6",
-       "#0A110F"
-      ]
+      {
+       "role": "Bảng xanh",
+       "bg": "#1F4E43",
+       "ink": "#FFFFFF",
+       "acc": "#F3F0E6"
+      },
+      {
+       "role": "Phấn",
+       "bg": "#F3F0E6",
+       "ink": "#0A110F",
+       "acc": "#1F4E43"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0A110F",
+       "ink": "#FFFFFF",
+       "acc": "#F3F0E6"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EFFAF6",
+       "ink": "#0A110F",
+       "acc": "#1F4E43"
+      }
      ]
     },
     {
@@ -24722,26 +24950,30 @@
       "#879700"
      ],
      "cards": [
-      [
-       "Đen",
-       "#111111",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng chanh",
-       "#E6FF3B",
-       "#110F09"
-      ],
-      [
-       "Nền tối",
-       "#110F09",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FAF7EE",
-       "#110F09"
-      ]
+      {
+       "role": "Đen",
+       "bg": "#111111",
+       "ink": "#FFFFFF",
+       "acc": "#E6FF3B"
+      },
+      {
+       "role": "Vàng chanh",
+       "bg": "#E6FF3B",
+       "ink": "#110F09",
+       "acc": "#111111"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#110F09",
+       "ink": "#FFFFFF",
+       "acc": "#E6FF3B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FAF7EE",
+       "ink": "#110F09",
+       "acc": "#111111"
+      }
      ]
     },
     {
@@ -24770,31 +25002,36 @@
       "#C8312E"
      ],
      "cards": [
-      [
-       "Thông",
-       "#1F4B3A",
-       "#FFFFFF"
-      ],
-      [
-       "Nơ đỏ",
-       "#C8312E",
-       "#FFFFFF"
-      ],
-      [
-       "Tuyết",
-       "#F6F2EA",
-       "#0F1A15"
-      ],
-      [
-       "Nền tối",
-       "#0F1A15",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF8F2",
-       "#0F1A15"
-      ]
+      {
+       "role": "Thông",
+       "bg": "#1F4B3A",
+       "ink": "#FFFFFF",
+       "acc": "#F6F2EA"
+      },
+      {
+       "role": "Nơ đỏ",
+       "bg": "#C8312E",
+       "ink": "#FFFFFF",
+       "acc": "#F6F2EA"
+      },
+      {
+       "role": "Tuyết",
+       "bg": "#F6F2EA",
+       "ink": "#0F1A15",
+       "acc": "#1F4B3A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0F1A15",
+       "ink": "#FFFFFF",
+       "acc": "#C8312E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF8F2",
+       "ink": "#0F1A15",
+       "acc": "#1F4B3A"
+      }
      ]
     },
     {
@@ -24819,26 +25056,30 @@
       "#2954A2"
      ],
      "cards": [
-      [
-       "Vở xanh",
-       "#2A55A3",
-       "#FFFFFF"
-      ],
-      [
-       "Bút chì",
-       "#F4B93A",
-       "#0C1015"
-      ],
-      [
-       "Nền tối",
-       "#0C1015",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2F7FF",
-       "#0C1015"
-      ]
+      {
+       "role": "Vở xanh",
+       "bg": "#2A55A3",
+       "ink": "#FFFFFF",
+       "acc": "#F4B93A"
+      },
+      {
+       "role": "Bút chì",
+       "bg": "#F4B93A",
+       "ink": "#0C1015",
+       "acc": "#2A55A3"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C1015",
+       "ink": "#FFFFFF",
+       "acc": "#F4B93A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2F7FF",
+       "ink": "#0C1015",
+       "acc": "#2A55A3"
+      }
      ]
     },
     {
@@ -24867,31 +25108,36 @@
       "#141B33"
      ],
      "cards": [
-      [
-       "Đêm",
-       "#141B33",
-       "#FFFFFF"
-      ],
-      [
-       "Bạc",
-       "#C9CED8",
-       "#0B0F1E"
-      ],
-      [
-       "Kim tuyến",
-       "#E9C46A",
-       "#0B0F1E"
-      ],
-      [
-       "Nền tối",
-       "#0B0F1E",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F4F5F8",
-       "#0B0F1E"
-      ]
+      {
+       "role": "Đêm",
+       "bg": "#141B33",
+       "ink": "#FFFFFF",
+       "acc": "#C9CED8"
+      },
+      {
+       "role": "Bạc",
+       "bg": "#C9CED8",
+       "ink": "#0B0F1E",
+       "acc": "#141B33"
+      },
+      {
+       "role": "Kim tuyến",
+       "bg": "#E9C46A",
+       "ink": "#0B0F1E",
+       "acc": "#141B33"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0B0F1E",
+       "ink": "#FFFFFF",
+       "acc": "#C9CED8"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F4F5F8",
+       "ink": "#0B0F1E",
+       "acc": "#141B33"
+      }
      ]
     },
     {
@@ -24920,31 +25166,36 @@
       "#4B2D1E"
      ],
      "cards": [
-      [
-       "Hạt rang",
-       "#4A2C1D",
-       "#FFFFFF"
-      ],
-      [
-       "Sữa đặc",
-       "#F1E4C9",
-       "#1C130E"
-      ],
-      [
-       "Cam bảng hiệu",
-       "#D9772B",
-       "#1C130E"
-      ],
-      [
-       "Nền tối",
-       "#1C130E",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FAF4E8",
-       "#1C130E"
-      ]
+      {
+       "role": "Hạt rang",
+       "bg": "#4A2C1D",
+       "ink": "#FFFFFF",
+       "acc": "#F1E4C9"
+      },
+      {
+       "role": "Sữa đặc",
+       "bg": "#F1E4C9",
+       "ink": "#1C130E",
+       "acc": "#4A2C1D"
+      },
+      {
+       "role": "Cam bảng hiệu",
+       "bg": "#D9772B",
+       "ink": "#1C130E",
+       "acc": "#4A2C1D"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1C130E",
+       "ink": "#FFFFFF",
+       "acc": "#F1E4C9"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FAF4E8",
+       "ink": "#1C130E",
+       "acc": "#4A2C1D"
+      }
      ]
     },
     {
@@ -24973,31 +25224,36 @@
       "#5B3521"
      ],
      "cards": [
-      [
-       "Đường đen",
-       "#5A3420",
-       "#FFFFFF"
-      ],
-      [
-       "Sữa",
-       "#F5E9DA",
-       "#22150E"
-      ],
-      [
-       "Matcha",
-       "#7FAF5A",
-       "#22150E"
-      ],
-      [
-       "Nền tối",
-       "#22150E",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FCF6EE",
-       "#22150E"
-      ]
+      {
+       "role": "Đường đen",
+       "bg": "#5A3420",
+       "ink": "#FFFFFF",
+       "acc": "#F5E9DA"
+      },
+      {
+       "role": "Sữa",
+       "bg": "#F5E9DA",
+       "ink": "#22150E",
+       "acc": "#5A3420"
+      },
+      {
+       "role": "Matcha",
+       "bg": "#7FAF5A",
+       "ink": "#22150E",
+       "acc": "#5A3420"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#22150E",
+       "ink": "#FFFFFF",
+       "acc": "#F5E9DA"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FCF6EE",
+       "ink": "#22150E",
+       "acc": "#5A3420"
+      }
      ]
     },
     {
@@ -25026,31 +25282,36 @@
       "#B9733A"
      ],
      "cards": [
-      [
-       "Vỏ bánh",
-       "#B9733A",
-       "#1D1713"
-      ],
-      [
-       "Kem dâu",
-       "#F7C6CE",
-       "#1D1713"
-      ],
-      [
-       "Bột mì",
-       "#FBF5EC",
-       "#1D1713"
-      ],
-      [
-       "Nền tối",
-       "#2A1A12",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFFAF3",
-       "#1D1713"
-      ]
+      {
+       "role": "Vỏ bánh",
+       "bg": "#B9733A",
+       "ink": "#1D1713",
+       "acc": "#FBF5EC"
+      },
+      {
+       "role": "Kem dâu",
+       "bg": "#F7C6CE",
+       "ink": "#1D1713",
+       "acc": "#1D1713"
+      },
+      {
+       "role": "Bột mì",
+       "bg": "#FBF5EC",
+       "ink": "#1D1713",
+       "acc": "#B9733A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#2A1A12",
+       "ink": "#FFFFFF",
+       "acc": "#B9733A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFFAF3",
+       "ink": "#1D1713",
+       "acc": "#B9733A"
+      }
      ]
     },
     {
@@ -25075,26 +25336,30 @@
       "#5E7A5B"
      ],
      "cards": [
-      [
-       "Lá trà",
-       "#5E7A5B",
-       "#FFFFFF"
-      ],
-      [
-       "Đá cuội",
-       "#D9D3C7",
-       "#0C110C"
-      ],
-      [
-       "Nền tối",
-       "#0C110C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2F9F2",
-       "#0C110C"
-      ]
+      {
+       "role": "Lá trà",
+       "bg": "#5E7A5B",
+       "ink": "#FFFFFF",
+       "acc": "#D9D3C7"
+      },
+      {
+       "role": "Đá cuội",
+       "bg": "#D9D3C7",
+       "ink": "#0C110C",
+       "acc": "#5E7A5B"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C110C",
+       "ink": "#FFFFFF",
+       "acc": "#5E7A5B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2F9F2",
+       "ink": "#0C110C",
+       "acc": "#5E7A5B"
+      }
      ]
     },
     {
@@ -25119,26 +25384,30 @@
       "#7D1E39"
      ],
      "cards": [
-      [
-       "Đỏ rượu",
-       "#7E1F3A",
-       "#FFFFFF"
-      ],
-      [
-       "Hồng sữa",
-       "#F4D3D2",
-       "#140D0E"
-      ],
-      [
-       "Nền tối",
-       "#140D0E",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F5",
-       "#140D0E"
-      ]
+      {
+       "role": "Đỏ rượu",
+       "bg": "#7E1F3A",
+       "ink": "#FFFFFF",
+       "acc": "#F4D3D2"
+      },
+      {
+       "role": "Hồng sữa",
+       "bg": "#F4D3D2",
+       "ink": "#140D0E",
+       "acc": "#7E1F3A"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0E",
+       "ink": "#FFFFFF",
+       "acc": "#F4D3D2"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F5",
+       "ink": "#140D0E",
+       "acc": "#7E1F3A"
+      }
      ]
     },
     {
@@ -25167,31 +25436,36 @@
       "#0A7B65"
      ],
      "cards": [
-      [
-       "Xanh dược",
-       "#0E7C66",
-       "#FFFFFF"
-      ],
-      [
-       "Trắng sạch",
-       "#F5F8F7",
-       "#0E1A18"
-      ],
-      [
-       "Xanh nhạt",
-       "#BFE3D8",
-       "#0E1A18"
-      ],
-      [
-       "Nền tối",
-       "#0E1A18",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7FAF9",
-       "#0E1A18"
-      ]
+      {
+       "role": "Xanh dược",
+       "bg": "#0E7C66",
+       "ink": "#FFFFFF",
+       "acc": "#F5F8F7"
+      },
+      {
+       "role": "Trắng sạch",
+       "bg": "#F5F8F7",
+       "ink": "#0E1A18",
+       "acc": "#0E7C66"
+      },
+      {
+       "role": "Xanh nhạt",
+       "bg": "#BFE3D8",
+       "ink": "#0E1A18",
+       "acc": "#0E7C66"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0E1A18",
+       "ink": "#FFFFFF",
+       "acc": "#0E7C66"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7FAF9",
+       "ink": "#0E1A18",
+       "acc": "#0E7C66"
+      }
      ]
     },
     {
@@ -25220,31 +25494,36 @@
       "#1D6FA3"
      ],
      "cards": [
-      [
-       "Xanh nha",
-       "#1D6FA3",
-       "#FFFFFF"
-      ],
-      [
-       "Bạc hà",
-       "#9FDCCB",
-       "#14191D"
-      ],
-      [
-       "Men răng",
-       "#F7FAFB",
-       "#14191D"
-      ],
-      [
-       "Nền tối",
-       "#0F1B24",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F8FBFC",
-       "#14191D"
-      ]
+      {
+       "role": "Xanh nha",
+       "bg": "#1D6FA3",
+       "ink": "#FFFFFF",
+       "acc": "#9FDCCB"
+      },
+      {
+       "role": "Bạc hà",
+       "bg": "#9FDCCB",
+       "ink": "#14191D",
+       "acc": "#1D6FA3"
+      },
+      {
+       "role": "Men răng",
+       "bg": "#F7FAFB",
+       "ink": "#14191D",
+       "acc": "#1D6FA3"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0F1B24",
+       "ink": "#FFFFFF",
+       "acc": "#1D6FA3"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F8FBFC",
+       "ink": "#14191D",
+       "acc": "#1D6FA3"
+      }
      ]
     },
     {
@@ -25269,26 +25548,30 @@
       "#FA5609"
      ],
      "cards": [
-      [
-       "Thép",
-       "#1A1C20",
-       "#FFFFFF"
-      ],
-      [
-       "Cam vạch",
-       "#FF5B14",
-       "#0D0F15"
-      ],
-      [
-       "Nền tối",
-       "#0D0F15",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3F7FF",
-       "#0D0F15"
-      ]
+      {
+       "role": "Thép",
+       "bg": "#1A1C20",
+       "ink": "#FFFFFF",
+       "acc": "#FF5B14"
+      },
+      {
+       "role": "Cam vạch",
+       "bg": "#FF5B14",
+       "ink": "#0D0F15",
+       "acc": "#1A1C20"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0D0F15",
+       "ink": "#FFFFFF",
+       "acc": "#FF5B14"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3F7FF",
+       "ink": "#0D0F15",
+       "acc": "#1A1C20"
+      }
      ]
     },
     {
@@ -25317,31 +25600,36 @@
       "#B48700"
      ],
      "cards": [
-      [
-       "Sơn máy",
-       "#3D5566",
-       "#FFFFFF"
-      ],
-      [
-       "Vạch vàng",
-       "#F2B705",
-       "#12181C"
-      ],
-      [
-       "Đèn đỏ",
-       "#D9342B",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#12181C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F1F3F4",
-       "#12181C"
-      ]
+      {
+       "role": "Sơn máy",
+       "bg": "#3D5566",
+       "ink": "#FFFFFF",
+       "acc": "#F2B705"
+      },
+      {
+       "role": "Vạch vàng",
+       "bg": "#F2B705",
+       "ink": "#12181C",
+       "acc": "#3D5566"
+      },
+      {
+       "role": "Đèn đỏ",
+       "bg": "#D9342B",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#12181C",
+       "ink": "#FFFFFF",
+       "acc": "#F2B705"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F1F3F4",
+       "ink": "#12181C",
+       "acc": "#3D5566"
+      }
      ]
     },
     {
@@ -25370,31 +25658,36 @@
       "#1C4D88"
      ],
      "cards": [
-      [
-       "Xanh xe",
-       "#1D4E89",
-       "#FFFFFF"
-      ],
-      [
-       "Carton",
-       "#C8975B",
-       "#0F1724"
-      ],
-      [
-       "Cam giao",
-       "#F28C28",
-       "#0F1724"
-      ],
-      [
-       "Nền tối",
-       "#0F1724",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F5F2EC",
-       "#0F1724"
-      ]
+      {
+       "role": "Xanh xe",
+       "bg": "#1D4E89",
+       "ink": "#FFFFFF",
+       "acc": "#C8975B"
+      },
+      {
+       "role": "Carton",
+       "bg": "#C8975B",
+       "ink": "#0F1724",
+       "acc": "#1D4E89"
+      },
+      {
+       "role": "Cam giao",
+       "bg": "#F28C28",
+       "ink": "#0F1724",
+       "acc": "#1D4E89"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0F1724",
+       "ink": "#FFFFFF",
+       "acc": "#C8975B"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F5F2EC",
+       "ink": "#0F1724",
+       "acc": "#1D4E89"
+      }
      ]
     },
     {
@@ -25423,31 +25716,36 @@
       "#2A4EBE"
      ],
      "cards": [
-      [
-       "Bút xanh",
-       "#2B4FBF",
-       "#FFFFFF"
-      ],
-      [
-       "Sticker",
-       "#FFC93C",
-       "#16181E"
-      ],
-      [
-       "Giấy ô li",
-       "#F7F5EE",
-       "#16181E"
-      ],
-      [
-       "Nền tối",
-       "#121733",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBFAF5",
-       "#16181E"
-      ]
+      {
+       "role": "Bút xanh",
+       "bg": "#2B4FBF",
+       "ink": "#FFFFFF",
+       "acc": "#FFC93C"
+      },
+      {
+       "role": "Sticker",
+       "bg": "#FFC93C",
+       "ink": "#16181E",
+       "acc": "#2B4FBF"
+      },
+      {
+       "role": "Giấy ô li",
+       "bg": "#F7F5EE",
+       "ink": "#16181E",
+       "acc": "#2B4FBF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#121733",
+       "ink": "#FFFFFF",
+       "acc": "#FFC93C"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBFAF5",
+       "ink": "#16181E",
+       "acc": "#2B4FBF"
+      }
      ]
     },
     {
@@ -25472,26 +25770,30 @@
       "#B38645"
      ],
      "cards": [
-      [
-       "Kính tối",
-       "#1B2A33",
-       "#FFFFFF"
-      ],
-      [
-       "Đồng",
-       "#B88A4A",
-       "#0A1014"
-      ],
-      [
-       "Nền tối",
-       "#0A1014",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#EFF8FE",
-       "#0A1014"
-      ]
+      {
+       "role": "Kính tối",
+       "bg": "#1B2A33",
+       "ink": "#FFFFFF",
+       "acc": "#B88A4A"
+      },
+      {
+       "role": "Đồng",
+       "bg": "#B88A4A",
+       "ink": "#0A1014",
+       "acc": "#1B2A33"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0A1014",
+       "ink": "#FFFFFF",
+       "acc": "#B88A4A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#EFF8FE",
+       "ink": "#0A1014",
+       "acc": "#1B2A33"
+      }
      ]
     },
     {
@@ -25520,31 +25822,36 @@
       "#A9452C"
      ],
      "cards": [
-      [
-       "Lá",
-       "#3E7B2E",
-       "#FFFFFF"
-      ],
-      [
-       "Đất đỏ",
-       "#A8452C",
-       "#FFFFFF"
-      ],
-      [
-       "Bao tải",
-       "#E7D7B5",
-       "#1D1615"
-      ],
-      [
-       "Nền tối",
-       "#1A1A12",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7F1E3",
-       "#1D1615"
-      ]
+      {
+       "role": "Lá",
+       "bg": "#3E7B2E",
+       "ink": "#FFFFFF",
+       "acc": "#E7D7B5"
+      },
+      {
+       "role": "Đất đỏ",
+       "bg": "#A8452C",
+       "ink": "#FFFFFF",
+       "acc": "#E7D7B5"
+      },
+      {
+       "role": "Bao tải",
+       "bg": "#E7D7B5",
+       "ink": "#1D1615",
+       "acc": "#3E7B2E"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1A1A12",
+       "ink": "#FFFFFF",
+       "acc": "#3E7B2E"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7F1E3",
+       "ink": "#1D1615",
+       "acc": "#3E7B2E"
+      }
      ]
     },
     {
@@ -25573,31 +25880,36 @@
       "#918F8A"
      ],
      "cards": [
-      [
-       "Đen",
-       "#121212",
-       "#FFFFFF"
-      ],
-      [
-       "Trắng ngà",
-       "#F4F1EC",
-       "#0D0D0D"
-      ],
-      [
-       "Màu mùa",
-       "#B4452F",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#0D0D0D",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F7F5F1",
-       "#0D0D0D"
-      ]
+      {
+       "role": "Đen",
+       "bg": "#121212",
+       "ink": "#FFFFFF",
+       "acc": "#F4F1EC"
+      },
+      {
+       "role": "Trắng ngà",
+       "bg": "#F4F1EC",
+       "ink": "#0D0D0D",
+       "acc": "#121212"
+      },
+      {
+       "role": "Màu mùa",
+       "bg": "#B4452F",
+       "ink": "#FFFFFF",
+       "acc": "#121212"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0D0D0D",
+       "ink": "#FFFFFF",
+       "acc": "#F4F1EC"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F7F5F1",
+       "ink": "#0D0D0D",
+       "acc": "#121212"
+      }
      ]
     },
     {
@@ -25626,31 +25938,36 @@
       "#B48078"
      ],
      "cards": [
-      [
-       "Lá bạc",
-       "#6F8A7A",
-       "#141A16"
-      ],
-      [
-       "Hồng phấn",
-       "#F1B9B0",
-       "#141A16"
-      ],
-      [
-       "Giấy kraft",
-       "#D8BE96",
-       "#141A16"
-      ],
-      [
-       "Nền tối",
-       "#1F2622",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF6F2",
-       "#141A16"
-      ]
+      {
+       "role": "Lá bạc",
+       "bg": "#6F8A7A",
+       "ink": "#141A16",
+       "acc": "#141A16"
+      },
+      {
+       "role": "Hồng phấn",
+       "bg": "#F1B9B0",
+       "ink": "#141A16",
+       "acc": "#141A16"
+      },
+      {
+       "role": "Giấy kraft",
+       "bg": "#D8BE96",
+       "ink": "#141A16",
+       "acc": "#141A16"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#1F2622",
+       "ink": "#FFFFFF",
+       "acc": "#6F8A7A"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF6F2",
+       "ink": "#141A16",
+       "acc": "#6F8A7A"
+      }
      ]
     },
     {
@@ -25679,31 +25996,36 @@
       "#DF6D15"
      ],
      "cards": [
-      [
-       "Bát xanh",
-       "#2970AD",
-       "#FFFFFF"
-      ],
-      [
-       "Vòng cổ",
-       "#FF8A3D",
-       "#14191E"
-      ],
-      [
-       "Lông kem",
-       "#F6EBDA",
-       "#14191E"
-      ],
-      [
-       "Nền tối",
-       "#11202E",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF8EE",
-       "#14191E"
-      ]
+      {
+       "role": "Bát xanh",
+       "bg": "#2970AD",
+       "ink": "#FFFFFF",
+       "acc": "#F6EBDA"
+      },
+      {
+       "role": "Vòng cổ",
+       "bg": "#FF8A3D",
+       "ink": "#14191E",
+       "acc": "#14191E"
+      },
+      {
+       "role": "Lông kem",
+       "bg": "#F6EBDA",
+       "ink": "#14191E",
+       "acc": "#2970AD"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#11202E",
+       "ink": "#FFFFFF",
+       "acc": "#2970AD"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF8EE",
+       "ink": "#14191E",
+       "acc": "#2970AD"
+      }
      ]
     },
     {
@@ -25728,26 +26050,30 @@
       "#BB8300"
      ],
      "cards": [
-      [
-       "Áo thợ",
-       "#1F3F6B",
-       "#FFFFFF"
-      ],
-      [
-       "Vàng dầu",
-       "#F2B33D",
-       "#0C1015"
-      ],
-      [
-       "Nền tối",
-       "#0C1015",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F2F7FF",
-       "#0C1015"
-      ]
+      {
+       "role": "Áo thợ",
+       "bg": "#1F3F6B",
+       "ink": "#FFFFFF",
+       "acc": "#F2B33D"
+      },
+      {
+       "role": "Vàng dầu",
+       "bg": "#F2B33D",
+       "ink": "#0C1015",
+       "acc": "#1F3F6B"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0C1015",
+       "ink": "#FFFFFF",
+       "acc": "#F2B33D"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F2F7FF",
+       "ink": "#0C1015",
+       "acc": "#1F3F6B"
+      }
      ]
     },
     {
@@ -25776,31 +26102,36 @@
       "#3C762C"
      ],
      "cards": [
-      [
-       "Nước dùng",
-       "#9C5419",
-       "#FFFFFF"
-      ],
-      [
-       "Rau thơm",
-       "#3D772D",
-       "#FFFFFF"
-      ],
-      [
-       "Ớt",
-       "#D23A2A",
-       "#FFFFFF"
-      ],
-      [
-       "Nền tối",
-       "#22160D",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FBF4E8",
-       "#22160D"
-      ]
+      {
+       "role": "Nước dùng",
+       "bg": "#9C5419",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Rau thơm",
+       "bg": "#3D772D",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Ớt",
+       "bg": "#D23A2A",
+       "ink": "#FFFFFF",
+       "acc": "#FFFFFF"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#22160D",
+       "ink": "#FFFFFF",
+       "acc": "#9C5419"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FBF4E8",
+       "ink": "#22160D",
+       "acc": "#9C5419"
+      }
      ]
     },
     {
@@ -25825,26 +26156,30 @@
       "#A34A3F"
      ],
      "cards": [
-      [
-       "Son đất",
-       "#A34A3F",
-       "#FFFFFF"
-      ],
-      [
-       "Phấn",
-       "#F2DED3",
-       "#140D0C"
-      ],
-      [
-       "Nền tối",
-       "#140D0C",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#FFF4F2",
-       "#140D0C"
-      ]
+      {
+       "role": "Son đất",
+       "bg": "#A34A3F",
+       "ink": "#FFFFFF",
+       "acc": "#F2DED3"
+      },
+      {
+       "role": "Phấn",
+       "bg": "#F2DED3",
+       "ink": "#140D0C",
+       "acc": "#A34A3F"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#140D0C",
+       "ink": "#FFFFFF",
+       "acc": "#A34A3F"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#FFF4F2",
+       "ink": "#140D0C",
+       "acc": "#A34A3F"
+      }
      ]
     },
     {
@@ -25873,31 +26208,36 @@
       "#2060E1"
      ],
      "cards": [
-      [
-       "Xanh điện",
-       "#1F5FE0",
-       "#FFFFFF"
-      ],
-      [
-       "Kim loại",
-       "#8E98A6",
-       "#0F1522"
-      ],
-      [
-       "Vàng giá",
-       "#FFC107",
-       "#0F1522"
-      ],
-      [
-       "Nền tối",
-       "#0F1522",
-       "#FFFFFF"
-      ],
-      [
-       "Nền sáng",
-       "#F3F5F8",
-       "#0F1522"
-      ]
+      {
+       "role": "Xanh điện",
+       "bg": "#1F5FE0",
+       "ink": "#FFFFFF",
+       "acc": "#FFC107"
+      },
+      {
+       "role": "Kim loại",
+       "bg": "#8E98A6",
+       "ink": "#0F1522",
+       "acc": "#0F1522"
+      },
+      {
+       "role": "Vàng giá",
+       "bg": "#FFC107",
+       "ink": "#0F1522",
+       "acc": "#1F5FE0"
+      },
+      {
+       "role": "Nền tối",
+       "bg": "#0F1522",
+       "ink": "#FFFFFF",
+       "acc": "#1F5FE0"
+      },
+      {
+       "role": "Nền sáng",
+       "bg": "#F3F5F8",
+       "ink": "#0F1522",
+       "acc": "#1F5FE0"
+      }
      ]
     }
    ]

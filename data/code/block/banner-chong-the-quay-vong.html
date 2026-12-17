@@ -65,7 +65,7 @@ const live=root.querySelector('.bnx-sr'),btn=root.querySelector('.bnx-play');
 function tick(){clearTimeout(timer);if(paused||hover||!visible||reduce.matches)return;timer=setTimeout(()=>{go(1);tick()},2600)}
 btn.onclick=()=>{paused=!paused;btn.textContent=paused?'Chạy tiếp':'Tạm dừng';btn.setAttribute('aria-pressed',paused);tick()};
 root.querySelector('.bnx-prev').onclick=()=>{go(-1,1);tick()};root.querySelector('.bnx-next').onclick=()=>{go(1,1);tick()};
-stage.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowLeft')go(-1,1);if(e.key==='ArrowDown'||e.key==='ArrowRight')go(1,1)});
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();go(-1,1)}if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();go(1,1)}});
 stage.addEventListener('mouseenter',()=>{hover=true;tick()});stage.addEventListener('mouseleave',()=>{hover=false;tick()});
 stage.addEventListener('focusin',()=>{hover=true;tick()});stage.addEventListener('focusout',()=>{hover=false;tick()});
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;tick()});
