@@ -3,7 +3,9 @@
 <body style="margin:0;padding:24px">
 <!-- Trượt ngang có chiều sâu — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.sf-sl{position:absolute;inset:0;overflow:hidden}.sf-sl .u3p{position:absolute;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;background:var(--paper);color:var(--dark);font-size:22px;transition:transform .35s cubic-bezier(.2,0,0,1),filter .35s}.sf-sl .b{background:#fff;transform:translateX(100%);box-shadow:-10px 0 30px rgba(0,0,0,.12)}.sf-sl.on .a{transform:translateX(-30%);filter:brightness(.85)}.sf-sl.on .b{transform:none}</style>
+.stage .u-again{font:700 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2;cursor:pointer}
+.sf-sl{position:absolute;inset:0;overflow:hidden}.sf-sl .u3p{position:absolute;inset:0;display:grid;place-content:center;gap:12px;justify-items:center;background:var(--paper);color:var(--dark);font-size:22px;transition:transform .35s cubic-bezier(.2,0,0,1),filter .35s}.sf-sl .b{background:#fff;transform:translateX(100%);box-shadow:-10px 0 30px rgba(0,0,0,.12)}.sf-sl.on .a{transform:translateX(-30%);filter:brightness(.85)}.sf-sl.on .b{transform:none}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="sf-sl"><div class="u3p a"><b>Danh sách</b><button class="u-again">Mở chi tiết →</button></div><div class="u3p b"><button class="u-again">← Quay lại</button><b>Chi tiết</b></div></div></div>
 <script>
 (function(s){const b=s.querySelector('.sf-sl');b.querySelectorAll('button').forEach(x=>x.onclick=()=>b.classList.toggle('on'))})(document.querySelector(".stage"));

@@ -3,7 +3,9 @@
 <body style="margin:0;padding:24px">
 <!-- Number ticker — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-tk{display:flex;font-size:44px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;height:1.1em;overflow:hidden}.u-tk span{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,0,0,1)}.u-tk span i{font-style:normal;height:1.1em;line-height:1.1em}</style>
+.stage .u-again{font:700 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2;cursor:pointer}
+.u-tk{display:flex;font-size:44px;font-weight:800;color:var(--dark);font-variant-numeric:tabular-nums;height:1.1em;overflow:hidden}.u-tk span{display:flex;flex-direction:column;transition:transform .9s cubic-bezier(.2,0,0,1)}.u-tk span i{font-style:normal;height:1.1em;line-height:1.1em}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-tk"></div><button class="u-again">Đổi số</button></div>
 <script>
 (function(s){const el=s.querySelector('.u-tk');const set=n=>{const str=n.toLocaleString('vi-VN');el.innerHTML=[...str].map(ch=>/\d/.test(ch)?'<span>'+[...'0123456789'].map(d=>'<i>'+d+'</i>').join('')+'</span>':'<b>'+ch+'</b>').join('');requestAnimationFrame(()=>{let k=0;[...el.children].forEach(c=>{if(c.tagName==='SPAN'){const d=+str.replace(/\D/g,'')[k++];c.style.transform='translateY(-'+d*1.1+'em)'}})})};set(48210);s.querySelector('.u-again').onclick=()=>set(10000+Math.floor(Math.random()*89999))})(document.querySelector(".stage"));

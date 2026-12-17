@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <link rel="icon" type="image/svg+xml" href="site/favicon.svg">
+  <title>Dot Motion Lab · Thư viện thiết kế tương tác</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site/workbench.css">
+  <script defer src="lib/core.js"></script>
+  <script defer src="lib/fx-bg.js"></script>
+  <script defer src="lib/fx-ui.js"></script>
+  <script defer src="lib/icons.js"></script>
+  <script defer src="site/bloom.js"></script>
+  <script defer src="site/landing.js"></script>
+</head>
+<body class="wb-page landing">
+  <header class="wb-mast wb-wrap">
+    <a class="wb-brand" href="landing.html"><img src="site/logo.svg" alt="" width="44" height="44">Dot Motion Lab</a>
+    <nav aria-label="Khám phá" class="wb-actions">
+      <a href="#muc-luc">Bộ sưu tập</a>
+      <a href="/gallery#guide">Chọn nhanh</a>
+      <a class="wb-button" href="/gallery">Vào thư viện <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+  <main class="wb-wrap">
+    <section class="wb-hero" aria-labelledby="intro">
+      <div class="wb-hero-copy">
+        <p class="wb-meta">Thư viện thiết kế tương tác</p>
+        <h1 id="intro">Thiết kế để<br>chuyển động<span>.</span></h1>
+        <p>Thử hiệu ứng, ghép giao diện và lấy mã HTML, CSS, JavaScript cho dự án của bạn.</p>
+        <div class="wb-actions">
+          <a class="wb-button" href="/gallery#components">Khám phá hiệu ứng <span aria-hidden="true">→</span></a>
+          <a class="wb-link" href="#muc-luc">Xem tất cả <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="wb-specimen">
+        <canvas id="sample" aria-label="Bản xem thử hiệu ứng chuyển động"></canvas>
+        <figcaption>
+          <div class="wb-switch" role="group" aria-label="Chọn hiệu ứng">
+            <button type="button" data-demo="bloom" aria-pressed="true">Hoa chấm</button>
+            <button type="button" data-demo="wave" aria-pressed="false">Halftone wave</button>
+            <button type="button" data-demo="spring" aria-pressed="false">Spring grid</button>
+          </div>
+          <button type="button" id="sample-action" aria-label="Tạm dừng">Ⅱ</button>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="muc-luc" aria-labelledby="collection">
+      <div class="wb-heading">
+        <h2 id="collection">Bộ sưu tập</h2>
+        <a href="/gallery#guide" class="wb-link">Chọn theo mục đích <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="wb-shelf">
+        <a href="/gallery#components">
+          <canvas width="600" height="340" data-art="dots" aria-hidden="true"></canvas>
+          <strong>Hiệu ứng <small data-count="effect"></small></strong>
+          <span>Nền, chữ, nút và tương tác.</span>
+        </a>
+        <a href="/gallery#app-ui">
+          <div class="wb-ui-art" aria-hidden="true">
+            <div><i data-icon="layers"></i><b></b><i data-icon="check-circle"></i></div>
+            <div><i data-icon="chart-bar"></i><b></b><i data-icon="chevron-right"></i></div>
+          </div>
+          <strong>Giao diện <small data-count="app-ui"></small></strong>
+          <span>Biểu mẫu, bảng và ứng dụng.</span>
+        </a>
+        <a href="/gallery#motion">
+          <canvas width="600" height="340" data-art="motion" aria-hidden="true"></canvas>
+          <strong>Chuyển động <small data-count="motion"></small></strong>
+          <span>Chuyển cảnh, cuộn và độ nảy.</span>
+        </a>
+        <a href="/gallery#blocks">
+          <div class="wb-block-art" aria-hidden="true"><div><i></i><i></i><i></i><i></i></div></div>
+          <strong>Khối trang <small data-count="block"></small></strong>
+          <span>Từ đầu trang đến chân trang.</span>
+        </a>
+      </div>
+      <nav class="wb-directory" aria-label="Tra cứu thêm">
+        <a href="/gallery#ux"><i data-icon="layers"></i>Mẫu UX</a>
+        <a href="/gallery#templates"><i data-icon="grid"></i>Mẫu trang</a>
+        <a href="/gallery#diagrams"><i data-icon="tree"></i>Sơ đồ luồng</a>
+        <a href="/gallery#foundations"><i data-icon="box"></i>Nền tảng thiết kế</a>
+        <a href="/gallery#video"><i data-icon="play"></i>Video</a>
+        <a href="/gallery#guide"><i data-icon="bolt"></i>Chọn nhanh</a>
+      </nav>
+    </section>
+  </main>
+  <footer class="wb-footer wb-wrap">
+    <a class="wb-brand" href="landing.html"><img src="site/logo.svg" alt="" width="44" height="44">Dot Motion Lab</a>
+    <form action="/lock" method="post" hidden id="lab-logout"><button class="wb-link" type="submit"><i data-icon="lock"></i>Khóa thư viện</button></form>
+  </footer>
+</body>
+</html>

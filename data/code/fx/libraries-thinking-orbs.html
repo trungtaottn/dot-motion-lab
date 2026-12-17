@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quả cầu chấm suy nghĩ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Quả cầu chấm suy nghĩ — Dot Motion Lab · dot -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.u-lb{position:relative;z-index:1;font:800 22px Archivo,sans-serif;color:var(--dark);pointer-events:none}.u-st{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}
+:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}
+.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}
+@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-orbs output{position:absolute;inset:auto 0 47px;text-align:center;pointer-events:none}
+.small .card:has(.ld-orbs) .info{grid-template-columns:1fr}.small .card:has(.ld-orbs) .act{grid-column:1}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ld-panel ld-orbs"><canvas aria-hidden="true"></canvas><output aria-live="polite">Đang làm việc</output><div class="ld-controls"><select aria-label="Hoạt động"><option value="work">Làm việc</option><option value="search">Tìm kiếm</option><option value="solve">Giải bài</option><option value="listen">Lắng nghe</option><option value="connect">Kết nối</option><option value="compose">Soạn thảo</option><option value="breathe">Thở</option></select><button type="button" aria-pressed="false">Dừng</button></div></div></div>
+<script>
+function uCol(){const r=getComputedStyle(document.documentElement),g=k=>(r.getPropertyValue(k)||'').trim();return {bg:g('--bg')||'#c81e16',ink:g('--ink')||'#ffb800',acc:g('--acc')||'#fff1c9',paper:g('--paper')||'#ffffff',dark:g('--dark')||'#1a1210'}}
+function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let vis=false,frame=null,last=0;
+  function schedule(){
+    if(vis&&S.w>8&&S.h>8&&frame===null)frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=null;
+    if(!cv.isConnected||!vis||S.w<=8||S.h<=8)return;
+    S.reduced=still.matches;
+    const dt=S.reduced||!last?0:Math.min(.05,(now-last)/1000);
+    last=now;
+    if(still.matches||S.f%60===0)S.col=uCol();
+    S.t+=dt;S.f++;draw(c,S,dt);
+    if(!still.matches)schedule();
+  }
+  function fit(){
+    const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+    S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;
+    c.setTransform(d,0,0,d,0,0);schedule();
+  }
+  fit();new ResizeObserver(fit).observe(cv);
+  const onChange=()=>{last=0;schedule()};
+  new IntersectionObserver(entries=>{
+    vis=entries[entries.length-1].isIntersecting;last=0;
+    if(still.addEventListener){
+      if(vis)still.addEventListener('change',onChange);
+      else still.removeEventListener('change',onChange);
+    }else if(vis)still.addListener(onChange);
+    else still.removeListener(onChange);
+    if(!vis&&frame!==null){cancelAnimationFrame(frame);frame=null}
+    schedule();
+  }).observe(cv);
+  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});
+  s.addEventListener('pointerleave',()=>{S.mx=S.my=-1;S.down=0});
+  s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});
+  s.addEventListener('pointerup',()=>S.down=0);
+  s.addEventListener('pointercancel',()=>S.down=0);
+  return S;
+}
+function uRng(seed){let x=seed||1;return ()=>(x=(x*16807)%2147483647)/2147483647}
+(function(s){const root=s.querySelector('.ld-orbs'), select=root.querySelector('select'), out=root.querySelector('output'), pause=root.querySelector('button');
+const labels={work:'Đang làm việc',search:'Đang tìm kiếm',solve:'Đang giải bài',listen:'Đang lắng nghe',connect:'Đang kết nối',compose:'Đang soạn thảo',breathe:'Đang nghỉ'};let t=0,paused=false;
+function draw(c,S){const mode=select.value,r=Math.min(S.w*.24,S.h*.18,60),cx=S.w/2,cy=S.h*.29,N=74;
+c.clearRect(0,0,S.w,S.h);
+for(let j=0;j<N;j++){const y=1-2*(j+.5)/N,p=j*2.399963+t*(mode==='solve'?2.8:1.2),q=Math.sqrt(1-y*y),z=q*Math.sin(p);let x=q*Math.cos(p),v=y;
+if(mode==='search'){x*=.72;v+=.14*Math.sin(t*3+j*.4)}else if(mode==='listen'){x*=1+.23*Math.sin(t*6);v*=.77+.18*Math.sin(t*6)}else if(mode==='connect'){v*=.55;x+=.22*Math.sin(j*6+t*4)}else if(mode==='compose'){v=.52*y+.22*Math.sin(p*2);x=Math.cos(p)*(.46+.54*Math.abs(y))}else if(mode==='breathe'){const k=.78+.18*Math.sin(t*2);x*=k;v*=k}
+c.globalAlpha=.2+.72*(z+1)/2;c.fillStyle=j%6===0?S.col.ink:S.col.acc;c.beginPath();c.arc(cx+x*r,cy+v*r,1.15+1.2*(z+1)/2,0,Math.PI*2);c.fill()}c.globalAlpha=1}
+const state=uLoop(s,(c,S,dt)=>{
+  if(pause.hidden!==S.reduced)pause.hidden=S.reduced;
+  if(S.reduced)t=.4;
+  else if(!paused)t+=dt;
+  draw(c,S)
+});
+select.onchange=()=>{
+  out.textContent=labels[select.value];
+  if(state.reduced)draw(state.cv.getContext('2d'),state)
+};
+pause.onclick=()=>{paused=!paused;pause.textContent=paused?'Chạy':'Dừng';pause.setAttribute('aria-pressed',String(paused))}})(document.querySelector(".stage"));
+</script>
+</body></html>

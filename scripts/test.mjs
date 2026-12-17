@@ -25,6 +25,112 @@ const t0 = Date.now();
 const MAN = JSON.parse(rd('manifest.json'));
 const L = loadLib({ html: rd('index.html'), scripts: expandScripts(ROOT, MAN.scripts), read: rd });
 for (const e of L.errors) errors.push('nạp lib: ' + e);
+L.run(`{
+  const active=(tops,end=false,target=-1)=>navActiveIndex(tops,220,812,end,target);
+  if(active([240,700])!==0||active([-600,240,700])!==1||active([-600,520],true)!==1||
+     active([-600,240,240])!==1||active([-600,240,240],false,2)!==2||
+     active([-600,-200,240],false,1)!==2)throw Error('Sai nhóm khi cuộn hoặc nhảy đến tiêu đề');
+  const saved={document,IntersectionObserver,mountEffect};
+  let observe,focus,mounts=0;
+  const fig={dataset:{}};
+  const root={querySelectorAll:()=>[fig],addEventListener:(type,fn)=>{if(type==='focusin')focus=fn}};
+  document={getElementById:()=>root};
+  IntersectionObserver=class{constructor(fn){observe=fn} observe(){} unobserve(){}};
+  mountEffect=()=>mounts++;
+  buildEffects();
+  observe([{target:fig,isIntersecting:false}]);
+  if(mounts)throw Error('Khởi động mẫu ngoài màn hình');
+  focus({target:{closest:()=>({querySelector:()=>fig})}});
+  observe([{target:fig,isIntersecting:true},{target:{dataset:{}},isIntersecting:true}]);
+  if(mounts!==2)throw Error('Không khởi động mỗi mẫu đúng một lần');
+  Object.assign(globalThis,saved);
+}`, 'gallery');
+
+L.run(`{
+  const saved={document,addEventListener,requestAnimationFrame,scrollTo,history,navSync};
+  const clickHandlers={}, hashHandlers={}, frames=[], scrolls=[];
+  const heading={focus(opts){this.focused=opts.preventScroll}};
+  const section={id:'motion',hidden:true,querySelector:()=>heading,getBoundingClientRect:()=>({top:650})};
+  addEventListener=(type,fn)=>hashHandlers[type]=fn;
+  document={
+    addEventListener:(type,fn)=>clickHandlers[type]=fn,
+    getElementById:id=>id==='motion'?section:{},
+    querySelectorAll:sel=>sel==='.view'?[section]:[],
+    querySelector:sel=>sel==='#view-title'?heading:{offsetHeight:120},
+  };
+  requestAnimationFrame=fn=>frames.push(fn);
+  scrollTo=(x,y)=>scrolls.push(y);
+  history={state:null,pushState(state,unused,hash){this.state=state;location.hash=hash}};
+  navSync=()=>{};
+  globalThis.scrollY=0;
+  bindGalleryRoutes();
+  const click=()=>clickHandlers.click({target:{closest:()=>({hash:'#motion'})},button:0,preventDefault(){}});
+  click(); frames.shift()();
+  if(section.hidden||scrolls.pop()!==0||!heading.focused)throw Error('Liên kết Motion không cuộn đến thư viện');
+  click(); frames.shift()();
+  if(scrolls.pop()!==0)throw Error('Liên kết Motion không cuộn lại khi đã chọn');
+  const shortcutState=history.state;
+  history.state=null; location.hash='#guide'; hashHandlers.hashchange();
+  if(scrolls.pop()!==0)throw Error('Chuyển tab thường đổi hành vi cuộn');
+  history.state=shortcutState; location.hash='#motion'; hashHandlers.popstate(); hashHandlers.hashchange();
+  if(section.hidden||scrolls.length||frames.length)throw Error('Forward ghi đè vị trí cuộn đã lưu');
+  history.state=null;
+  location.hash=''; hashHandlers.hashchange();
+  if(scrolls.pop()!==0||frames.length)throw Error('Quay lại trang đầu không cuộn về đầu');
+  Object.assign(globalThis,saved);
+  delete globalThis.scrollY;
+}`, 'gallery routes');
+L.run(`{
+  const all={query:'',industry:'all',type:'all',topic:''};
+  const {patterns,flows,pages}=uxMatches(all);
+  if(patterns.length!==UXP.length||flows.length!==UXFLOWS.length||pages.length!==UXPAGES.length)
+    throw Error('Bộ lọc mặc định làm mất mẫu');
+  const topic=patterns[0].cat,subset=uxMatches({...all,topic});
+  if(!subset.patterns.length||subset.patterns.some(p=>p.cat!==topic)||subset.flows.length||subset.pages.length)
+    throw Error('Lọc theo chủ đề vẫn hiển thị nội dung khác');
+  const item=patterns.find(p=>p.ind);
+  const narrowed=uxMatches({query:item.name,industry:item.ind,type:item.type,topic:item.cat});
+  if(!narrowed.patterns.includes(item)||narrowed.patterns.some(p=>p.ind!==item.ind||p.type!==item.type))
+    throw Error('Các điều kiện lọc mẫu UX không kết hợp đúng');
+}`, 'UX facets');
+// Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
+{
+  const reduced = { matches: true, addEventListener(type, fn) { this.change = fn; } };
+  const link = { hash: '#app-ui' };
+  const button = {
+    dataset: { demo: 'spring' },
+    addEventListener(type, fn) { this.select = fn; },
+    getAttribute() { return 'false'; }, setAttribute() {},
+  };
+  let frame;
+  const times = [];
+  const canvas = {
+    addEventListener() {}, getContext: () => ({ setTransform() {} }),
+    getBoundingClientRect: () => ({width: 320, height: 320}),
+  };
+  vm.runInNewContext(rd('lib/core.js') + '\n' + rd('site/landing.js'), {
+    devicePixelRatio: 1, performance: { now: () => 0 },
+    requestAnimationFrame(fn) { frame = fn; },
+    ResizeObserver: class { constructor(fn) { this.observe = fn; } },
+    IntersectionObserver: class { observe() {} },
+    document: {
+      getElementById: id => id === 'sample' ? canvas : ({ addEventListener() {}, setAttribute() {} }),
+      querySelectorAll: selector => selector === '[data-demo]' ? [button] : selector.startsWith('a[') ? [link] : [],
+    },
+    location: { protocol: 'file:' }, matchMedia: () => reduced,
+    DMI: { svg() {} }, fxHalftoneWave() {}, fxDottedWaves() {},
+    fxSpring: () => ({ init() {}, frame(st) { times.push(st.t); } }),
+  });
+  if (link.href !== 'index.html#app-ui') throw Error('Liên kết ngoại tuyến không đến đúng chuyên mục');
+  button.select();
+  frame(16);
+  frame(32);
+  if (times.length !== 1) throw Error('Spring phải vẽ đúng một khung khi giảm chuyển động');
+  reduced.matches = false;
+  reduced.change();
+  frame(48);
+  if (!(times[1] > times[0])) throw Error('Đồng hồ không chạy lại sau khi tắt giảm chuyển động');
+}
 const APPX = L.V('APPX') || [];
 const SEC = new Set(['primitive', 'ai', 'layout', 'script', 'icon', ...(L.V('typeof X3SEC!=="undefined"?X3SEC:[]') || []).map(x => x[0])]);
 const keys = {};
@@ -39,6 +145,50 @@ for (const x of APPX) {
     else keys[k] = x.n;
   }
 }
+
+L.run(`{
+  const saved={matchMedia,ResizeObserver,IntersectionObserver,requestAnimationFrame,cancelAnimationFrame};
+  let resize,intersect,change,frame=null,width=0,draws=0;
+  const media={matches:true,addEventListener(t,fn){change=fn},removeEventListener(){change=null}};
+  matchMedia=()=>media;
+  ResizeObserver=class{observe(){} constructor(fn){resize=fn}};
+  IntersectionObserver=class{observe(){} constructor(fn){intersect=fn}};
+  requestAnimationFrame=fn=>{if(frame)throw Error('uLoop: hai vòng vẽ');frame=fn;return 1};
+  cancelAnimationFrame=()=>frame=null;
+  const step=now=>{const fn=frame;frame=null;fn(now)};
+  const cv={isConnected:true,classList:{add(){}},getBoundingClientRect:()=>({width,height:90}),getContext:()=>({setTransform(){}})};
+  const state=uLoop({querySelector:()=>cv,addEventListener(){}},()=>draws++);
+  intersect([{isIntersecting:true}]);
+  if(frame)throw Error('uLoop: canvas chưa có kích thước');
+  width=120;resize();step(100);
+  if(draws!==1||frame||state.t)throw Error('uLoop: thiếu khung tĩnh');
+  width=200;resize();step(200);
+  if(draws!==2||frame||state.w!==200)throw Error('uLoop: mất hình sau khi đổi kích thước');
+  media.matches=false;change();step(300);step(320);
+  if(!frame||state.t!==.02)throw Error('uLoop: không chạy lại khi đổi tùy chọn');
+  intersect([{isIntersecting:false}]);resize();
+  if(frame||change)throw Error('uLoop: vẫn chạy ngoài màn hình');
+  intersect([{isIntersecting:true}]);step(400);
+  media.matches=true;change();step(420);
+  if(frame||state.t!==.02)throw Error('uLoop: không dừng khi bật giảm chuyển động');
+  intersect([{isIntersecting:false}]);
+  media.matches=false;
+  const controls={select:{value:'work'},button:{},output:{}};
+  const orb={querySelector:key=>controls[key]};
+  let firstX;
+  cv.getContext=()=>({setTransform(){},clearRect(){firstX=null},beginPath(){},arc(x){firstX??=x},fill(){}});
+  UIC.find(x=>x.id==='libraries-thinking-orbs').run({querySelector:key=>key==='canvas'?cv:orb,addEventListener(){}});
+  intersect([{isIntersecting:true}]);step(500);
+  media.matches=true;change();step(520);
+  const original=firstX;
+  controls.select.value='search';controls.select.onchange();
+  if(frame)step(540);
+  if(original===firstX||frame||!controls.button.hidden)throw Error('Quả cầu không đổi hoạt động khi giảm chuyển động');
+  media.matches=false;change();step(560);
+  if(!frame||controls.button.hidden)throw Error('Quả cầu không chạy lại khi tắt giảm chuyển động');
+  intersect([{isIntersecting:false}]);
+  Object.assign(globalThis,saved);
+}`, 'uLoop');
 
 /* ---------- 2. Code chạy độc lập trong trình duyệt giả ---------- */
 /* Tên có sẵn trong trình duyệt. Code dùng tên ngoài danh sách này mà không tự khai báo là chưa tự đủ. */
@@ -105,6 +255,15 @@ for (const f of files) {
   for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g))
     if (LAYOUT.test(m[2])) errors.push(`${f}: @keyframes ${m[1]} đổi kích thước/vị trí bố cục (dùng transform, opacity)`);
   const html = s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');
+  if (f.includes('code/fx/')) {
+    const names = new Set([...css.matchAll(/@keyframes\s+([\w-]+)/g)].map(m => m[1]));
+    for (const m of css.matchAll(/\banimation(?:-name)?\s*:\s*([a-zA-Z_][\w-]*)/g))
+      if (m[1] !== 'none' && !names.has(m[1])) errors.push(`${f}: thiếu @keyframes ${m[1]}`);
+    const classes = new Set([...html.matchAll(/class="([^"]*)"/g)].flatMap(m => m[1].split(/\s+/)));
+    for (const cls of ['u-ph', 'u-scr', 'u-lb', 'u-st', 'u-again', 'fl-pg', 'fl-ov']) {
+      if (classes.has(cls) && !css.includes('.'+cls+'{')) errors.push(`${f}: thiếu CSS dùng chung .${cls}`);
+    }
+  }
   for (const m of html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)) {
     if (/aria-label(ledby)?=|title=|\bhidden\b/.test(m[1]) || /<selectedcontent|aria-label=/.test(m[2])) continue;
     if (!m[2].replace(/<[^>]*>/g, '').trim()) errors.push(`${f}: nút không có chữ, cần aria-label (${m[0].slice(0, 80)})`);
@@ -115,3 +274,4 @@ for (const f of files) {
 console.log(`${APPX.length} mục Application UI · ${files.length} file code, ${scripts} script, gọi thử ${handlers} hàm xử lý · ${((Date.now() - t0) / 1000).toFixed(1)} giây`);
 if (errors.length) { console.error('LỖI:\n- ' + errors.slice(0, 60).join('\n- ') + (errors.length > 60 ? `\n… và ${errors.length - 60} lỗi khác` : '')); process.exit(1); }
 console.log('OK: mục đúng hình dạng, code chạy độc lập tự đủ, đúng quy tắc viết');
+await import('./lib/test-private.mjs');

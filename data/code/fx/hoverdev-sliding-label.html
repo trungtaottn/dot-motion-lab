@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nút lật nhãn theo chiều dọc · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Nút lật nhãn theo chiều dọc — Dot Motion Lab · flow -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}
+:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}
+.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}
+@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-flip .ld-flip-btn{position:relative;overflow:hidden;width:128px;height:42px;padding:0;background:var(--acc);color:var(--dark);font-weight:700}.ld-flip-btn span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .26s cubic-bezier(.2,.7,.2,1)}.ld-flip-btn span+span{transform:translateY(100%)}.ld-flip-btn:is(:hover,:focus-visible) span{transform:translateY(-100%)}.ld-flip-btn:is(:hover,:focus-visible) span+span{transform:translateY(0)}.ld-flip output{position:absolute;top:calc(50% + 36px)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ld-panel ld-flip"><button type="button" class="ld-flip-btn"><span>Khám phá</span><span aria-hidden="true">Khám phá ↗</span></button><output aria-live="polite"></output></div></div>
+<script>
+(function(s){const root=s.querySelector('.ld-flip');root.querySelector('button').onclick=()=>root.querySelector('output').textContent='Đã chọn khám phá'})(document.querySelector(".stage"));
+</script>
+</body></html>

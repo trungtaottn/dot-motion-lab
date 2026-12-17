@@ -2,16 +2,45 @@
 
 Thư viện thiết kế để **agent** (và người) tra cứu khi làm app, website, landing page và video motion: hiệu ứng, component, block, application UI, UX pattern theo 12 ngành, template trang, sơ đồ UX, foundations, motion và dữ liệu video. Toàn bộ là **HTML, CSS, JS thuần**, không build, không dependency.
 
-Mở `index.html` bằng trình duyệt là chạy.
+## Xem và thử thư viện
+
+Dùng Node.js 22 để chạy bản có mã truy cập trên máy:
+
+```sh
+node scripts/build-private.mjs
+node scripts/serve-private.mjs
+```
+
+Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định khi chạy trên máy). Sau khi mở khóa, `/` là trang giới thiệu tương tác và `/gallery` là thư viện mẫu. Có thể đặt `PORT` và `DOT_MOTION_PASSCODE` khi khởi động. Mở trực tiếp `index.html` vẫn chạy thư viện không khóa; không dùng cách đó để chia sẻ.
+
+### Triển khai riêng trên Vercel
+
+1. Import repo GitHub này vào Vercel (framework **Other**, thư mục gốc của repo). Giữ lệnh build trong `vercel.json` và không ghi đè Output Directory.
+2. Trong **Settings → Environment Variables**, đặt `DOT_MOTION_PASSCODE` cho Production. Dùng một mã dài, ngẫu nhiên; không đưa mã vào Git. Triển khai lại sau khi đổi mã để vô hiệu hóa các phiên cũ.
+3. Đặt **Production Branch** là `main`. Vercel chỉ tự triển khai nhánh `main`; `dev` và các nhánh PR không có bản triển khai tự động. Chia sẻ URL và mã với nhóm; nếu bật Vercel Authentication, cấp quyền Vercel cho thành viên cần xem. Bản triển khai thiếu mã sẽ không mở thư viện.
+
+Mã chung được kiểm tra trên máy chủ; phiên truy cập hết hạn sau 6 giờ hoặc có thể kết thúc bằng **Khóa thư viện**. HTML, dữ liệu và demo đều đi qua cổng kiểm tra, không được xuất thành tài nguyên tĩnh công khai trên Vercel. `robots.txt` và `noindex` hỗ trợ tránh lập chỉ mục; quyền xem mã nguồn GitHub vẫn do cài đặt của repo quyết định.
+
+### Quy trình đưa mã vào main
+
+Mở PR vào `dev`. Khi phát hành, mở PR từ `dev` của chính kho này vào `main` và dùng **Create a merge commit** để giữ lịch sử phiên bản.
+
+Trong GitHub, đặt nhánh mặc định là `dev`. Tạo ruleset **Active** cho riêng `main` (không chọn nhánh mặc định), không cho phép ngoại lệ, yêu cầu PR và trạng thái `main-from-dev` từ GitHub Actions, chặn xóa nhánh và force push. Nếu chưa thấy trạng thái này, mở PR từ `dev` vào `main` sau khi workflow đã có trên nhánh mặc định. Chỉ thêm workflow mà không bắt buộc trạng thái này thì GitHub chưa chặn merge.
+
+### Phát hành tự động trên GitHub
+
+Sau khi kiểm tra thành công trên mỗi lần đẩy mã, semantic-release phát hành bản ổn định từ `main` và bản thử nghiệm `vX.Y.Z-beta.N` từ `dev` (chỉ trên GitHub Releases). Dùng Conventional Commits: `fix:` cho bản vá, `feat:` cho bản nhỏ, và `BREAKING CHANGE:` cho bản lớn. Không tạo bản phát hành nếu không có commit yêu cầu tăng phiên bản.
+
+Workflow dùng `GITHUB_TOKEN` với `contents: write`. Nếu đặt chính sách hạn chế token hoặc quy tắc cho tag `v*`, bảo đảm workflow được phép tạo tag và GitHub Release. PR chỉ chạy kiểm tra, không phát hành.
 
 ## Có gì trong kho
 
 | Phần | Số lượng | Nội dung |
 |---|---:|---|
-| Hiệu ứng / component | 382 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo |
+| Hiệu ứng / component | 423 | 12 nhóm mục đích × 11 phong cách: Soft, Dot, Liquid, Flow, Graphic và 6 chất liệu Glass, Clay, Metal, Grain, Neon, Holo |
 | Blocks | 50 | Header, hero, bằng chứng, tính năng, giá, CTA, FAQ, blog, đội ngũ, liên hệ, footer, TMĐT |
 | Application UI | 139 | Dashboard, form, primitives (combobox, date picker, OTP, kanban, data grid…), AI kit, 5 bố cục theo khung (bento, masonry, breakout, sticky stack, auto-grid có trần cột), 4 mẫu có script (command palette tìm mờ, tree view, splitter, hàng đợi toast), bộ icon riêng 86 icon, và đợt 3: 17 mục tính năng web rất mới & hiệu ứng vui (corner-shape, sibling-index, view transition trong khung, scroll-state, ::scroll-marker, interestfor, base-select, commandfor, kích hoạt theo cuộn, contrast-color; mắt nhìn theo, mascot che mắt, nút than thở, sticker bóc, lịch xé, dây đèn, thanh cảm xúc), 6 biểu đồ SVG, 4 mục chat & cộng đồng, 4 mục game hoá, 3 mục màn hình lớn & kiosk (có andon SMT), 4 mục khả năng tiếp cận, 3 mục chủ đề màu & dark mode, và đợt 4: 47 mục cho 8 nhóm việc hằng ngày (biểu mẫu và thanh toán, lịch và đặt phòng, báo cáo và in A4, trình phát media, đa ngôn ngữ và RTL, tooltip, menu, hộp thoại, khối trang web, giao diện Tết và theo mùa có lịch âm tự tính) |
-| UX patterns | 191 | Section, component, layout, mobile — chung và theo 12 ngành |
+| UX patterns | 194 | Section, component, layout, mobile — chung và theo 12 ngành |
 | Flows / Templates | 27 / 27 | Luồng nhiều màn, bố cục cả trang (kể cả landing chiến dịch Tết/dịp lễ) |
 | Foundations | 27 | Chữ, khoảng cách, bo góc, màu, mật độ… nội dung, nhấn mạnh, hình ảnh, nhịp, trang trí, art direction… và căn bảng, căn số, căn chữ, primitive bố cục, canonical layout, trạng thái component, hệ màu, bo góc lồng nhau |
 | Motion | 50 | Chuyển màn, micro-interaction, cuộn, spring system, image showcase, trang trí + ngân sách chuyển động |

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sóng khúc xạ lúc xác nhận · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Sóng khúc xạ lúc xác nhận — Dot Motion Lab · liquid -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.u-cv{position:absolute;inset:0;width:100%;height:100%;display:block}.u-lb{position:relative;z-index:1;font:800 22px Archivo,sans-serif;color:var(--dark);pointer-events:none}.u-st{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}
+:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}
+.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}
+@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-wave-card{width:min(71%,240px);box-sizing:border-box;padding:14px 19px;transform:translateY(-10px);display:grid;gap:6px;border-radius:18px;background:color-mix(in srgb,var(--paper) 12%,var(--dark));box-shadow:0 14px 35px #0005;text-align:center}
+.ld-wave-card strong{font-size:22px}.ld-wave-card output{min-height:1.4em}.ld-wave-card button{background:var(--paper);color:var(--dark)}.ld-wave canvas{pointer-events:none;mix-blend-mode:screen}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ld-panel ld-wave"><div class="ld-wave-card"><span>Thanh toán mẫu</span><strong>250.000 ₫</strong><button type="button">Xác nhận</button><output aria-live="polite"></output></div><canvas aria-hidden="true"></canvas><div class="ld-controls"><select aria-label="Hướng sóng"><option value="vertical">Dọc</option><option value="center">Từ nút</option><option value="horizontal">Ngang</option><option value="diagonal">Chéo</option></select></div></div></div>
+<script>
+function uCol(){const r=getComputedStyle(document.documentElement),g=k=>(r.getPropertyValue(k)||'').trim();return {bg:g('--bg')||'#c81e16',ink:g('--ink')||'#ffb800',acc:g('--acc')||'#fff1c9',paper:g('--paper')||'#ffffff',dark:g('--dark')||'#1a1210'}}
+function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let vis=false,frame=null,last=0;
+  function schedule(){
+    if(vis&&S.w>8&&S.h>8&&frame===null)frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=null;
+    if(!cv.isConnected||!vis||S.w<=8||S.h<=8)return;
+    S.reduced=still.matches;
+    const dt=S.reduced||!last?0:Math.min(.05,(now-last)/1000);
+    last=now;
+    if(still.matches||S.f%60===0)S.col=uCol();
+    S.t+=dt;S.f++;draw(c,S,dt);
+    if(!still.matches)schedule();
+  }
+  function fit(){
+    const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+    S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;
+    c.setTransform(d,0,0,d,0,0);schedule();
+  }
+  fit();new ResizeObserver(fit).observe(cv);
+  const onChange=()=>{last=0;schedule()};
+  new IntersectionObserver(entries=>{
+    vis=entries[entries.length-1].isIntersecting;last=0;
+    if(still.addEventListener){
+      if(vis)still.addEventListener('change',onChange);
+      else still.removeEventListener('change',onChange);
+    }else if(vis)still.addListener(onChange);
+    else still.removeListener(onChange);
+    if(!vis&&frame!==null){cancelAnimationFrame(frame);frame=null}
+    schedule();
+  }).observe(cv);
+  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});
+  s.addEventListener('pointerleave',()=>{S.mx=S.my=-1;S.down=0});
+  s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});
+  s.addEventListener('pointerup',()=>S.down=0);
+  s.addEventListener('pointercancel',()=>S.down=0);
+  return S;
+}
+function uRng(seed){let x=seed||1;return ()=>(x=(x*16807)%2147483647)/2147483647}
+(function(s){const root=s.querySelector('.ld-wave'), card=root.querySelector('.ld-wave-card'), btn=root.querySelector('button'), out=root.querySelector('output'), select=root.querySelector('select');
+let t=2,mode='vertical',x=.5,y=.58;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+btn.onclick=()=>{out.textContent='Đã xác nhận mẫu';if(still)return;t=0;mode=select.value;const a=root.getBoundingClientRect(),b=btn.getBoundingClientRect();x=(b.left+b.width/2-a.left)/a.width;y=(b.top+b.height/2-a.top)/a.height;card.animate([{transform:'translateY(-10px)'},{transform:'translateY(-4px) scale(.965)'},{transform:'translateY(-10px)'}],{duration:460,easing:'ease-out'})};
+uLoop(s,(c,S,dt)=>{if(t>1.05)return;c.clearRect(0,0,S.w,S.h);t+=dt;if(t>1.05||t<.12)return;const k=(t-.12)/.93,w=S.w,h=S.h,a=Math.max(w,h);
+for(let i=0;i<6;i++){const d=k*a*1.45-i*7;if(d<=0)continue;c.globalAlpha=(1-k)*(.52-i*.06);c.strokeStyle=[S.col.acc,S.col.ink,S.col.bg][i%3];c.lineWidth=2+i*2;c.beginPath();
+if(mode==='center')c.ellipse(w*x,h*y,d,d*.78,0,0,2*Math.PI);else for(let j=-25;j<=a+25;j+=5){const n=Math.sin(j/34-k*8)*8*(1-k),z=d+n;if(mode==='horizontal')c.lineTo(z,j);else if(mode==='diagonal')c.lineTo(j,h+ j*.65-z);else c.lineTo(j,h-z)}
+c.stroke()}c.globalAlpha=1})})(document.querySelector(".stage"));
+</script>
+</body></html>

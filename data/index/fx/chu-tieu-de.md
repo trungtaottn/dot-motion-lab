@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Chữ & tiêu đề (40)
+# Hiệu ứng & component · Chữ & tiêu đề (42)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -36,6 +36,8 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:chu-lap-vien | Chữ lặp viền | graphic · hero-title · cost thấp | Poster, sự kiện, thumbnail, hero nghệ thuật
 - fx:khoi-chu-lat-mau | Khối chữ lật màu | graphic · hero-title · cost thấp | Logo động, tiêu đề sự kiện, trang giáo dục
 - fx:huy-hieu-sticker | Huy hiệu sticker | graphic · hero-title,number · cost thấp | "Mới", "-50%", "Bán chạy", góc hero
+- fx:reference-curved-text-sweep | Dải màu lượn trong chữ | graphic · hero-title · cost thấp | Một cụm từ chính trên bìa
+- fx:reference-striped-type-shadow | Bóng chữ kẻ chạy chéo | graphic · hero-title · cost thấp | Chữ nhấn trên bìa poster
 - fx:tieu-de-tren-dai-kinh-co-vet-sang | Tiêu đề trên dải kính có vệt sáng | glass · hero-title · cost vừa | Tiêu đề hero, banner ra mắt, thẻ giới thiệu
 - fx:chu-phong-dat-set | Chữ phồng đất sét | clay · hero-title · cost thấp | Tiêu đề onboarding, game, sản phẩm cho trẻ em
 - fx:chu-chrome-doi-anh | Chữ chrome đổi ánh | metal · hero-title · cost thấp | Logo chữ, tiêu đề ra mắt sản phẩm, nhạc, thời trang

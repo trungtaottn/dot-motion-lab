@@ -3,7 +3,7 @@
 <body style="margin:0;padding:24px">
 <!-- Swipe to delete — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-sw{padding:14px}.u-sw .r{position:relative;margin-bottom:8px;border-radius:12px;overflow:hidden;background:#e0453a}.u-sw .r b{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#fff;font-size:14px}.u-sw p{position:relative;margin:0;padding:14px;background:#fff;font-size:14px;touch-action:pan-y}</style>
+.u-ph{position:relative;width:200px;height:340px;border:3px solid var(--dark);border-radius:28px;overflow:hidden;background:#f6f1ed;box-sizing:border-box}.u-sw{padding:14px}.u-sw .r{position:relative;margin-bottom:8px;border-radius:12px;overflow:hidden;background:#e0453a}.u-sw .r b{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:#fff;font-size:14px}.u-sw p{position:relative;margin:0;padding:14px;background:#fff;font-size:14px;touch-action:pan-y}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-ph"><div class="u-sw"><div class="r"><b>Xoá</b><p>Đơn #2207</p></div><div class="r"><b>Xoá</b><p>Đơn #2210</p></div><div class="r"><b>Xoá</b><p>Đơn #2198</p></div><div class="r"><b>Xoá</b><p>Đơn #2205</p></div></div></div></div>
 <script>
 (function(s){s.querySelectorAll('.u-sw p').forEach(p=>{let x0=null,dx=0;p.onpointerdown=e=>{x0=e.clientX;p.setPointerCapture(e.pointerId);p.style.transition=''};p.onpointermove=e=>{if(x0===null)return;dx=Math.min(0,e.clientX-x0);p.style.transform='translateX('+dx+'px)'};

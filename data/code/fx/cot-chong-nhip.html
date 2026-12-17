@@ -3,6 +3,7 @@
 <body style="margin:0;padding:24px">
 <!-- Cột chồng nhịp — Dot Motion Lab · graphic -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.gr-eq{display:flex;gap:6px;align-items:flex-end;height:60px}.gr-eq i{width:14px;height:100%;background:var(--bg);transform-origin:bottom;animation:greq 1s cubic-bezier(.7,0,.3,1) infinite alternate}.gr-eq i:nth-child(2){background:var(--ink);animation-delay:-.3s}.gr-eq i:nth-child(3){background:var(--dark);animation-delay:-.6s}.gr-eq i:nth-child(4){animation-delay:-.15s}@keyframes greq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}</style>
+.gr-eq{display:flex;gap:6px;align-items:flex-end;height:60px}.gr-eq i{width:14px;height:100%;background:var(--bg);transform-origin:bottom;animation:greq 1s cubic-bezier(.7,0,.3,1) infinite alternate}.gr-eq i:nth-child(2){background:var(--ink);animation-delay:-.3s}.gr-eq i:nth-child(3){background:var(--dark);animation-delay:-.6s}.gr-eq i:nth-child(4){animation-delay:-.15s}@keyframes greq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="gr-eq"><i></i><i></i><i></i><i></i></div></div>
 </body></html>

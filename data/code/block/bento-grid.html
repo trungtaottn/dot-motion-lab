@@ -83,7 +83,7 @@ function run(cv,fx,opt){
   const gl=fx.gl?(cv.getContext('webgl',{antialias:true})||cv.getContext('experimental-webgl')):null,ctx=fx.gl?null:cv.getContext('2d');
   const st={ctx,gl,cv,fx,w:0,h:0,pal:opt.pal,speed:1,lspeed:1,shape:'circle',trail:0,t:1200,ptr:{x:-1e4,y:-1e4,in:false,vx:0,vy:0}};
   let last=performance.now(),vis=true,pc=null;
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
   function size(){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(r.width<2||r.height<2)return;cv.width=r.width*d;cv.height=r.height*d;if(ctx)ctx.setTransform(d,0,0,d,0,0);st.w=r.width;st.h=r.height;st.dpr=d;pc=null;st.fx.init(st)}
   const ro=new ResizeObserver(size);ro.observe(cv);
   const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
@@ -92,7 +92,7 @@ function run(cv,fx,opt){
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
   cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){if(!still.matches)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}

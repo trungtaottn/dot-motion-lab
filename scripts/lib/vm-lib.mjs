@@ -40,7 +40,9 @@ export function staticBlocks(html, sec) {
     for (const x of m[1].matchAll(/data-([\w-]+)="([^"]*)"/g)) dataset[x[1].replace(/-(\w)/g, (_, c) => c.toUpperCase())] = decode(x[2]);
     const pm = seg.match(/<div class="bh"[^>]*>[\s\S]*?<p(?![^>]*\bntag\b)[^>]*>([\s\S]*?)<\/p>/), pin = pm ? pm[1] : null;
     const p = pin === null ? null : { textContent: decode(pin.replace(/<[^>]*>/g, '')), firstChild: { textContent: decode(pin.split('<')[0]) } };
-    R.push({ dataset, inner: seg, querySelector: q => (q === '.bh p' || q === '.bh p:not(.ntag)' ? p : null) });
+    const start = seg.search(/<div class="pv[ "]/);
+    const pv = start < 0 ? null : { innerHTML: seg.slice(seg.indexOf('>', start) + 1, tagEnd(seg, start, 'div') - 6) };
+    R.push({ dataset, inner: seg, querySelector: q => q === '.pv' ? pv : (q === '.bh p' || q === '.bh p:not(.ntag)' ? p : null) });
   }
   return R;
 }
@@ -60,6 +62,7 @@ export function loadLib({ html, scripts, read }) {
   const V = n => { try { return vm.runInContext(n, ctx); } catch { return undefined; } };
   /* Hai truy vấn buildCatalog đọc phần tĩnh của trang; trả đúng như oldMeta() đã đánh dấu trong trình duyệt. */
   const QSA = {
+    '#blocks .blk[data-name], #app-ui .blk[data-name]': () => [...staticBlocks(html, 'blocks'), ...staticBlocks(html, 'app-ui')],
     '#blocks .blk[data-old]': () => {
       const OM = V('typeof OLDMETA!=="undefined"?OLDMETA:null') || {};
       return staticBlocks(html, 'blocks').filter(b => !b.dataset.kind && OM[b.dataset.name])

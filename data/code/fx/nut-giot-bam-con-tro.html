@@ -3,7 +3,8 @@
 <body style="margin:0;padding:24px">
 <!-- Nút giọt bám con trỏ — Dot Motion Lab · liquid -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.lq-bt{position:relative;border:0;background:none;padding:0;width:200px;height:60px;cursor:pointer}.lq-bt .gg{position:absolute;inset:0;filter:blur(8px) contrast(18);background:var(--paper)}.lq-bt .a{position:absolute;inset:10px;border-radius:30px;background:var(--bg)}.lq-bt .b{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--bg);left:80px;top:10px;transition:transform .25s cubic-bezier(.2,0,0,1)}.lq-bt .tx{position:relative;font:800 17px Archivo,sans-serif;color:#fff}</style>
+.lq-bt{position:relative;border:0;background:none;padding:0;width:200px;height:60px;cursor:pointer}.lq-bt .gg{position:absolute;inset:0;filter:blur(8px) contrast(18);background:var(--paper)}.lq-bt .a{position:absolute;inset:10px;border-radius:30px;background:var(--bg)}.lq-bt .b{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--bg);left:80px;top:10px;transition:transform .25s cubic-bezier(.2,0,0,1)}.lq-bt .tx{position:relative;font:800 17px Archivo,sans-serif;color:#fff}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><button class="lq-bt"><span class="gg"><i class="a"></i><i class="b"></i></span><span class="tx">Khám phá</span></button></div>
 <script>
 (function(s){const b=s.querySelector('.lq-bt'),o=b.querySelector('.b');b.onpointermove=e=>{const r=b.getBoundingClientRect();o.style.transform='translate('+(e.clientX-r.left-100)*1.1+'px,'+(e.clientY-r.top-30)*1.2+'px)'};b.onpointerleave=()=>o.style.transform=''})(document.querySelector(".stage"));

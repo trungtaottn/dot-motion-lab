@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Dữ liệu & interface (25)
+# Hiệu ứng & component · Dữ liệu & interface (32)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -21,9 +21,16 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:the-kpi-mem | Thẻ KPI mềm | soft · dashboard · cost thấp | Dashboard tổng quan, trang chủ app
 - fx:thanh-tien-do-nhom | Thanh tiến độ nhóm | soft · dashboard · cost thấp | Mục tiêu tuần, dung lượng, kỹ năng, khảo sát
 - fx:donut-mem-co-tooltip | Donut mềm có tooltip | soft · dashboard · cost thấp | Cơ cấu chi tiêu, phân bổ thời gian
+- fx:libraries-magnetic-preview | Bảng vị trí nam châm mô phỏng | dot · dashboard · cost thấp | Thiết kế UI thử nghiệm cho phụ kiện từ tính
+- fx:libraries-voice-position-preview | Vòng chỉ hướng giọng mô phỏng | liquid · dashboard · cost thấp | Thiết kế chỉ báo hướng thoại
+- fx:reference-routing-beams | Xung chạy theo tuyến nối | flow · dashboard · cost thấp | Minh họa sơ đồ dữ liệu hoặc tích hợp
+- fx:reference-elastic-level | Thước kéo giãn ở hai đầu | liquid · dashboard · cost thấp | Chỉnh âm lượng hay cường độ
+- fx:reference-hold-to-step | Giữ nút để tăng giảm nhanh | dot · dashboard,cta · cost thấp | Bộ chọn số lượng có biên trên dưới
+- fx:reference-sliding-tab-indicator | Miếng chọn trượt giữa các tab | flow · dashboard · cost thấp | Điều hướng trong một khu vực nhỏ
 - fx:o-so-lieu-kinh | Ô số liệu kính | glass · dashboard · cost vừa | Dashboard tổng quan, màn chào app quản lý
 - fx:bieu-do-cot-dat-set | Biểu đồ cột đất sét | clay · dashboard · cost thấp | Thống kê tuần trong app thói quen, học tập, thể thao
 - fx:dong-ho-do-vanh-thep | Đồng hồ đo vành thép | metal · dashboard · cost thấp | Áp suất, nhiệt độ, tốc độ, OEE trong dashboard sản xuất
 - fx:bieu-do-ve-tay-tren-giay | Biểu đồ vẽ tay trên giấy | grain · dashboard · cost thấp | Báo cáo cộng đồng, infographic thân thiện, bài blog
 - fx:bieu-do-duong-neon | Biểu đồ đường neon | neon · dashboard · cost thấp | Dashboard chế độ tối, giám sát thời gian thực, crypto, game
 - fx:vong-kpi-ong-anh | Vòng KPI óng ánh | holo · dashboard · cost thấp | Điểm thưởng, hạng thành viên, mục tiêu doanh số chiến dịch
+- fx:mai-mood | Nụ cười bằng chấm | dot · dashboard · cost thấp | Đánh giá nhanh sau một lần dùng
