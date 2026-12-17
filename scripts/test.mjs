@@ -99,6 +99,22 @@ L.run(`{
   intersect([{isIntersecting:true}]);step(400);
   media.matches=true;change();step(420);
   if(frame||state.t!==.02)throw Error('uLoop: không dừng khi bật giảm chuyển động');
+  intersect([{isIntersecting:false}]);
+  media.matches=false;
+  const controls={select:{value:'work'},button:{},output:{}};
+  const orb={querySelector:key=>controls[key]};
+  let firstX;
+  cv.getContext=()=>({setTransform(){},clearRect(){firstX=null},beginPath(){},arc(x){firstX??=x},fill(){}});
+  UIC.find(x=>x.id==='libraries-thinking-orbs').run({querySelector:key=>key==='canvas'?cv:orb,addEventListener(){}});
+  intersect([{isIntersecting:true}]);step(500);
+  media.matches=true;change();step(520);
+  const original=firstX;
+  controls.select.value='search';controls.select.onchange();
+  if(frame)step(540);
+  if(original===firstX||frame||!controls.button.hidden)throw Error('Quả cầu không đổi hoạt động khi giảm chuyển động');
+  media.matches=false;change();step(560);
+  if(!frame||controls.button.hidden)throw Error('Quả cầu không chạy lại khi tắt giảm chuyển động');
+  intersect([{isIntersecting:false}]);
   Object.assign(globalThis,saved);
 }`, 'uLoop');
 
