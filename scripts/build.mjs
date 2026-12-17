@@ -77,7 +77,8 @@ for (const n of MAN.init) {
 }
 let catJson = '{"items":[]}', patJson = '{}';
 try {
-  L.run('resolveRefs(buildCatalog())');
+  const missing = L.run('resolveRefs(buildCatalog())');
+  if (missing.length) errors.push('Không tìm thấy hiệu ứng UX: ' + missing.join(', '));
   patJson = L.run('JSON.stringify(uxExport(),null,1)');
   catJson = L.run('JSON.stringify(buildCatalog())');
 } catch (e) { errors.push('xuất catalog/patterns lỗi: ' + e.message); }
@@ -104,8 +105,7 @@ vm.runInContext(`var __gen = (function(TXT){
   const rootVars='--bg:'+PAL[0]+';--ink:'+PAL[1]+';--acc:'+PAL[2]+';--paper:#fff;--dark:#1a1210';
   const kit=()=>document.getElementById('kit').textContent;
   function fx(e){
-    if(e.k==='dom'){const rs=e.u.run?String(e.u.run):'',hp=/uLoop|uCol|uRng/.test(rs)&&typeof uLoop==='function';
-      return page(e.n,'<!-- '+e.n+' — Dot Motion Lab · '+e.s+' -->\\n<style>:root{'+rootVars+'}\\n'+(hp?U3CSS+'\\n':'')+(e.u.css||'')+'</style>\\n<div class="stage" style="position:relative;height:360px;display:grid;place-items:center">'+e.u.html+'</div>\\n'+(e.u.run?'<script>\\n'+(hp?[uCol,uLoop,uRng].map(String).join('\\n')+'\\n':'')+'('+e.u.run.toString().replace(/^run/,'function')+')(document.querySelector(".stage"));\\n<\\/script>\\n':''))}
+    if(e.k==='dom')return page(e.n,domCode(e));
     const call=e.f.name+'('+e.a.map(a=>JSON.stringify(a)).join(', ')+')';
     let use='const st = run(document.querySelector("canvas"), '+call+', {pal:'+JSON.stringify(PAL)+'});';
     let body=String(e.f);if(e.f===fxShader)body='const GLHEAD='+JSON.stringify(GLHEAD)+';\\nconst SH={'+e.a[0]+':'+JSON.stringify(SH[e.a[0]])+'};\\n'+body;
@@ -157,26 +157,15 @@ function codeOf(row) {
     if (pre === 'fx') { const e = E.find(e => (e.id || slug(e.n)) === key); return e && G.fx(e); }
     if (pre === 'appui') { const x = APPX.find(x => x.n === row.name); if (x) return G.appui(x); }
     if (pre === 'block') { const b = BLOCKS2.find(b => b.n === row.name); if (b) return G.block(b); }
-    if ((pre === 'appui' || pre === 'block') && STATIC[key]) return G.blk(STATIC[key].name, '', STATIC[key].inner);
+    if (pre === 'appui' || pre === 'block') {
+      const preview = V('staticPreviews').get(row.name);
+      if (preview) return G.blk(row.name, '', preview);
+    }
     if (pre === 'biz') { const x = BIZ.find(x => x.id === key); return x && G.biz(x); }
   } catch (e) { codeErr.push(row.id + ': ' + e.message); }
   return undefined;
 }
 const codeErr = [];
-
-/* Block và application UI viết thẳng trong index.html (bộ dot đầu tiên, dashboard): lấy phần .pv theo cặp thẻ div. */
-function divEnd(src, start) {
-  const re = /<div\b|<\/div>/g; re.lastIndex = start; let depth = 0, m;
-  while ((m = re.exec(src))) { depth += m[0] === '</div>' ? -1 : 1; if (depth === 0) return re.lastIndex; }
-  return -1;
-}
-const STATIC = {};
-for (const m of html.matchAll(/<div class="blk[^"]*" data-name="([^"]+)">/g)) {
-  const end = divEnd(html, m.index); if (end < 0) continue;
-  const seg = html.slice(m.index, end), pv = seg.search(/<div class="pv[ "]/); if (pv < 0) continue;
-  const pvEnd = divEnd(seg, pv), open = seg.indexOf('>', pv) + 1;
-  STATIC[slug(m[1])] = { name: m[1], inner: seg.slice(open, pvEnd - 6).replace(/<canvas\b[^>]*>/g, t => t.replace(/\s(width|height)="[^"]*"/g, '')) };
-}
 
 /* ---------- 3. Sinh file ---------- */
 const rows = CAT.items;
@@ -253,6 +242,15 @@ ${counts}
 
 /* ---------- 4. Kiểm ---------- */
 const ids = rows.map(r => r.id);
+const published = new Set(ids);
+for (const p of P.patterns) for (const ref of p.refs) {
+  if (!published.has(ref) || ref === 'pattern:' + p.id) errors.push(`pattern:${p.id}: liên kết sai ${ref}`);
+}
+for (const g of P.guide) for (const pick of g.pick) {
+  if (!V('findFx')(pick).length) errors.push(`guide:${g.id}: không tìm thấy hiệu ứng ${pick}`);
+}
+if (noDetail.length) errors.push('Thiếu chi tiết: ' + noDetail.join(', '));
+if (noCode.length) errors.push('Thiếu code: ' + noCode.join(', '));
 const dup = [...new Set(ids.filter((x, i) => ids.indexOf(x) !== i))];
 if (dup.length) errors.push('id trùng: ' + dup.join(', '));
 const badId = ids.filter(x => !/^[a-z0-9]+:[a-z0-9-]+$/.test(x));

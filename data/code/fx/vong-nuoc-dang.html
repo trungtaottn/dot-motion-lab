@@ -8,12 +8,46 @@
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="u-st"><canvas style="position:relative;width:150px;height:150px"></canvas></div></div>
 <script>
 function uCol(){const r=getComputedStyle(document.documentElement),g=k=>(r.getPropertyValue(k)||'').trim();return {bg:g('--bg')||'#c81e16',ink:g('--ink')||'#ffb800',acc:g('--acc')||'#fff1c9',paper:g('--paper')||'#ffffff',dark:g('--dark')||'#1a1210'}}
-function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};let vis=true;
-  const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;c.setTransform(d,0,0,d,0,0)};fit();new ResizeObserver(fit).observe(cv);
-  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
-  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});s.addEventListener('pointerleave',()=>{S.mx=S.my=-1});s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});s.addEventListener('pointerup',()=>S.down=0);
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now();
-  const tick=now=>{if(!cv.isConnected)return;const dt=Math.min(.05,(now-last)/1000);last=now;if(vis&&S.w>8&&S.h>8){if(S.f%60===0)S.col=uCol();S.t+=dt;S.f++;draw(c,S,dt)}if(!still)requestAnimationFrame(tick)};requestAnimationFrame(tick);return S}
+function uLoop(s,draw){const cv=s.querySelector('canvas')||s.appendChild(document.createElement('canvas'));cv.classList.add('u-cv');const c=cv.getContext('2d'),S={t:0,f:0,w:0,h:0,mx:-1,my:-1,down:0,col:uCol(),cv};
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  let vis=false,frame=null,last=0;
+  function schedule(){
+    if(vis&&S.w>8&&S.h>8&&frame===null)frame=requestAnimationFrame(tick);
+  }
+  function tick(now){
+    frame=null;
+    if(!cv.isConnected||!vis||S.w<=8||S.h<=8)return;
+    S.reduced=still.matches;
+    const dt=S.reduced||!last?0:Math.min(.05,(now-last)/1000);
+    last=now;
+    if(still.matches||S.f%60===0)S.col=uCol();
+    S.t+=dt;S.f++;draw(c,S,dt);
+    if(!still.matches)schedule();
+  }
+  function fit(){
+    const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);
+    S.w=r.width;S.h=r.height;cv.width=r.width*d;cv.height=r.height*d;
+    c.setTransform(d,0,0,d,0,0);schedule();
+  }
+  fit();new ResizeObserver(fit).observe(cv);
+  const onChange=()=>{last=0;schedule()};
+  new IntersectionObserver(entries=>{
+    vis=entries[entries.length-1].isIntersecting;last=0;
+    if(still.addEventListener){
+      if(vis)still.addEventListener('change',onChange);
+      else still.removeEventListener('change',onChange);
+    }else if(vis)still.addListener(onChange);
+    else still.removeListener(onChange);
+    if(!vis&&frame!==null){cancelAnimationFrame(frame);frame=null}
+    schedule();
+  }).observe(cv);
+  s.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();S.mx=e.clientX-r.left;S.my=e.clientY-r.top});
+  s.addEventListener('pointerleave',()=>{S.mx=S.my=-1;S.down=0});
+  s.addEventListener('pointerdown',()=>{S.down=1;S.click=performance.now()});
+  s.addEventListener('pointerup',()=>S.down=0);
+  s.addEventListener('pointercancel',()=>S.down=0);
+  return S;
+}
 function uRng(seed){let x=seed||1;return ()=>(x=(x*16807)%2147483647)/2147483647}
 (function(s){let p=0;uLoop(s,(c,S)=>{p=(p+.12)%110;const v=Math.min(100,p)/100,w=S.w,h=S.h,r=Math.min(w,h)/2-4,cx=w/2,cy=h/2;c.clearRect(0,0,w,h);c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();c.fillStyle='#f3ece7';c.fillRect(0,0,w,h);[[S.col.ink,.6,0],[S.col.bg,1,2]].forEach(([col,al,ph])=>{c.globalAlpha=al;c.fillStyle=col;c.beginPath();const y0=cy+r-v*2*r;c.moveTo(0,h);for(let x=0;x<=w;x+=4)c.lineTo(x,y0+Math.sin(x/18+S.t*3+ph)*5);c.lineTo(w,h);c.fill()});c.restore();c.globalAlpha=1;c.lineWidth=3;c.strokeStyle=S.col.bg;c.beginPath();c.arc(cx,cy,r,0,7);c.stroke();c.fillStyle=v>.55?'#fff':S.col.dark;c.font='800 26px Archivo,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(Math.round(v*100)+'%',cx,cy)})})(document.querySelector(".stage"));
 </script>

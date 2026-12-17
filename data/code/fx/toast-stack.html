@@ -3,7 +3,9 @@
 <body style="margin:0;padding:24px">
 <!-- Toast stack — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.u-ts{position:absolute;right:14px;bottom:14px;width:230px;height:70px}.u-ts div{position:absolute;right:0;bottom:0;width:100%;background:#fff;color:var(--dark);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:14px;transition:transform .35s cubic-bezier(.2,0,0,1),opacity .35s}</style>
+.stage .u-again{font:700 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2;cursor:pointer}
+.u-ts{position:absolute;right:14px;bottom:14px;width:230px;height:70px}.u-ts div{position:absolute;right:0;bottom:0;width:100%;background:#fff;color:var(--dark);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:14px;transition:transform .35s cubic-bezier(.2,0,0,1),opacity .35s}
+@media(prefers-reduced-motion:reduce){.stage *,.stage *::before,.stage *::after{animation:none!important;transition:none!important}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><button class="u-again">Thêm thông báo</button><div class="u-ts"></div></div>
 <script>
 (function(s){const box=s.querySelector('.u-ts');let n=0;const lay=(open)=>[...box.children].reverse().forEach((t,i)=>{t.style.transform=open?'translateY('+(-i*58)+'px)':'translateY('+(-i*10)+'px) scale('+(1-i*.05)+')';t.style.opacity=i>2?0:1;t.style.zIndex=10-i});

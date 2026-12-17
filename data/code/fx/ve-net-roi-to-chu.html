@@ -3,7 +3,8 @@
 <body style="margin:0;padding:24px">
 <!-- Vẽ nét rồi tô chữ — Dot Motion Lab · soft -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
-.v-sd{width:min(360px,100%)}.v-sd text{font:800 78px Archivo,sans-serif;fill:transparent;stroke:var(--dark);stroke-width:1.6;stroke-dasharray:600;stroke-dashoffset:600;animation:vsd 2.6s cubic-bezier(.6,0,.2,1) forwards}@keyframes vsd{70%{stroke-dashoffset:0;fill:transparent}100%{stroke-dashoffset:0;fill:var(--bg)}}</style>
+.stage .u-again{font:700 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2;cursor:pointer}
+.v-sd{width:min(360px,100%)}.v-sd text{font:800 78px Archivo,sans-serif;fill:transparent;stroke:var(--dark);stroke-width:1.6;stroke-dasharray:600;stroke-dashoffset:600;animation:vsd 2.6s cubic-bezier(.6,0,.2,1) forwards}@keyframes vsd{70%{stroke-dashoffset:0;fill:transparent}100%{stroke-dashoffset:0;fill:var(--bg)}}@media(prefers-reduced-motion:reduce){.v-sd *{animation:none!important}.v-sd text{stroke-dashoffset:0;fill:var(--bg)}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><svg class="v-sd" viewBox="0 0 400 110"><text x="200" y="80" text-anchor="middle">Xin chào</text></svg><button class="u-again">Chạy lại</button></div>
 <script>
 (function(s){s.querySelector('.u-again').onclick=()=>{const t=s.querySelector('text');t.style.animation='none';void t.getBBox();t.style.animation=''}})(document.querySelector(".stage"));
