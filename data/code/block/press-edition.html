@@ -32,12 +32,12 @@
 .pr-layout details{border-block-start:1px solid var(--pr-faint)}
 .pr-layout details p{padding-bottom:16px}
 .pr-layout figcaption{padding-top:10px;font-size:14px}
-.pr-edition{background:var(--pr-night);color:var(--pr-page);align-items:center}
-.pr-edition figure{width:min(72%,310px);margin:auto;position:relative;transform:rotate(-5deg);box-shadow:-6px 4px var(--pr-gold)}
-.pr-edition figure svg{aspect-ratio:4/5}
-.pr-edition b{position:absolute;inset:0;padding:6%;background:linear-gradient(var(--pr-night),transparent 50%);font:italic 700 clamp(36px,7cqw,80px) var(--pr-serif)}
-.pr-edition div{display:grid;gap:16px}.pr-edition small{color:var(--pr-gold)}
-@container(min-width:560px){.pr-edition{grid-template-columns:5fr 7fr}}</style>
+.pr-layout .pr-edition{background:var(--pr-night);color:var(--pr-page);align-items:center}
+.pr-layout .pr-edition figure{width:min(72%,310px);margin:12px auto 18px;position:relative;transform:rotate(-5deg);box-shadow:-6px 4px var(--pr-gold)}
+.pr-layout .pr-edition figure svg{aspect-ratio:4/5}
+.pr-layout .pr-edition b{position:absolute;inset:0;padding:6%;background:linear-gradient(var(--pr-night),transparent 50%);font:italic 700 clamp(36px,7cqw,80px) var(--pr-serif)}
+.pr-layout .pr-edition div{display:grid;gap:16px}.pr-layout .pr-edition small{color:var(--pr-gold)}
+@container(min-width:560px){.pr-layout .pr-edition{grid-template-columns:5fr 7fr}}</style>
 <div class="pr-layout"><section class="pr-edition"><figure><svg aria-hidden="true" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice"><rect width="240" height="160" fill="var(--pr-red)"/>
       <circle cx="158" cy="67" r="49" fill="var(--pr-gold)"/>
       <path d="M0 36Q60 50 108 112H0M240 48Q189 60 135 112H240M0 111H240V160H0Z" fill="var(--pr-night)"/>

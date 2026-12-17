@@ -14,20 +14,20 @@
 .pr-demo *{box-sizing:border-box}
 .pr-demo svg{display:block;width:100%;height:100%}
 .pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
-  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
 .pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .pr-demo button:active{translate:0 1px}
 .pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
 .pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
 .pr-demo [aria-pressed=true]>small:before{background:currentColor}
 @media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}
-.pr-press span{display:block;width:94px;height:68px;border-radius:22px;background:var(--pr-night)}
-.pr-press b{display:grid;place-content:center;width:100%;height:100%;background:var(--pr-gold);border:2px solid var(--pr-night);
+.pr-demo.pr-press span{display:block;width:94px;height:68px;border-radius:22px;background:var(--pr-night)}
+.pr-demo.pr-press b{display:grid;place-content:center;width:100%;height:100%;background:var(--pr-gold);border:2px solid var(--pr-night);
   border-radius:inherit;transform:translateY(-10px);transition:transform var(--pr-fast) var(--pr-ease)}
-.pr-press i{width:28px;height:20px;position:relative;background:var(--pr-night);margin-top:10px;border-radius:4px}
-.pr-press i:before{content:"";position:absolute;left:4px;bottom:88%;width:12px;height:13px;border:4px solid;border-bottom:0;
+.pr-demo.pr-press i{width:28px;height:20px;position:relative;background:var(--pr-night);margin-top:10px;border-radius:4px}
+.pr-demo.pr-press i:before{content:"";position:absolute;left:4px;bottom:88%;width:12px;height:13px;border:4px solid;border-bottom:0;
   border-radius:14px 14px 0 0;transform:translate(15px,-3px);transition:transform var(--pr-move) var(--pr-ease)}
-.pr-press [aria-pressed=true] b{transform:translateY(-2px)}.pr-press [aria-pressed=true] i:before{transform:none}</style>
+.pr-demo.pr-press [aria-pressed=true] b{transform:translateY(-2px)}.pr-demo.pr-press [aria-pressed=true] i:before{transform:none}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-press"><button type="button" aria-pressed="false"><span aria-hidden="true"><b><i></i></b></span><small>Khóa bản vẽ</small></button></div></div>
 <script>
 (function toggle(stage) {

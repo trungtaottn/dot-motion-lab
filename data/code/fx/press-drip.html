@@ -14,18 +14,18 @@
 .pr-demo *{box-sizing:border-box}
 .pr-demo svg{display:block;width:100%;height:100%}
 .pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
-  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
 .pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .pr-demo button:active{translate:0 1px}
 .pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
 .pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
 .pr-demo [aria-pressed=true]>small:before{background:currentColor}
-@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-drip{background:var(--pr-night);color:var(--pr-page)}
-.pr-drip span{position:relative;background:var(--pr-page);color:var(--pr-night);padding:14px 35px;font:700 22px/1 var(--pr-serif);margin-bottom:24px}
-.pr-drip i{position:absolute;top:98%;left:10%;width:8px;height:20px;background:inherit;border-radius:0 0 10px 10px;
+@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-demo.pr-drip{background:var(--pr-night);color:var(--pr-page)}
+.pr-demo.pr-drip span{position:relative;background:var(--pr-page);color:var(--pr-night);padding:14px 35px;font:700 22px/1 var(--pr-serif);margin-bottom:24px}
+.pr-demo.pr-drip i{position:absolute;top:98%;left:10%;width:8px;height:20px;background:inherit;border-radius:0 0 10px 10px;
   transform:scaleY(0);transform-origin:top;transition:transform var(--pr-move) var(--pr-ease)}
-.pr-drip i+i{left:27%;height:11px;transition-delay:70ms}.pr-drip i:last-child{left:78%;height:25px;transition-delay:130ms}
-.pr-drip [aria-pressed=true] span{background:var(--pr-gold)}.pr-drip [aria-pressed=true] i{transform:none}</style>
+.pr-demo.pr-drip i+i{left:27%;height:11px;transition-delay:70ms}.pr-demo.pr-drip i:last-child{left:78%;height:25px;transition-delay:130ms}
+.pr-demo.pr-drip [aria-pressed=true] span{background:var(--pr-gold)}.pr-demo.pr-drip [aria-pressed=true] i{transform:none}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-drip"><button type="button" aria-pressed="false"><span aria-hidden="true">Mực in<i></i><i></i><i></i></span><small>Tô nền</small></button></div></div>
 <script>
 (function toggle(stage) {

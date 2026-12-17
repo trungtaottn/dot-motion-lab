@@ -14,19 +14,19 @@
 .pr-demo *{box-sizing:border-box}
 .pr-demo svg{display:block;width:100%;height:100%}
 .pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
-  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
 .pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .pr-demo button:active{translate:0 1px}
 .pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
 .pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
 .pr-demo [aria-pressed=true]>small:before{background:currentColor}
 @media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}
-.pr-tiles span{display:flex;gap:6px;perspective:280px;padding-block:8px}
-.pr-tiles i{width:40px;height:40px;background:var(--pr-night);color:var(--pr-page);font:700 28px/40px var(--pr-serif);box-shadow:4px 5px var(--pr-gold)}
-.pr-tiles i+i:not(:last-child){animation:pr-tiles 1.8s var(--pr-ease) infinite}
+.pr-demo.pr-tiles span{display:flex;gap:6px;perspective:280px;padding-block:8px}
+.pr-demo.pr-tiles i{width:40px;height:40px;background:var(--pr-night);color:var(--pr-page);font:700 28px/40px var(--pr-serif);box-shadow:4px 5px var(--pr-gold)}
+.pr-demo.pr-tiles i+i:not(:last-child){animation:pr-tiles 1.8s var(--pr-ease) infinite}
 @keyframes pr-tiles{0%,26%{transform:none}58%{transform:translateY(-10px) rotate3d(1,1,0,180deg)}95%,100%{transform:rotate3d(1,1,0,360deg)}}
-    .pr-tiles button[aria-pressed=false] span *{animation:none}
-    @media(prefers-reduced-motion:reduce){.pr-tiles [aria-pressed=true] small:after{content:" · Tĩnh"}}</style>
+    .pr-demo.pr-tiles button[aria-pressed=false] span *{animation:none}
+    @media(prefers-reduced-motion:reduce){.pr-demo.pr-tiles [aria-pressed=true] small:after{content:" · Tĩnh"}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-tiles"><button type="button" aria-pressed="false"><span aria-hidden="true"><i>I</i><i>N</i><i>!</i></span><small>Chạy thử</small></button></div></div>
 <script>
 (function toggle(stage) {

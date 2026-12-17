@@ -14,18 +14,18 @@
 .pr-demo *{box-sizing:border-box}
 .pr-demo svg{display:block;width:100%;height:100%}
 .pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
-  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
 .pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .pr-demo button:active{translate:0 1px}
 .pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
 .pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
 .pr-demo [aria-pressed=true]>small:before{background:currentColor}
-@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-proof{background:var(--pr-night);color:var(--pr-page)}
-.pr-proof span{display:flex;width:calc(78 * var(--pr-unit));overflow:hidden;aspect-ratio:2.15;
+@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-demo.pr-proof{background:var(--pr-night);color:var(--pr-page)}
+.pr-demo.pr-proof span{display:flex;width:calc(78 * var(--pr-unit));overflow:hidden;aspect-ratio:2.15;
   background:var(--pr-night);border-block:6px dashed var(--pr-gold);padding-block:6px}
-.pr-proof i{position:relative;flex:0 0 72%;padding-inline:4px;transform:translateX(10%);transition:transform var(--pr-move) var(--pr-ease)}
-.pr-proof b{position:absolute;bottom:0;right:4px;padding:4px 8px;background:var(--pr-night);color:var(--pr-page)}
-.pr-proof [aria-pressed=true] i{transform:translateX(-71%)}</style>
+.pr-demo.pr-proof i{position:relative;flex:0 0 72%;padding-inline:4px;transform:translateX(10%);transition:transform var(--pr-move) var(--pr-ease)}
+.pr-demo.pr-proof b{position:absolute;bottom:0;right:4px;padding:4px 8px;background:var(--pr-night);color:var(--pr-page)}
+.pr-demo.pr-proof [aria-pressed=true] i{transform:translateX(-71%)}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-proof"><button type="button" aria-pressed="false"><span aria-hidden="true"><i><svg aria-hidden="true" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice"><rect width="240" height="160" fill="var(--pr-gold)"/>
       <g transform="translate(120 80)"><ellipse transform="rotate(0)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(20)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(40)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(60)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(80)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(100)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(120)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(140)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(160)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(180)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(200)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(220)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(240)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(260)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(280)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(300)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(320)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/><ellipse transform="rotate(340)" cx="48" rx="45" ry="12" fill="var(--pr-red)"/>
       <circle r="30" fill="var(--pr-night)"/><circle r="13" fill="var(--pr-page)"/></g></svg><b>01</b></i><i><svg aria-hidden="true" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice"><rect width="240" height="160" fill="var(--pr-page)"/>

@@ -14,19 +14,19 @@
 .pr-demo *{box-sizing:border-box}
 .pr-demo svg{display:block;width:100%;height:100%}
 .pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
-  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
 .pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .pr-demo button:active{translate:0 1px}
 .pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
 .pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
 .pr-demo [aria-pressed=true]>small:before{background:currentColor}
-@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-pencil{background:var(--pr-night);color:var(--pr-page)}.pr-pencil button>span{position:relative;display:block;font:italic 700 calc(16 * var(--pr-unit))/1.2 var(--pr-serif);letter-spacing:-.055em}
-.pr-pencil span{margin-bottom:10px}
-.pr-pencil i{position:absolute;inset:-5% -15% 43%;border:3px solid var(--pr-gold);border-radius:100% 100% 0 0;
-  border-bottom:none;transform:rotate(-6deg) scaleX(0);transform-origin:left bottom;transition:transform var(--pr-fast) ease-out var(--pr-fast)}
-.pr-pencil i+i{border-radius:0 0 100% 100%;border-bottom:3px solid var(--pr-gold);
-  border-top:0;inset:46% -15% -5%;transform-origin:right top;transition-delay:0s}
-.pr-pencil [aria-pressed=true] i{transform:rotate(-6deg) scaleX(1);transition-delay:0s}.pr-pencil [aria-pressed=true] i+i{transition-delay:var(--pr-fast)}</style>
+@media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}.pr-demo.pr-pencil{background:var(--pr-night);color:var(--pr-page)}.pr-demo.pr-pencil button>span{position:relative;display:block;font:italic 700 calc(16 * var(--pr-unit))/1.2 var(--pr-serif);letter-spacing:-.055em}
+.pr-demo.pr-pencil span{margin-bottom:10px}
+.pr-demo.pr-pencil i{position:absolute;inset:-5% -15% 43%;border:3px solid var(--pr-gold);border-radius:100% 100% 0 0;
+  border-bottom:none;transform:rotate(-6deg) scaleX(0);transform-origin:center bottom;transition:transform var(--pr-fast) ease-out var(--pr-fast)}
+.pr-demo.pr-pencil i+i{border-radius:0 0 100% 100%;border-bottom:3px solid var(--pr-gold);
+  border-top:0;inset:56% -15% -5%;transform-origin:center top;transition-delay:0s}
+.pr-demo.pr-pencil [aria-pressed=true] i{transform:rotate(-6deg) scaleX(1);transition-delay:0s}.pr-demo.pr-pencil [aria-pressed=true] i+i{transition-delay:var(--pr-fast)}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-pencil"><button type="button" aria-pressed="false"><span aria-hidden="true">Bản in<i></i><i></i></span><small>Khoanh từ</small></button></div></div>
 <script>
 (function toggle(stage) {

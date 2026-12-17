@@ -14,19 +14,19 @@
 .pr-demo *{box-sizing:border-box}
 .pr-demo svg{display:block;width:100%;height:100%}
 .pr-demo button{position:relative;display:grid;place-items:center;gap:12px;border:0;cursor:pointer;min-height:44px;
-  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.6cqh,4px)}
+  padding:0;background:none;color:inherit;font:inherit;max-width:94%;--pr-unit:min(1cqw,1.42cqh,4px)}
 .pr-demo button:focus-visible{outline:3px solid currentColor;outline-offset:5px}
 .pr-demo button:active{translate:0 1px}
 .pr-demo button>small{display:flex;align-items:center;gap:7px;font:600 13px/1.3 system-ui,sans-serif}
 .pr-demo button>small:before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor}
 .pr-demo [aria-pressed=true]>small:before{background:currentColor}
 @media(prefers-reduced-motion:reduce){.pr-demo *,.pr-demo *::before,.pr-demo *::after{transition:none!important;animation:none!important}}
-.pr-hinge span{position:relative;width:calc(48 * var(--pr-unit));aspect-ratio:3/2;display:grid;place-items:center}
-.pr-hinge b{font:italic 700 calc(7 * var(--pr-unit)) var(--pr-serif)}
-.pr-hinge svg{position:absolute;inset:0;transform-origin:10% 12%;transition:transform var(--pr-move) var(--pr-ease)}
-.pr-hinge i{position:absolute;top:9%;left:8%;width:5%;aspect-ratio:1;background:var(--pr-gold);border-radius:50%}
-.pr-hinge [aria-pressed=true] svg{transform:rotate(-36deg);animation:pr-hinge var(--pr-slow) ease-out}
-@keyframes pr-hinge{0%{transform:none}55%{transform:rotate(-43deg)}80%{transform:rotate(-33deg)}}</style>
+.pr-demo.pr-hinge span{position:relative;width:calc(40 * var(--pr-unit));aspect-ratio:3/2;display:grid;place-items:end;margin-top:calc(13 * var(--pr-unit))}
+.pr-demo.pr-hinge b{font:italic 700 calc(6 * var(--pr-unit)) var(--pr-serif)}
+.pr-demo.pr-hinge svg{position:absolute;inset:0;transform-origin:10% 12%;transition:transform var(--pr-move) var(--pr-ease)}
+.pr-demo.pr-hinge i{position:absolute;top:9%;left:8%;width:5%;aspect-ratio:1;background:var(--pr-gold);border-radius:50%}
+.pr-demo.pr-hinge [aria-pressed=true] svg{transform:rotate(-32deg);animation:pr-hinge var(--pr-slow) ease-out}
+@keyframes pr-hinge{0%{transform:none}55%{transform:rotate(-38deg)}80%{transform:rotate(-30deg)}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="pr-demo pr-hinge"><button type="button" aria-pressed="false"><span aria-hidden="true"><b>07/12</b><svg aria-hidden="true" viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice"><rect width="240" height="160" fill="var(--pr-night)"/>
       <path d="M-10 0Q65 184 120 73T250 73" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 9Q65 193 120 82T250 82" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 18Q65 202 120 91T250 91" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 27Q65 211 120 100T250 100" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 36Q65 220 120 109T250 109" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 45Q65 229 120 118T250 118" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 54Q65 238 120 127T250 127" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 63Q65 247 120 136T250 136" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 72Q65 256 120 145T250 145" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 81Q65 265 120 154T250 154" stroke="var(--pr-page)" stroke-width="3" fill="none"/><path d="M-10 90Q65 274 120 163T250 163" stroke="var(--pr-page)" stroke-width="3" fill="none"/>
       <circle cx="65" cy="40" r="26" fill="var(--pr-gold)"/><path d="m135 62 43-42 44 62-44 69Z" fill="var(--pr-red)"/></svg><i></i></span><small>Xem số bản in</small></button></div></div>
