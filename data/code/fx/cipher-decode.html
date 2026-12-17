@@ -74,7 +74,7 @@ function run(cv,fx,opt){
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
   cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still.matches)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -86,7 +86,7 @@ const EASE={out:easeOut,inout:easeInOut,linear:t=>t,back:t=>{const c=1.70158;ret
 function fxCipher(words){
   let cell=10,T=[],idx=0,start=-1e9,G='01#*+%/<>';
   return {init(st){cell=Math.max(8,Math.round(Math.min(st.w,st.h)/24));T=words.map(wd=>textCells(st,cell,wd,.6).map(p=>[p[0],p[1],hash(p[0]*.13+p[1]*.71)]));start=st.t},
-    frame(st){const {ctx,w,h,pal}=st;if(st.t-start>3200){idx=(idx+1)%T.length;start=st.t}const el=(st.t-start)/1000,fr=Math.floor(st.t/60);
+    frame(st){const {ctx,w,h,pal}=st;if(st.t-start>3200){idx=(idx+1)%T.length;start=st.t}const el=st.reduced?2:(st.t-start)/1000,fr=Math.floor(st.t/60);
       ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);ctx.font='700 '+Math.round(cell*.9)+'px ui-monospace, monospace';ctx.textAlign='center';ctx.textBaseline='middle';
       for(const [x,y,q] of T[idx]){const at=q*.9+(x/w)*.5;if(el<at){if(el>at-.5){ctx.fillStyle=pal[2];ctx.fillText(G[(hash(x+y+fr)*G.length)|0],x,y)}}else circ(ctx,x,y,cell*.42*easeOut(clamp01((el-at)/.25)),pal[1])}}};
 }

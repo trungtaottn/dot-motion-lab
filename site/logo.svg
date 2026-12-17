@@ -1,53 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-100 -100 200 200" fill="#ac2014">
-  <title>Dot Motion Lab · Mai chấm</title>
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      #bloom { animation: turn 24s linear infinite; }
-      #orbit { animation: turn 15s linear infinite reverse; }
-      #light { animation: ripple 3.6s ease-in-out infinite alternate; }
-    }
-    @keyframes turn { to { transform: rotate(360deg); } }
-    @keyframes ripple { to { transform: rotate(2deg) scale(.96); } }
-  </style>
-  <circle r="93" fill="none" stroke="#b12116" stroke-opacity=".45" stroke-width="1.7"/>
-  <g id="orbit">
-    <circle id="point" cy="-93" r="4.6"/>
+  <title>Dot Motion Lab · Hoa chấm</title>
+  <circle r="4" fill="#ee9a00"/>
+  <g transform="rotate(138.37)">
+    <circle id="point" cx="90.7" r="2"/>
     <use xlink:href="#point" transform="rotate(120)"/>
     <use xlink:href="#point" transform="rotate(240)"/>
-  </g>
-  <circle r="10" fill="#f5a400"/>
-  <circle r="15" stroke="#c13215" stroke-width="1.6" fill="none"/>
-  <g id="bloom">
     <g id="petal">
-      <circle cx="-10.8" cy="-20.3" r="3.9"/>
-      <circle cx="-14.9" cy="-30.6" r="5.8"/>
-      <circle cx="-16.8" cy="-46.0" r="7.9"/>
-      <circle cx="-13.5" cy="-63.6" r="7.7"/>
-      <circle cx="-4.1" cy="-77.9" r="6.3"/>
-      <circle cx="8.8" cy="-83.5" r="3.1"/>
-      <circle cx="6.3" cy="-35.5" r="3.8"/>
-      <circle cx="11.1" cy="-44.6" r="5"/>
-      <circle cx="20.1" cy="-52.3" r="5.8"/>
-      <circle cx="32.0" cy="-55.4" r="4.9"/>
-      <circle cx="43.4" cy="-53.6" r="2.8"/>
-      <circle cx="-30.2" cy="-44.8" r="2.4"/>
-      <circle cx="-30.5" cy="-57.4" r="3.3"/>
-      <circle cx="-25.3" cy="-69.5" r="2.4"/>
-      <g id="light" fill="#ee9a00">
-        <circle cx="-0.4" cy="-25.0" r="3"/>
-        <circle cx="-4.4" cy="-35.7" r="4.1"/>
-        <circle cx="-3.3" cy="-46.9" r="5.2"/>
-        <circle cx="2.1" cy="-59.0" r="6.2"/>
-        <circle cx="12.3" cy="-69.9" r="6.5"/>
-        <circle cx="25.7" cy="-74.7" r="5"/>
-        <circle cx="36.8" cy="-72.2" r="3"/>
-        <circle cx="20.4" cy="-40.1" r="2.2"/>
-        <circle cx="43.6" cy="-64.7" r="2.4"/>
-      </g>
+    <circle cx="81.6" cy="32.6" r="1.2" fill="#ee9a00"/>
+    <circle cx="64.3" cy="24.5" r="1.6" fill="#ee9a00"/>
+    <circle cx="68.4" cy="28.2" r="1.6" fill="#ee9a00"/>
+    <circle cx="72.2" cy="32.1" r="1.6"/>
+    <circle cx="75.7" cy="36.2" r="1.4"/>
+    <circle cx="48.0" cy="17.4" r="1.6" fill="#ee9a00"/>
+    <circle cx="51.9" cy="20.4" r="1.8" fill="#ee9a00"/>
+    <circle cx="55.3" cy="23.6" r="1.9"/>
+    <circle cx="58.4" cy="26.8" r="1.9"/>
+    <circle cx="61.1" cy="30.0" r="1.8"/>
+    <circle cx="63.3" cy="33.2" r="1.6"/>
+    <circle cx="65.0" cy="36.4" r="1.4"/>
+    <circle cx="37.8" cy="14.2" r="1.5" fill="#ee9a00"/>
+    <circle cx="41.7" cy="17.0" r="1.8"/>
+    <circle cx="45.2" cy="19.8" r="1.9"/>
+    <circle cx="48.2" cy="22.7" r="2.0"/>
+    <circle cx="50.6" cy="25.6" r="2.0"/>
+    <circle cx="52.5" cy="28.4" r="1.9"/>
+    <circle cx="53.8" cy="31.0" r="1.7"/>
+    <circle cx="54.5" cy="33.4" r="1.4" fill="#ee9a00"/>
+    <circle cx="28.1" cy="10.9" r="1.2" fill="#ee9a00"/>
+    <circle cx="32.5" cy="13.6" r="1.5"/>
+    <circle cx="36.5" cy="16.5" r="1.8"/>
+    <circle cx="40.1" cy="19.5" r="1.9"/>
+    <circle cx="43.1" cy="22.4" r="1.9"/>
+    <circle cx="45.7" cy="25.3" r="1.9"/>
+    <circle cx="47.6" cy="28.1" r="1.7" fill="#ee9a00"/>
+    <circle cx="49.0" cy="30.7" r="1.5" fill="#ee9a00"/>
+    <circle cx="27.4" cy="12.8" r="1.4"/>
+    <circle cx="31.7" cy="15.8" r="1.6"/>
+    <circle cx="35.6" cy="19.0" r="1.7"/>
+    <circle cx="39.1" cy="22.3" r="1.7" fill="#ee9a00"/>
+    <circle cx="42.2" cy="25.6" r="1.6" fill="#ee9a00"/>
+    <circle cx="26.7" cy="14.6" r="1.2" fill="#ee9a00"/>
+    <circle cx="31.0" cy="18.1" r="1.3" fill="#ee9a00"/>
     </g>
-    <use xlink:href="#petal" transform="rotate(72)"/>
-    <use xlink:href="#petal" transform="rotate(144)"/>
-    <use xlink:href="#petal" transform="rotate(216)"/>
-    <use xlink:href="#petal" transform="rotate(288)"/>
+    <use xlink:href="#petal" transform="rotate(30)"/>
+    <use xlink:href="#petal" transform="rotate(60)"/>
+    <use xlink:href="#petal" transform="rotate(90)"/>
+    <use xlink:href="#petal" transform="rotate(120)"/>
+    <use xlink:href="#petal" transform="rotate(150)"/>
+    <use xlink:href="#petal" transform="rotate(180)"/>
+    <use xlink:href="#petal" transform="rotate(210)"/>
+    <use xlink:href="#petal" transform="rotate(240)"/>
+    <use xlink:href="#petal" transform="rotate(270)"/>
+    <use xlink:href="#petal" transform="rotate(300)"/>
+    <use xlink:href="#petal" transform="rotate(330)"/>
   </g>
 </svg>

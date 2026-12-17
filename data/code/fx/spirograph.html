@@ -74,7 +74,7 @@ function run(cv,fx,opt){
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
   cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still.matches)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -84,10 +84,35 @@ function run(cv,fx,opt){
 const EASE={out:easeOut,inout:easeInOut,linear:t=>t,back:t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)},elastic:t=>t<=0?0:t>=1?1:Math.pow(2,-10*t)*Math.sin((t*10-.75)*2.0944)+1};
 
 function fxSpirograph(){
-  return {init(st){const {ctx,w,h,pal}=st;if(ctx){ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h)}},
-    frame(st){const {ctx,w,h,pal}=st,t=st.t/1000,cx=w/2,cy=h/2,R=Math.min(w,h)*.42;ctx.globalAlpha=.06;ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
-      const k=.42+.2*Math.sin(t*.07),l=.75;ctx.lineWidth=1.4;for(let s=0;s<3;s++){ctx.strokeStyle=[pal[1],pal[2],mix(pal[1],pal[0],.4)][s];ctx.beginPath();
-        for(let q=0;q<=40;q++){const a=(t*1.6+q*.02)*(1+s*.15)+s*2.1,x=cx+R*((1-k)*Math.cos(a)+l*k*Math.cos((1-k)/k*a)),y=cy+R*((1-k)*Math.sin(a)-l*k*Math.sin((1-k)/k*a));q?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}}};
+  function point(t,k,s,q){
+    const a=(t*1.6+q*.02)*(1+s*.15)+s*2.1;
+    return [(1-k)*Math.cos(a)+.75*k*Math.cos((1-k)/k*a),
+            (1-k)*Math.sin(a)-.75*k*Math.sin((1-k)/k*a)];
+  }
+  function trace(t,s,start,plot){
+    const k=.42+.2*Math.sin(t*.07);
+    for(let q=start;q<=40;q++)plot(...point(t,k,s,q),q===start);
+  }
+  return {
+    trace,
+    tip(t,s){return point(t,.42+.2*Math.sin(t*.07),s,40)},
+    init({ctx,w,h,pal}){if(ctx){ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h)}},
+    frame({ctx,w,h,pal,t}){
+      const R=Math.min(w,h)*.42;
+      ctx.globalAlpha=.06;ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
+      ctx.lineWidth=1.4;
+      const colors=[pal[1],pal[2],mix(pal[1],pal[0],.4)];
+      for(let s=0;s<3;s++){
+        ctx.strokeStyle=colors[s];
+        ctx.beginPath();
+        trace(t/1000,s,0,(x,y,first)=>{
+          if(first)ctx.moveTo(w/2+R*x,h/2+R*y);
+          else ctx.lineTo(w/2+R*x,h/2+R*y);
+        });
+        ctx.stroke();
+      }
+    }
+  };
 }
 
 const st = run(document.querySelector("canvas"), fxSpirograph(), {pal:["#C81E16","#FFB800","#FFF1C9"]});

@@ -74,7 +74,7 @@ function run(cv,fx,opt){
   cv.addEventListener('pointerleave',()=>{st.ptr.in=false});
   cv.addEventListener('pointerdown',e=>{at(e);st.ptr.in=true;if(st.fx.click)st.fx.click(st)});
   function loop(now){const dt=Math.min(50,now-last);last=now;
-    if(vis&&st.w){if(!still.matches)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
+    if(vis&&st.w){st.reduced=still.matches;if(!st.reduced)st.t+=dt*st.speed*st.lspeed;CUR_SHAPE=st.shape||'circle';st.fx.frame(st);CUR_SHAPE='circle';
       if(ctx&&st.trail>0){if(!pc){pc=document.createElement('canvas');pc.width=cv.width;pc.height=cv.height}else{ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=st.trail;ctx.drawImage(pc,0,0);ctx.restore()}
         const g=pc.getContext('2d');g.clearRect(0,0,pc.width,pc.height);g.drawImage(cv,0,0)}}
     requestAnimationFrame(loop)}
@@ -91,7 +91,7 @@ function fxScramble(words){
     frame(st){const {ctx,w,h,pal}=st;
       if(isClock){const s=txt();if(s!==last){last=s;cur=nxt;nxt=mask(st,s);start=st.t;for(let k=0;k<settle.length;k++)settle[k]=cur[k]===nxt[k]?0:120+hash(k+st.t)*380}}
       else if(st.t-start>2600){idx++;cur=nxt;nxt=mask(st,txt());start=st.t;for(let k=0;k<settle.length;k++)settle[k]=cur[k]===nxt[k]&&hash(k)>.12?0:hash(k*1.3+idx)*900}
-      ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);const dim=dimOf(pal),el=st.t-start,fr=Math.floor(st.t/50);
+      ctx.fillStyle=pal[0];ctx.fillRect(0,0,w,h);const dim=dimOf(pal),el=st.reduced?1000:st.t-start,fr=Math.floor(st.t/50);
       for(let k=0;k<settle.length;k++){const s=settle[k];let on,fl=false;if(el>=s)on=nxt[k];else{on=cur[k];if(el>s*.2){on=hash(k*7.1+fr)>.55;fl=true}}
         circ(ctx,(k%cols+.5)*cell,(((k/cols)|0)+.5)*cell,on?cell*.42:cell*.14,on?(fl?pal[2]:pal[1]):dim)}}};
 }
