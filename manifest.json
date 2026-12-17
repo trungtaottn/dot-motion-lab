@@ -25,6 +25,7 @@
     "lib/mat-neon.js",
     "lib/mat-holo.js",
     "lib/patterns.js",
+    "lib/uic-mai.js",
     "lib/industry.js",
     "lib/fit.js",
     "lib/meta.js",
