@@ -17,7 +17,7 @@ function sessionIsValid(cookie, key) {
     timingSafeEqual(Buffer.from(match[2], 'hex'), Buffer.from(sign(key, match[1]), 'hex'));
 }
 
-async function readPasscode(req) {
+async function readForm(req) {
   if (!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers['content-type'] || '')) return null;
   const chunks = [];
   let size = 0;
@@ -26,7 +26,7 @@ async function readPasscode(req) {
     if (size > 2048) return null;
     chunks.push(chunk);
   }
-  return new URLSearchParams(Buffer.concat(chunks).toString()).get('passcode');
+  return new URLSearchParams(Buffer.concat(chunks).toString());
 }
 
 function assetName(url) {
@@ -52,13 +52,15 @@ function makeGateway({ passcode, secure = true }) {
       res.writeHead(status, { 'Content-Type': type + '; charset=utf-8' });
       res.end(req.method === 'HEAD' ? undefined : body);
     };
-    const redirect = () => { res.writeHead(303, { Location: '/' }); res.end(); };
-    const gate = async (status, message = '') => {
+    const redirect = (destination = '/') => { res.writeHead(303, { Location: destination }); res.end(); };
+    const gate = async (status, destination, message = '') => {
       const [html, styles] = await Promise.all([
         readFile(join(__dirname, 'gate.html'), 'utf8'),
         readFile(join(__dirname, 'site/workbench.css'), 'utf8'),
       ]);
-      send(status, html.replace('/* workbench */', () => styles).replace('<!-- access-error -->', message), 'text/html');
+      send(status, html.replace('/* workbench */', () => styles)
+        .replace('value="/"', 'value="' + destination + '"')
+        .replace('<!-- access-error -->', message), 'text/html');
     };
 
     res.setHeader('Cache-Control', 'private, no-store');
@@ -77,22 +79,28 @@ function makeGateway({ passcode, secure = true }) {
           res.setHeader('Set-Cookie', cookie('', 0));
           return redirect();
         }
-        const entered = await readPasscode(req);
+        const form = await readForm(req);
+        const target = form?.get('destination');
+        const destination = /^\/gallery(?:#[a-z-]{1,32})?$/.test(target) ? target : '/';
+        const entered = form?.get('passcode') ?? null;
         if (entered === null || !timingSafeEqual(hash(entered), key)) {
-          return await gate(401, '<p class="error" role="alert">Mã truy cập không đúng. Vui lòng thử lại.</p>');
+          return await gate(401, destination, '<p class="error" role="alert">Mã truy cập không đúng. Vui lòng thử lại.</p>');
         }
         const expiry = now() + TTL;
         res.setHeader('Set-Cookie', cookie(expiry + '.' + sign(key, expiry), TTL));
-        return redirect();
+        return redirect(destination);
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') return send(405, 'Phương thức không được hỗ trợ.');
       const hasSession = sessionIsValid(req.headers.cookie, key);
-      if ((asset === 'index.html' || asset === 'landing.html') && !hasSession) return await gate(200);
+      if (asset === 'index.html' && !hasSession) return await gate(200, '/gallery');
+      if (asset === 'landing.html' && !hasSession) return await gate(200, '/');
       if (!isLibraryAsset(asset)) return send(404, 'Không tìm thấy.');
       if (!hasSession) return send(401, 'Cần mã truy cập để xem nội dung này.');
 
       let body = await readFile(join(__dirname, asset));
-      if (asset === 'index.html') body = body.toString().replace('hidden id="lab-logout"', 'id="lab-logout"');
+      if (asset === 'index.html' || asset === 'landing.html') {
+        body = body.toString().replace('hidden id="lab-logout"', 'id="lab-logout"');
+      }
       return send(200, body, MIME[extname(asset)]);
     } catch (err) {
       if (err.code === 'ENOENT' || err.code === 'EISDIR') return send(404, 'Không tìm thấy.');

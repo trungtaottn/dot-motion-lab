@@ -35,7 +35,7 @@ L.run(`{
     addEventListener:(type,fn)=>clickHandlers[type]=fn,
     getElementById:id=>id==='motion'?section:{},
     querySelectorAll:sel=>sel==='.view'?[section]:[],
-    querySelector:()=>({offsetHeight:120}),
+    querySelector:sel=>sel==='#view-title'?heading:{offsetHeight:120},
   };
   requestAnimationFrame=fn=>frames.push(fn);
   scrollTo=(x,y)=>scrolls.push(y);
@@ -45,9 +45,9 @@ L.run(`{
   bindGalleryRoutes();
   const click=()=>clickHandlers.click({target:{closest:()=>({hash:'#motion'})},button:0,preventDefault(){}});
   click(); frames.shift()();
-  if(section.hidden||scrolls.pop()!==530||!heading.focused)throw Error('Liên kết Motion không cuộn đến thư viện');
+  if(section.hidden||scrolls.pop()!==0||!heading.focused)throw Error('Liên kết Motion không cuộn đến thư viện');
   click(); frames.shift()();
-  if(scrolls.pop()!==530)throw Error('Liên kết Motion không cuộn lại khi đã chọn');
+  if(scrolls.pop()!==0)throw Error('Liên kết Motion không cuộn lại khi đã chọn');
   const shortcutState=history.state;
   history.state=null; location.hash='#guide'; hashHandlers.hashchange();
   if(scrolls.pop()!==0)throw Error('Chuyển tab thường đổi hành vi cuộn');
@@ -59,6 +59,36 @@ L.run(`{
   Object.assign(globalThis,saved);
   delete globalThis.scrollY;
 }`, 'gallery routes');
+// Exercise the landing wrapper separately: the gallery engine calls frame even with a frozen clock.
+{
+  const reduced = { matches: true, addEventListener(type, fn) { this.change = fn; } };
+  const link = { hash: '#app-ui' };
+  const button = {
+    dataset: { demo: 'spring' },
+    addEventListener(type, fn) { this.select = fn; },
+    getAttribute() { return 'false'; }, setAttribute() {},
+  };
+  let draws = 0, state;
+  vm.runInNewContext(rd('site/landing.js'), {
+    document: {
+      getElementById: () => ({ addEventListener() {}, setAttribute() {} }),
+      querySelectorAll: selector => selector === '[data-demo]' ? [button] : selector.startsWith('a[') ? [link] : [],
+    },
+    location: { protocol: 'file:' }, matchMedia: () => reduced,
+    DMI: { svg() {} }, fxHalftoneWave() {}, fxDottedWaves() {},
+    fxSpring: () => ({ init() {}, frame() { draws++; } }),
+    run: (_, fx) => (state = { fx, w: 320, ptr: {} }),
+  });
+  if (link.href !== 'index.html#app-ui') throw Error('Liên kết ngoại tuyến không đến đúng chuyên mục');
+  button.select();
+  state.fx.frame(state);
+  state.fx.frame(state);
+  if (draws !== 1) throw Error('Spring phải vẽ đúng một khung khi giảm chuyển động');
+  reduced.matches = false;
+  reduced.change();
+  state.fx.frame(state);
+  if (draws !== 2) throw Error('Spring không chạy lại sau khi tắt giảm chuyển động');
+}
 const APPX = L.V('APPX') || [];
 const SEC = new Set(['primitive', 'ai', 'layout', 'script', 'icon', ...(L.V('typeof X3SEC!=="undefined"?X3SEC:[]') || []).map(x => x[0])]);
 const keys = {};

@@ -4,34 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23d9fb82'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23a82218'/%3E%3C/svg%3E">
   <title>Truy cập thư viện · Dot Motion Lab</title>
   <style>/* workbench */</style>
 </head>
-<body class="workbench wb-gate">
+<body class="wb-page wb-gate">
   <header class="wb-mast wb-wrap">
-    <span class="wb-brand"><i aria-hidden="true"></i><span>DOT MOTION<span class="wb-brand-lab"> LAB</span></span></span>
-    <span class="wb-index">TRUY CẬP RIÊNG</span>
+    <span class="wb-brand"><i aria-hidden="true"></i>Dot Motion Lab</span>
+    <span class="wb-meta">Thư viện nội bộ</span>
   </header>
-  <main class="wb-gate-grid wb-wrap">
-    <div class="wb-gate-copy">
-      <p class="wb-index"><span>00</span> / CỔNG THÀNH VIÊN</p>
-      <h1>Thiết kế để<br><em>chuyển động.</em></h1>
-      <p>Bàn thử chuyển động và giao diện dành cho nhóm thiết kế, phát triển và cộng đồng riêng.</p>
-      <div class="wb-gate-art" aria-hidden="true"></div>
+  <main class="wb-wrap wb-cover">
+    <div class="wb-print" aria-hidden="true">
+      <canvas width="1200" height="1200"></canvas>
+      <span class="wb-meta">Motion / Interface / Design</span>
+      <strong>Dot<br>Motion<br>Lab<span>.</span></strong>
+      <span class="wb-registration"></span>
     </div>
-    <section class="wb-gate-form" aria-labelledby="title">
-      <p class="wb-index"><span>●</span> PHIÊN RIÊNG TƯ</p>
-      <h2 id="title">Mở thư viện</h2>
+    <section class="wb-access" aria-labelledby="title">
+      <p class="wb-meta">Dành cho thành viên</p>
+      <h1 id="title">Mở thư viện</h1>
+      <p>Khám phá hiệu ứng chuyển động, thử giao diện và chọn mẫu cho dự án của bạn.</p>
       <form method="post" action="/unlock">
-        <label for="passcode">Mã truy cập
-          <input id="passcode" name="passcode" type="password" placeholder="Nhập mã được chia sẻ" required>
-        </label>
+        <input type="hidden" name="destination" value="/">
+        <label for="passcode">Mã truy cập</label>
+        <div class="wb-input">
+          <input id="passcode" name="passcode" type="password" autocomplete="current-password" placeholder="Nhập mã được chia sẻ" required>
+          <button type="button" aria-label="Hiện mã truy cập" aria-pressed="false" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.6">
+              <path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3.2"/>
+            </svg>
+          </button>
+        </div>
         <!-- access-error -->
-        <button class="wb-button" type="submit">Vào thư viện <span aria-hidden="true">↗</span></button>
+        <button class="wb-button" type="submit">Vào thư viện <span aria-hidden="true">→</span></button>
       </form>
     </section>
   </main>
-  <footer class="wb-footer wb-wrap">DOT MOTION LAB / THƯ VIỆN RIÊNG</footer>
+  <footer class="wb-footer wb-wrap wb-meta"><span>Dot Motion Lab</span><span>Kho mẫu thiết kế tương tác</span></footer>
+  <script>
+    /* bloom */
+    const destination = document.querySelector('[name=destination]');
+    if (destination.value === '/gallery') destination.value += location.hash;
+    const input = document.getElementById('passcode');
+    const toggle = document.querySelector('.wb-input button');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      input.type = input.type === 'password' ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', input.type === 'text');
+    });
+    const cover = document.querySelector('canvas');
+    drawBloom(cover.getContext('2d'), cover.width, 0);
+  </script>
 </body>
 </html>

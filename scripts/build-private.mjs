@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -20,7 +20,9 @@ export async function buildPrivate(output = new URL('.vercel/output/', root)) {
     ...['landing.html', 'index.html', 'llms.txt', 'data', 'lib', 'docs', 'site'].map(asset =>
       cp(new URL(asset, root), new URL(asset, fn), { recursive: true })),
     cp(new URL('lib/private-gateway.cjs', import.meta.url), new URL('serve.cjs', fn)),
-    cp(new URL('lib/private-gate.html', import.meta.url), new URL('gate.html', fn)),
+    writeFile(new URL('gate.html', fn),
+      (await readFile(new URL('lib/private-gate.html', import.meta.url), 'utf8'))
+        .replace('/* bloom */', await readFile(new URL('site/bloom.js', root), 'utf8'))),
     writeFile(new URL('static/robots.txt', output), 'User-agent: *\nDisallow: /\n'),
     writeFile(new URL('config.json', output), JSON.stringify(config, null, 2)),
     writeFile(new URL('.vc-config.json', fn), JSON.stringify({
