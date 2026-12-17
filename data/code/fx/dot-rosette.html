@@ -28,7 +28,10 @@
 .ms-dot-rosette{background:var(--acc)}
 .ms-dot-rosette .ms-art{width:min(100%,156px);aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--paper);box-shadow:0 0 0 6px var(--paper),0 0 0 7px var(--dark)}
 .ms-dot-rosette i{position:absolute;inset:-25%;background:radial-gradient(circle,var(--dark) 1.65px,transparent 1.95px) center/6px 6px}
-.ms-dot-rosette i+i{background-image:radial-gradient(circle,var(--bg) 1.75px,transparent 2px);transform:rotate(calc(var(--v)*1deg));mix-blend-mode:multiply}</style>
+.ms-dot-rosette i+i{background-image:radial-gradient(circle,var(--bg) 1.75px,transparent 2px);transform:rotate(calc(var(--v)*1deg));mix-blend-mode:multiply}
+@media(forced-colors:active){
+.ms-dot-rosette .ms-art{forced-color-adjust:none;background:Canvas;--dark:CanvasText;--bg:CanvasText}
+.ms-dot-rosette i+i{mix-blend-mode:normal}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ms-lab ms-dot-rosette"><div class="ms-sample"><div class="ms-art" aria-hidden="true" style="--v:9"><i></i><i></i></div><label class="ms-control"><span>Góc in</span><input type="range" min="0" max="45" value="9" data-unit="°" aria-valuetext="9°" aria-label="Góc in"><span aria-hidden="true" class="ms-value">9°</span></label></div></div></div>
 <script>
 (function adjust(stage){

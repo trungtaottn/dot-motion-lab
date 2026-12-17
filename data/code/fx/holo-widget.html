@@ -28,7 +28,9 @@
 .ms-holo-widget{background:linear-gradient(135deg,var(--bg),var(--dark))}
 .ms-holo-widget .ms-art div{position:absolute;inset:6%;border-radius:16px;background:var(--paper);color:var(--dark);display:grid;align-content:center;padding:7%;border:2px solid var(--ink);transform:perspective(480px) rotateY(calc(var(--v)*1deg));box-shadow:0 12px 18px color-mix(in srgb,var(--dark) 24%,transparent)}
 .ms-holo-widget .ms-art b{font:700 1.2rem monospace}
-.ms-holo-widget i{position:absolute;right:7%;width:36%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(transparent 0 3px,var(--paper) 4px),linear-gradient(115deg,var(--bg),var(--ink),var(--acc),var(--bg),var(--ink));background-size:auto,300% 100%;background-position:center,calc(50% + var(--v)*2%) center;filter:hue-rotate(calc(var(--v)*6deg))}</style>
+.ms-holo-widget i{position:absolute;right:7%;width:36%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(transparent 0 3px,var(--paper) 4px),linear-gradient(115deg,var(--bg),var(--ink),var(--acc),var(--bg),var(--ink));background-size:auto,300% 100%;background-position:center,calc(50% + var(--v)*2%) center;filter:hue-rotate(calc(var(--v)*6deg))}
+@media(forced-colors:active){
+.ms-holo-widget i{forced-color-adjust:none;--paper:Canvas;--bg:CanvasText;--ink:Canvas;--acc:CanvasText;filter:none}}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ms-lab ms-holo-widget"><div class="ms-sample"><div class="ms-art" aria-hidden="true" style="--v:8"><div><small>HỘI VIÊN</small><b>№ 2027</b><i></i></div></div><label class="ms-control"><span>Độ nghiêng</span><input type="range" min="-24" max="24" value="8" data-unit="°" aria-valuetext="8°" aria-label="Độ nghiêng"><span aria-hidden="true" class="ms-value">8°</span></label></div></div></div>
 <script>
 (function adjust(stage){
