@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Cuộn & kể chuyện (21)
+# Hiệu ứng & component · Cuộn & kể chuyện (23)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -17,6 +17,8 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:thanh-tien-do-song | Thanh tiến độ sóng | liquid · story · cost thấp | Bài viết dài, câu chuyện thương hiệu
 - fx:duong-dan-ve-theo-cuon | Đường dẫn vẽ theo cuộn | flow · story · cost thấp | Câu chuyện hành trình, lộ trình, timeline
 - fx:so-chuong-khong-lo | Số chương khổng lồ | graphic · story · cost thấp | Bài dài nhiều phần, case study, báo cáo năm
+- fx:reference-tracing-notes | Vệt mực theo bài đọc | flow · story · cost thấp | Bài kể chuyện có mốc tiến độ
+- fx:reference-progressive-scroll-fade | Mờ dần ở mép danh sách | soft · story · cost vừa | Danh sách xem trước có cuộn
 - fx:header-hoa-kinh-khi-cuon | Header hoá kính khi cuộn | glass · story · cost vừa | Header website, app có ảnh lớn ở đầu
 - fx:the-dat-set-bat-len-khi-cuon | Thẻ đất sét bật lên khi cuộn | clay · story · cost thấp | Danh sách bài học, thành tích, bước hướng dẫn
 - fx:thanh-tien-do-doc-bang-thep | Thanh tiến độ đọc bằng thép | metal · story · cost thấp | Bài viết dài, tài liệu kỹ thuật, hướng dẫn

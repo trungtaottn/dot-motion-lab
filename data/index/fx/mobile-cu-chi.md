@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Mobile & cử chỉ (28)
+# Hiệu ứng & component · Mobile & cử chỉ (30)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -24,6 +24,8 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:keo-lam-moi-dang-giot | Kéo làm mới dạng giọt | liquid · mobile-gesture · cost thấp | Feed, hộp thư, danh sách đơn trên mobile
 - fx:story-co-thanh-tien-trinh | Story có thanh tiến trình | flow · mobile-gesture · cost thấp | Giới thiệu tính năng, tin nhanh, hướng dẫn 3–6 bước
 - fx:the-vuot-poster | Thẻ vuốt poster | graphic · mobile-gesture · cost thấp | Chọn nhanh: sản phẩm, ứng viên, mẫu thiết kế
+- fx:libraries-voice-glow | Ánh giọng nói dưới ô chat | liquid · mobile-gesture · cost thấp | Ô nhập thoại, màn nghe và trạng thái xử lý
+- fx:reference-option-drum | Bánh xe chọn chất liệu | graphic · mobile-gesture · cost thấp | Chọn một trong vài chất liệu
 - fx:thanh-tab-kinh-noi | Thanh tab kính nổi | glass · mobile-gesture · cost vừa | App tiêu dùng, ảnh, nhạc, bản đồ
 - fx:tab-bar-vien-dat-set | Tab bar viên đất sét | clay · mobile-gesture · cost thấp | App vui, học tập, thói quen, sức khoẻ
 - fx:cong-tac-kim-loai | Công tắc kim loại | metal · mobile-gesture · cost thấp | Cài đặt app phần cứng, nhà thông minh, âm thanh

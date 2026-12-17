@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trợ giúp theo trạng thái mẫu · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Trợ giúp theo trạng thái mẫu — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.ld-panel{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 93%,var(--bg));color:var(--paper);font:500 13px/1.4 system-ui,sans-serif}
+:where(.ld-panel) button,:where(.ld-panel) select{font:inherit;color:inherit;background:color-mix(in srgb,var(--dark) 90%,var(--paper));border:1px solid color-mix(in srgb,var(--paper) 26%,transparent);border-radius:99px;min-height:32px;padding:3px 11px}
+.ld-panel button{cursor:pointer}.ld-panel button:focus-visible,.ld-panel select:focus-visible,.ld-panel input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.ld-controls{position:absolute;z-index:2;inset:auto 6px 8px;display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}.ld-controls select{max-width:100%}
+@media(prefers-reduced-motion:reduce){.ld-panel *,.ld-panel *::before,.ld-panel *::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}.ld-mood-card{box-sizing:border-box;width:min(83%,260px);min-height:106px;padding:15px;border:1px solid #fff4;border-radius:18px;background:color-mix(in srgb,var(--dark) 80%,var(--paper));transform:translateY(-11px)}.ld-mood-card p{margin:7px 0 0}.ld-mood[data-help=true] .ld-mood-card{border-color:var(--ink)}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="ld-panel ld-mood"><div class="ld-mood-card"><strong>Hoàn tất đơn mẫu</strong><p aria-live="polite">Xem lại thông tin trước khi tiếp tục.</p></div><div class="ld-controls"><select aria-label="Trạng thái mô phỏng"><option value="neutral">Bình thường</option><option value="confused">Bối rối</option><option value="blocked">Vướng mắc</option></select></div></div></div>
+<script>
+(function(s){const root=s.querySelector('.ld-mood'), select=root.querySelector('select');select.onchange=()=>{root.dataset.help=String(select.value!=='neutral');root.querySelector('p').textContent={neutral:'Xem lại thông tin trước khi tiếp tục.',confused:'Bạn có thể xem lại từng bước; chưa có khoản nào được thanh toán.',blocked:'Nếu không thể tiếp tục, lưu bản nháp hoặc liên hệ hỗ trợ.'}[select.value]}})(document.querySelector(".stage"));
+</script>
+</body></html>

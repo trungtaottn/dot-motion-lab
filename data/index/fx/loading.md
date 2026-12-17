@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Loading (52)
+# Hiệu ứng & component · Loading (59)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -48,6 +48,13 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:hinh-khoi-bien-hinh | Hình khối biến hình | graphic · loading · cost thấp | Loading app sáng tạo, giáo dục, game
 - fx:cot-chong-nhip | Cột chồng nhịp | graphic · loading · cost thấp | Loading media, âm nhạc, đang phát
 - fx:banh-xoay-mui | Bánh xoay múi | graphic · loading · cost thấp | Loading thương hiệu vui, đồ ăn, trò chơi
+- fx:libraries-thinking-orbs | Quả cầu chấm suy nghĩ | dot · loading · cost thấp | Báo rõ trợ lý đang tìm, nghe hay xử lý
+- fx:cssloaders-braided-dots | Chấm tải đan qua nhau | dot · loading · cost thấp | Chờ dữ liệu trong vùng nhỏ
+- fx:reference-svg-loop-segment | Một đoạn sáng chạy vòng số tám | flow · loading · cost thấp | Báo đang chờ tác vụ không biết thời lượng
+- fx:reference-conveyor-packaging | Kiện hàng chạy qua băng tải | graphic · loading · cost thấp | Tải dữ liệu kho hoặc màn hình chế tạo
+- fx:reference-packing-press | Đầu ép đóng gói theo nhịp | graphic · loading · cost thấp | Chờ thao tác xử lý theo lô
+- fx:reference-maze-corner-pacer | Chấm dò đường qua góc vuông | graphic · loading · cost thấp | Báo đang dò đường hoặc tìm kết quả
+- fx:reference-hourglass-pour | Cát chảy qua đồng hồ nhỏ | soft · loading · cost thấp | Minh họa khoảng chờ không xác định
 - fx:ong-kinh-tien-do | Ống kính tiến độ | glass · loading · cost vừa | Tải tệp, tiến độ cài đặt, bước onboarding
 - fx:ba-vien-dat-set-nay | Ba viên đất sét nảy | clay · loading · cost thấp | Chờ ngắn 1–3 giây trong app vui, game, giáo dục
 - fx:vong-chrome-xoay | Vòng chrome xoay | metal · loading · cost thấp | Chờ ngắn trong app phần cứng, âm thanh, ô tô

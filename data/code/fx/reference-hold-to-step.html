@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Giữ nút để tăng giảm nhanh · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Giữ nút để tăng giảm nhanh — Dot Motion Lab · dot -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.rf{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 92%,var(--bg));color:var(--paper);font:500 13px/1.45 system-ui,sans-serif}
+.rf *{box-sizing:border-box}.rf button,.rf input,.rf select{font:inherit;accent-color:var(--ink)}.rf button,.rf select{color:inherit;background:color-mix(in srgb,var(--dark) 78%,var(--paper));border:1px solid #ffffff38;border-radius:8px;padding:5px 10px}.rf button{cursor:pointer}.rf :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rf figure{margin:0}.rf svg{display:block;max-width:100%}.rf-foot{position:absolute;inset:auto 8px 8px;display:flex;justify-content:center;align-items:center;gap:8px}.rf-stop{cursor:pointer}.rf:has(.rf-stop input:checked) .rf-motion,.rf:has(.rf-stop input:checked) .rf-motion *,.rf:has(.rf-stop input:checked) .rf-motion::before,.rf:has(.rf-stop input:checked) .rf-motion::after,.rf:has(.rf-stop input:checked) .rf-motion *::before,.rf:has(.rf-stop input:checked) .rf-motion *::after{animation-play-state:paused!important}
+.small .rf figure{translate:0 -12px}.small .rf-maze figure{width:92px}.small .card:has(.rf) .info{grid-template-columns:1fr}.small .card:has(.rf) .act{grid-column:1}
+@media(prefers-reduced-motion:reduce){.rf *,.rf *::before,.rf *::after{animation:none!important;transition:none!important}.rf-stop{display:none}}.rf-repeat>div:first-child{display:flex;align-items:center;gap:12px}.rf-repeat button{width:42px;height:42px;touch-action:none;font-size:21px;user-select:none}.rf-repeat button:active{background:var(--ink);color:var(--dark)}.rf-repeat output{min-width:40px;text-align:center;font-size:23px;font-variant-numeric:tabular-nums}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="rf rf-repeat"><div><button type="button" data-by="-1" aria-label="Giảm số lượng">−</button><output aria-live="polite">2</output><button type="button" data-by="1" aria-label="Tăng số lượng">+</button></div><div class="rf-foot"><span>Giữ nút để thay đổi nhanh</span></div></div></div>
+<script>
+(function(s){const root=s.querySelector('.rf-repeat'),out=root.querySelector('output');let value=2,delay=0,interval=0,press=null;
+function stop(){clearTimeout(delay);clearInterval(interval)}
+function cancel(){stop();press=null}
+function step(by){const next=Math.max(0,Math.min(20,value+by));if(next===value){stop();return}value=next;out.textContent=String(value)}
+function start(button,by,source){press={button,...source,repeated:false};delay=setTimeout(()=>{press.repeated=true;interval=setInterval(()=>step(by),110);step(by)},380)}
+function finish(by){const commit=!press.repeated;cancel();if(commit)step(by)}
+root.querySelectorAll('button').forEach(button=>{const by=Number(button.dataset.by);
+const owns=e=>press?.button===button&&press.pointerId===e.pointerId;
+function inside(e){const r=button.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<r.right&&e.clientY>=r.top&&e.clientY<r.bottom}
+button.onpointerdown=e=>{if(e.button!==0||press)return;button.setPointerCapture(e.pointerId);start(button,by,{pointerId:e.pointerId})};
+button.onpointermove=button.onpointerleave=e=>{if(owns(e)&&!inside(e))cancel()};
+button.onpointerup=e=>{if(!owns(e))return;if(inside(e))finish(by);else cancel()};
+button.onpointercancel=button.onlostpointercapture=e=>{if(owns(e))cancel()};
+button.onblur=()=>{if(press?.button===button)cancel()};
+button.onkeydown=e=>{if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(!e.repeat&&!press)start(button,by,{key:e.key})};
+button.onkeyup=e=>{if(e.key!==' '&&e.key!=='Enter')return;e.preventDefault();if(press?.button===button&&press.key===e.key)finish(by)};
+button.onclick=e=>{if(e.detail===0)step(by)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()})})(document.querySelector(".stage"));
+</script>
+</body></html>

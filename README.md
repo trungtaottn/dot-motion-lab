@@ -2,7 +2,36 @@
 
 Thư viện thiết kế để **agent** (và người) tra cứu khi làm app, website, landing page và video motion: hiệu ứng, component, block, application UI, UX pattern theo 12 ngành, template trang, sơ đồ UX, foundations, motion và dữ liệu video. Toàn bộ là **HTML, CSS, JS thuần**, không build, không dependency.
 
-Mở `index.html` bằng trình duyệt là chạy.
+## Xem và thử thư viện
+
+Dùng Node.js 22 để chạy bản có mã truy cập trên máy:
+
+```sh
+node scripts/build-private.mjs
+node scripts/serve-private.mjs
+```
+
+Mở http://localhost:4173 và nhập `dot-motion-local` (chỉ mặc định khi chạy trên máy). Sau khi mở khóa, `/` là trang giới thiệu tương tác và `/gallery` là thư viện mẫu. Có thể đặt `PORT` và `DOT_MOTION_PASSCODE` khi khởi động. Mở trực tiếp `index.html` vẫn chạy thư viện không khóa; không dùng cách đó để chia sẻ.
+
+### Triển khai riêng trên Vercel
+
+1. Import repo GitHub này vào Vercel (framework **Other**, thư mục gốc của repo). Giữ lệnh build trong `vercel.json` và không ghi đè Output Directory.
+2. Trong **Settings → Environment Variables**, đặt `DOT_MOTION_PASSCODE` cho Production. Dùng một mã dài, ngẫu nhiên; không đưa mã vào Git. Triển khai lại sau khi đổi mã để vô hiệu hóa các phiên cũ.
+3. Đặt **Production Branch** là `main`. Vercel chỉ tự triển khai nhánh `main`; `dev` và các nhánh PR không có bản triển khai tự động. Chia sẻ URL và mã với nhóm; nếu bật Vercel Authentication, cấp quyền Vercel cho thành viên cần xem. Bản triển khai thiếu mã sẽ không mở thư viện.
+
+Mã chung được kiểm tra trên máy chủ; phiên truy cập hết hạn sau 6 giờ hoặc có thể kết thúc bằng **Khóa thư viện**. HTML, dữ liệu và demo đều đi qua cổng kiểm tra, không được xuất thành tài nguyên tĩnh công khai trên Vercel. `robots.txt` và `noindex` hỗ trợ tránh lập chỉ mục; quyền xem mã nguồn GitHub vẫn do cài đặt của repo quyết định.
+
+### Quy trình đưa mã vào main
+
+Mở PR vào `dev`. Khi phát hành, mở PR từ `dev` của chính kho này vào `main` và dùng **Create a merge commit** để giữ lịch sử phiên bản.
+
+Trong GitHub, đặt nhánh mặc định là `dev`. Tạo ruleset **Active** cho riêng `main` (không chọn nhánh mặc định), không cho phép ngoại lệ, yêu cầu PR và trạng thái `main-from-dev` từ GitHub Actions, chặn xóa nhánh và force push. Nếu chưa thấy trạng thái này, mở PR từ `dev` vào `main` sau khi workflow đã có trên nhánh mặc định. Chỉ thêm workflow mà không bắt buộc trạng thái này thì GitHub chưa chặn merge.
+
+### Phát hành tự động trên GitHub
+
+Sau khi kiểm tra thành công trên mỗi lần đẩy mã, semantic-release phát hành bản ổn định từ `main` và bản thử nghiệm `vX.Y.Z-beta.N` từ `dev` (chỉ trên GitHub Releases). Dùng Conventional Commits: `fix:` cho bản vá, `feat:` cho bản nhỏ, và `BREAKING CHANGE:` cho bản lớn. Không tạo bản phát hành nếu không có commit yêu cầu tăng phiên bản.
+
+Workflow dùng `GITHUB_TOKEN` với `contents: write`. Nếu đặt chính sách hạn chế token hoặc quy tắc cho tag `v*`, bảo đảm workflow được phép tạo tag và GitHub Release. PR chỉ chạy kiểm tra, không phát hành.
 
 ## Có gì trong kho
 

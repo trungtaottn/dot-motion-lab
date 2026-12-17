@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thẻ nhắc đung đưa trên bản lề · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Thẻ nhắc đung đưa trên bản lề — Dot Motion Lab · soft -->
+<style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
+.rf{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;overflow:hidden;isolation:isolate;background:color-mix(in srgb,var(--dark) 92%,var(--bg));color:var(--paper);font:500 13px/1.45 system-ui,sans-serif}
+.rf *{box-sizing:border-box}.rf button,.rf input,.rf select{font:inherit;accent-color:var(--ink)}.rf button,.rf select{color:inherit;background:color-mix(in srgb,var(--dark) 78%,var(--paper));border:1px solid #ffffff38;border-radius:8px;padding:5px 10px}.rf button{cursor:pointer}.rf :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.rf figure{margin:0}.rf svg{display:block;max-width:100%}.rf-foot{position:absolute;inset:auto 8px 8px;display:flex;justify-content:center;align-items:center;gap:8px}.rf-stop{cursor:pointer}.rf:has(.rf-stop input:checked) .rf-motion,.rf:has(.rf-stop input:checked) .rf-motion *,.rf:has(.rf-stop input:checked) .rf-motion::before,.rf:has(.rf-stop input:checked) .rf-motion::after,.rf:has(.rf-stop input:checked) .rf-motion *::before,.rf:has(.rf-stop input:checked) .rf-motion *::after{animation-play-state:paused!important}
+.small .rf figure{translate:0 -12px}.small .rf-maze figure{width:92px}.small .card:has(.rf) .info{grid-template-columns:1fr}.small .card:has(.rf) .act{grid-column:1}
+@media(prefers-reduced-motion:reduce){.rf *,.rf *::before,.rf *::after{animation:none!important;transition:none!important}.rf-stop{display:none}}.rf-hinge-card{position:relative;display:grid;gap:4px;padding:16px 25px;border-radius:9px;background:var(--acc);color:var(--dark);transform-origin:50% 0}.rf-hinge-card::before{content:"";position:absolute;top:4px;left:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:var(--bg)}.rf-hinge[data-play] .rf-hinge-card{animation:rf-hinge .84s ease-in-out both}@keyframes rf-hinge{0%,100%{transform:none}24%{transform:rotate(13deg)}47%{transform:rotate(-8deg)}68%{transform:rotate(4deg)}84%{transform:rotate(-2deg)}}</style>
+<div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><div class="rf rf-hinge"><div class="rf-hinge-card"><strong>Nhắc nhẹ</strong><span>Kiểm tra bản nháp</span></div><div class="rf-foot"><button type="button">Phát lại</button></div></div></div>
+<script>
+(function(s){const root=s.querySelector('.rf-hinge');let f=0;s.querySelector('button').onclick=()=>{root.removeAttribute('data-play');cancelAnimationFrame(f);f=requestAnimationFrame(()=>{f=requestAnimationFrame(()=>root.setAttribute('data-play',''))})}})(document.querySelector(".stage"));
+</script>
+</body></html>
