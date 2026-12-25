@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared element morph · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Shared element morph · 450ms · emphasized -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mthumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
+.mt,.mbig{background:linear-gradient(135deg,var(--bg),var(--ink))!important;filter:hue-rotate(calc(var(--h) * 1deg));aspect-ratio:1;border-radius:10px!important;padding:0!important}
+.mbig{position:absolute;z-index:3;aspect-ratio:auto}
+</style>
+<div class="stage"><div class="mthumbs"><button class="mt" style="--h:70" aria-label="Mở ảnh 1"></button><button class="mt" style="--h:140" aria-label="Mở ảnh 2"></button><button class="mt" style="--h:210" aria-label="Mở ảnh 3"></button><button class="mt" style="--h:280" aria-label="Mở ảnh 4"></button></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){s.querySelectorAll('.mt').forEach(t=>t.onclick=()=>{const r=t.getBoundingClientRect(),R=s.getBoundingClientRect(),big=t.cloneNode();big.className='mbig';big.style.cssText=t.style.cssText;s.appendChild(big);
+   const k=[{left:r.left-R.left+'px',top:r.top-R.top+'px',width:r.width+'px',height:r.height+'px'},{left:'10%',top:'8%',width:'80%',height:'84%'}];big.animate(k,{duration:450,easing:EZ.emph,fill:'both'});
+   big.onclick=()=>big.animate(k.slice().reverse(),{duration:350,easing:EZ.standard,fill:'both'}).onfinish=()=>big.remove()})})(document.querySelector(".stage"));
+</script>
+</body></html>

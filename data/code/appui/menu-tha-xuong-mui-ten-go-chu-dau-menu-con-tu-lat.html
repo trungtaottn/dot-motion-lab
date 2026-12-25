@@ -40,7 +40,7 @@ opacity:1;transition:opacity .15s,translate .15s,overlay .15s allow-discrete,dis
   const say=s=>{out.textContent=s};const st={grid:true,den:'Vừa'};const sum=()=>'Mật độ: '+st.den+' · lưới '+(st.grid?'bật':'tắt');
   const openSub=f=>{show(sub);subT.setAttribute('aria-expanded','true');place(subT,sub,1);f&&items(sub)[0].focus()},closeSub=f=>{hide(sub);subT.setAttribute('aria-expanded','false');f&&subT.focus()};
   const openM=f=>{show(m);trg.setAttribute('aria-expanded','true');place(trg,m);const it=items(m);(f==='last'?it[it.length-1]:it[0]).focus()};
-  const closeM=f=>{closeSub();hide(m);trg.setAttribute('aria-expanded','false');f&&trg.focus()};
+  const closeM=f=>{drop();closeSub();hide(m);trg.setAttribute('aria-expanded','false');f&&trg.focus()};
   let shutAt=0;trg.addEventListener('click',()=>on(m)?closeM(true):Date.now()-shutAt<300?trg.focus():openM());trg.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openM(e.key==='ArrowUp'?'last':0)}});
   m.addEventListener('toggle',e=>{if(e.newState==='closed'){shutAt=Date.now();trg.setAttribute('aria-expanded','false');subT.setAttribute('aria-expanded','false')}});
   let ta='',taT=0;
@@ -50,7 +50,16 @@ opacity:1;transition:opacity .15s,translate .15s,overlay .15s allow-discrete,dis
    else if(e.key==='Escape'){e.preventDefault();closeM(true);return}else if(e.key==='Tab'){closeM();return}
    else if(e.key.length===1&&/\S/.test(e.key)){clearTimeout(taT);ta+=e.key.toLowerCase();taT=setTimeout(()=>ta='',500);const s=it.slice(i+1).concat(it.slice(0,i+1)).find(x=>x.textContent.replace(/^[^\p{L}\p{N}]+/u,'').toLowerCase().startsWith(ta));s&&s.focus();return}
    if(j!=null){e.preventDefault();it[(j+it.length)%it.length].focus()}});
-  m.addEventListener('pointerover',e=>{const b=e.target.closest('.p4-mi');if(b&&b!==document.activeElement&&e.pointerType!=='touch')b.focus({preventScroll:true});if(b===subT&&!on(sub))openSub();else if(b&&!sub.contains(b)&&b!==subT&&on(sub))closeSub()});
+  /* Vùng an toàn: từ điểm rời mục cha tới hai góc gần của menu con là một tam giác. Chuột còn nằm trong đó thì đang đi tới menu con,
+     nên mục lướt qua phải chờ; ra khỏi tam giác hoặc đứng yên 300ms mới tính là đổi mục. */
+  let P=[0,0],tri=null,wait=null,wT=0;
+  const side=(p,a,b)=>(p[0]-b[0])*(a[1]-b[1])-(a[0]-b[0])*(p[1]-b[1]),inTri=(p,[a,b,c])=>{const x=side(p,a,b),y=side(p,b,c),z=side(p,c,a);return!((x<0||y<0||z<0)&&(x>0||y>0||z>0))};
+  const drop=()=>{clearTimeout(wT);wait=tri=null},pick=b=>{drop();b.focus({preventScroll:true});if(b===subT){if(!on(sub))openSub()}else if(!sub.contains(b)&&on(sub))closeSub()};
+  const hold=b=>{wait=b;clearTimeout(wT);wT=setTimeout(()=>wait&&pick(wait),300)};
+  m.addEventListener('pointerover',e=>{const b=e.target.closest('.p4-mi');if(!b||e.pointerType==='touch')return;
+   if(on(sub)&&b!==subT&&!sub.contains(b)){if(!tri){const S=sub.getBoundingClientRect(),x=S.left+S.width/2>P[0]?S.left:S.right;tri=[P,[x,S.top-8],[x,S.bottom+8]]}if(inTri([e.clientX,e.clientY],tri)){hold(b);return}}
+   pick(b)});
+  m.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;P=[e.clientX,e.clientY];if(wait)inTri(P,tri)?hold(wait):pick(wait)});
   m.addEventListener('click',e=>{const b=e.target.closest('.p4-mi');if(!b)return;if(b===subT){on(sub)?closeSub():openSub(true);return}
    if(b.dataset.c){st.grid=!st.grid;b.setAttribute('aria-checked',String(st.grid));b.querySelector('.ck').textContent=st.grid?'✓':'';out.classList.toggle('grid',st.grid);say(sum());return}
    if(b.dataset.r){st.den=b.dataset.r;m.querySelectorAll('[data-r]').forEach(x=>{const c=x===b;x.setAttribute('aria-checked',String(c));x.querySelector('.ck').textContent=c?'●':''});say(sum());return}

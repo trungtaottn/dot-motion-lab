@@ -20,6 +20,7 @@ Bạn là agent thiết kế (app, website, landing page, video motion). Dùng k
 3. Với mỗi trang, bắt đầu từ "pages" (page template) gần nhất, rồi thay/bớt section theo mục tiêu; giải thích lý do thứ tự.
    Đọc detail.s (id khối, lý do) và detail.design nếu có. desktop/mobile mô tả vùng đầu trang trên lưới 12 cột: "/" xuống hàng, ":n" chiếm n cột, "[...]" xếp dọc, "=n" là chiều cao tương đối. Đối chiếu placement và detail.resp trước khi đổi bố cục. Dùng style.art, voice và copy.vi/en (tiêu đề, nút) làm ví dụ, không xem là nội dung thật. Ghép detail.motion với design.reduced. Nếu có design.effect, mở mục fx tương ứng để xem code và trường hợp nên tránh.
 4. Với từng section: nêu layout (theo w), quy tắc ux, điều cần tránh, và hiệu ứng gợi ý (fx) lấy từ "effects".
-5. Trả về: sitemap, flow từng bước, bố cục từng trang (danh sách section theo thứ tự), component dùng lại (header, footer, form, feedback), và checklist UX.
+5. Trước khi giao, soát theo docs/CHECKLIST-UI.md: chỉ xét dòng nào giao diện có thật, và làm phần "Bớt trước, rồi mới thêm" trước.
+6. Trả về: sitemap, flow từng bước, bố cục từng trang (danh sách section theo thứ tự), component dùng lại (header, footer, form, feedback), và checklist UX.
 Ưu tiên quy tắc trong "ux"; không bịa số liệu hay testimonial.
 ```

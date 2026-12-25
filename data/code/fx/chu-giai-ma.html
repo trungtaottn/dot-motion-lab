@@ -4,9 +4,12 @@
 <!-- Chữ giải mã — Dot Motion Lab · dot -->
 <style>:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210}
 .stage .u-again{font:700 14px system-ui,sans-serif;min-height:38px;padding:0 14px;border:0;border-radius:8px;background:var(--dark);color:#fff;position:relative;z-index:2;cursor:pointer}
-.v-dc{margin:0;font:700 30px ui-monospace,Menlo,monospace;color:var(--dark)}</style>
+.v-dc{position:relative;margin:0;font:700 30px ui-monospace,Menlo,monospace;color:var(--dark)}.v-dc.on .v-dc-t{opacity:0}.v-dc-x{position:absolute;inset:0;pointer-events:none;user-select:none;-webkit-user-select:none}</style>
 <div class="stage" style="position:relative;height:360px;display:grid;place-items:center"><h2 class="v-dc">Đang mã hoá dữ liệu</h2><button class="u-again">Chạy lại</button></div>
 <script>
-(function(s){const h=s.querySelector('.v-dc'),T=h.textContent,C='!<>-_\\/[]{}=+*^?#01';const go=()=>{let f=0;const iv=setInterval(()=>{h.textContent=[...T].map((c,i)=>c===' '?' ':i<f/2?c:C[Math.floor(Math.random()*C.length)]).join('');if(f++>T.length*2)clearInterval(iv)},40)};s.querySelector('.u-again').onclick=go;go()})(document.querySelector(".stage"));
+(function(s){const h=s.querySelector('.v-dc'),T=h.textContent,C='!<>-_\\/[]{}=+*^?#01',RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);let iv;
+  /* Chữ thật luôn còn nguyên cho trình đọc màn hình và cho việc chọn, copy; ký tự rác chỉ chạy ở lớp aria-hidden đè lên. */
+  h.innerHTML='<span class="v-dc-t"></span><span class="v-dc-x" aria-hidden="true"></span>';const real=h.firstChild,fake=h.lastChild;real.textContent=T;
+  const go=()=>{if(RM)return;clearInterval(iv);let f=0;h.classList.add('on');iv=setInterval(()=>{fake.textContent=[...T].map((c,i)=>c===' '?' ':i<f/2?c:C[Math.floor(Math.random()*C.length)]).join('');if(f++>T.length*2){clearInterval(iv);h.classList.remove('on');fake.textContent=''}},40)};s.querySelector('.u-again').onclick=go;go()})(document.querySelector(".stage"));
 </script>
 </body></html>

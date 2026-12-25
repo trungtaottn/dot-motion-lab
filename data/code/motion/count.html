@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đếm số · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Đếm số · 900ms · decelerate -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mcount{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+</style>
+<div class="stage"><div class="mcount">0</div><button class="mopen">Chạy</button></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){const go=()=>{const el=s.querySelector('.mcount'),to=12480,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e).toLocaleString('vi-VN');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};s.querySelector('.mopen').onclick=go;go()})(document.querySelector(".stage"));
+</script>
+</body></html>

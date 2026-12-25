@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Container transform · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Container transform · 400ms · emphasized -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.mc{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px;background:#fff!important;color:var(--dark)!important;padding:10px!important;height:120px;border-radius:12px!important;text-align:left}
+.mc i{width:100%;height:40px;background:var(--bg);border-radius:6px}
+.mc span{font-size:11px;font-weight:500}
+.mdet{position:absolute;background:#fff;display:flex;flex-direction:column;gap:8px;padding:18px;overflow:hidden;z-index:2}
+.mdet i{height:70px;background:var(--bg);border-radius:8px}
+.mdet p{margin:0;font-size:13px}
+.mdet button{align-self:flex-start}
+</style>
+<div class="stage"><div class="mg"><button class="mc" data-i="1"><i></i><b>Dự án 1</b><span>Bấm để mở</span></button><button class="mc" data-i="2"><i></i><b>Dự án 2</b><span>Bấm để mở</span></button><button class="mc" data-i="3"><i></i><b>Dự án 3</b><span>Bấm để mở</span></button></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){s.querySelectorAll('.mc').forEach(c=>c.onclick=()=>{const r=c.getBoundingClientRect(),R=s.getBoundingClientRect(),d=document.createElement('div');d.className='mdet';d.innerHTML='<i></i><b>'+c.querySelector('b').textContent+'</b><p>Phần tử chung (thẻ) biến thành trang chi tiết, nội dung đổi trong lúc biến hình.</p><button>Đóng</button>';s.appendChild(d);
+   const from=[{left:r.left-R.left+'px',top:r.top-R.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'12px'},{left:'0px',top:'0px',width:R.width+'px',height:R.height+'px',borderRadius:'0px'}];
+   d.animate(from,{duration:400,easing:EZ.emph,fill:'both'});d.querySelector('button').onclick=()=>{const a=d.animate(from.slice().reverse(),{duration:300,easing:EZ.standard,fill:'both'});a.onfinish=()=>d.remove()}})})(document.querySelector(".stage"));
+</script>
+</body></html>

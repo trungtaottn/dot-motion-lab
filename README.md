@@ -57,7 +57,7 @@ Workflow dùng `GITHUB_TOKEN` với `contents: write`. Nếu đặt chính sách
 2. Mở chỉ mục của loại cần dùng trong `data/index/` — mỗi mục một dòng `id | tên | nhãn | dùng khi`. Hiệu ứng chia theo 12 nhóm mục đích trong `data/index/fx/`.
 3. Mở chi tiết đúng mục cần dùng: `data/items/<tiền tố id>/<phần sau dấu :>.json`; code chạy độc lập (một file HTML) ở trường `code`, nằm trong `data/code/`.
 4. Bản đầy đủ `data/catalog.json` (một dòng mỗi mục) và `data/patterns.json` (mọi chi tiết) vẫn còn, nhưng quá lớn để nạp cả hai một lần.
-5. Làm theo `docs/AGENT.md`: đọc foundations nội dung/hình ảnh/nhịp/trang trí/art direction và ngân sách chuyển động **trước khi dựng**, tự kiểm tra theo checklist **trước khi giao**.
+5. Làm theo `docs/AGENT.md`: đọc foundations nội dung/hình ảnh/nhịp/trang trí/art direction và ngân sách chuyển động **trước khi dựng**, tự kiểm tra theo `docs/CHECKLIST-UI.md` **trước khi giao**.
 
 ## Cấu trúc
 
@@ -90,14 +90,14 @@ llms.txt              cửa vào cho agent: cách đọc + chỉ mục theo lo�
 data/                 catalog.json, patterns.json (bản đầy đủ)
   index/              chỉ mục ngắn theo loại (fx/ theo nhóm mục đích, appui/ theo nhóm)
   items/              chi tiết từng mục, một file JSON mỗi id
-  code/               code chạy độc lập, một file HTML mỗi mục hiệu ứng, block, app UI, SME
+  code/               code chạy độc lập, một file HTML mỗi mục hiệu ứng, block, app UI, SME, motion
 manifest.json         thứ tự nạp file lib/ và các hàm dựng trang; khối script trong index.html sinh từ đây
 data/ids.txt          id đã công bố, chỉ thêm, không tự bớt
 scripts/build.mjs     dựng lại mọi phần sinh ra (khối script, catalog, patterns, file cho agent) chỉ bằng Node; --check để kiểm
 scripts/test.mjs      chạy thử code độc lập của mọi mục trong trình duyệt giả tự viết, kiểm hình dạng mục và quy tắc viết
 scripts/new-item.mjs  tạo khung mục Application UI mới (và nhóm mới): sửa file nhóm, manifest, X3SEC, PLANNED
 scripts/lib/vm-lib.mjs  nạp lib/ trong node:vm với DOM giả tự viết
-docs/                 AGENT.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
+docs/                 AGENT.md, CHECKLIST-UI.md, CONTRIBUTING.md, research/ (ghi chép nghiên cứu)
 ```
 
 ## Cập nhật dữ liệu

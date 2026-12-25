@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Push (iOS) · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Push (iOS) · 350ms · decelerate -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mph{position:relative;width:170px;height:200px;border:3px solid var(--dark);border-radius:22px;overflow:hidden;background:#fff}
+.mph>div{position:absolute;inset:0;padding:16px 12px;display:flex;flex-direction:column;gap:12px;font-weight:800;font-size:18px;background:#fff}
+.mph .pg2{background:#fff8f0;box-shadow:-8px 0 20px rgba(0,0,0,.15)}
+.mph button{font-size:12px!important;min-height:34px!important}
+</style>
+<div class="stage"><div class="mph"><div class="pg1">Danh sách<button>Mở chi tiết ›</button></div></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){const ph=s.querySelector('.mph');ph.querySelector('button').onclick=()=>{const p1=ph.querySelector('.pg1'),p2=document.createElement('div');p2.className='pg2';p2.innerHTML='Chi tiết<button>‹ Quay lại</button>';ph.appendChild(p2);
+   p1.animate([{transform:'none',filter:'brightness(1)'},{transform:'translateX(-30%)',filter:'brightness(.7)'}],{duration:350,easing:EZ.decel,fill:'both'});p2.animate([{transform:'translateX(100%)'},{transform:'none'}],{duration:350,easing:EZ.decel,fill:'both'});
+   p2.querySelector('button').onclick=()=>{p1.animate([{transform:'translateX(-30%)',filter:'brightness(.7)'},{transform:'none',filter:'brightness(1)'}],{duration:300,easing:EZ.standard,fill:'both'});p2.animate([{transform:'none'},{transform:'translateX(100%)'}],{duration:300,easing:EZ.standard,fill:'both'}).onfinish=()=>p2.remove()}}})(document.querySelector(".stage"));
+</script>
+</body></html>

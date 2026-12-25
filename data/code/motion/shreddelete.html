@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xoá xé dải · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Xoá xé dải · 6 dải · rơi gravity + xoay lệch pha · hoàn tác sau 2.5s · cảm giác dot -->
+<style>
+:root{--sp-hold:0.16 0;--sp-drop:0.4 0.25;--sp-move:0.48 0.14;--sp-head:0.22 0.17;--sp-tail:0.46 0.28;--sp-tap:0.3 0.47;--sp-quiet:0.24 0}
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.sd.sd{position:relative;width:100%;display:grid;justify-items:center;gap:10px}
+.sdm.sdm{font:500 12px Archivo,sans-serif;opacity:.7;min-height:1.2em}
+.sdd.sdd{min-height:40px}
+.sdc.sdc{background:var(--paper,#fff);border:1.5px solid color-mix(in srgb,var(--ink) 16%,var(--paper,#fff));border-radius:10px;padding:14px 16px;width:230px;color:var(--ink)}
+.sdc.sdc b{display:block;font:700 15px Archivo,sans-serif}
+.sdc.sdc span{font:500 12px Archivo,sans-serif;opacity:.6}
+.sds.sds{color:var(--ink);background:var(--paper,#fff);border-radius:10px;padding:14px 16px;width:230px;pointer-events:none;border:1.5px solid transparent}
+.sds.sds b{display:block;font:700 15px Archivo,sans-serif}
+.sds.sds span{font:500 12px Archivo,sans-serif;opacity:.6}
+</style>
+<div class="stage"><div class="sd"><div class="sdc"><b>Phiếu xuất #1042</b><span>320 sản phẩm · ca 2</span></div><button class="sdd">Xoá</button><span class="sdm" role="status"></span></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+const MOSYS=(function mosysKernel(){
+ const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* [thời lượng giây, độ nảy] cho từng vai trò, theo từng cảm giác */
+ const FEEL={
+  dot:    {hold:[.16,0],  drop:[.40,.25],move:[.48,.14],head:[.22,.17],tail:[.46,.28],tap:[.30,.47],quiet:[.24,0]},
+  soft:   {hold:[.20,0],  drop:[.50,.14],move:[.60,.05],head:[.28,.11],tail:[.56,.17],tap:[.38,.28],quiet:[.32,0]},
+  liquid: {hold:[.20,.14],drop:[.52,.39],move:[.58,.25],head:[.26,.28],tail:[.62,.47],tap:[.40,.60],quiet:[.30,0]},
+  flow:   {hold:[.22,0],  drop:[.62,0],  move:[.72,0],  head:[.34,0],  tail:[.70,.14],tap:[.46,.17],quiet:[.40,0]},
+  graphic:{hold:[.12,0],  drop:[.28,.11],move:[.34,0],  head:[.16,0],  tail:[.30,.17],tap:[.22,.33],quiet:[.16,0]}};
+ let TS=1,last=0,raf=0,cur='dot';
+ const active=new Set(),renders=[],timers=[],reg=new Set(),WR=typeof WeakRef==='function';
+ const PX=1e-3,PV=1e-2,TAU=2*Math.PI;
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+ const kc=(d,b)=>{d=Math.max(.04,d);return[(TAU/d)**2,2*TAU*(1-Math.min(.95,b))/d]};
+ const tok=n=>{let a=null;try{const v=getComputedStyle(document.documentElement).getPropertyValue('--sp-'+n).trim();if(v)a=v.split(/\s+/).map(Number)}catch(e){}
+  if(!(a&&a.length===2&&a.every(isFinite)))a=(FEEL[cur][n]||FEEL.dot[n]||FEEL.dot.drop);
+  return a[0]>5?a:kc(a[0],a[1])};
+ /* spring: x vị trí, v vận tốc, t đích. Gán bất kỳ trường nào cũng đánh thức kernel. */
+ class Spring{
+  constructor(x,n,temp){this._x=x;this._v=0;this._t=x;this.n=n;this.temp=!!temp;this.tune(...tok(n));if(!temp)reg.add(WR?new WeakRef(this):this)}
+  tune(k,c){this.k=k;this.c=RM?2*Math.sqrt(k):c;return this}
+  get x(){return this._x}set x(v){this._x=v;this._go()}
+  get v(){return this._v}set v(v){this._v=v;this._go()}
+  get t(){return this._t}set t(v){this._t=v;this._go()}
+  get rest(){return !active.has(this)}
+  _go(){if(this.dead)return;if(this._x!==this._t||this._v){active.add(this);wake()}}
+ }
+ /* một bước dao động tắt dần, nghiệm chính xác (không phụ thuộc kích thước bước) */
+ const step=(s,dt)=>{const x0=s._x-s._t,v0=s._v,w=Math.sqrt(s.k),z=s.c/(2*w);let x,v;
+  if(z<.999){const wd=w*Math.sqrt(1-z*z),e=Math.exp(-z*w*dt),co=Math.cos(wd*dt),si=Math.sin(wd*dt),B=(v0+z*w*x0)/wd;
+   x=e*(x0*co+B*si);v=e*((B*wd-z*w*x0)*co-(x0*wd+z*w*B)*si)}
+  else if(z<1.001){const e=Math.exp(-w*dt),B=v0+w*x0;x=e*(x0+B*dt);v=e*(B-w*(x0+B*dt))}
+  else{const r=w*Math.sqrt(z*z-1),r1=-z*w+r,r2=-z*w-r,C1=(v0-r2*x0)/(r1-r2),C2=x0-C1,e1=Math.exp(r1*dt),e2=Math.exp(r2*dt);
+   x=C1*e1+C2*e2;v=C1*r1*e1+C2*r2*e2}
+  s._x=s._t+x;s._v=v};
+ const sp=(n,x=0,o={})=>new Spring(x,n,o.temp);
+ const kill=s=>{if(s){s.dead=true;active.delete(s)}};
+ const tune=(s,k,c)=>s.tune(k,c);
+ const feel=f=>{if(!FEEL[f])return cur;cur=f;const r=document.documentElement;if(f==='dot')delete r.dataset.feel;else r.dataset.feel=f;
+  reg.forEach(w=>{const s=WR?w.deref():w;if(!s||s.dead){reg.delete(w);return}s.tune(...tok(s.n))});return cur};
+ const css=(f=cur)=>':root{'+Object.entries(FEEL[f]||FEEL.dot).map(([n,a])=>'--sp-'+n+':'+a[0]+' '+a[1]).join(';')+'}';
+ /* el: chỉ chạy khi phần tử đang hiện; live: vòng lặp tự chạy (giữ kernel thức); essential: vẫn chạy khi giảm chuyển động */
+ const vis=new WeakMap();let io=null;
+ const watch=el=>{if(!el||vis.has(el))return;vis.set(el,true);
+  if(typeof IntersectionObserver==='function'){io=io||new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));if(es.some(e=>e.isIntersecting))wake()});io.observe(el)}};
+ const shown=el=>!el||(el.isConnected&&vis.get(el)!==false&&!document.hidden);
+ const onFrame=(fn,o={})=>{const r={fn,live:!!o.live&&(!RM||!!o.essential),el:o.el||null,still:!!o.live&&RM&&!o.essential};
+  watch(r.el);renders.push(r);
+  const rm=()=>{const i=renders.indexOf(r);if(i>-1)renders.splice(i,1)};
+  if(r.live)wake();else requestAnimationFrame(()=>{if(renders.includes(r)&&fn(0)===false)rm()});/* vẽ trạng thái đầu một lần */
+  return rm};
+ const after=(sec,fn)=>{const t={t:sec,fn};timers.push(t);wake();return t};
+ const cancel=t=>{const i=timers.indexOf(t);if(i>-1)timers.splice(i,1)};
+ /* every: autoplay lặp lại theo giờ thật × tốc độ — không giữ kernel thức, tự dừng khi ẩn, khi rê chuột/focus (hover), và khi giảm chuyển động */
+ const every=(sec,fn,o={})=>{if(RM&&!o.essential)return{stop(){}};let held=false,stop=false,id=0;watch(o.el);
+  if(o.hover&&o.el){const on=()=>held=true,offh=()=>held=false;o.el.addEventListener('pointerenter',on);o.el.addEventListener('pointerleave',offh);o.el.addEventListener('focusin',on);o.el.addEventListener('focusout',offh)}
+  const tick=()=>{if(stop)return;if(o.el&&!o.el.isConnected)return;if(!held&&shown(o.el))fn();id=setTimeout(tick,sec*1000/TS)};
+  id=setTimeout(tick,sec*1000/TS);return{stop(){stop=true;clearTimeout(id)}}};
+ const twin=(x=0)=>({a:sp('head',x),b:sp('tail',x)});
+ const fling=(x,v,decay=5)=>{const f=sp('drop',x);f.decay=decay;f.free=true;f.v=v;return f};
+ function loop(now){
+  raf=0;const dt=Math.max(0,Math.min((now-last)/1000,1/30))*TS;last=now;
+  for(let i=timers.length-1;i>=0;i--)if((timers[i].t-=dt)<=0)timers.splice(i,1)[0].fn();
+  const moved=active.size>0;
+  active.forEach(s=>{
+   if(s.free){s._x+=s._v*dt;s._v*=Math.exp(-s.decay*dt);if(Math.abs(s._v)<8)s.free=false;return}
+   step(s,dt);
+   if(Math.abs(s._x-s._t)<PX&&Math.abs(s._v)<PV){s._x=s._t;s._v=0;active.delete(s)}});
+  let keep=false;
+  for(let i=renders.length-1;i>=0;i--){const r=renders[i];if(r.still)continue;
+   if(r.el&&!r.el.isConnected){renders.splice(i,1);continue}
+   if(!moved&&!r.live)continue;
+   if(r.live&&!shown(r.el))continue;
+   if(r.fn(dt)===false){renders.splice(i,1);continue}
+   if(r.live)keep=true}
+  if(active.size||timers.length||keep)raf=requestAnimationFrame(loop)}
+ return{FEEL,sp,kill,twin,fling,after,cancel,every,onFrame,tune,feel,css,kc,rm:RM,
+  get current(){return cur},
+  slow:v=>{TS=v?.25:1},speed:v=>{TS=Math.max(.05,+v||1)},get ts(){return TS}};
+})();
+(function(s){const card=s.querySelector('.sdc'),btn=s.querySelector('.sdd'),msg=s.querySelector('.sdm');
+  btn.onclick=()=>{btn.disabled=true;msg.textContent='Đã xoá phiếu #1042, sẽ hoàn tác sau 2,5 giây';
+   if(!MOSYS.rm){const r=card.getBoundingClientRect(),pr=card.parentElement.getBoundingClientRect(),N=6;
+    for(let i=0;i<N;i++){const strip=card.cloneNode(true);strip.className='sds';strip.setAttribute('aria-hidden','true');
+     strip.style.cssText='position:absolute;left:'+(r.left-pr.left)+'px;top:'+(r.top-pr.top)+'px;width:'+r.width+'px;height:'+r.height+'px;margin:0;clip-path:inset('+(i/N*100)+'% 0 '+((N-1-i)/N*100)+'% 0)';
+     card.parentElement.appendChild(strip);
+     let yy=0,vy=(Math.random()-.5)*70,rr=0,vr=(Math.random()-.5)*90,oo=0,el=0;
+     MOSYS.onFrame(dt=>{el+=dt;vy+=640*dt;yy+=vy*dt;rr+=vr*dt;
+      if(el>i*0.03+0.1)oo=Math.min(1,oo+dt*1.1);
+      strip.style.transform='translateY('+yy+'px) rotate('+(rr/30)+'deg)';strip.style.opacity=1-oo;
+      if(oo>=.99){strip.remove();return false}},{live:true,essential:true})}}
+   card.style.opacity=0;
+   MOSYS.after(2.5,()=>{s.querySelectorAll('.sds').forEach(x=>x.remove());card.style.opacity='';btn.disabled=false;msg.textContent='Đã hoàn tác';btn.focus()})}})(document.querySelector(".stage"));
+</script>
+</body></html>

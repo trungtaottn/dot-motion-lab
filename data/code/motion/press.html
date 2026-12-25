@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nhấn nút + ripple · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Nhấn nút + ripple · 100ms nhấn · 450ms ripple -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mpress{position:relative;overflow:hidden}
+.mpress i{position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;pointer-events:none}
+</style>
+<div class="stage"><button class="mpress">Nhấn thử</button></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){const b=s.querySelector('.mpress');b.onpointerdown=e=>{b.animate([{transform:'scale(1)'},{transform:'scale(.96)'},{transform:'scale(1)'}],{duration:220,easing:EZ.standard});const r=b.getBoundingClientRect(),c=document.createElement('i');c.style.left=e.clientX-r.left+'px';c.style.top=e.clientY-r.top+'px';b.appendChild(c);
+   c.animate([{transform:'translate(-50%,-50%) scale(0)',opacity:.45},{transform:'translate(-50%,-50%) scale(14)',opacity:0}],{duration:450,easing:EZ.decel}).onfinish=()=>c.remove()}})(document.querySelector(".stage"));
+</script>
+</body></html>
