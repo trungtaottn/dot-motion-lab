@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tab indicator trượt · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Tab indicator trượt · 300ms · spring nhẹ -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mti{position:relative;display:flex;background:#fff;border-radius:10px;padding:4px}
+.mti span{position:absolute;top:4px;bottom:4px;left:0;background:var(--dark);border-radius:8px}
+.mti button{position:relative;background:transparent!important;color:var(--dark)!important;mix-blend-mode:difference;filter:invert(1)}
+</style>
+<div class="stage"><div class="mti"><span></span><button>Ngày</button><button>Tuần</button><button>Tháng</button></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){const ind=s.querySelector('.mti span'),bs=[...s.querySelectorAll('.mti button')];const set=(b,an)=>{const k={transform:'translateX('+b.offsetLeft+'px)',width:b.offsetWidth+'px'};if(an)ind.animate([{transform:ind.style.transform,width:ind.style.width},k],{duration:300,easing:EZ.spring});Object.assign(ind.style,k)};bs.forEach(b=>b.onclick=()=>set(b,1));setTimeout(()=>set(bs[0]),50)})(document.querySelector(".stage"));
+</script>
+</body></html>

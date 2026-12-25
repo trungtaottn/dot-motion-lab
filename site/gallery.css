@@ -325,7 +325,7 @@ body:has(#filter-dialog[open]) { overflow: hidden; }
 .uxp details[open] > summary::after { transform: rotate(225deg); }
 .uxp details[open] { padding-bottom: 12px; }
 .uxp details p + p, .uxp .tp-copy, .uxp .tp-demo p { margin-top: 8px; }
-.tp-copy { padding: 10px; border-left: 3px solid var(--wb-red); background: var(--wb-paper); }
+.tp-copy { padding: 10px; border-radius: 8px; background: var(--wb-paper); }
 .uxp .pgs { margin: 0; padding: 0; }
 .uxp .pgr { display: grid; grid-template-columns: 33% minmax(0,1fr); padding-block: 4px; }
 .uxp .pgr .ux-th { width: 100%; }

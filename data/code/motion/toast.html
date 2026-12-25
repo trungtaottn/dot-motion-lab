@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toast vào/ra · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Toast vào/ra · 250ms vào · tự ẩn 3s -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mtoasts{position:absolute;right:12px;bottom:12px;display:flex;flex-direction:column;gap:6px}
+.mtoast{background:var(--dark);color:#fff;padding:10px 14px;border-radius:10px;font-size:14px}
+.mtoast u{margin-left:8px;color:var(--ink)}
+</style>
+<div class="stage"><button class="mopen">Lưu</button><div class="mtoasts"></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){s.querySelector('.mopen').onclick=()=>{const t=document.createElement('div');t.className='mtoast';t.innerHTML='Đã lưu <u>Hoàn tác</u>';s.querySelector('.mtoasts').appendChild(t);
+   t.animate([{opacity:0,transform:'translateY(16px) scale(.96)'},{opacity:1,transform:'none'}],{duration:250,easing:EZ.decel,fill:'both'});setTimeout(()=>t.animate([{opacity:1},{opacity:0,transform:'translateX(24px)'}],{duration:200,fill:'both'}).onfinish=()=>t.remove(),3000)}})(document.querySelector(".stage"));
+</script>
+</body></html>

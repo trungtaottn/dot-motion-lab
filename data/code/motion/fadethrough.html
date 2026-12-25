@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fade through · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Fade through · 90ms ra + 210ms vào -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.ma{position:relative;width:100%;height:120px}
+.mav{position:absolute;inset:0;background:#fff;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:800}
+.mtab{display:flex;gap:8px}
+.mtab button{background:#fff!important;color:var(--dark)!important}
+.mtab button[aria-pressed=true]{background:var(--dark)!important;color:#fff!important}
+</style>
+<div class="stage"><div class="mtab"><button aria-pressed="true">Tổng quan</button><button>Máy</button><button>Báo cáo</button></div><div class="ma"><div class="mav">Tổng quan</div></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){s.querySelectorAll('.mtab button').forEach(b=>b.onclick=()=>{s.querySelectorAll('.mtab button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=s.querySelector('.mav');
+   v.animate([{opacity:1},{opacity:0}],{duration:90,easing:EZ.accel,fill:'both'}).onfinish=()=>{v.textContent=b.textContent;v.animate([{opacity:0,transform:'scale(.92)'},{opacity:1,transform:'scale(1)'}],{duration:210,easing:EZ.decel,fill:'both'})}})})(document.querySelector(".stage"));
+</script>
+</body></html>

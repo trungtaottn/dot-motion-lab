@@ -2,7 +2,7 @@
 
 > Chuyển màn, micro-interaction, cuộn, spring.
 
-Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/motion/<phần sau dấu :>.json`.
+Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/motion/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/motion/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
 - motion:container | Container transform | Chuyển màn hình | Thẻ/dòng mở thành trang chi tiết; nút nổi mở thành form.
 - motion:axisx | Shared axis X | Chuyển màn hình | Các bước cùng cấp: wizard, onboarding, phân trang.
@@ -20,7 +20,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/motion/<ph�
 - motion:tabind | Tab indicator trượt | Micro-interaction | Segmented control, tab.
 - motion:toast | Toast vào/ra | Micro-interaction | Xác nhận hành động nhẹ, có Hoàn tác.
 - motion:press | Nhấn nút + ripple | Micro-interaction | Phản hồi chạm trên mọi nút.
-- motion:like | Like burst | Micro-interaction | Thả tim, lưu, hoàn thành mục tiêu.
+- motion:like | Like burst | Micro-interaction | Thả tim, lưu, hoàn thành mục tiêu. Đổi hình ngay khi bấm rồi mới gửi…
 - motion:switch | Switch lò xo | Micro-interaction | Bật/tắt có hiệu lực ngay.
 - motion:count | Đếm số | Micro-interaction | KPI xuất hiện, kết quả tính toán.
 - motion:shake | Rung khi lỗi | Micro-interaction | Sai mật khẩu, mã OTP sai.
@@ -32,7 +32,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/motion/<ph�
 - motion:copybtn | Copy button có cảm xúc | Spring system | Nút copy, lưu, xác nhận nhanh — feedback vui nhưng không phá bố cục.
 - motion:tabrubber | Tab indicator giãn rubber | Spring system | Segmented control, tab bar — indicator giãn như cao su khi di chuyển…
 - motion:swspring | Switch squash thật | Spring system | Bật/tắt — thumb giãn theo vận tốc, bật nảy khi tới nơi.
-- motion:odometer | Odometer số cuộn | Spring system | KPI, giá tiền, sản lượng thay đổi — con số "cuộn" như đồng hồ cơ.
+- motion:odometer | Odometer số cuộn | Spring system | KPI, giá tiền, sản lượng thay đổi — nhìn chiều cuộn là biết số vừa tă…
 - motion:weightwave | Sóng weight variable font | Spring system | Headline hero, chữ kỹ thuật — con trỏ "vuốt" độ đậm chạy qua chữ.
 - motion:wordroll | Word roll tiêu đề | Spring system | Headline "We build ___" xoay vòng từ khoá.
 - motion:streamreply | AI streaming reply | Spring system | Chat AI, trợ lý — câu trả lời "mọc" ra từng từ sống.

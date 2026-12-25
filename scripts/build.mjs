@@ -128,7 +128,8 @@ vm.runInContext(`var __gen = (function(TXT){
   function biz(x){const g=x.g,ta=(typeof BZTASTE!=='undefined'&&BZTASTE[g])||'work';
     const data=JSON.parse(JSON.stringify(Object.assign({},x.sample,x.states?{state:x.states[0]}:{})));
     return page(x.n,bzCode(x,data,ta,'light'))}
-  return {fx,appui,block,biz,blk};
+  const motion=(m,css)=>page(m.n,moCode(m,':root{'+rootVars+';--txt:'+TXT+'}\\n'+css));
+  return {fx,appui,block,biz,blk,motion};
 })(${JSON.stringify(TXT)})`, ctx);
 const G = vm.runInContext('__gen', ctx);
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -152,6 +153,7 @@ function detailOf(row) {
     default: return undefined;
   }
 }
+const MO = V('MO') || [];
 const E = V('E') || [], APPX = V('APPX') || [], BLOCKS2 = V('BLOCKS2') || [], BIZ = V('BIZ') || [];
 function codeOf(row) {
   const [pre, key] = row.id.split(':');
@@ -163,17 +165,49 @@ function codeOf(row) {
       const preview = V('staticPreviews').get(row.name);
       if (preview) return G.blk(row.name, '', preview);
     }
+    if (pre === 'motion') { const m = MO.find(m => m.id === key); return m && G.motion(m, motionCss(m)); }
     if (pre === 'biz') { const x = BIZ.find(x => x.id === key); return x && G.biz(x); }
   } catch (e) { codeErr.push(row.id + ': ' + e.message); }
   return undefined;
 }
 const codeErr = [];
 
+/* CSS của mục motion nằm trong <style> của index.html và các hằng MOCSS*. Lấy đúng phần mục cần, cùng cách moCss() trong
+   lib/motion.js làm trên trang: rule có mọi class đều xuất hiện trong html/run của mục, kèm @media bọc ngoài và @keyframes được dùng. */
+function cssRules(css) {
+  const L = []; let i = 0;
+  css = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  while (i < css.length) {
+    const a = css.indexOf('{', i); if (a < 0) break;
+    let d = 1, j = a + 1;
+    for (; j < css.length && d; j++) d += css[j] === '{' ? 1 : css[j] === '}' ? -1 : 0;
+    L.push([css.slice(i, a).trim(), css.slice(a + 1, j - 1).trim()]); i = j;
+  }
+  return L;
+}
+const MOSRC = cssRules([...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n')
+  + ['MOCSS2', 'MOCSS3', 'MOCSS4', 'MOCSS5', 'MOCSS6'].map(n => V('typeof ' + n + "==='string'?" + n + ":''")).join('\n'));
+function motionCss(m) {
+  const keep = V('moClasses')(m), out = [], used = new Set(), frames = new Map();
+  const walk = (rules, wrap) => { for (const [head, body] of rules) {
+    if (/^@keyframes/.test(head)) { frames.set(head.split(/\s+/)[1], head + '{' + body + '}'); continue; }
+    if (/^@(media|supports|container)/.test(head)) { walk(cssRules(body), head); continue; }
+    if (head[0] === '@') continue;
+    const sel = head.split(',').map(s => s.trim()).filter(keep).join(',');
+    if (!sel) continue;
+    for (const a of body.matchAll(/animation(?:-name)?:([^;}]+)/g)) a[1].split(/[\s,]+/).forEach(x => used.add(x));
+    const rule = sel.replace(/\.mst\b/g, '.stage') + '{' + body + '}';
+    out.push(wrap ? wrap + '{' + rule + '}' : rule);
+  } };
+  walk(MOSRC, '');
+  return out.concat([...frames].filter(([k]) => used.has(k)).map(x => x[1])).join('\n') + '\n';
+}
+
 /* ---------- 3. Sinh file ---------- */
 const rows = CAT.items;
 const groups = {};
 const noDetail = [], noCode = [];
-const CODEKINDS = new Set(['fx', 'block', 'appui', 'biz']);
+const CODEKINDS = new Set(['fx', 'block', 'appui', 'biz', 'motion']);
 for (const row of rows) {
   const [pre, key] = row.id.split(':');
   (groups[pre] = groups[pre] || []).push(row);
@@ -223,7 +257,7 @@ out.set('llms.txt', `# Dot Motion Lab
 Cách đọc, từ nhẹ tới nặng:
 1. Đọc file này, rồi mở chỉ mục của loại cần dùng (mỗi mục một dòng, có id).
 2. Mở chi tiết một mục: \`data/items/<tiền tố id>/<phần sau dấu :>.json\` (ví dụ \`fx:dot-morph\` → \`data/items/fx/dot-morph.json\`).
-3. Lấy code chạy độc lập: đường dẫn trong trường \`code\` của file chi tiết (hiệu ứng, block, application UI, bộ SME).
+3. Lấy code chạy độc lập: đường dẫn trong trường \`code\` của file chi tiết (hiệu ứng, block, application UI, bộ SME, motion).
 4. Trước khi dựng: làm theo \`docs/AGENT.md\` (foundations, ngân sách chuyển động, checklist trước khi giao).
 Không nạp cả \`data/catalog.json\` và \`data/patterns.json\` cùng lúc: hai file đó là bản đầy đủ, quá lớn cho một lần đọc.
 
@@ -234,6 +268,7 @@ ${counts}
 ## Hướng dẫn
 
 - [Hướng dẫn cho agent](docs/AGENT.md): quy trình chọn, dựng và tự kiểm tra
+- [Bảng kiểm chi tiết giao diện](docs/CHECKLIST-UI.md): soát trước khi giao
 - [Cách đóng góp](docs/CONTRIBUTING.md): thêm mục mới và xuất lại dữ liệu
 
 ## Bản đầy đủ

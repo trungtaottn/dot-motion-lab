@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Accordion · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Accordion · 250ms · standard -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mac{width:85%;background:#fff;border-radius:12px;overflow:hidden}
+.mac button{width:100%;display:flex;justify-content:space-between;background:#fff!important;color:var(--dark)!important;border-radius:0!important}
+.mac button i{font-style:normal;font-size:20px}
+.mac div{height:0;overflow:hidden}
+.mac p{margin:0;padding:0 14px 14px;font-size:14px}
+</style>
+<div class="stage"><div class="mac"><button>Có cần thay PLC không? <i>+</i></button><div><p>Không, gateway đọc trực tiếp qua OPC UA hoặc Modbus.</p></div></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){const b=s.querySelector('.mac button'),p=s.querySelector('.mac div');let o=false;b.onclick=()=>{o=!o;const h=p.scrollHeight;p.animate([{height:o?'0px':h+'px'},{height:o?h+'px':'0px'}],{duration:250,easing:EZ.standard,fill:'both'});b.querySelector('i').animate([{transform:'rotate('+(o?0:45)+'deg)'},{transform:'rotate('+(o?45:0)+'deg)'}],{duration:250,fill:'both'})}})(document.querySelector(".stage"));
+</script>
+</body></html>

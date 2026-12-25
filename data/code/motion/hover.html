@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hover nổi thẻ · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Hover nổi thẻ · 200ms · standard -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mhov div{background:#fff;border-radius:14px;padding:30px;font-weight:700;transition:transform .2s cubic-bezier(.2,0,0,1),box-shadow .2s}
+.mhov div:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.15)}
+</style>
+<div class="stage"><div class="mhov"><div>Rê chuột vào thẻ</div></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(){})(document.querySelector(".stage"));
+</script>
+</body></html>

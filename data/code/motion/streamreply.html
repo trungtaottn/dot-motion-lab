@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI streaming reply · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- AI streaming reply · thinking pill → từng từ spring rise+unblur · bubble tự lớn · cảm giác dot -->
+<style>
+:root{--sp-hold:0.16 0;--sp-drop:0.4 0.25;--sp-move:0.48 0.14;--sp-head:0.22 0.17;--sp-tail:0.46 0.28;--sp-tap:0.3 0.47;--sp-quiet:0.24 0}
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.sr.sr{display:grid;gap:10px;justify-items:start}
+.srq.srq{background:var(--ink);color:var(--bg);border-radius:12px 12px 12px 3px;padding:8px 14px;font:500 14px Archivo,sans-serif}
+.sra.sra{background:color-mix(in srgb,var(--ink) 12%,var(--paper,#fff));border-radius:12px 12px 3px 12px;padding:10px 14px;overflow:hidden}
+.srt.srt{font:600 12px Archivo,sans-serif;opacity:.55;display:block;transition:opacity .3s}
+.srt.srt i{animation:srdot 1.2s infinite;font-style:normal}
+.srt.srt i:nth-child(2){animation-delay:.2s}
+.srt.srt i:nth-child(3){animation-delay:.4s}
+@media(prefers-reduced-motion:reduce){.srt.srt i{animation:none}}
+.srw.srw{font:500 14px/1.55 Archivo,sans-serif;color:var(--ink);max-width:230px}
+.srw.srw b{font-weight:500;display:inline-block;white-space:pre}
+.sragain.sragain{border:1px solid currentColor;background:transparent;color:inherit;border-radius:8px;min-height:40px;padding:0 12px;font:600 12px Archivo,sans-serif;cursor:pointer;opacity:.75}
+@keyframes srdot{50%{opacity:.2}}
+</style>
+<div class="stage"><div class="sr"><div class="srq">OEE ca 2 thế nào?</div><div class="sra"><span class="srt">Đang nghĩ<i>.</i><i>.</i><i>.</i></span><div class="srw" aria-live="polite"></div></div><button class="sragain">Chạy lại</button></div></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+const MOSYS=(function mosysKernel(){
+ const RM=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+ /* [thời lượng giây, độ nảy] cho từng vai trò, theo từng cảm giác */
+ const FEEL={
+  dot:    {hold:[.16,0],  drop:[.40,.25],move:[.48,.14],head:[.22,.17],tail:[.46,.28],tap:[.30,.47],quiet:[.24,0]},
+  soft:   {hold:[.20,0],  drop:[.50,.14],move:[.60,.05],head:[.28,.11],tail:[.56,.17],tap:[.38,.28],quiet:[.32,0]},
+  liquid: {hold:[.20,.14],drop:[.52,.39],move:[.58,.25],head:[.26,.28],tail:[.62,.47],tap:[.40,.60],quiet:[.30,0]},
+  flow:   {hold:[.22,0],  drop:[.62,0],  move:[.72,0],  head:[.34,0],  tail:[.70,.14],tap:[.46,.17],quiet:[.40,0]},
+  graphic:{hold:[.12,0],  drop:[.28,.11],move:[.34,0],  head:[.16,0],  tail:[.30,.17],tap:[.22,.33],quiet:[.16,0]}};
+ let TS=1,last=0,raf=0,cur='dot';
+ const active=new Set(),renders=[],timers=[],reg=new Set(),WR=typeof WeakRef==='function';
+ const PX=1e-3,PV=1e-2,TAU=2*Math.PI;
+ const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
+ const kc=(d,b)=>{d=Math.max(.04,d);return[(TAU/d)**2,2*TAU*(1-Math.min(.95,b))/d]};
+ const tok=n=>{let a=null;try{const v=getComputedStyle(document.documentElement).getPropertyValue('--sp-'+n).trim();if(v)a=v.split(/\s+/).map(Number)}catch(e){}
+  if(!(a&&a.length===2&&a.every(isFinite)))a=(FEEL[cur][n]||FEEL.dot[n]||FEEL.dot.drop);
+  return a[0]>5?a:kc(a[0],a[1])};
+ /* spring: x vị trí, v vận tốc, t đích. Gán bất kỳ trường nào cũng đánh thức kernel. */
+ class Spring{
+  constructor(x,n,temp){this._x=x;this._v=0;this._t=x;this.n=n;this.temp=!!temp;this.tune(...tok(n));if(!temp)reg.add(WR?new WeakRef(this):this)}
+  tune(k,c){this.k=k;this.c=RM?2*Math.sqrt(k):c;return this}
+  get x(){return this._x}set x(v){this._x=v;this._go()}
+  get v(){return this._v}set v(v){this._v=v;this._go()}
+  get t(){return this._t}set t(v){this._t=v;this._go()}
+  get rest(){return !active.has(this)}
+  _go(){if(this.dead)return;if(this._x!==this._t||this._v){active.add(this);wake()}}
+ }
+ /* một bước dao động tắt dần, nghiệm chính xác (không phụ thuộc kích thước bước) */
+ const step=(s,dt)=>{const x0=s._x-s._t,v0=s._v,w=Math.sqrt(s.k),z=s.c/(2*w);let x,v;
+  if(z<.999){const wd=w*Math.sqrt(1-z*z),e=Math.exp(-z*w*dt),co=Math.cos(wd*dt),si=Math.sin(wd*dt),B=(v0+z*w*x0)/wd;
+   x=e*(x0*co+B*si);v=e*((B*wd-z*w*x0)*co-(x0*wd+z*w*B)*si)}
+  else if(z<1.001){const e=Math.exp(-w*dt),B=v0+w*x0;x=e*(x0+B*dt);v=e*(B-w*(x0+B*dt))}
+  else{const r=w*Math.sqrt(z*z-1),r1=-z*w+r,r2=-z*w-r,C1=(v0-r2*x0)/(r1-r2),C2=x0-C1,e1=Math.exp(r1*dt),e2=Math.exp(r2*dt);
+   x=C1*e1+C2*e2;v=C1*r1*e1+C2*r2*e2}
+  s._x=s._t+x;s._v=v};
+ const sp=(n,x=0,o={})=>new Spring(x,n,o.temp);
+ const kill=s=>{if(s){s.dead=true;active.delete(s)}};
+ const tune=(s,k,c)=>s.tune(k,c);
+ const feel=f=>{if(!FEEL[f])return cur;cur=f;const r=document.documentElement;if(f==='dot')delete r.dataset.feel;else r.dataset.feel=f;
+  reg.forEach(w=>{const s=WR?w.deref():w;if(!s||s.dead){reg.delete(w);return}s.tune(...tok(s.n))});return cur};
+ const css=(f=cur)=>':root{'+Object.entries(FEEL[f]||FEEL.dot).map(([n,a])=>'--sp-'+n+':'+a[0]+' '+a[1]).join(';')+'}';
+ /* el: chỉ chạy khi phần tử đang hiện; live: vòng lặp tự chạy (giữ kernel thức); essential: vẫn chạy khi giảm chuyển động */
+ const vis=new WeakMap();let io=null;
+ const watch=el=>{if(!el||vis.has(el))return;vis.set(el,true);
+  if(typeof IntersectionObserver==='function'){io=io||new IntersectionObserver(es=>{es.forEach(e=>vis.set(e.target,e.isIntersecting));if(es.some(e=>e.isIntersecting))wake()});io.observe(el)}};
+ const shown=el=>!el||(el.isConnected&&vis.get(el)!==false&&!document.hidden);
+ const onFrame=(fn,o={})=>{const r={fn,live:!!o.live&&(!RM||!!o.essential),el:o.el||null,still:!!o.live&&RM&&!o.essential};
+  watch(r.el);renders.push(r);
+  const rm=()=>{const i=renders.indexOf(r);if(i>-1)renders.splice(i,1)};
+  if(r.live)wake();else requestAnimationFrame(()=>{if(renders.includes(r)&&fn(0)===false)rm()});/* vẽ trạng thái đầu một lần */
+  return rm};
+ const after=(sec,fn)=>{const t={t:sec,fn};timers.push(t);wake();return t};
+ const cancel=t=>{const i=timers.indexOf(t);if(i>-1)timers.splice(i,1)};
+ /* every: autoplay lặp lại theo giờ thật × tốc độ — không giữ kernel thức, tự dừng khi ẩn, khi rê chuột/focus (hover), và khi giảm chuyển động */
+ const every=(sec,fn,o={})=>{if(RM&&!o.essential)return{stop(){}};let held=false,stop=false,id=0;watch(o.el);
+  if(o.hover&&o.el){const on=()=>held=true,offh=()=>held=false;o.el.addEventListener('pointerenter',on);o.el.addEventListener('pointerleave',offh);o.el.addEventListener('focusin',on);o.el.addEventListener('focusout',offh)}
+  const tick=()=>{if(stop)return;if(o.el&&!o.el.isConnected)return;if(!held&&shown(o.el))fn();id=setTimeout(tick,sec*1000/TS)};
+  id=setTimeout(tick,sec*1000/TS);return{stop(){stop=true;clearTimeout(id)}}};
+ const twin=(x=0)=>({a:sp('head',x),b:sp('tail',x)});
+ const fling=(x,v,decay=5)=>{const f=sp('drop',x);f.decay=decay;f.free=true;f.v=v;return f};
+ function loop(now){
+  raf=0;const dt=Math.max(0,Math.min((now-last)/1000,1/30))*TS;last=now;
+  for(let i=timers.length-1;i>=0;i--)if((timers[i].t-=dt)<=0)timers.splice(i,1)[0].fn();
+  const moved=active.size>0;
+  active.forEach(s=>{
+   if(s.free){s._x+=s._v*dt;s._v*=Math.exp(-s.decay*dt);if(Math.abs(s._v)<8)s.free=false;return}
+   step(s,dt);
+   if(Math.abs(s._x-s._t)<PX&&Math.abs(s._v)<PV){s._x=s._t;s._v=0;active.delete(s)}});
+  let keep=false;
+  for(let i=renders.length-1;i>=0;i--){const r=renders[i];if(r.still)continue;
+   if(r.el&&!r.el.isConnected){renders.splice(i,1);continue}
+   if(!moved&&!r.live)continue;
+   if(r.live&&!shown(r.el))continue;
+   if(r.fn(dt)===false){renders.splice(i,1);continue}
+   if(r.live)keep=true}
+  if(active.size||timers.length||keep)raf=requestAnimationFrame(loop)}
+ return{FEEL,sp,kill,twin,fling,after,cancel,every,onFrame,tune,feel,css,kc,rm:RM,
+  get current(){return cur},
+  slow:v=>{TS=v?.25:1},speed:v=>{TS=Math.max(.05,+v||1)},get ts(){return TS}};
+})();
+(function(s){const pill=s.querySelector('.srt'),wbox=s.querySelector('.srw'),ans='Ca 2 đạt 81,6% — cao hơn 4 điểm so với tuần trước nhờ giảm dừng máy ở dây chuyền 3.'.split(' ');
+  const pw=MOSYS.sp('move',60),ph=MOSYS.sp('move',24);let run=0;
+  MOSYS.onFrame(()=>{pill.parentElement.style.width=pw.x+'px';pill.parentElement.style.minHeight=ph.x+'px'},{el:s});
+  const go=()=>{const me=++run;wbox.innerHTML='';pill.style.opacity='';pw.x=pw.t=60;ph.x=ph.t=24;
+   MOSYS.after(1.1,()=>{if(me!==run)return;pw.t=230;ph.t=88;pill.style.opacity=0;
+    ans.forEach((w,i)=>{MOSYS.after(i*0.09,()=>{if(me!==run)return;const el=document.createElement('b');el.textContent=w+' ';wbox.appendChild(el);
+     const y=MOSYS.sp('tap',10,{temp:1}),bl=MOSYS.sp('quiet',1,{temp:1});
+     MOSYS.onFrame(()=>{el.style.transform='translateY('+y.x+'px)';el.style.filter=bl.x>.01?'blur('+(bl.x*4)+'px)':'';el.style.opacity=1-bl.x*.8;
+      if(y.rest&&bl.rest){MOSYS.kill(y);MOSYS.kill(bl);return false}},{el:s});
+     y.t=0;bl.t=0})})})};
+  s.querySelector('.sragain').onclick=go;go()})(document.querySelector(".stage"));
+</script>
+</body></html>

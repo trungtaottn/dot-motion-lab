@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Like burst · Dot Motion Lab</title></head>
+<body style="margin:0;padding:24px">
+<!-- Like burst · spring 400ms · đổi ngay, lưu sau -->
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#C81E16;--ink:#FFB800;--acc:#FFF1C9;--paper:#fff;--dark:#1a1210;--txt:#FFF1C9}
+.stage{position:relative;height:230px;background:#f3ece7;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+.stage button{font:700 14px Archivo,sans-serif;min-height:40px;padding:0 14px;border:0;background:var(--dark);color:#fff;cursor:pointer;border-radius:8px}
+.mlike{position:relative;width:64px;height:64px;border-radius:50%!important;font-size:28px!important;background:#fff!important;color:#c9bdb6!important}
+.mlike[aria-pressed=true]{color:#e0245e!important}
+.mlst{margin:0;min-height:1.4em;font-size:14px}
+.mlof{display:flex;gap:6px;align-items:center;font-size:13px}
+.mpart{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#e0245e}
+</style>
+<div class="stage"><button class="mlike" aria-pressed="false" aria-label="Thích">♥</button><p class="mlst" role="status"></p><label class="mlof"><input type="checkbox"> Thử khi mất mạng</label></div>
+<script>
+const EZ={"standard":"cubic-bezier(.2,0,0,1)","decel":"cubic-bezier(0,0,0,1)","accel":"cubic-bezier(.3,0,1,1)","emph":"cubic-bezier(.05,.7,.1,1)","spring":"cubic-bezier(.34,1.56,.64,1)"};
+(function(s){const b=s.querySelector('.mlike'),say=s.querySelector('.mlst'),off=s.querySelector('.mlof input');
+  /* save: thay bằng lệnh gọi máy chủ thật, trả về Promise. kept là trạng thái máy chủ đã nhận; bấm liên tiếp thì chỉ gửi lần cuối. */
+  const save=on=>new Promise((ok,no)=>setTimeout(()=>off.checked?no():ok(),700));let kept=false,busy=false;
+  const now=()=>b.getAttribute('aria-pressed')==='true',show=on=>b.setAttribute('aria-pressed',String(on));
+  const sync=()=>{if(busy||now()===kept)return;const on=now();busy=true;save(on).then(()=>{kept=on;busy=false;sync()},()=>{busy=false;show(kept);say.textContent=on?'Chưa thích được, thử lại nhé':'Chưa bỏ thích được, thử lại nhé'})};
+  b.onclick=()=>{const on=!now();show(on);say.textContent='';sync();if(!on||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;b.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:400,easing:EZ.spring});
+   for(let i=0;i<10;i++){const d=document.createElement('i'),a=i/10*6.283;d.className='mpart';b.appendChild(d);d.animate([{transform:'translate(-50%,-50%)',opacity:1},{transform:'translate('+(Math.cos(a)*40-3)+'px,'+(Math.sin(a)*40-3)+'px) scale(.3)',opacity:0}],{duration:500,easing:EZ.decel}).onfinish=()=>d.remove()}}})(document.querySelector(".stage"));
+</script>
+</body></html>

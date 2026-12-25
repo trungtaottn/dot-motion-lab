@@ -5,7 +5,7 @@
 Cách đọc, từ nhẹ tới nặng:
 1. Đọc file này, rồi mở chỉ mục của loại cần dùng (mỗi mục một dòng, có id).
 2. Mở chi tiết một mục: `data/items/<tiền tố id>/<phần sau dấu :>.json` (ví dụ `fx:dot-morph` → `data/items/fx/dot-morph.json`).
-3. Lấy code chạy độc lập: đường dẫn trong trường `code` của file chi tiết (hiệu ứng, block, application UI, bộ SME).
+3. Lấy code chạy độc lập: đường dẫn trong trường `code` của file chi tiết (hiệu ứng, block, application UI, bộ SME, motion).
 4. Trước khi dựng: làm theo `docs/AGENT.md` (foundations, ngân sách chuyển động, checklist trước khi giao).
 Không nạp cả `data/catalog.json` và `data/patterns.json` cùng lúc: hai file đó là bản đầy đủ, quá lớn cho một lần đọc.
 
@@ -26,6 +26,7 @@ Không nạp cả `data/catalog.json` và `data/patterns.json` cùng lúc: hai f
 ## Hướng dẫn
 
 - [Hướng dẫn cho agent](docs/AGENT.md): quy trình chọn, dựng và tự kiểm tra
+- [Bảng kiểm chi tiết giao diện](docs/CHECKLIST-UI.md): soát trước khi giao
 - [Cách đóng góp](docs/CONTRIBUTING.md): thêm mục mới và xuất lại dữ liệu
 
 ## Bản đầy đủ
