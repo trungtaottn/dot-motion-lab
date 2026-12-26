@@ -1,4 +1,4 @@
-# Hiệu ứng & component · Nền & hero (85)
+# Hiệu ứng & component · Nền & hero (91)
 
 Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần sau dấu :>.json`. Code chạy độc lập: `data/code/fx/<phần sau dấu :>.html` (trường `code` trong file chi tiết, null nếu chưa có).
 
@@ -53,6 +53,11 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:rubber-grid | Rubber grid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:gooey-liquid | Gooey liquid | graphic · hero-bg · cost vừa | Agency, sự kiện, giáo dục, thương hiệu trẻ
 - fx:hybrid-rosette | Hybrid · Hoa chỉ | flow · hero-bg · cost vừa | Dấu hiệu thương hiệu, bìa nhạc, tâm poster
+- fx:mark-tilt-tunnel | Một tham số · Hầm nghiêng | graphic · hero-bg · cost vừa | Bìa, poster, màn mở đầu cần chiều sâu mà chỉ hai màu
+- fx:mark-phase-rings | Một tham số · Vành pha | graphic · hero-bg · cost vừa | Dấu hiệu cho âm thanh, nước, năng lượng; ảnh bìa
+- fx:mark-iris-lines | Một tham số · Mở vòng | graphic · hero-bg · cost vừa | Trang giới thiệu, bìa ấn phẩm, tâm poster cần nét mảnh
+- fx:mark-formula-dots | Một tham số · Chấm công thức | graphic · hero-bg · cost vừa | Bộ ký hiệu cùng họ, ảnh đại diện, nhãn chuyên mục
+- fx:blur-region | Nhoè theo vùng | graphic · hero-bg · cost vừa | Hero, bìa, ảnh mở đầu với một hình lớn
 - fx:soft-gradient-blobs | Soft gradient blobs | soft · hero-bg · cost thấp | Hero SaaS, app tiêu dùng, màn đăng nhập
 - fx:aurora-css | Aurora CSS | soft · hero-bg · cost thấp | Hero AI, fintech, sản phẩm đêm
 - fx:grain-gradient | Grain gradient | soft · hero-bg · cost thấp | Thương hiệu cao cấp, editorial, portfolio
@@ -79,6 +84,7 @@ Mỗi dòng: id | tên | nhãn | dùng khi. Chi tiết: `data/items/fx/<phần s
 - fx:vong-tron-dong-tam | Vòng tròn đồng tâm | graphic · hero-bg · cost thấp | Hero âm nhạc, podcast, sự kiện
 - fx:ruy-bang-zigzag | Ruy băng zigzag | graphic · hero-bg · cost thấp | Băng khuyến mãi, chia section, sự kiện
 - fx:luoi-o-xoay | Lưới ô xoay | graphic · hero-bg · cost vừa | Hero kiến trúc, thiết kế, agency
+- fx:archive-frame | Khung tư liệu | graphic · hero-bg · cost vừa | Poster, bìa case study, thẻ sự kiện, trang giới thiệu bộ sưu tập
 - fx:kinh-mo-tren-khoi-mau | Kính mờ trên khối màu | glass · hero-bg · cost vừa | Hero SaaS, trang sản phẩm, màn đăng nhập
 - fx:khoi-dat-set-troi | Khối đất sét trôi | clay · hero-bg · cost thấp | Hero app giáo dục, trẻ em, sức khoẻ, onboarding
 - fx:thep-xuoc-co-dai-sang-theo-chuot | Thép xước có dải sáng theo chuột | metal · hero-bg · cost thấp | Hero sản phẩm công nghiệp, ô tô, đồng hồ, âm thanh
