@@ -1,11 +1,11 @@
-# Hiệu ứng & component (483)
+# Hiệu ứng & component (491)
 
 > Canvas, WebGL và DOM; 12 nhóm mục đích × 11 phong cách.
 
 Chọn nhóm, mở file của nhóm đó.
 
-- [Chữ & tiêu đề](fx/chu-tieu-de.md): 49 mục · dot, soft, graphic, liquid, flow, glass, clay, metal, grain, neon, holo
-- [Nền & hero](fx/nen-hero.md): 85 mục · dot, liquid, flow, graphic, soft, glass, clay, metal, grain, neon, holo
+- [Chữ & tiêu đề](fx/chu-tieu-de.md): 51 mục · dot, soft, graphic, liquid, flow, glass, clay, metal, grain, neon, holo
+- [Nền & hero](fx/nen-hero.md): 91 mục · dot, liquid, flow, graphic, soft, glass, clay, metal, grain, neon, holo
 - [Ảnh & gallery](fx/anh-gallery.md): 32 mục · dot, liquid, flow, graphic, soft, glass, clay, metal, grain, neon, holo
 - [Dữ liệu & interface](fx/du-lieu-interface.md): 38 mục · dot, liquid, flow, graphic, soft, glass, clay, metal, grain, neon, holo
 - [3D & xúc giác](fx/3d-xuc-giac.md): 17 mục · dot, soft, liquid, flow, graphic, glass, clay, metal, grain, neon, holo

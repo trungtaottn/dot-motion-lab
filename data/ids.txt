@@ -429,6 +429,7 @@ fx:anh-mo-rong-khi-cuon
 fx:anh-nuoc-caustics
 fx:anh-phu-lop-holo
 fx:anh-thanh-duong-dong
+fx:archive-frame
 fx:aurora
 fx:aurora-css
 fx:ba-vien-dat-set-nay
@@ -447,6 +448,8 @@ fx:bieu-do-waffle
 fx:blinds
 fx:blinking-dots
 fx:blinking-squares
+fx:blur-focus-in
+fx:blur-region
 fx:bo-tang-giam-so-luong
 fx:border-beam
 fx:bottom-sheet-keo
@@ -665,6 +668,10 @@ fx:mai-mood
 fx:mai-ticket
 fx:mai-tools
 fx:mang-luoi-goi-du-lieu
+fx:mark-formula-dots
+fx:mark-iris-lines
+fx:mark-phase-rings
+fx:mark-tilt-tunnel
 fx:marquee-logo-muot
 fx:marquee-theo-toc-do-cuon
 fx:mat-na-hinh-khoi
@@ -832,6 +839,7 @@ fx:tech-wall
 fx:tem-chong-gia-da-xac-thuc
 fx:tem-muc-dong-dau
 fx:text-pressure
+fx:text-smear
 fx:thanh-chay-khong-xac-dinh
 fx:thanh-tab-kinh-noi
 fx:thanh-tien-do-doc
